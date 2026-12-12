@@ -57,7 +57,7 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
   <Nav variant="inner" homeRoute="/studio/" />
   <ArticleProgress />
   <TableOfContents target=".blog-body" />
-  <Breadcrumb maxWidth="880px" items={[{ name: 'Studio', href: '/studio/' }, { name: 'Nhật ký', href: '/studio/blog' }, { name: entry.data.title }]} />
+  <Breadcrumb maxWidth="880px" items={[{ name: 'Studio', href: '/studio/' }, { name: 'Nhật ký', href: '/studio/blog/' }, { name: entry.data.title }]} />
 
   <header style="padding: 40px var(--pad-x) 64px; max-width: 880px; margin: 0 auto;"
     data-pagefind-meta="type:Nhật ký" data-pagefind-filter="type:Nhật ký">
@@ -100,7 +100,7 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
         {related.map((r) => (
           <li>
-            <a href={`/studio/blog/${r.id}`} style="display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none;">
+            <a href={`/studio/blog/${r.id}/`} style="display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none;">
               <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; margin-bottom: 8px;">
                 {fmt.format(r.data.date)} · Nhật ký
               </div>
@@ -118,13 +118,13 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
   {(prevPost || nextPost) && (
     <nav class="post-nav" aria-label="Bài khác" style="padding: 0 var(--pad-x) 24px; max-width: 880px; margin: 0 auto;">
       {prevPost ? (
-        <a class="post-nav__item" href={`/studio/blog/${prevPost.id}`}>
+        <a class="post-nav__item" href={`/studio/blog/${prevPost.id}/`}>
           <span class="post-nav__dir">← {r.prevLabel ?? 'Bài trước'}</span>
           <span class="post-nav__title">{prevPost.data.title}</span>
         </a>
       ) : <span />}
       {nextPost ? (
-        <a class="post-nav__item post-nav__item--next" href={`/studio/blog/${nextPost.id}`}>
+        <a class="post-nav__item post-nav__item--next" href={`/studio/blog/${nextPost.id}/`}>
           <span class="post-nav__dir">{r.nextLabel ?? 'Bài sau'} →</span>
           <span class="post-nav__title">{nextPost.data.title}</span>
         </a>
@@ -133,7 +133,7 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
   )}
 
   <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 880px; margin: 0 auto;">
-    <a href="/studio/blog" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả ghi chép</a>
+    <a href="/studio/blog/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả ghi chép</a>
   </section>
 
   <Footer />

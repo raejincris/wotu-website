@@ -11,8 +11,8 @@ priceInstallment: "575.000đ"
 priceNum: 6900000
 reviewScore: "4.8"
 reviewCount: 184
-badge: "Bestseller tháng 5"
-stockLabel: "Còn 12 cái"
+badge: ""
+stockLabel: ""
 stockStatus: "Còn hàng · giao 48h"
 
 # Ảnh thật bộ sưu tập, để trống photo => giữ minh hoạ line-art (degrade an toàn).
@@ -185,6 +185,7 @@ bundle:
     tone: ""
 
 reviews:
+  verified: false   # true = có nguồn truy được → hiện khối đánh giá + khai schema
   score: "4.8"
   total: 184
   distribution:

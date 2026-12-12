@@ -154,9 +154,6 @@ products:
     priceOld: "8.500.000đ"
     price: "6.900.000đ"
     priceNum: 6900000
-    rating: "4.8"
-    ratingNum: 4.8
-    reviews: 184
     tags: [go-soi, linen, nau-dat, be-sua, xam-tro, xanh-reu, trang-kem, in-stock, sale, bestseller]
 
   - id: p-sofa-may-2
@@ -172,10 +169,6 @@ products:
     colors: ["#B77452", "#E5D2B5", "#A39C92"]
     price: "5.500.000đ"
     priceNum: 5500000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 96
-    stock: 3   # ≤5 → hiện "Chỉ còn N" (urgency). Bỏ field = không hiện.
     tags: [go-soi, linen, nau-dat, be-sua, xam-tro, in-stock]
 
   - id: p-ban-tra-nang-mai
@@ -192,10 +185,6 @@ products:
     nameEm: '"Nắng Mai"'
     price: "3.800.000đ"
     priceNum: 3800000
-    rating: "4.7"
-    ratingNum: 4.7
-    reviews: 64
-    stock: 2
     specs:
       - label: "Kích thước (D×R×C)"
         value: "110 × 60 × 45 cm"
@@ -218,9 +207,6 @@ products:
     nameEm: '"Đoàn Viên"'
     price: "4.500.000đ"
     priceNum: 4500000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 142
     specs:
       - label: "Kích thước (D×R×C)"
         value: "160 × 90 × 75 cm"
@@ -247,9 +233,6 @@ products:
     priceOld: "1.150.000đ"
     price: "850.000đ"
     priceNum: 850000
-    rating: "4.8"
-    ratingNum: 4.8
-    reviews: 218
     tags: [go-soi, linen, be-sua, nau-dat, in-stock, sale]
 
   - id: p-giuong-trang-non
@@ -266,9 +249,6 @@ products:
     nameEm: '"Trăng Non"'
     price: "5.900.000đ"
     priceNum: 5900000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 156
     tags: [go-soi, nau-dat, be-sua, in-stock, bestseller]
 
   - id: p-tu-moc
@@ -282,9 +262,6 @@ products:
     nameEm: '"Mộc"'
     price: "7.200.000đ"
     priceNum: 7200000
-    rating: "4.6"
-    ratingNum: 4.6
-    reviews: 88
     tags: [go-soi, nau-dat, in-stock]
 
 # 11 sản phẩm sau CTA banner
@@ -300,9 +277,6 @@ productsAfterCta:
     nameEm: '"Tập Trung"'
     price: "2.900.000đ"
     priceNum: 2900000
-    rating: "4.8"
-    ratingNum: 4.8
-    reviews: 124
     tags: [go-soi, be-sua, in-stock]
 
   - id: p-ghe-tua
@@ -319,9 +293,6 @@ productsAfterCta:
     nameEm: '"Tựa"'
     price: "2.400.000đ"
     priceNum: 2400000
-    rating: "4.5"
-    ratingNum: 4.5
-    reviews: 42
     tags: [kim-loai, linen, xam-tro, in-stock, new]
 
   - id: p-ke-cao
@@ -335,9 +306,6 @@ productsAfterCta:
     nameEm: '"Cao"'
     price: "3.200.000đ"
     priceNum: 3200000
-    rating: "4.7"
-    ratingNum: 4.7
-    reviews: 56
     tags: [go-soi, nau-dat, in-stock]
 
   - id: p-ke-tv-an
@@ -351,9 +319,6 @@ productsAfterCta:
     nameEm: '"An"'
     price: "4.800.000đ"
     priceNum: 4800000
-    rating: "4.8"
-    ratingNum: 4.8
-    reviews: 92
     tags: [go-soi, nau-dat, xanh-than, in-stock]
 
   - id: p-den-trang
@@ -371,9 +336,6 @@ productsAfterCta:
     priceOld: "2.100.000đ"
     price: "1.790.000đ"
     priceNum: 1790000
-    rating: "4.6"
-    ratingNum: 4.6
-    reviews: 38
     tags: [linen, kim-loai, be-sua, in-stock, sale]
 
   - id: p-tham-soi
@@ -387,9 +349,6 @@ productsAfterCta:
     nameEm: '"Sợi"'
     price: "3.500.000đ"
     priceNum: 3500000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 72
     tags: [may-tre, be-sua, nau-dat, in-stock]
 
   - id: p-ban-dieu
@@ -406,9 +365,6 @@ productsAfterCta:
     nameEm: '"Diệu"'
     price: "4.200.000đ"
     priceNum: 4200000
-    rating: "4.7"
-    ratingNum: 4.7
-    reviews: 28
     tags: [go-soi, be-sua, in-stock, new]
 
   - id: p-tu-chen-sum
@@ -422,9 +378,6 @@ productsAfterCta:
     nameEm: '"Sum"'
     price: "5.400.000đ"
     priceNum: 5400000
-    rating: "4.8"
-    ratingNum: 4.8
-    reviews: 64
     tags: [go-soi, nau-dat, in-stock]
 
   - id: p-ban-doi
@@ -438,9 +391,6 @@ productsAfterCta:
     nameEm: '"Đợi"'
     price: "2.800.000đ"
     priceNum: 2800000
-    rating: "4.6"
-    ratingNum: 4.6
-    reviews: 32
     tags: [go-oc-cho, nau-dat, den-mo, in-stock]
 
   - id: p-ghe-ru
@@ -457,9 +407,6 @@ productsAfterCta:
     nameEm: '"Ru"'
     price: "4.900.000đ"
     priceNum: 4900000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 108
     tags: [go-soi, linen, xanh-reu, nau-dat, in-stock, bestseller]
 
   - id: p-giuong-vuon
@@ -473,7 +420,4 @@ productsAfterCta:
     nameEm: '"Vườn"'
     price: "7.500.000đ"
     priceNum: 7500000
-    rating: "4.9"
-    ratingNum: 4.9
-    reviews: 64
     tags: [go-thong, be-sua, nau-dat, in-stock]

@@ -77,6 +77,9 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
     display: flex; justify-content: flex-end;
     pointer-events: none;
   }
+  /* display:flex ở trên đè [hidden] của trình duyệt → đóng vẫn Tab vào form được.
+     visibility chặn focus; trễ .3s để kịp chạy hết hiệu ứng trượt ra. */
+  .cart-drawer[hidden] { visibility: hidden; transition: visibility 0s linear .3s; }
   .cart-drawer:not([hidden]) { pointer-events: auto; }
 
   .cart-backdrop {
@@ -93,11 +96,11 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
     background: var(--shop-bg);
     color: var(--shop-ink);
     display: flex; flex-direction: column;
-    box-shadow: -24px 0 60px -20px rgba(20,16,12,.3);
     transform: translateX(100%);
     transition: transform .3s cubic-bezier(0.32, 0.72, 0, 1);
   }
-  .cart-drawer:not([hidden]) .cart-panel { transform: none; }
+  /* Bóng chỉ bật khi mở: lúc đóng panel nằm sát mép phải, bóng 60px lọt vào màn hình. */
+  .cart-drawer:not([hidden]) .cart-panel { transform: none; box-shadow: -24px 0 60px -20px rgba(20,16,12,.3); }
 
   .cart-head {
     padding: 20px 24px;

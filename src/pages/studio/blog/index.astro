@@ -45,7 +45,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
         variant="reveal"
         delay={i * 80}
         as="a"
-        href={`/studio/blog/${post.id}`}
+        href={`/studio/blog/${post.id}/`}
         class="blog-row"
         data-category={post.data.category}
         style="display: grid; grid-template-columns: 160px 1.5fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer;"

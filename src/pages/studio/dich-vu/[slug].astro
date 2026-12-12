@@ -50,7 +50,7 @@ const serviceSchema = {
   serviceType: s.title,
   provider: { '@id': `${SITE_URL}/#studio` },
   areaServed: ['Quy Nhơn', 'Gia Lai', 'Bình Định'],
-  url: `${SITE_URL}/studio/dich-vu/${s.slug}`,
+  url: `${SITE_URL}/studio/dich-vu/${s.slug}/`,
 };
 ---
 <BaseLayout title={s.metaTitle} description={s.metaDescription} searchType="Dịch vụ">
@@ -181,7 +181,7 @@ const serviceSchema = {
     <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px;">
       <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--earth); text-transform: uppercase; align-self: center;">Dịch vụ khác:</span>
       {others.map((o) => (
-        <a href={`/studio/dich-vu/${o.slug}`} style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px;">{o.navName} →</a>
+        <a href={`/studio/dich-vu/${o.slug}/`} style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px;">{o.navName} →</a>
       ))}
     </div>
   </section>

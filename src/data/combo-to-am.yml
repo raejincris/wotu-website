@@ -194,6 +194,7 @@ dimensions:
       kind: line
 
 reviews:
+  verified: false   # true = có nguồn truy được → hiện khối đánh giá + khai schema
   score: "4.9"
   total: 312
   distribution:

@@ -53,7 +53,8 @@ export default defineConfig({
     pagefind(),
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/admin'),
+      // Bỏ trang tiện ích (không có nội dung để xếp hạng) khỏi sitemap.
+      filter: (page) => !/\/(admin|yeu-thich|tim-kiem)(\/|$)/.test(page),
       changefreq: 'monthly',
       priority: 0.7,
       // Ưu tiên crawl theo giá trị SEO của từng route: trang bán hàng / landing
@@ -69,7 +70,6 @@ export default defineConfig({
           { re: /^\/san-pham\/.+/,                 priority: 0.8, changefreq: 'weekly'  }, // product detail
           { re: /^\/studio\/(projects|blog)\/$/,   priority: 0.8, changefreq: 'monthly' },
           { re: /^\/studio\/(projects|blog)\/.+/,  priority: 0.7, changefreq: 'monthly' },
-          { re: /^\/(yeu-thich|tim-kiem)\//,       priority: 0.4, changefreq: 'monthly' },
           { re: /^\/bao-mat/,                      priority: 0.3, changefreq: 'yearly'  },
         ];
         const match = rules.find((r) => r.re.test(path));

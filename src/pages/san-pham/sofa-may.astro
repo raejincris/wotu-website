@@ -14,6 +14,8 @@ const fabricLibrary = d.fabricLibrary as any[];
 const specsLeft = d.specsLeft as any[];
 const specsRight = d.specsRight as any[];
 const reviews = d.reviews.items as any[];
+// Khối đánh giá + schema chỉ bật khi YAML có `reviews.verified: true`.
+const showReviews = d.reviews.verified === true;
 const bundleItems = d.bundle as any[];
 const collectionItems = d.collectionGrid.items as any[];
 
@@ -49,13 +51,13 @@ const productSchema = {
     url: PAGE_URL,
     seller: { '@type': 'Organization', name: 'WOTU' },
   },
-  aggregateRating: {
+  ...(showReviews ? { aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: d.reviews.score,
     reviewCount: d.reviews.total,
     bestRating: '5',
     worstRating: '1',
-  },
+  } } : {}),
 };
 
 const breadcrumbSchema = {
@@ -102,13 +104,9 @@ const breadcrumbSchema = {
           <div class="shop-ph"><span class="shop-ph-label">Sofa văng Mây, góc khách quan, ánh sáng tự nhiên · 1600×1280</span></div>
           <img class="shop-illo" id="sofaMain" src={mainSrc} alt="Sofa văng Mây · WOTU" loading="eager" fetchpriority="high" decoding="async" data-lightbox data-caption='Sofa văng "Mây" 3 chỗ' />
           <div class="gallery-tags">
-            <span class="tag accent" data-cms="badge">{d.badge}</span>
-            <span class="tag"><span class="pulse"></span><span data-cms="stockLabel">{d.stockLabel}</span></span>
+            {d.badge && <span class="tag accent" data-cms="badge">{d.badge}</span>}
+            {d.stockLabel && <span class="tag"><span class="pulse"></span><span data-cms="stockLabel">{d.stockLabel}</span></span>}
           </div>
-          <span class="gallery-360">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
-            XEM 360°
-          </span>
         </div>
         <div class="gallery-row">
           {galleryThumbs.map((g, i) => (
@@ -126,8 +124,7 @@ const breadcrumbSchema = {
         <div class="cat-row">
           <a class="cat-link" href="#" rel="nofollow" aria-disabled="true">Sofa · Bộ sưu tập Mây</a>
           <span class="review-row">
-            <span class="stars">★★★★★</span>
-            <span>4.8 · 184 đánh giá</span>
+            {showReviews && <><span class="stars">★★★★★</span><span>{d.reviews.score} · {d.reviews.total} đánh giá</span></>}
           </span>
         </div>
 
@@ -152,11 +149,11 @@ const breadcrumbSchema = {
             </div>
             <div class="swatches" id="fabricSwatches">
               {fabricSwatchesTop.map((s) => (
-                <button class="swatch" data-active={s.active ? 'true' : 'false'} data-name={s.name} type="button">
+                <button class="swatch" data-active={s.active ? 'true' : 'false'} data-name={s.name} aria-label={`Màu vải ${s.name}`} type="button">
                   <span style={`background:${s.style}`}></span>
                 </button>
               ))}
-              <button class="swatch" data-name="+ 19 lựa chọn" type="button">
+              <button class="swatch" data-name="+ 19 lựa chọn" aria-label="Xem thêm 19 màu vải" type="button">
                 <span style="background: var(--bg-soft); display:grid; place-items:center; color: var(--ink-soft); font-weight:700; font-size:13px;">+19</span>
               </button>
             </div>
@@ -245,7 +242,7 @@ const breadcrumbSchema = {
         <li><a href="#material">Câu chuyện chất liệu</a></li>
         <li><a href="#specs">Thông số</a></li>
         <li><a href="#care">Hướng dẫn vệ sinh</a></li>
-        <li><a href="#reviews">Đánh giá · {d.reviews.total}</a></li>
+        {showReviews && <li><a href="#reviews">Đánh giá · {d.reviews.total}</a></li>}
         <li><a href="#collection">Cùng bộ sưu tập</a></li>
       </ul>
     </div>
@@ -318,8 +315,8 @@ const breadcrumbSchema = {
         {bundleItems.map((item: any) => (
           <div class="bundle-row" data-price={item.price} data-id={item.id} data-name={item.name}>
             {item.fixed
-              ? <input type="checkbox" checked disabled />
-              : <input type="checkbox" checked={item.checked || false} />
+              ? <input type="checkbox" checked disabled aria-label={`${item.name} (đã chọn)`} />
+              : <input type="checkbox" checked={item.checked || false} aria-label={`Mua kèm ${item.name}`} />
             }
             <div class="bundle-img"><div class={`shop-ph${item.tone === 'sage' ? ' sage' : ''}`}><span class="shop-ph-label">{item.name}</span></div></div>
             <div class="bundle-name">{item.name} <small>· {item.meta}</small></div>
@@ -469,6 +466,7 @@ const breadcrumbSchema = {
   </section>
 
   <!-- REVIEWS -->
+  {showReviews && (
   <section class="shop-reveal block container" id="reviews">
     <div class="block-head">
       <div>
@@ -530,6 +528,7 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+  )}
 
   <!-- COLLECTION -->
   <section class="shop-reveal block container" id="collection">
@@ -554,7 +553,6 @@ const breadcrumbSchema = {
             <h4 set:html={item.name + (item.nameSub ? ` <em>· ${item.nameSub}</em>` : '')} />
             <div class="coll-foot">
               <div class="coll-price">{item.price}</div>
-              <span class="stars">{item.stars}</span>
             </div>
           </div>
         </a>
@@ -656,8 +654,6 @@ const breadcrumbSchema = {
   .tag.accent { background: var(--accent); color: white; }
   .tag.dark { background: var(--ink); color: var(--bg); }
   .tag .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-  .gallery-360 { position: absolute; top: 22px; right: 22px; background: var(--bg-card); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; display: inline-flex; align-items: center; gap: 8px; z-index: 2; }
-  .gallery-360 svg { color: var(--accent); }
 
   .gallery-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .thumb {

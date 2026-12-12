@@ -495,10 +495,10 @@ test.describe('9 · Studio content collections', () => {
 
   test('/studio/projects/ có link đến 4 dự án', async ({ page }) => {
     await page.goto('/studio/projects/');
-    await expect(page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon"]')).toBeAttached();
-    await expect(page.locator('a[href="/studio/projects/can-ho-studio-tms-quy-nhon"]')).toBeAttached();
-    await expect(page.locator('a[href="/studio/projects/cafe-bach-tra"]')).toBeAttached();
-    await expect(page.locator('a[href="/studio/projects/nha-anh-phuc-phu-tai"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon/"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/can-ho-studio-tms-quy-nhon/"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/cafe-bach-tra/"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/nha-anh-phuc-phu-tai/"]')).toBeAttached();
   });
 
   test('/studio/projects/can-ho-flc-quy-nhon — frontmatter render đúng', async ({ page }) => {
@@ -534,7 +534,7 @@ test.describe('9 · Studio content collections', () => {
   test('click project card navigates to detail page', async ({ page }) => {
     await page.goto('/studio/projects/');
     await page.waitForLoadState('networkidle');
-    const projectLink = page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon"]').first();
+    const projectLink = page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon/"]').first();
     await projectLink.scrollIntoViewIfNeeded();
     await projectLink.click({ force: true });
     await expect(page).toHaveURL(/\/studio\/projects\/can-ho-flc-quy-nhon/);
@@ -1298,19 +1298,10 @@ test.describe('22 · Studio reading & gallery', () => {
 // 23 · Shop Sprint 3 (tồn kho urgency, specs, suggestions)
 // ---------------------------------------------------------------------------
 test.describe('23 · Shop Sprint 3', () => {
-  test('Catalog: badge tồn kho "Chỉ còn N" hiển thị', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await page.waitForLoadState('domcontentloaded');
-    const stock = page.locator('.card-stock').first();
-    await expect(stock).toBeAttached();
-    await expect(stock).toContainText(/Chỉ còn|hết hàng/i);
-  });
-
-  test('Detail: bảng thông số (specs) + tồn kho low hiển thị', async ({ page }) => {
+  test('Detail: bảng thông số (specs) hiển thị', async ({ page }) => {
     await page.goto('/san-pham/ban-tra-nang-mai/');
     await page.waitForLoadState('domcontentloaded');
     await expect(page.locator('.pd-specs')).toBeVisible();
-    await expect(page.locator('.pd-stock.low')).toContainText(/Chỉ còn/);
   });
 
   test('Suggestions: section hiện sau khi có lịch sử xem', async ({ page }) => {

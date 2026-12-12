@@ -55,7 +55,7 @@ blocks:
     type: richText
     eyebrow: "Mục 7"
     heading: "Bảo vệ thông tin cá nhân"
-    body: "<p>Chúng tôi chỉ thu thập thông tin cần thiết để liên hệ và thực hiện đơn hàng: họ tên, số điện thoại, email, địa chỉ giao hàng và nội dung ghi chú anh chị tự nhập.</p><p>Thông tin này được dùng để tư vấn, báo giá, giao hàng và chăm sóc sau bán hàng. WOTU <strong>không bán, không trao đổi thông tin khách hàng cho bên thứ ba</strong> vì mục đích thương mại. Anh chị có quyền yêu cầu xem, chỉnh sửa hoặc xoá thông tin của mình bất cứ lúc nào bằng cách gửi email tới hello@wotu.vn.</p><p>Chính sách đầy đủ ở trang <a href=\"/bao-mat\">Chính sách bảo mật</a>.</p>"
+    body: "<p>Chúng tôi chỉ thu thập thông tin cần thiết để liên hệ và thực hiện đơn hàng: họ tên, số điện thoại, email, địa chỉ giao hàng và nội dung ghi chú anh chị tự nhập.</p><p>Thông tin này được dùng để tư vấn, báo giá, giao hàng và chăm sóc sau bán hàng. WOTU <strong>không bán, không trao đổi thông tin khách hàng cho bên thứ ba</strong> vì mục đích thương mại. Anh chị có quyền yêu cầu xem, chỉnh sửa hoặc xoá thông tin của mình bất cứ lúc nào bằng cách gửi email tới hello@wotu.vn.</p><p>Chính sách đầy đủ ở trang <a href=\"/bao-mat/\">Chính sách bảo mật</a>.</p>"
     align: left
 
   - id: trach-nhiem

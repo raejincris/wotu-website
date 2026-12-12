@@ -69,7 +69,7 @@ const listSchema = liveRooms.length
           {rooms.map((r, i) => {
             const live = !r.soon && r.href;
             return (
-              <div class={`pm-hero-copy${i === 0 ? ' active' : ''}`} data-copy={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <div class={`pm-hero-copy${i === 0 ? ' active' : ''}`} data-copy={i} aria-hidden={i === 0 ? 'false' : 'true'} inert={i !== 0}>
                 <span class="pm-hero-eyebrow">{hero.eyebrow}</span>
                 <h1 set:html={`${r.name} <em>${r.nameEm ?? ''}</em>`} />
                 <p class="pm-hero-sub">{r.style} · {r.area}{r.soon ? ' · Sắp ra mắt' : ''}. {hero.sub}</p>
@@ -226,7 +226,7 @@ const listSchema = liveRooms.length
 
     function show(k: number, dir = 1) {
       i = (k + n) % n;
-      copies.forEach((c, j) => { c.classList.toggle('active', j === i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      copies.forEach((c, j) => { c.classList.toggle('active', j === i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); (c as HTMLElement).inert = j !== i; });
       imgs.forEach((m, j) => {
         const on = j === i;
         m.classList.toggle('active', on);

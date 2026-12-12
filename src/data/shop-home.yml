@@ -47,7 +47,7 @@ sections:
   inspo:
     eyebrow: Phòng cảm hứng
     heading: Trông trước, <em>hình dung sau.</em>
-    desc: Lướt qua những căn phòng thật của khách hàng WOTU, chụp tại các căn hộ và nhà phố ở Quy Nhơn · Bình Định.
+    desc: Gợi ý cách phối cho từng phòng. Muốn xem căn nhà đã làm xong, mời bạn ghé mục Dự án.
   whyUs:
     eyebrow: Tại sao chọn Wotu
     heading: Cam kết <em>vững như gỗ</em>.
@@ -286,7 +286,7 @@ bestsellers:
     href: /san-pham/tu-moc/
 inspo:
   - tall: true
-    label: Căn hộ 2PN · Ecolife Quy Nhơn
+    label: Phòng khách · Tổ Ấm
     placeholder: Phòng khách lớn · combo Tổ Ấm
     href: /combo/to-am/
   - label: Phòng ngủ · An Yên

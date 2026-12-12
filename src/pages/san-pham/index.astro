@@ -109,7 +109,6 @@ const breadcrumbSchema = {
         <select aria-label="Sắp xếp">
           <option>Liên quan nhất</option>
           <option>Bán chạy nhất</option>
-          <option>Đánh giá cao nhất</option>
           <option>Giá thấp → cao</option>
           <option>Giá cao → thấp</option>
           <option>Mới nhất</option>
@@ -235,7 +234,6 @@ const breadcrumbSchema = {
             data-cat={p.catKey}
             data-room={p.room}
             data-price={p.priceNum}
-            data-rating={p.ratingNum}
             data-name={`${p.name} ${p.nameEm}${p.nameTail ?? ''}`.trim()}
             data-tags={(p.tags ?? []).join(' ')}
           >
@@ -262,7 +260,6 @@ const breadcrumbSchema = {
                   <div class="card-price">
                     {p.priceOld && <s>{p.priceOld}</s>}{p.price}
                   </div>
-                  <span class="card-rating"><span class="stars">★★★★★</span>{p.rating} · {p.reviews}</span>
                 </div>
                 {isLowStock(p.stock) && (
                   <div class="card-stock">● Chỉ còn {p.stock}</div>
@@ -303,7 +300,6 @@ const breadcrumbSchema = {
             data-cat={p.catKey}
             data-room={p.room}
             data-price={p.priceNum}
-            data-rating={p.ratingNum}
             data-name={`${p.name} ${p.nameEm}${p.nameTail ?? ''}`.trim()}
             data-tags={(p.tags ?? []).join(' ')}
           >
@@ -330,7 +326,6 @@ const breadcrumbSchema = {
                   <div class="card-price">
                     {p.priceOld && <s>{p.priceOld}</s>}{p.price}
                   </div>
-                  <span class="card-rating"><span class="stars">★★★★★</span>{p.rating} · {p.reviews}</span>
                 </div>
                 {isLowStock(p.stock) && (
                   <div class="card-stock">● Chỉ còn {p.stock}</div>
@@ -818,12 +813,9 @@ const breadcrumbSchema = {
     visCards.sort((a, b) => {
       const pa = Number(a.dataset.price ?? 0);
       const pb = Number(b.dataset.price ?? 0);
-      const ra = Number(a.dataset.rating ?? 0);
-      const rb = Number(b.dataset.rating ?? 0);
       switch (state.sort) {
         case 'price-asc': return pa - pb;
         case 'price-desc': return pb - pa;
-        case 'rating': return rb - ra;
         default: return 0;
       }
     });
@@ -881,7 +873,6 @@ const breadcrumbSchema = {
     const opt = sortSel.selectedOptions[0]?.text ?? '';
     if (opt.includes('thấp')) state.sort = 'price-asc';
     else if (opt.includes('cao →')) state.sort = 'price-desc';
-    else if (opt.includes('Đánh giá')) state.sort = 'rating';
     else state.sort = 'relevant';
     applyFilter();
   });

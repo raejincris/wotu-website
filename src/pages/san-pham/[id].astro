@@ -77,14 +77,7 @@ const productSchema = {
     url: PAGE_URL,
     seller: { '@type': 'Organization', name: 'WOTU' },
   },
-  ...(p.reviews ? {
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: String(p.rating ?? p.ratingNum ?? '5'),
-      reviewCount: p.reviews,
-      bestRating: '5', worstRating: '1',
-    },
-  } : {}),
+  // KHÔNG khai aggregateRating: chưa có đánh giá xác minh được cho từng sản phẩm.
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -126,7 +119,6 @@ const breadcrumbSchema = {
       <div class="pd-info">
         <span class="pd-cat reveal" data-reveal style="--rev-delay: 0ms">{p.cat}</span>
         <SplitWords tag="h1" text={`${p.name} <em>${p.nameEm}</em>${p.nameTail ?? ''}`} base={80} step={45} />
-        <div class="pd-rating"><span class="stars">★★★★★</span> {p.rating} · {p.reviews} đánh giá</div>
 
         <div class="pd-price">
           {p.priceOld && <s>{p.priceOld}</s>}

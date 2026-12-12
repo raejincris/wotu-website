@@ -16,7 +16,12 @@ const SITE_URL = 'https://www.wotu.vn';
 const currentURL = new URL(Astro.url.pathname, SITE_URL).href;
 
 // Trang chủ studio luôn là gốc breadcrumb.
-const full: Crumb[] = [{ name: 'Trang chủ', href: '/' }, ...items];
+// Chuẩn hoá `/` cuối: thiếu nó Cloudflare trả 307 và Google tách thành 2 URL.
+const withSlash = (h: string) => (h.endsWith('/') || /[?#.]/.test(h) ? h : `${h}/`);
+const full: Crumb[] = [
+  { name: 'Trang chủ', href: '/' },
+  ...items.map((c) => (c.href ? { ...c, href: withSlash(c.href) } : c)),
+];
 
 const schema = {
   '@context': 'https://schema.org',

@@ -56,7 +56,8 @@ const richItems = (detail?.items ?? []) as any[];
 const descBlocks = (detail?.descBlocks ?? []) as any[];
 const specs = (detail?.specs ?? []) as any[];
 const dim = detail?.dimensions ?? null;
-const dReviews = detail?.reviews ?? null;
+// Khối đánh giá + schema chỉ bật khi YAML có `reviews.verified: true` (đánh giá truy được nguồn).
+const dReviews = detail?.reviews?.verified === true ? detail.reviews : null;
 const dFaq = (detail?.faq ?? []) as any[];
 
 // Gallery ảnh thật (chỉ combo có detail). Mỗi item { label, tone, photo }.

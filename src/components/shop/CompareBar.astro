@@ -147,7 +147,6 @@ const json = catalogJson();
           ${rowsHtml('', (c) => `<img class="cmp-prod-img" src="${esc(c.illo)}" alt="${esc(c.name)}" /><div class="cmp-prod-name">${esc(c.name)}</div><a class="cmp-view" href="${esc(c.href)}">Xem chi tiết →</a>`)}
           ${rowsHtml('Hạng mục', (c) => esc(c.meta))}
           ${rowsHtml('Giá', (c) => `<span class="cmp-price">${esc(c.priceLabel)}</span>`)}
-          ${rowsHtml('Đánh giá', (c) => (c.rating ? `★ ${esc(c.rating)}` : 'Chưa có'))}
           ${rowsHtml('', (c) => `<button class="cmp-remove" data-cmp-remove="${esc(c.id)}" type="button">Bỏ khỏi so sánh</button>`)}
         </tbody>
       </table>`;
