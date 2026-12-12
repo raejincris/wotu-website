@@ -8,6 +8,8 @@ year: 2026
 tone: deep
 ratio: "3/4"
 order: 1
+duration: "3 tuần"
+cost: "80 đến 100 triệu"
 excerpt: "Full nội thất cho căn studio 35 đến 40m² khai thác cho thuê: gỗ sồi sáng, mảng xanh sâu, thi công 3 tuần, chi phí ~80 đến 100 triệu."
 photo: "/uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp"
 photoDetail: "/uploads/projects/can-ho-studio-tms-quy-nhon-ban-an-tron.webp"

@@ -5,6 +5,7 @@ import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import ProjectItem from '../../../components/ProjectItem.astro';
+import CompareImages from '../../../components/CompareImages.astro';
 import servicesData from '../../../data/services.yml';
 import { jsonLd } from '../../../lib/jsonld';
 
@@ -143,18 +144,7 @@ const serviceSchema = {
 
   {/* Cặp ảnh cùng góc, lúc lắp và lúc bàn giao — optional `compare` */}
   {s.compare?.items?.length > 0 && (
-    <section class="svc-sec">
-      <h2 class="svc-h2">{s.compare.heading}</h2>
-      <div class="svc-compare">
-        {s.compare.items.map((it: any) => (
-          <figure>
-            <img src={it.src} alt={it.alt} width="960" height="1080" loading="lazy" decoding="async" />
-            <figcaption>{it.label}</figcaption>
-          </figure>
-        ))}
-      </div>
-      {s.compare.note && <p class="svc-note" set:html={s.compare.note} />}
-    </section>
+    <CompareImages heading={s.compare.heading} pairs={[{ items: s.compare.items, note: s.compare.note }]} />
   )}
 
   {/* Khối nội dung — optional `sections`: tiêu đề + các ý ngắn, mỗi ý một H3 */}
@@ -282,14 +272,6 @@ const serviceSchema = {
   .svc-table .svc-table__sub { color: var(--earth); }
   .svc-table__per { display: none; }
 
-  .svc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 960px; }
-  .svc-compare figure { margin: 0; }
-  .svc-compare img { display: block; width: 100%; height: auto; border-radius: 4px; }
-  .svc-compare figcaption {
-    margin-top: 12px; font-family: var(--font-mono); font-size: 12px;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth);
-  }
-
   .svc-items { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 40px; margin-top: 36px; }
   .svc-items h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--bark); margin: 0 0 10px; }
   .svc-items p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--earth); }
@@ -321,7 +303,6 @@ const serviceSchema = {
     .svc-steps { grid-template-columns: 1fr !important; }
     .svc-projects { grid-template-columns: 1fr !important; }
     .svc-items { grid-template-columns: 1fr; gap: 28px; }
-    .svc-compare { gap: 10px; }
     /* Bảng giá trên điện thoại: hạng mục + giá một dòng, thông tin phụ xuống dòng dưới
        (trước đây cột đơn vị bị khuất vì phải cuộn ngang). */
     .svc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

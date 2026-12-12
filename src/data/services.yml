@@ -96,7 +96,7 @@ services:
       items:
         - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-dang-lap.webp", label: "Đang lắp", alt: "Thi công nội thất phòng ngủ ở Quy Nhơn: thùng tủ và khung giường đã ráp, đèn trong hộc tủ đang bật thử, chưa lắp cánh" }
         - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-ban-giao.webp", label: "Bàn giao", alt: "Cùng phòng ngủ đó khi bàn giao: tủ áo trắng kịch trần đã lắp cánh, hộc đèn vàng ở đầu giường, giường gỗ màu nâu" }
-      note: "Một phòng ngủ ở đường Phạm Ngũ Lão, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
+      note: "Một phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
     sections:
       - heading: "Những loại nhà WOTU nhận thi công"
         items:

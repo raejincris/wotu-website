@@ -178,6 +178,12 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
     .post-nav__item--next { text-align: left; align-items: flex-start; }
   }
   .blog-body :global(p) { margin-bottom: 1.4em; }
+  .blog-body :global(a) {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
   .blog-body :global(table) {
     width: 100%;
     border-collapse: collapse;

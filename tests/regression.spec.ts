@@ -43,6 +43,7 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/can-ho-studio-tms-quy-nhon',
     '/studio/projects/nha-anh-phuc-phu-tai',
     '/studio/projects/noi-that-mau-be-quy-nhon',
+    '/studio/projects/noi-that-trang-nau-quy-nhon',
     '/studio/dich-vu/thi-cong-noi-that/',
     '/studio/blog/',
     '/studio/blog/vat-lieu-gia-dep-theo-thoi-gian',
@@ -301,6 +302,20 @@ test.describe('9 · Studio content collections', () => {
     await expect(page.locator('a[href*="cafe-bach-tra"]')).toHaveCount(0);
     const response = await page.goto('/studio/projects/cafe-bach-tra/');
     expect(response?.status()).toBe(404);
+  });
+
+  test('dự án có cặp ảnh so sánh: đủ 2 ảnh mỗi cặp, ảnh tải được, link nhảy tới đúng khối', async ({ page }) => {
+    await page.goto('/studio/projects/noi-that-trang-nau-quy-nhon/');
+    await page.locator('.project-body a[href="#so-sanh"]').click();
+    const block = page.locator('#so-sanh');
+    await expect(block).toBeInViewport();
+    const pairs = block.locator('.cmp__pair');
+    expect(await pairs.count()).toBe(2);
+    for (const pair of await pairs.all()) {
+      await pair.scrollIntoViewIfNeeded();
+      await expect(pair.locator('img')).toHaveCount(2);
+      for (const img of await pair.locator('img').all()) await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    }
   });
 
   test('trang thi công: bảng khoảng giá khớp với trang dự án, điện thoại thấy đủ giá và đơn vị', async ({ page }) => {

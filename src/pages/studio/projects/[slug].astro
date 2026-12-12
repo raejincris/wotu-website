@@ -11,6 +11,7 @@ import ProjectItem from '../../../components/ProjectItem.astro';
 import ArticleProgress from '../../../components/ArticleProgress.astro';
 import ShareRow from '../../../components/ShareRow.astro';
 import ProjectGallery from '../../../components/ProjectGallery.astro';
+import CompareImages from '../../../components/CompareImages.astro';
 import { img } from '../../../lib/unsplash';
 import site from '../../../data/site.yml';
 
@@ -96,7 +97,7 @@ const ogImage = heroPhoto
 
   <article class="project-body" style="padding: var(--pad-section) var(--pad-x);">
     <div class="project-meta-grid" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--gap); align-items: start; max-width: 1280px; margin: 0 auto;">
-      <aside style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.8;">
+      <aside class="pm" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.8;">
         <div style="border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: 24px;">
           <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">Hạng mục</div>
           <div style="color: var(--ink);">{p.cat}</div>
@@ -111,12 +112,20 @@ const ogImage = heroPhoto
             <div style="color: var(--ink);">{p.year}</div>
           </div>
         )}
+        {[['Thời gian thi công', p.duration], ['Chi phí', p.cost]].filter(([, v]) => v).map(([k, v]) => (
+          <div style="border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px;">
+            <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">{k}</div>
+            <div style="color: var(--ink);">{v}</div>
+          </div>
+        ))}
       </aside>
       <div style="font-family: var(--font-sans); font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 64ch;">
         <Content />
       </div>
     </div>
   </article>
+
+  {p.compare && <CompareImages heading={p.compare.heading} pairs={p.compare.pairs} />}
 
   <ProjectGallery items={p.gallery} projectName={p.name} />
 
@@ -194,11 +203,24 @@ const ogImage = heroPhoto
     .proj-nav__item--next { text-align: left; align-items: flex-start; }
   }
   .project-body :global(p) { margin-bottom: 1.4em; }
+  .project-body :global(a) {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .project-body :global(table) { width: 100%; border-collapse: collapse; margin: 0.8em 0 1.8em; font-size: 0.92em; line-height: 1.5; }
+  .project-body :global(th), .project-body :global(td) { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .project-body :global(th) { border-bottom-color: var(--ink); font-weight: 600; }
+  .project-body :global(td:last-child) { white-space: nowrap; }
   @media (max-width: 900px) {
     .related-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
   }
   @media (max-width: 768px) {
     .project-meta-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    /* Thông tin công trình: hai cột cho gọn, chữ vào bài sớm hơn */
+    .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+    .pm > div { margin: 0 !important; border-top-color: var(--line) !important; }
     .related-grid { grid-template-columns: 1fr !important; }
   }
 </style>

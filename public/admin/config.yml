@@ -96,7 +96,31 @@ collections:
         default: '4/5'
       - { name: order, label: 'Thứ tự hiển thị', widget: number, value_type: int, default: 0, hint: 'Số nhỏ hơn hiển thị trước' }
       - { name: hidden, label: 'Ẩn khỏi web', widget: boolean, default: false, required: false, hint: 'Bật: dự án không hiện trên web nhưng nội dung vẫn giữ nguyên. Tắt: hiện lại.' }
+      - { name: duration, label: 'Thời gian thi công', widget: string, required: false, hint: 'VD: 1 tháng' }
+      - { name: cost, label: 'Chi phí', widget: string, required: false, hint: 'VD: khoảng 285 triệu. Bỏ trống nếu không công bố.' }
       - { name: excerpt, label: 'Tóm tắt 1 dòng', widget: text, required: false }
+      - name: compare
+        label: 'Cặp ảnh cùng góc (bản 3D và ảnh thật)'
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: heading, label: 'Tiêu đề khối', widget: string, default: 'Bản 3D và ảnh thật' }
+          - name: pairs
+            label: 'Các cặp'
+            widget: list
+            fields:
+              - name: items
+                label: 'Hai ảnh'
+                widget: list
+                min: 2
+                max: 2
+                fields:
+                  - { name: src, label: 'Ảnh', widget: image }
+                  - { name: label, label: 'Nhãn dưới ảnh', widget: string }
+                  - { name: alt, label: 'Mô tả ảnh (alt text, SEO)', widget: string }
+              - { name: note, label: 'Ghi chú dưới cặp ảnh', widget: text, required: false }
+              - { name: ratio, label: 'Tỉ lệ ảnh', widget: string, required: false, hint: 'VD: 1/1 hoặc 4/5. Hai ảnh nên cắt cùng tỉ lệ.' }
       - name: photo
         label: 'Ảnh bìa (card)'
         widget: image

@@ -14,6 +14,17 @@ const projects = defineCollection({
     ratio: z.string().default('4/5'),
     order: z.number().default(0),
     hidden: z.boolean().default(false), // true = ẩn khỏi web, xem src/lib/projects.ts
+    duration: z.string().optional(),    // thời gian thi công, VD "1 tháng"
+    cost: z.string().optional(),        // VD "khoảng 285 triệu"; chỉ ghi số anh Cris đã cho công bố
+    // Cặp ảnh cùng góc (bản 3D / ảnh thật, lúc lắp / lúc bàn giao) → CompareImages.astro
+    compare: z.object({
+      heading: z.string(),
+      pairs: z.array(z.object({
+        items: z.array(z.object({ src: z.string(), label: z.string(), alt: z.string() })).length(2),
+        note: z.string().optional(),
+        ratio: z.string().optional(),
+      })),
+    }).optional(),
     excerpt: z.string().optional(),
     photo: z.string().optional(),       // Unsplash ID for card cover
     photoDetail: z.string().optional(), // Unsplash ID for detail-page hero
