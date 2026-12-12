@@ -17,7 +17,7 @@ Vì thế WOTU công bố **mức sàn** chứ không công bố một con số 
 
 Con số cuối thì phải đo mới có. Quy trình qua [WOTU Studio](/studio/): kiến trúc sư đến đo đạc tận nơi, dựng 3D cho bạn xem trước, và gửi **báo giá chi tiết từng hạng mục trong 24 giờ**, miễn phí, không ràng buộc. Bạn cầm bảng đó đi so sánh ở đâu cũng được; báo giá minh bạch không sợ bị so.
 
-Còn nếu muốn ước lượng khung ngân sách cho cả khu bếp và ăn trước khi gọi ai, giá niêm yết sẵn của WOTU là một mốc thật để bám: combo phòng ăn [Sum Vầy](/combo/sum-vay/) 6 chỗ **12,8 triệu**, bàn ăn gỗ sồi "Đoàn Viên" **4,5 triệu**, tủ chén "Sum" 3 cánh **5,4 triệu**. Đồ rời có giá công khai, còn phần đóng theo bếp nhà bạn thì đo xong mới có con số tử tế được.
+Còn nếu muốn ước lượng khung ngân sách trước khi gọi ai, có hai mốc thật để bám: những căn bếp WOTU đã báo giá năm 2026 thường nằm trong khoảng **12 đến 40 triệu**, ở giữa là **28 triệu**, chưa gồm VAT. Muốn sát hơn thì nhập chiều dài bếp vào [ô ước tính ở trang tủ bếp](/san-pham/tu-bep/). Đo xong mới có con số cuối.
 
 Một mẹo khi đi hỏi giá bất kỳ đâu, kể cả chúng tôi: yêu cầu báo giá ghi rõ *loại ván, loại phụ kiện, thời gian bảo hành* trên giấy. WOTU dùng ván có hoá đơn 100%, bảo hành 2 năm khung gỗ ghi trong hợp đồng, giao lắp miễn phí trong Quy Nhơn, Gia Lai. Đơn vị nào ngại viết ra ba dòng đó, con số của họ rẻ vì một lý do.
 

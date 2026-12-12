@@ -3,8 +3,8 @@
 # platform deploy auto-rebuild trong 1-2 phút → site live.
 #
 # Site có 2 phần:
-#   - Shop /  /san-pham/  /combo/... — 4 collection: shop_home, shop_products,
-#     combo_to_am, sofa_may. Content edit qua CMS, source tại src/data/.
+#   - Trang chủ / + /san-pham/ + /combo/: 3 collection trang_chu, danh_muc (nhom.yml), mau.
+#     Nguồn ở src/data/ và src/content/mau/.
 #   - Studio /studio/ — Dự án + Nhật ký + Trang chủ + Footer/Menu — đều CMS.
 #
 # Site collection (site.yml) dùng CHUNG cho cả 2 phần (hotline, email, địa chỉ,
@@ -373,280 +373,197 @@ collections:
                   - { name: anchor, label: 'Anchor (vd services)', widget: string, required: false }
                   - { name: route, label: 'Route (vd /blog)', widget: string, required: false }
 
-  # ============================================================
-  # 6. SHOP — Trang chủ Shop / (combos, bestsellers, reviews, inspo)
-  # ============================================================
-  - name: shop_home
-    label: 'Shop — Trang chủ (/)'
+  # ---- Mẫu sản phẩm: mỗi mục là một món thật đã lắp (/san-pham/<nhóm>/) ----
+  - name: mau
+    label: 'Mẫu sản phẩm'
+    label_singular: 'Mẫu'
+    folder: 'src/content/mau'
+    create: true
+    delete: true
+    slug: '{{ten}}'
+    extension: md
+    format: yaml-frontmatter
+    media_folder: '/public/uploads/mau'
+    public_folder: '/uploads/mau'
+    summary: '{{ten}} ({{nhom}})'
+    sortable_fields: ['nhom', 'order', 'ten']
+    view_groups:
+      - { label: 'Nhóm', field: nhom }
+    fields:
+      - { name: ten, label: 'Tên mẫu', widget: string, hint: 'VD: Tủ áo xám bo góc' }
+      - name: nhom
+        label: 'Nhóm'
+        widget: select
+        options:
+          - { label: 'Tủ quần áo', value: tu-quan-ao }
+          - { label: 'Tủ bếp', value: tu-bep }
+          - { label: 'Giường và tab', value: giuong }
+          - { label: 'Ốp tường, vách', value: op-tuong-vach }
+          - { label: 'Kệ TV', value: ke-tv }
+          - { label: 'Bàn trang điểm', value: ban-trang-diem }
+          - { label: 'Tủ lavabo', value: tu-lavabo }
+      - { name: anh, label: 'Ảnh thật', widget: image, hint: 'Bắt buộc. Không có mặt người, di ảnh, số nhà. Gia chủ đã đồng ý.' }
+      - { name: alt, label: 'Mô tả ảnh (cho Google)', widget: string }
+      - { name: congTrinh, label: 'Công trình', widget: relation, collection: projects, value_field: '{{slug}}', search_fields: ['name'], display_fields: ['name'] }
+      - { name: congTrinhTen, label: 'Tên công trình hiện trên thẻ', widget: string }
+      - { name: kichThuoc, label: 'Kích thước', widget: string, required: false, hint: 'VD: 2,6 × 3,05m, sâu 60cm' }
+      - { name: vatLieu, label: 'Vật liệu', widget: string, required: false, hint: 'Chỉ ghi đúng như báo giá' }
+      - { name: moTa, label: 'Mô tả 1 câu', widget: text }
+      - { name: order, label: 'Thứ tự (số nhỏ lên trước)', widget: number, value_type: int, default: 500 }
+      - { name: hidden, label: 'Ẩn khỏi web', widget: boolean, required: false, default: false }
+
+  # ---- Giá khởi điểm, câu hỏi từng nhóm + chi phí theo phòng ----
+  - name: danh_muc
+    label: 'Giá & nhóm sản phẩm'
     files:
-      - name: shop_home
-        label: 'Combos · Bestsellers · Reviews · Cảm hứng'
+      - name: nhom
+        label: 'Giá, nhóm, chi phí theo phòng'
+        file: 'src/data/nhom.yml'
+        fields:
+          - { name: luuYGia, label: 'Lưu ý về giá', widget: text }
+          - name: nhom
+            label: 'Nhóm sản phẩm'
+            widget: list
+            allow_add: false
+            allow_remove: false
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: slug, label: 'Đường dẫn (không đổi)', widget: string, readonly: true }
+              - { name: ten, label: 'Tên', widget: string }
+              - { name: tenNgan, label: 'Tên ngắn', widget: string, required: false }
+              - { name: anh, label: 'Ảnh đại diện', widget: image }
+              - { name: alt, label: 'Mô tả ảnh', widget: string }
+              - { name: phong, label: 'Phòng', widget: string }
+              - { name: moTa, label: 'Mô tả ngắn', widget: string }
+              - { name: h1, label: 'Tiêu đề trang', widget: string }
+              - { name: metaTitle, label: 'Tiêu đề trên Google', widget: string }
+              - { name: metaDesc, label: 'Mô tả trên Google', widget: text }
+              - { name: gioiThieu, label: 'Giới thiệu', widget: text }
+              - name: gia
+                label: 'Bảng giá khởi điểm'
+                widget: list
+                summary: '{{fields.loai}}: {{fields.tu}}đ/{{fields.donVi}}'
+                fields:
+                  - { name: loai, label: 'Loại', widget: string }
+                  - { name: tu, label: 'Giá từ (đồng)', widget: number, value_type: int }
+                  - { name: donVi, label: 'Đơn vị', widget: string }
+              - name: uocTinh
+                label: 'Ô ước tính'
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: kieu, label: 'Cách tính', widget: select, options: ['dien-tich', 'dai', 'bep'] }
+                  - { name: ngang, label: 'Ngang mặc định (m)', widget: number, value_type: float }
+                  - { name: cao, label: 'Cao mặc định (m)', widget: number, value_type: float, required: false }
+              - name: hoi
+                label: 'Câu hỏi'
+                widget: list
+                summary: '{{fields.q}}'
+                fields:
+                  - { name: q, label: 'Hỏi', widget: string }
+                  - { name: a, label: 'Đáp', widget: text }
+              - name: xemThem
+                label: 'Link đọc thêm'
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: href, label: 'Đường dẫn', widget: string }
+                  - { name: label, label: 'Chữ', widget: string }
+          - name: khac
+            label: 'Cũng nhận đóng'
+            widget: list
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: ten, label: 'Tên', widget: string }
+              - { name: tu, label: 'Giá từ', widget: number, value_type: int, required: false }
+              - { name: donVi, label: 'Đơn vị', widget: string, required: false }
+              - { name: ghiChu, label: 'Ghi chú thay giá', widget: string, required: false }
+              - { name: anh, label: 'Ảnh', widget: image, required: false }
+              - { name: alt, label: 'Mô tả ảnh', widget: string, required: false }
+          - name: phong
+            label: 'Chi phí theo phòng'
+            widget: object
+            fields:
+              - { name: capNhat, label: 'Cập nhật', widget: string }
+              - name: ds
+                label: 'Các phòng'
+                widget: list
+                summary: '{{fields.ten}}: {{fields.tu}} đến {{fields.den}} triệu'
+                fields:
+                  - { name: slug, label: 'Mã (không đổi)', widget: string, readonly: true }
+                  - { name: ten, label: 'Tên phòng', widget: string }
+                  - { name: tu, label: 'Từ (triệu)', widget: number, value_type: int }
+                  - { name: den, label: 'Đến (triệu)', widget: number, value_type: int }
+                  - { name: giua, label: 'Mức ở giữa (triệu)', widget: number, value_type: int }
+                  - { name: mau, label: 'Số phòng đã báo giá', widget: number, value_type: int }
+                  - { name: anh, label: 'Ảnh', widget: image }
+                  - { name: alt, label: 'Mô tả ảnh', widget: string }
+                  - { name: thuongCo, label: 'Thường gồm', widget: list }
+                  - { name: lamTang, label: 'Chi phí tăng khi có', widget: text }
+                  - { name: nhom, label: 'Nhóm liên quan (đường dẫn)', widget: list }
+
+  # ---- Trang chủ ----
+  - name: trang_chu
+    label: 'Trang chủ'
+    files:
+      - name: trang_chu
+        label: 'Nội dung trang chủ'
         file: 'src/data/shop-home.yml'
         fields:
-          - name: combos
-            label: 'Combo nội thất (6 combo)'
-            widget: list
-            fields:
-              - { name: id, label: 'ID (không dấu, gạch nối)', widget: string }
-              - { name: name, label: 'Tên nhóm', widget: string, hint: 'VD: Combo' }
-              - { name: nameEm, label: 'Tên nổi bật (in nghiêng)', widget: string, hint: 'VD: Tổ Ấm' }
-              - { name: nameTail, label: 'Đuôi tên (tuỳ chọn)', widget: string, required: false }
-              - { name: cat, label: 'Phân loại (badge trên card)', widget: string }
-              - { name: desc, label: 'Mô tả ngắn', widget: text }
-              - { name: priceOld, label: 'Giá gốc (gạch)', widget: string, hint: 'VD: 28.900.000đ' }
-              - { name: priceNew, label: 'Giá khuyến mãi', widget: string, hint: 'VD: 18.900.000đ' }
-              - { name: price, label: 'Giá số (dùng để sort)', widget: number, value_type: int }
-              - { name: priceNote, label: 'Ghi chú giá', widget: string, hint: 'VD: · tiết kiệm 10 triệu' }
-              - { name: photo, label: 'Ảnh chụp thật (ghi đè minh hoạ)', widget: image, required: false }
-              - { name: badge, label: 'Badge label (tuỳ chọn)', widget: string, required: false }
-              - name: badgeClass
-                label: 'Màu badge'
-                widget: select
-                options: ['', sage, terra]
-                required: false
-              - { name: href, label: 'Đường dẫn trang combo', widget: string }
-              - name: room
-                label: 'Phòng (dùng để lọc tab)'
-                widget: select
-                options: [studio, phong-khach, phong-ngu, phong-an, lam-viec, tre-em]
-              - name: tone
-                label: 'Tông màu placeholder'
-                widget: select
-                options: ['', sage]
-                default: ''
-              - { name: placeholder, label: 'Alt text ảnh placeholder', widget: string }
-
-          - name: bestsellers
-            label: 'Bestsellers (4 sản phẩm nổi bật)'
-            widget: list
-            fields:
-              - { name: id, label: 'ID sản phẩm', widget: string }
-              - { name: name, label: 'Tên sản phẩm', widget: string }
-              - { name: meta, label: 'Phân loại ngắn', widget: string, hint: 'VD: Sofa · 3 chỗ ngồi' }
-              - { name: price, label: 'Giá hiển thị', widget: string, hint: 'VD: 6.900.000đ' }
-              - { name: stars, label: 'Sao', widget: string, hint: 'VD: ★★★★★' }
-              - { name: href, label: 'Đường dẫn', widget: string }
-              - name: tone
-                label: 'Tông màu placeholder'
-                widget: select
-                options: ['', sage]
-
-          - name: inspo
-            label: 'Ảnh cảm hứng (5 ô)'
-            widget: list
-            fields:
-              - { name: label, label: 'Nhãn ảnh', widget: string }
-              - { name: href, label: 'Đường dẫn khi click', widget: string }
-              - { name: tall, label: 'Ô cao (ô đầu tiên)', widget: boolean, required: false, default: false }
-
-          - name: reviews
-            label: 'Đánh giá khách hàng (3 review trang chủ)'
-            widget: list
-            fields:
-              - { name: name, label: 'Tên khách', widget: string }
-              - { name: role, label: 'Địa chỉ', widget: string, hint: 'VD: Nhơn Bình · Quy Nhơn' }
-              - { name: initial, label: 'Chữ cái đầu (avatar)', widget: string }
-              - { name: quote, label: 'Nội dung đánh giá', widget: text }
-
-  # ============================================================
-  # 7. SHOP — Sản phẩm /san-pham/ (products, categories, filters)
-  # ============================================================
-  - name: shop_products
-    label: 'Shop — Sản phẩm (/san-pham/)'
-    files:
-      - name: shop_products
-        label: 'Danh sách 18 sản phẩm · Danh mục · Bộ lọc'
-        file: 'src/data/shop-products.yml'
-        fields:
-          - name: products
-            label: 'Sản phẩm (7 sản phẩm trước banner)'
-            widget: list
-            fields:
-              - { name: id, label: 'ID', widget: string }
-              - { name: name, label: 'Tên nhóm (VD: Sofa văng)', widget: string }
-              - { name: nameEm, label: 'Tên nổi bật (VD: "Mây")', widget: string }
-              - { name: nameTail, label: 'Đuôi tên (VD: 3 chỗ)', widget: string, required: false }
-              - { name: cat, label: 'Phân loại (tooltip card)', widget: string }
-              - { name: price, label: 'Giá hiển thị', widget: string }
-              - { name: priceOld, label: 'Giá gốc (gạch)', widget: string, required: false }
-              - { name: priceNum, label: 'Giá số (để sort)', widget: number, value_type: int }
-              - { name: rating, label: 'Rating string (VD: 4.8)', widget: string }
-              - { name: ratingNum, label: 'Rating số', widget: number, value_type: float }
-              - { name: reviews, label: 'Số lượng đánh giá', widget: number, value_type: int }
-              - { name: href, label: 'Đường dẫn trang chi tiết', widget: string }
-              - name: room
-                label: 'Phòng'
-                widget: select
-                options: [phong-khach, phong-ngu, phong-an, lam-viec, tre-em]
-              - name: catKey
-                label: 'Danh mục (category key)'
-                widget: select
-                options: [sofa, ban, ghe, giuong, tu, ke, den, tham]
-              - name: tone
-                label: 'Tông màu placeholder'
-                widget: select
-                options: ['', sage]
-
-          - name: productsAfterCta
-            label: 'Sản phẩm (11 sản phẩm sau banner)'
-            widget: list
-            fields:
-              - { name: id, label: 'ID', widget: string }
-              - { name: name, label: 'Tên nhóm', widget: string }
-              - { name: nameEm, label: 'Tên nổi bật', widget: string }
-              - { name: nameTail, label: 'Đuôi tên', widget: string, required: false }
-              - { name: cat, label: 'Phân loại', widget: string }
-              - { name: price, label: 'Giá hiển thị', widget: string }
-              - { name: priceOld, label: 'Giá gốc (gạch)', widget: string, required: false }
-              - { name: priceNum, label: 'Giá số', widget: number, value_type: int }
-              - { name: rating, label: 'Rating string', widget: string }
-              - { name: ratingNum, label: 'Rating số', widget: number, value_type: float }
-              - { name: reviews, label: 'Số đánh giá', widget: number, value_type: int }
-              - { name: href, label: 'Đường dẫn', widget: string }
-              - name: room
-                label: 'Phòng'
-                widget: select
-                options: [phong-khach, phong-ngu, phong-an, lam-viec, tre-em]
-              - name: catKey
-                label: 'Danh mục'
-                widget: select
-                options: [sofa, ban, ghe, giuong, tu, ke, den, tham]
-              - name: tone
-                label: 'Tông màu placeholder'
-                widget: select
-                options: ['', sage]
-
-          - name: categories
-            label: 'Danh mục (9 tiles)'
-            widget: list
-            fields:
-              - { name: key, label: 'Key (để lọc)', widget: string, hint: 'Để trống = Tất cả' }
-              - { name: name, label: 'Tên hiển thị', widget: string }
-              - { name: count, label: 'Số lượng', widget: number, value_type: int }
-
-  # ============================================================
-  # 8. SHOP — Combo Tổ Ấm /combo/to-am/ (giá, FAQ, reviews, related)
-  # ============================================================
-  - name: combo_to_am
-    label: 'Shop — Combo Tổ Ấm (/combo/to-am/)'
-    files:
-      - name: combo_to_am
-        label: 'Giá · FAQ · Đánh giá · Related combos'
-        file: 'src/data/combo-to-am.yml'
-        fields:
-          - { name: priceNow, label: 'Giá hiện tại', widget: string, hint: 'VD: 18.900.000đ' }
-          - { name: priceWas, label: 'Giá gốc (gạch)', widget: string, hint: 'VD: 28.900.000đ' }
-          - { name: priceDiscount, label: 'Phần trăm giảm', widget: string, hint: 'VD: − 35%' }
-          - { name: priceInstallment, label: 'Trả góp / tháng', widget: string, hint: 'VD: 1.575.000đ' }
-          - { name: description, label: 'Mô tả ngắn', widget: text }
-
-          - name: faq
-            label: 'Câu hỏi thường gặp (FAQ)'
-            widget: list
-            fields:
-              - { name: question, label: 'Câu hỏi', widget: string }
-              - { name: answer, label: 'Câu trả lời (HTML cho phép strong/)', widget: text }
-              - { name: open, label: 'Mở sẵn khi tải trang', widget: boolean, required: false, default: false }
-
-          - name: reviews
-            label: 'Đánh giá khách hàng (reviews trang Tổ Ấm)'
+          - name: hero
+            label: 'Đầu trang'
             widget: object
             fields:
-              - { name: score, label: 'Điểm TB', widget: string }
-              - { name: total, label: 'Tổng số đánh giá', widget: number, value_type: int }
-              - name: items
-                label: 'Các đánh giá hiển thị (3 review)'
-                widget: list
-                fields:
-                  - { name: name, label: 'Tên khách', widget: string }
-                  - { name: initial, label: 'Chữ cái đầu (avatar)', widget: string }
-                  - { name: when, label: 'Địa điểm · Ngày mua', widget: string }
-                  - { name: body, label: 'Nội dung đánh giá', widget: text }
-                  - { name: color, label: 'Tông màu đã chọn', widget: string }
-                  - { name: size, label: 'Kích thước đã chọn', widget: string }
-                  - { name: helpful, label: 'Số người thấy có ích', widget: number, value_type: int }
-
-          - name: related
-            label: 'Combo liên quan (3 combo)'
-            widget: list
-            fields:
-              - { name: name, label: 'Tên combo (in nghiêng)', widget: string }
-              - { name: cat, label: 'Phân loại', widget: string }
-              - { name: desc, label: 'Mô tả ngắn', widget: string }
-              - { name: priceOld, label: 'Giá gốc', widget: string }
-              - { name: priceNew, label: 'Giá khuyến mãi', widget: string }
-              - { name: discount, label: 'Phần trăm giảm', widget: string }
-              - { name: href, label: 'Đường dẫn', widget: string }
-
-  # ─────────────────────────────────────────
-  # 9. SHOP — Sofa Mây (chi tiết sản phẩm)
-  # ─────────────────────────────────────────
-  - name: sofa_may
-    label: "Shop — Sofa Mây (chi tiết sản phẩm)"
-    files:
-      - name: sofa_may
-        file: "src/data/shop-sofa-may.yml"
-        label: "Sofa văng Mây"
-        fields:
-          - { name: name, label: 'Tên sản phẩm', widget: string }
-          - { name: subtitle, label: 'Phụ đề (3 chỗ ngồi)', widget: string }
-          - { name: lede, label: 'Mô tả ngắn (lede)', widget: text }
-          - { name: priceNow, label: 'Giá hiện tại', widget: string }
-          - { name: priceWas, label: 'Giá gốc (gạch)', widget: string }
-          - { name: priceDiscount, label: 'Phần trăm giảm', widget: string }
-          - { name: priceInstallment, label: 'Trả góp / tháng', widget: string }
-          - { name: priceNum, label: 'Giá số (VND, không dấu chấm)', widget: number, value_type: int }
-          - { name: badge, label: 'Badge ảnh chính (vd: Bestseller tháng 5)', widget: string }
-          - { name: stockLabel, label: 'Số lượng còn (vd: Còn 12 cái)', widget: string }
-          - { name: stockStatus, label: 'Trạng thái kho (vd: Còn hàng · giao 48h)', widget: string }
-
-          - name: specsLeft
-            label: 'Thông số kỹ thuật — cột trái'
-            widget: list
-            fields:
-              - { name: k, label: 'Tên thông số', widget: string }
-              - { name: v, label: 'Giá trị', widget: string }
-
-          - name: specsRight
-            label: 'Thông số kỹ thuật — cột phải'
-            widget: list
-            fields:
-              - { name: k, label: 'Tên thông số', widget: string }
-              - { name: v, label: 'Giá trị', widget: string }
-
-          - name: bundle
-            label: 'Mua kèm — Thường mua cùng (5 món)'
-            widget: list
-            fields:
-              - { name: id, label: 'ID sản phẩm', widget: string }
-              - { name: name, label: 'Tên sản phẩm', widget: string }
-              - { name: meta, label: 'Thông tin nhỏ', widget: string }
-              - { name: price, label: 'Giá số (VND)', widget: number, value_type: int }
-              - { name: priceLabel, label: 'Giá hiển thị', widget: string }
-              - { name: priceOld, label: 'Giá cũ (tùy chọn)', widget: string, required: false }
-              - { name: fixed, label: 'Cố định (không bỏ chọn được)', widget: boolean, required: false }
-              - { name: checked, label: 'Mặc định được chọn', widget: boolean, required: false }
-
-          - name: reviews
-            label: 'Đánh giá khách hàng'
+              - { name: title, label: 'Tiêu đề', widget: string, hint: 'Dùng <em> để in nghiêng' }
+              - { name: sub, label: 'Câu phụ', widget: text }
+              - { name: cta1, label: 'Nút 1', widget: string }
+              - { name: cta2, label: 'Nút 2', widget: string }
+              - { name: photo, label: 'Ảnh', widget: image }
+              - { name: photoAlt, label: 'Mô tả ảnh', widget: string }
+              - { name: tagLabel, label: 'Chú thích ảnh', widget: string }
+              - { name: tagHref, label: 'Link chú thích', widget: string }
+              - { name: stats, label: 'Con số', widget: list, fields: [{ name: num, label: 'Số', widget: string }, { name: label, label: 'Chú thích', widget: string }] }
+          - name: sections
+            label: 'Các khối'
             widget: object
             fields:
-              - { name: score, label: 'Điểm TB (vd: 4.8)', widget: string }
-              - { name: total, label: 'Tổng số đánh giá', widget: number, value_type: int }
-              - name: items
-                label: 'Đánh giá hiển thị'
-                widget: list
+              - name: projects
+                label: 'Công trình'
+                widget: object
+                collapsed: true
                 fields:
-                  - { name: avatar, label: 'Chữ cái đầu avatar', widget: string }
-                  - { name: name, label: 'Tên khách', widget: string }
-                  - { name: place, label: 'Địa điểm', widget: string }
-                  - { name: date, label: 'Ngày mua (dd/mm/yyyy)', widget: string }
-                  - { name: stars, label: 'Sao (★ ký tự)', widget: string }
-                  - { name: body, label: 'Nội dung đánh giá', widget: text }
-                  - { name: fab, label: 'Vải đã chọn', widget: string }
-                  - { name: size, label: 'Kích thước đã chọn', widget: string }
-                  - { name: cushion, label: 'Độ êm đã chọn', widget: string }
-                  - { name: helpful, label: 'Số người thấy hữu ích', widget: number, value_type: int }
+                  - { name: heading, label: 'Tiêu đề', widget: string }
+                  - { name: desc, label: 'Mô tả', widget: text }
+                  - name: items
+                    label: 'Công trình'
+                    widget: list
+                    summary: '{{fields.ten}}'
+                    fields:
+                      - { name: id, label: 'Mã dự án (đường dẫn)', widget: string }
+                      - { name: ten, label: 'Tên', widget: string }
+                      - { name: info, label: 'Thông tin', widget: string }
+                      - { name: gia, label: 'Chi phí', widget: string, required: false }
+                      - { name: anh, label: 'Ảnh', widget: image }
+                      - { name: alt, label: 'Mô tả ảnh', widget: string }
+              - { name: nhom, label: 'Nhóm sản phẩm', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
+              - { name: rooms, label: 'Chi phí theo phòng', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
+              - { name: process, label: 'Quy trình', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: steps, label: 'Các bước', widget: list, fields: [{ name: t, label: 'Tên bước', widget: string }, { name: d, label: 'Mô tả', widget: text }] }] }
+              - { name: whyUs, label: 'Cam kết', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: items, label: 'Mục', widget: list, fields: [{ name: title, label: 'Tên', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: href, label: 'Link', widget: string }] }] }
+              - { name: cta, label: 'Form báo giá', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: form, label: 'Form', widget: object, fields: [{ name: needLabel, label: 'Câu hỏi nhu cầu', widget: string }, { name: needs, label: 'Lựa chọn', widget: list }, { name: submit, label: 'Chữ trên nút', widget: string }, { name: note, label: 'Ghi chú', widget: string }] }] }
+          - { name: layout, label: 'Thứ tự khối (sửa ở Admin, mục Bố cục trang)', widget: list, collapsed: true, fields: [{ name: id, label: 'Khối', widget: string }, { name: 'on', label: 'Hiện', widget: boolean }] }
+          - { name: blocks, label: 'Khối thêm (sửa ở Admin, mục Khối nội dung)', widget: hidden, required: false, default: [] }
+          - { name: reviewsSummary, label: 'Tổng hợp đánh giá', widget: hidden, required: false }
+          - name: reviews
+            label: 'Lời khách (chỉ điền khi có nguồn thật)'
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: quote, label: 'Lời khách', widget: text }
+              - { name: name, label: 'Tên', widget: string }
+              - { name: role, label: 'Khu vực', widget: string }
 
   # ============================================================
   # 10. STUDIO — Trang dịch vụ (/studio/dich-vu/[slug])

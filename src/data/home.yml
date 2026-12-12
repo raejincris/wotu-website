@@ -18,8 +18,8 @@ hero:
   title: Một <em>khoảng</em> lặng,<br/>giữa đời <em>vội</em>.
   intro: WOTU thiết kế và thi công những không gian sống nơi ánh sáng, vật liệu và sự tĩnh lặng có chỗ riêng, để trở về thật sự là trở về.
   cta: Khám phá studio
-  heroImage: 1768836180164-070b4c1a8f94
-  heroAlt: Phòng ăn ấm áp trong ánh sáng tự nhiên
+  heroImage: /uploads/projects/can-ho-studio-tms-quy-nhon-dau-giuong-guong-tron.webp
+  heroAlt: Phòng ngủ ốp vân gỗ với bàn trang điểm treo và gương tròn, căn hộ TMS Quy Nhơn
 marquee:
   items:
     - Thiết kế kiến trúc
@@ -50,8 +50,8 @@ services:
         - Bản vẽ kỹ thuật
         - 3D Visual
         - Vật liệu
-      photoId: 1693664681816-f7f8422758f0
-      photoAlt: Phòng tối giản với cửa kéo Nhật, ánh sáng tự nhiên
+      photoId: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
+      photoAlt: Phòng khách Indochine WOTU thiết kế tại FLC Sea Tower
     - num: /02
       title: Xây dựng
       em: '& cải tạo'
@@ -61,8 +61,8 @@ services:
         - Cải tạo
         - Quản lý dự án
         - Giám sát
-      photoId: 1772442364436-6ee6e42302a2
-      photoAlt: Ánh nắng đổ trên sàn gỗ và tủ
+      photoId: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-cau-thang.webp
+      photoAlt: Cầu thang ốp đá đen và tủ gầm cánh kính tại nhà phố Phú Tài
     - num: /03
       title: Thi công
       em: nội thất hoàn thiện
@@ -72,8 +72,8 @@ services:
         - Ánh sáng
         - Stylings
         - Vải vóc
-      photoId: 1768152858627-517b5e495830
-      photoAlt: Tường nâu ấm với cửa sổ hẹp
+      photoId: /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
+      photoAlt: Bếp trắng chữ L và bàn ăn sáu ghế WOTU thi công tại Phú Tài
 projects:
   number: /03
   label: Selected works

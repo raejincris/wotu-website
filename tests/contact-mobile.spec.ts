@@ -13,14 +13,14 @@ test.describe('Đếm lượt liên hệ', () => {
 
   test('bấm gọi và Zalo: gửi đúng loại + trang, mỗi loại 1 lần, không kèm số điện thoại', async ({ page }) => {
     await capture(page);
-    await page.goto('/san-pham/ban-dieu/');
+    await page.goto('/san-pham/ke-tv/');
     await page.locator('a[href*="zalo.me"]').first().dispatchEvent('click');
     await page.locator('a[href*="zalo.me"]').first().dispatchEvent('click');
     await page.locator('a[href^="tel:"]').first().dispatchEvent('click');
     const ev: [string, string][] = await page.evaluate(() => (window as any).__ev);
     expect(ev.map(([, b]) => JSON.parse(b))).toEqual([
-      { e: 'zalo', p: '/san-pham/ban-dieu/' },
-      { e: 'tel', p: '/san-pham/ban-dieu/' },
+      { e: 'zalo', p: '/san-pham/ke-tv/' },
+      { e: 'tel', p: '/san-pham/ke-tv/' },
     ]);
     expect(ev.every(([u]) => u.endsWith('/event'))).toBe(true);
   });
@@ -38,7 +38,7 @@ test.describe('Đếm lượt liên hệ', () => {
 // ---- Lề điện thoại: `padding: X 0` trong trang từng xoá lề của .container (29 trang) ----
 test.describe('Điện thoại 375px: chữ không sát mép trái', () => {
   test.use({ viewport: { width: 375, height: 812 } });
-  for (const path of ['/san-pham/', '/san-pham/ban-dieu/', '/san-pham/sofa-may/', '/combo/', '/combo/to-am/', '/combo/an-cu/', '/phong-mau/', '/phong-mau/to-am/', '/tim-kiem/', '/yeu-thich/']) {
+  for (const path of ['/san-pham/', '/san-pham/ke-tv/', '/san-pham/tu-bep/', '/combo/', '/tim-kiem/', '/']) {
     test(path, async ({ page }) => {
       await page.goto(path);
       const left = await page.evaluate(() =>

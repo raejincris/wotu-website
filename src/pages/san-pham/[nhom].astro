@@ -1,0 +1,145 @@
+---
+/** Trang một nhóm sản phẩm: mẫu thật → giá + ước tính → câu hỏi → form báo giá. */
+import ShopLayout from '../../layouts/ShopLayout.astro';
+import Nav from '../../components/shop/Nav.astro';
+import Footer from '../../components/shop/Footer.astro';
+import Lightbox from '../../components/shop/Lightbox.astro';
+import MauCard from '../../components/shop/MauCard.astro';
+import Estimator from '../../components/shop/Estimator.astro';
+import QuoteForm from '../../components/shop/QuoteForm.astro';
+import site from '../../data/site.yml';
+import { jsonLd } from '../../lib/jsonld';
+import { getMau, nhomList, vnd, giaTu, luuYGia, tenCau, type Nhom } from '../../lib/danh-muc';
+
+export async function getStaticPaths() {
+  const mau = await getMau();
+  return nhomList.map((n) => ({ params: { nhom: n.slug }, props: { n, mau: mau.filter((m) => m.data.nhom === n.slug) } }));
+}
+interface Props { n: Nhom; mau: Awaited<ReturnType<typeof getMau>>; }
+const { n, mau } = Astro.props;
+const URL_ = `https://www.wotu.vn/san-pham/${n.slug}/`;
+const plain = n.h1.replace(/<[^>]+>/g, '');
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
+const khac = nhomList.filter((x) => x.slug !== n.slug);
+
+// Service + khoảng giá khởi điểm. KHÔNG dùng Product: đây là đồ đóng theo kích thước,
+// không có giá cố định hay tồn kho để khai.
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `Đóng ${tenCau(n.ten)} tại Quy Nhơn`, serviceType: n.ten,
+  description: n.metaDesc, url: URL_, areaServed: 'Quy Nhơn', image: mau.map((m) => `https://www.wotu.vn${m.data.anh}`),
+  provider: { '@type': 'LocalBusiness', name: 'WOTU - Nội thất Quy Nhơn', url: 'https://www.wotu.vn/' },
+  offers: n.gia.map((g) => ({ '@type': 'Offer', name: g.loai, priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: g.tu, priceCurrency: 'VND', unitText: g.donVi } })),
+};
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.hoi.map((h) => ({ '@type': 'Question', name: h.q, acceptedAnswer: { '@type': 'Answer', text: h.a } })) };
+const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Trang chủ', '/'], ['Sản phẩm', '/san-pham/'], [n.ten, `/san-pham/${n.slug}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `https://www.wotu.vn${p}` })) };
+---
+<ShopLayout title={n.metaTitle} description={n.metaDesc} ogImage={new URL(n.anh, Astro.site).href} searchType="Sản phẩm">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={jsonLd(schema)} />
+    <script type="application/ld+json" set:html={jsonLd(faq)} />
+    <script type="application/ld+json" set:html={jsonLd(crumb)} />
+  </Fragment>
+  <Nav active="Sản phẩm" />
+
+  <div class="container crumb"><a href="/">Trang chủ</a> / <a href="/san-pham/">Sản phẩm</a> / <span aria-current="page">{n.ten}</span></div>
+
+  <header class="container top">
+    <h1 set:html={n.h1} />
+    <div>
+      <p class="lede">{n.gioiThieu}</p>
+      <p class="price"><strong>{giaTu(n)}</strong> <a href="#gia">Xem bảng giá</a></p>
+    </div>
+  </header>
+
+  <div class="container grid" aria-label={`Mẫu ${tenCau(n.ten)}`}>
+    {mau.map((m, i) => <MauCard mau={m} eager={i < 2} pick />)}
+  </div>
+
+  <section class="gia" id="gia">
+    <div class:list={['container gia-in', { solo: !n.uocTinh }]}>
+      <div>
+        <h2>Giá khởi điểm</h2>
+        <table>
+          <tbody>{n.gia.map((g) => <tr><th scope="row">{g.loai}</th><td>từ {vnd(g.tu)}<small>/{g.donVi}</small></td></tr>)}</tbody>
+        </table>
+        <p class="note">{luuYGia}</p>
+        <p class="note">Đo tại nhà và bản vẽ miễn phí tại Quy Nhơn. Bảo hành 2 năm phần khung.</p>
+      </div>
+      {n.uocTinh && <Estimator nhom={n} />}
+    </div>
+  </section>
+
+  <section class="hoi"><div class="container">
+    <h2>Hay được hỏi</h2>
+    <dl>{n.hoi.map((h) => <div><dt>{h.q}</dt><dd>{h.a}</dd></div>)}</dl>
+    {n.xemThem && <p class="more">Đọc thêm: <a href={n.xemThem.href}>{n.xemThem.label}</a></p>}
+  </div></section>
+
+  <section class="bg" id="bao-gia"><div class="container bg-in">
+    <div>
+      <h2>Gửi kích thước, nhận báo giá</h2>
+      <p>WOTU gọi lại để hỏi thêm vài chi tiết, rồi gửi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
+      <p><a class="shop-btn shop-btn-outline" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a></p>
+    </div>
+    <QuoteForm subject={`[WOTU] Báo giá ${tenCau(n.ten)}`} topic={`Quan tâm: ${n.ten}`} />
+  </div></section>
+
+  <nav class="container others" aria-label="Nhóm sản phẩm khác" data-pagefind-ignore>
+    <h2>Nhóm khác</h2>
+    <ul>{khac.map((x) => <li><a href={`/san-pham/${x.slug}/`}>{x.ten}</a></li>)}</ul>
+  </nav>
+
+  <Lightbox />
+  <Footer />
+</ShopLayout>
+
+<style>
+  .crumb { padding-block: 22px 6px; font-size: 14px; color: var(--shop-ink-soft); }
+  .crumb a { color: inherit; }
+  .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; padding-block: 28px 48px; }
+  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  h1 :global(em) { color: var(--shop-accent-deep); }
+  .lede { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0 0 16px; max-width: 56ch; }
+  .price { margin: 0; font-size: 16px; } .price strong { font-weight: 600; margin-right: 12px; } .price a { color: var(--shop-ink); text-underline-offset: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; padding-block: 0 88px; }
+  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 0 0 24px; text-wrap: balance; }
+  :global(.shop) .gia, :global(.shop) .hoi, :global(.shop) .bg { padding-block: 80px; }
+  .gia { border-top: 1px solid var(--shop-line); }
+  .gia-in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
+  .gia-in.solo { grid-template-columns: minmax(0, 640px); }
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-bottom: 1px solid var(--shop-line); }
+  th { text-align: left; font-weight: 400; font-size: 16px; padding: 14px 12px 14px 0; line-height: 1.4; }
+  td { text-align: right; font-weight: 600; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } td small { font-weight: 400; color: var(--shop-ink-soft); font-size: 14px; }
+  .note { font-size: 14px; line-height: 1.55; color: var(--shop-ink-soft); margin: 14px 0 0; max-width: 60ch; }
+  .hoi { background: var(--shop-bg-soft); }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 48px; }
+  dt { font-weight: 600; font-size: 17px; line-height: 1.4; margin-bottom: 8px; } dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); }
+  .more { margin: 36px 0 0; } .more a { color: var(--shop-ink); text-underline-offset: 3px; }
+  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px 64px; align-items: start; }
+  .bg-in > div p { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 46ch; }
+  .bg :global(.qf) { border: 1px solid var(--shop-line); }
+  .others { padding-block: 0 80px; } .others h2 { font-size: 26px; margin-bottom: 12px; }
+  .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .others a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); text-underline-offset: 4px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 800px) {
+    .top, .gia-in, .bg-in { grid-template-columns: 1fr; } .top { padding-block: 16px 32px; }
+    :global(.shop) .gia, :global(.shop) .hoi, :global(.shop) .bg { padding-block: 56px; } .grid { padding-block: 0 56px; }
+  }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 40px; } th { font-size: 15px; } }
+</style>
+
+<script>
+  // "Báo giá mẫu này" và ô ước tính cùng đổ nội dung vào form, rồi đưa khách tới form.
+  const input = document.querySelector<HTMLInputElement>('[data-quote-topic]');
+  const view = document.querySelector<HTMLElement>('[data-quote-topic-view]');
+  const go = (t: string) => {
+    if (!input || !view) return;
+    input.value = t; view.textContent = t; view.hidden = false;
+    document.getElementById('bao-gia')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector<HTMLInputElement>('#bao-gia input[name="name"]')?.focus({ preventScroll: true });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => go(`Mẫu: ${b.dataset.pick}`)));
+  document.addEventListener('wotu:quote', (e) => go((e as CustomEvent<string>).detail));
+</script>

@@ -1,3 +1,31 @@
 # Chuyển hướng link cũ. Cú pháp: <link cũ> <link mới> 301 (mỗi dòng một cặp, ghi cả dạng có và không có "/" cuối).
 /studio/projects/nha-van-huy-quy-nhon/ /studio/projects/noi-that-mau-be-quy-nhon/ 301
 /studio/projects/nha-van-huy-quy-nhon /studio/projects/noi-that-mau-be-quy-nhon/ 301
+
+# Danh mục mới 13/12/2026: đồ đóng theo kích thước thay cho 18 món rời + 6 combo + phòng mẫu.
+# Giữ lâu dài: Google và link khách đã lưu vẫn trỏ về đây.
+/san-pham/tu-moc* /san-pham/tu-quan-ao/ 301
+/san-pham/giuong-trang-non* /san-pham/giuong/ 301
+/san-pham/giuong-vuon* /san-pham/giuong/ 301
+/san-pham/ke-tv-an* /san-pham/ke-tv/ 301
+/san-pham/ban-dieu* /san-pham/ban-trang-diem/ 301
+/san-pham/tu-chen-sum* /san-pham/tu-bep/ 301
+/san-pham/ban-doan-vien* /san-pham/ 301
+/san-pham/ban-doi* /san-pham/ 301
+/san-pham/ban-tap-trung* /san-pham/ 301
+/san-pham/ban-tra-nang-mai* /san-pham/ 301
+/san-pham/den-trang* /san-pham/ 301
+/san-pham/ghe-ru* /san-pham/ 301
+/san-pham/ghe-sum-vay* /san-pham/ 301
+/san-pham/ghe-tua* /san-pham/ 301
+/san-pham/ke-cao* /san-pham/ 301
+/san-pham/sofa-may* /san-pham/ 301
+/san-pham/tham-soi* /san-pham/ 301
+/combo/an-cu* /combo/ 301
+/combo/an-yen* /combo/ 301
+/combo/sum-vay* /combo/ 301
+/combo/tap-trung* /combo/ 301
+/combo/to-am* /combo/ 301
+/combo/vuon-co-tich* /combo/ 301
+/phong-mau* /studio/projects/ 301
+/yeu-thich* /san-pham/ 301

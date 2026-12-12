@@ -1,0 +1,34 @@
+---
+/**
+ * Thanh liên hệ cố định dưới màn hình điện thoại: Gọi · Zalo · Báo giá.
+ * Dùng ở CẢ 2 layout (Shop + Studio). Ẩn khi đang nhập form để bàn phím không bị che.
+ */
+import site from '../data/site.yml';
+const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
+---
+<nav class="cbar" aria-label="Liên hệ nhanh" data-pagefind-ignore>
+  <a href={`tel:${tel}`}>Gọi</a>
+  <a href={zalo} target="_blank" rel="noopener noreferrer">Zalo</a>
+  <a class="cbar-main" href="/#contact" data-cbar-quote>Báo giá</a>
+</nav>
+
+<style>
+  .cbar { display: none; }
+  @media (max-width: 768px) {
+    .cbar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FBF7F0; border-top: 1px solid rgba(40, 34, 30, .16); }
+    .cbar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid #28221E; color: #28221E; font: 600 15px/1 'Inter', 'Inter Fallback', sans-serif; text-decoration: none; }
+    .cbar .cbar-main { background: #28221E; color: #FBF7F0; }
+    .cbar a:focus-visible { outline: 2px solid #94543D; outline-offset: 2px; }
+    :global(body) { padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
+    :global(html:has(form input:focus)) .cbar, :global(html:has(form textarea:focus)) .cbar { display: none; }
+  }
+  @media print { .cbar { display: none; } }
+</style>
+
+<script>
+  // Trang có sẵn form thì cuộn tới form đó, không nhảy về trang chủ.
+  const q = document.querySelector<HTMLAnchorElement>('[data-cbar-quote]');
+  const here = document.getElementById('bao-gia') ?? document.getElementById('contact');
+  if (q && here) q.href = `#${here.id}`;
+</script>

@@ -42,4 +42,23 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { projects, blog };
+// Mẫu sản phẩm: mỗi file là MỘT món thật đã lắp tại một công trình (/san-pham/<nhom>/).
+// Ảnh, nhóm, công trình là bắt buộc: thiếu thì build lỗi, nên không thể đăng mẫu không ảnh.
+const mau = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/mau' }),
+  schema: z.object({
+    ten: z.string(),
+    nhom: z.string(),                          // slug trong src/data/nhom.yml
+    anh: z.string().startsWith('/uploads/'),
+    alt: z.string(),
+    congTrinh: z.string(),                     // id trong src/content/projects
+    congTrinhTen: z.string(),
+    kichThuoc: z.string().optional(),
+    vatLieu: z.string().optional(),            // chỉ điền khi có trong báo giá thật
+    moTa: z.string(),
+    order: z.number().default(0),
+    hidden: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, blog, mau };

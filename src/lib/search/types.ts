@@ -1,6 +1,6 @@
 /** Một mục trong product search index (/search-index.json). Dùng chung endpoint + client. */
 export interface SearchEntry {
-  type: 'product' | 'combo' | 'room';
+  type: 'nhom' | 'mau' | 'phong';
   id: string;
   title: string;
   cat: string;

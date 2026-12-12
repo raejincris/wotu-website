@@ -1,0 +1,72 @@
+---
+/** Ô ước tính giá theo kích thước. Kết quả là mức khởi điểm, luôn kèm chữ "từ". */
+import { vnd, type Nhom } from '../../lib/danh-muc';
+interface Props { nhom: Nhom; }
+const { nhom } = Astro.props;
+const u = nhom.uocTinh!;
+const bep = u.kieu === 'bep';
+---
+<form class="est" data-est={u.kieu} data-ten={nhom.ten} onsubmit="return false">
+  <h2>Ước tính theo kích thước nhà bạn</h2>
+  <div class="est-row">
+    <label><span>{bep ? 'Tổng chiều dài bếp (m)' : 'Chiều ngang (m)'}</span>
+      <input type="number" inputmode="decimal" name="ngang" min="0.4" max="15" step="0.1" value={u.ngang} /></label>
+    {u.kieu === 'dien-tich' && (
+      <label><span>Chiều cao (m)</span><input type="number" inputmode="decimal" name="cao" min="0.4" max="5" step="0.05" value={u.cao} /></label>
+    )}
+  </div>
+  {bep ? (
+    <fieldset>
+      <legend>Hạng mục</legend>
+      {nhom.gia.map((g, i) => <label class="est-opt"><input type="checkbox" name="gia" value={g.tu} data-loai={g.loai} checked={i < 3} /><span>{g.loai}</span></label>)}
+    </fieldset>
+  ) : nhom.gia.length > 1 ? (
+    <fieldset>
+      <legend>Vật liệu</legend>
+      {nhom.gia.map((g, i) => <label class="est-opt"><input type="radio" name="gia" value={g.tu} data-loai={g.loai} checked={i === 0} /><span>{g.loai}</span></label>)}
+    </fieldset>
+  ) : <input type="hidden" name="gia" value={nhom.gia[0].tu} data-loai={nhom.gia[0].loai} />}
+  <p class="est-out" aria-live="polite"><span>Khoảng từ</span> <strong data-est-out>{vnd(0)}</strong> <small data-est-calc></small></p>
+  <button type="button" class="shop-btn shop-btn-primary" data-est-send>Gửi kích thước này để nhận báo giá</button>
+</form>
+
+<style>
+  .est { background: var(--shop-bg-soft); border-radius: var(--shop-radius-lg); padding: 28px; display: grid; gap: 20px; align-content: start; }
+  .est h2 { font-family: var(--shop-serif); font-weight: 500; font-size: 28px; line-height: 1.1; margin: 0; }
+  .est-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .est-row label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .est-row input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--shop-ink) 25%, transparent); background: var(--shop-bg-card); font: 500 18px/1 var(--shop-sans); color: var(--shop-ink); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; }
+  legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 6px; }
+  .est-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+  .est-opt input { width: 20px; height: 20px; accent-color: var(--shop-ink); flex: none; }
+  .est-out { margin: 0; padding-top: 16px; border-top: 1px solid color-mix(in oklab, var(--shop-ink) 18%, transparent); font-size: 15px; }
+  .est-out strong { font-family: var(--shop-serif); font-weight: 500; font-variant-numeric: lining-nums; font-size: 38px; line-height: 1.1; display: block; }
+  .est-out small { color: var(--shop-ink-soft); font-size: 14px; }
+</style>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-est]');
+  if (f) {
+    const out = f.querySelector('[data-est-out]')!, calc = f.querySelector('[data-est-calc]')!;
+    const num = (n: string) => Math.max(0, parseFloat((f.elements.namedItem(n) as HTMLInputElement | null)?.value.replace(',', '.') ?? '') || 0);
+    const vi = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
+    const picked = () => [...f.querySelectorAll<HTMLInputElement>('[name="gia"]')].filter((i) => i.type === 'hidden' || i.checked);
+    let topic = '';
+    const render = () => {
+      const ngang = num('ngang'), cao = num('cao'), area = f.dataset.est === 'dien-tich';
+      const qty = area ? ngang * cao : ngang;
+      const unit = picked().reduce((s, i) => s + Number(i.value), 0);
+      const total = qty * unit;
+      // Làm tròn 100.000đ: số lẻ gợi cảm giác chính xác mà ước tính không có.
+      const t = Math.round(total / 1e5) * 1e5;
+      out.textContent = t ? `${vi(t / 1e6)} triệu` : 'Nhập kích thước';
+      calc.textContent = t ? (area ? `${vi(ngang)} × ${vi(cao)}m = ${vi(qty)}m²` : `${vi(ngang)} mét dài`) : '';
+      const loai = picked().map((i) => i.dataset.loai).join(', ');
+      topic = `${f.dataset.ten}: ${area ? `${vi(ngang)} × ${vi(cao)}m` : `${vi(ngang)}m dài`}, ${loai}. Ước tính từ ${vi(t / 1e6)} triệu.`;
+    };
+    f.addEventListener('input', render);
+    render();
+    f.querySelector('[data-est-send]')?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('wotu:quote', { detail: topic })));
+  }
+</script>

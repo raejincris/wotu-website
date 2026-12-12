@@ -2,6 +2,7 @@
 import site from '../../data/site.yml';
 import { SITE_VERSION } from '../../lib/version';
 import { navPages } from '../../lib/custom-pages';
+import { nhomList } from '../../lib/danh-muc';
 
 const extraPages = navPages('shop');
 ---
@@ -13,7 +14,7 @@ const extraPages = navPages('shop');
           <img src="/logo-light.svg" alt="WOTU" width="160" height="64" loading="lazy" decoding="async" style="height: 48px; width: auto; display: block;" />
         </a>
         <p style="margin-top: 18px;">
-          WOTU là studio thiết kế và xưởng nội thất tại Quy Nhơn. Combo phòng khách, phòng ngủ, phòng ăn và căn hộ trọn gói. Bảo hành 2 năm, giao và lắp tận nơi.
+          WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn, đóng đồ tại xưởng riêng. Bảo hành 2 năm phần khung.
         </p>
         {site.slogan && (
           <p style="margin-top: 12px; font-family: var(--shop-serif); font-style: italic; font-size: 16px; color: color-mix(in oklab, var(--shop-bg) 70%, transparent);">
@@ -24,11 +25,8 @@ const extraPages = navPages('shop');
       <div class="shop-foot-col">
         <h5>Sản phẩm</h5>
         <ul>
-          <li><a href="/#combos">Combo nội thất</a></li>
-          <li><a href="/san-pham/">Tất cả sản phẩm</a></li>
-          <li><a href="/#combos">Phòng khách</a></li>
-          <li><a href="/#combos">Phòng ngủ</a></li>
-          <li><a href="/#combos">Phòng ăn &amp; bếp</a></li>
+          {nhomList.map((n) => <li><a href={`/san-pham/${n.slug}/`}>{n.tenNgan ?? n.ten}</a></li>)}
+          <li><a href="/combo/">Chi phí theo phòng</a></li>
         </ul>
       </div>
       <div class="shop-foot-col">

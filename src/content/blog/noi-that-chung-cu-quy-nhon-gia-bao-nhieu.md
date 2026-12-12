@@ -1,17 +1,17 @@
 ---
 title: "Nội thất chung cư Quy Nhơn: giá bao nhiêu là đủ?"
 date: 2026-07-14
-excerpt: "Câu trả lời ngắn: từ 45 triệu cho một căn studio đầy đủ. Câu trả lời dài hơn, và trung thực hơn, nằm ở cách bạn cộng từng phòng."
+excerpt: "Căn studio khoảng 80 đến 100 triệu, căn 2 phòng ngủ cộng theo mức giữa khoảng 90 triệu. Số thật, và cách tự cộng cho căn của bạn."
 category: "Chi phí"
-tags: ["chi phí", "chung cư", "quy nhơn", "combo"]
+tags: ["chi phí", "chung cư", "quy nhơn", "chi phí theo phòng"]
 tone: warm
 photo: "/uploads/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu.webp"
 photoAlt: "Căn hộ studio tại Quy Nhơn do WOTU làm full nội thất, góc ăn và khu ngủ trong không gian mở"
 ---
 
-Câu hỏi chúng tôi nghe nhiều nhất từ khách mới nhận nhà ở Quy Nhơn: *"Làm nội thất căn chung cư này hết bao nhiêu?"* Câu trả lời ngắn, theo giá niêm yết công khai của WOTU: một căn studio 30m² đầy đủ 11 món là **45 triệu**, tức [combo An Cư](/combo/an-cu/), có trả góp 0% trong 12 tháng. Căn lớn hơn thì cộng theo từng phòng.
+Câu hỏi chúng tôi nghe nhiều nhất từ khách mới nhận nhà ở Quy Nhơn: *"Làm nội thất căn chung cư này hết bao nhiêu?"* Câu trả lời ngắn, theo công trình thật: [căn studio TMS](/studio/projects/can-ho-studio-tms-quy-nhon/) WOTU đóng riêng toàn bộ hết khoảng **80 đến 100 triệu**. Căn lớn hơn thì cộng theo từng phòng.
 
-Cách cộng minh bạch nhất là nhìn vào giá từng combo đang bán: phòng khách trọn bộ ([Tổ Ấm](/combo/to-am/)) 18,9 triệu; phòng ngủ master ([An Yên](/combo/an-yen/)) 22,5 triệu; phòng ăn 6 chỗ ([Sum Vầy](/combo/sum-vay/)) 12,8 triệu; phòng trẻ em ([Vườn Cổ Tích](/combo/vuon-co-tich/)) 14,5 triệu; góc làm việc ([Tập Trung](/combo/tap-trung/)) 8,9 triệu. Một căn 2 phòng ngủ điển hình gồm khách, ăn, ngủ master và phòng bé, ghép từ giá niêm yết rơi vào khoảng **65 đến 70 triệu**. Không phải con số "liên hệ để biết giá", không phải giá mồi.
+Cách cộng minh bạch nhất là nhìn vào mức giá của những phòng WOTU đã báo cho khách trong năm 2026, chưa gồm VAT: phòng khách thường 13 đến 31 triệu, ở giữa là 20 triệu; bếp 12 đến 40 triệu, ở giữa là 28 triệu; mỗi phòng ngủ 13 đến 34 triệu, ở giữa là 21 triệu. Một căn 2 phòng ngủ gồm khách, bếp và hai phòng ngủ, cộng theo mức ở giữa là khoảng **90 triệu**. Làm tiết kiệm thì thấp hơn, ốp tường cả mảng và dùng đá cao cấp thì cao hơn. Xem [từng phòng gồm những gì](/combo/) để tự cộng cho căn của bạn.
 
 Vì sao có nơi báo rẻ hơn nhiều? Thường nằm ở ba chỗ khuất: ván không rõ nguồn (WOTU dùng ván công nghiệp chống ẩm có hoá đơn 100%, dán cạnh kín đủ bốn cạnh kể cả cạnh khuất), phí giao lắp tính sau (chúng tôi miễn phí giao và lắp trong Quy Nhơn, Gia Lai), và bảo hành nói miệng (WOTU bảo hành 2 năm khung gỗ, ghi trong hợp đồng).
 

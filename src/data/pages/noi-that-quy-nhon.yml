@@ -1,8 +1,8 @@
 # Trang trụ cột SEO, target keyword "nội thất quy nhơn".
 # Mọi số liệu dùng canonical facts (trust audit 13/07): 2022/4+ năm,
-# bảo hành 2 năm khung gỗ, giá combo niêm yết thật. KHÔNG bịa số liệu mới.
+# bảo hành 2 năm khung gỗ. Giá và chi phí theo phòng phải khớp src/data/nhom.yml. KHÔNG bịa số liệu mới.
 title: "Nội thất Quy Nhơn"
-description: "WOTU là xưởng nội thất tại Quy Nhơn từ 2022. Combo phòng khách, phòng ngủ, phòng ăn đóng sẵn giao trong 48 giờ; thiết kế & thi công trọn gói cả căn. Bảo hành 2 năm khung gỗ, giao lắp miễn phí tại Quy Nhơn, Gia Lai."
+description: "WOTU là xưởng nội thất tại Quy Nhơn từ 2022: thiết kế, thi công trọn gói và đóng lẻ tủ áo, tủ bếp, giường theo kích thước nhà. Xem công trình thật, giá từng món và chi phí theo phòng."
 template: shop
 nav: true
 blocks:
@@ -10,7 +10,7 @@ blocks:
     type: richText
     eyebrow: "Nội thất Quy Nhơn"
     heading: "Nội thất Quy Nhơn: <em>từ xưởng</em> WOTU"
-    body: "<p><strong>WOTU là xưởng nội thất tại Quy Nhơn (Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai), làm nội thất từ 2022.</strong> Chúng tôi phục vụ theo hai cách: <a href='/combo/'>combo nội thất đóng sẵn</a>: chọn hôm nay, dọn vào ở trong 7 đến 28 ngày; hoặc <a href='/studio/'>thiết kế &amp; thi công riêng</a> cả căn nhà, từ bản vẽ đến bàn giao, đồ gỗ đóng tại chính xưởng của mình.</p><p>Không qua trung gian, không hàng trôi nổi. Bạn có thể ghé xưởng xem tận tay tấm gỗ sẽ thành tủ áo nhà mình. Đó là cách một đơn vị nội thất địa phương nên làm việc.</p>"
+    body: "<p><strong>WOTU là xưởng nội thất tại Quy Nhơn (Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai), làm nội thất từ 2022.</strong> Chúng tôi làm theo hai cách: <a href='/studio/dich-vu/thi-cong-noi-that/'>thiết kế và thi công trọn gói</a> cả căn nhà, từ bản vẽ đến bàn giao; hoặc <a href='/san-pham/'>đóng lẻ từng món</a> theo số đo phòng của bạn. Cả hai đều đóng tại chính xưởng của mình.</p><p>Không qua trung gian, không hàng trôi nổi. Bạn có thể ghé xưởng xem tận tay tấm gỗ sẽ thành tủ áo nhà mình. Đó là cách một đơn vị nội thất địa phương nên làm việc.</p>"
     align: left
 
   - id: stats
@@ -19,8 +19,8 @@ blocks:
     items:
       - value: "2022"
         label: "Làm nội thất tại Quy Nhơn từ"
-      - value: "48h"
-        label: "Giao đồ có sẵn trong nội thành Quy Nhơn"
+      - value: "160+"
+        label: "Công trình đã bàn giao"
       - value: "2 năm"
         label: "Bảo hành khung gỗ, gấp đôi mặt bằng chung"
 
@@ -29,11 +29,11 @@ blocks:
     heading: "WOTU làm gì <em>ở Quy Nhơn?</em>"
     items:
       - icon: "🛋️"
-        heading: "Combo nội thất đóng sẵn"
-        text: "6 combo phòng khách, phòng ngủ, phòng ăn, làm việc, trẻ em và căn hộ studio, chuẩn tỉ lệ, đồng bộ tông màu, giá niêm yết rõ ràng. Hợp với căn hộ cần dọn vào ở nhanh."
+        heading: "Đóng lẻ theo kích thước"
+        text: "Tủ áo, tủ bếp, giường, kệ TV, ốp tường. Chọn mẫu đã lắp ở nhà khác, WOTU đóng lại theo số đo, màu và vật liệu của nhà bạn."
       - icon: "🪑"
-        heading: "Sản phẩm lẻ có sẵn"
-        text: "18 món bán chạy gồm sofa, bàn ăn, giường, tủ áo, có sẵn tại xưởng, giao trong 48 giờ ở Quy Nhơn và các khu vực lân cận."
+        heading: "Làm trọn một phòng"
+        text: "Phòng ngủ, bếp hoặc phòng khách làm một lần cho đồng bộ. Có sẵn khoảng chi phí từng phòng để bạn ước lượng trước khi gọi."
       - icon: "📐"
         heading: "Thiết kế & thi công trọn gói"
         text: "WOTU Studio đo đạc, dựng 3D, thiết kế theo đúng căn nhà bạn rồi đóng đồ tại xưởng: nhà phố, biệt thự, cải tạo trọn gói từ thô đến hoàn thiện."
@@ -44,15 +44,15 @@ blocks:
   - id: chon-huong
     type: richText
     eyebrow: "Bắt đầu từ đâu"
-    heading: "Mua đồ có sẵn <em>hay đóng riêng?</em>"
-    body: "<p>Gần như mọi khách gọi đến WOTU đều mắc ở đúng câu hỏi này. Câu trả lời không nằm ở ngân sách, mà ở <strong>căn nhà của bạn có kích thước khó hay không</strong>, và bạn còn bao nhiêu thời gian.</p><p><strong>Chọn combo hoặc sản phẩm có sẵn</strong> nếu căn hộ của bạn theo mặt bằng phổ thông (chung cư, căn hộ cho thuê, nhà mới nhận bàn giao), bạn muốn dọn vào ở trong vài tuần, và bạn thích biết chính xác mình trả bao nhiêu trước khi đặt. Đồ đã đóng sẵn tại xưởng, tỉ lệ và tông màu đã được cân với nhau, không phải chắp vá nhiều nơi. Hàng có sẵn giao trong 48 giờ ở Quy Nhơn; combo trọn phòng vào nhà trong 7 đến 28 ngày tuỳ gói.</p><p><strong>Chọn thiết kế và thi công riêng</strong> nếu nhà bạn có góc chéo, trần thấp, gác lửng, ô cầu thang khó, nếu bạn muốn cả căn cùng một tông, hoặc đang cải tạo từ phần thô. Ở hướng này, đồ được vẽ theo đúng số đo nhà bạn rồi mới đóng, nên không có khoảng hở thừa hay tủ kê hụt 12 phân. Đổi lại, bạn cần khoảng 3 đến 6 tuần cho thiết kế và sản xuất. Khoảng giá thật theo từng loại việc nằm ở trang <a href='/studio/dich-vu/thi-cong-noi-that/'>thi công nội thất Quy Nhơn</a>.</p><p>Chưa chắc thuộc nhóm nào? Gửi mặt bằng hoặc vài tấm ảnh chụp phòng qua <a href='tel:+84933774708'>0933 774 708</a>, chúng tôi nói thẳng hướng nào hợp lý hơn cho nhà bạn, kể cả khi câu trả lời là mua đồ lẻ cho rẻ.</p>"
+    heading: "Đóng lẻ vài món <em>hay làm trọn gói?</em>"
+    body: "<p>Gần như mọi khách gọi đến WOTU đều mắc ở đúng câu hỏi này. Câu trả lời không nằm ở ngân sách, mà ở <strong>căn nhà của bạn đang ở giai đoạn nào</strong>.</p><p><strong>Đóng lẻ vài món</strong> nếu nhà đã ở được, chỉ thiếu tủ áo, kệ TV hay muốn thay bộ tủ bếp. Bạn chọn <a href='/san-pham/'>mẫu đã có giá khởi điểm</a>, WOTU tới đo rồi đóng theo số đo, thường 20 đến 30 ngày.</p><p><strong>Làm trọn gói</strong> nếu nhà mới nhận bàn giao, đang cải tạo, hoặc bạn muốn cả căn cùng một tông. Ở hướng này, vị trí điện, nước, máy lạnh được chốt cùng bản vẽ nội thất, nên không phải đục lại tường vì ổ cắm nằm sau lưng tủ. Bạn cần khoảng 3 đến 6 tuần cho thiết kế và sản xuất. Khoảng giá thật theo từng loại việc nằm ở trang <a href='/studio/dich-vu/thi-cong-noi-that/'>thi công nội thất Quy Nhơn</a>.</p><p>Chưa chắc thuộc nhóm nào? Gửi mặt bằng hoặc vài tấm ảnh chụp phòng qua <a href='tel:+84933774708'>0933 774 708</a>, chúng tôi nói thẳng hướng nào hợp lý hơn cho nhà bạn.</p>"
     align: left
 
   - id: bang-gia
     type: richText
     eyebrow: "Giá tham khảo"
     heading: "Nội thất Quy Nhơn <em>giá bao nhiêu?</em>"
-    body: "<p>Giá niêm yết công khai. Đây là mức thật đang bán, không phải giá quảng cáo để gọi điện chèo kéo:</p><table style='width:100%; border-collapse:collapse; font-size:15px;'><thead><tr><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Combo trọn phòng</th><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Gồm những gì</th><th style='text-align:right; padding:10px 12px; border-bottom:2px solid currentColor;'>Giá hiện tại</th></tr></thead><tbody><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/combo/tap-trung/'>Tập Trung</a>, góc làm việc</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Bàn 1m4 · ghế công thái học · kệ sách · đèn</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>8.900.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/combo/sum-vay/'>Sum Vầy</a>, phòng ăn 6 chỗ</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Bàn gỗ sồi 1m6 · 6 ghế nệm · tủ chén</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>12.800.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/combo/vuon-co-tich/'>Vườn Cổ Tích</a>, phòng trẻ em</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Giường tầng · bàn học · kệ đồ chơi</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>14.500.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/combo/to-am/'>Tổ Ấm</a>, phòng khách</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Sofa văng 3 chỗ · bàn trà sồi · kệ TV 1m8 · thảm</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>18.900.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/combo/an-yen/'>An Yên</a>, phòng ngủ master</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Giường 1m8 · tủ áo 4 cánh · bàn trang điểm</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>22.500.000đ</strong></td></tr><tr><td style='padding:10px 12px;'><a href='/combo/an-cu/'>An Cư</a>, full căn studio 30m²</td><td style='padding:10px 12px;'>Trọn bộ 11 món, trả góp 0% trong 12 tháng</td><td style='padding:10px 12px; text-align:right;'><strong>45.000.000đ</strong></td></tr></tbody></table><p style='margin-top:14px;'>Cần thiết kế &amp; thi công riêng cả căn? Chi phí phụ thuộc diện tích, vật liệu và hạng mục. WOTU đo đạc, dựng 3D và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí, không ràng buộc. <a href='/studio/'>Xem cách Studio làm việc →</a></p>"
+    body: "<p>Giá khởi điểm từng món, chưa gồm VAT. Giá cuối tính theo số đo thật, vật liệu và phụ kiện bạn chọn:</p><table style='width:100%; border-collapse:collapse; font-size:15px;'><thead><tr><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Hạng mục</th><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Tính theo</th><th style='text-align:right; padding:10px 12px; border-bottom:2px solid currentColor;'>Giá</th></tr></thead><tbody><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-quan-ao/'>Tủ quần áo</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>m²</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.950.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-bep/'>Tủ bếp trên</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 2.350.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-bep/'>Tủ bếp dưới</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 2.600.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/giuong/'>Giường 1m6</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>cái</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 4.500.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/ke-tv/'>Kệ TV</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.650.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/op-tuong-vach/'>Ốp tường phẳng</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>m²</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 750.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/ban-trang-diem/'>Bàn trang điểm</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.950.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-lavabo/'>Tủ lavabo</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>bộ</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 4.500.000đ</strong></td></tr></tbody></table><p style='margin-top:14px;'>Còn làm trọn một phòng thì phần lớn khách hỏi mức tổng. Đây là khoảng giữa của những phòng WOTU đã báo giá năm 2026:</p><table style='width:100%; border-collapse:collapse; font-size:15px;'><thead><tr><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Phòng</th><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Thường trong khoảng</th><th style='text-align:right; padding:10px 12px; border-bottom:2px solid currentColor;'>Mức ở giữa</th></tr></thead><tbody><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Phòng ngủ</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>13 đến 34 triệu</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'>21 triệu</td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Bếp</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>12 đến 40 triệu</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'>28 triệu</td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>Phòng khách</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>13 đến 31 triệu</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'>20 triệu</td></tr></tbody></table><p style='margin-top:14px;'><a href='/combo/'>Xem từng phòng gồm những gì</a>. WOTU đo đạc và <strong>báo giá từng dòng trong 24 giờ</strong>, miễn phí.</p>"
     align: left
 
   - id: quy-trinh
@@ -88,9 +88,9 @@ blocks:
     eyebrow: "Ghé xem tận nơi"
     heading: "Một xưởng, <em>hai cửa</em>"
     image: "/uploads/hero/hero-1780206085267-dije9.webp"
-    imageAlt: "Combo phòng khách WOTU lắp đặt thực tế tại Quy Nhơn"
+    imageAlt: "Nội thất WOTU lắp đặt tại Quy Nhơn"
     imageSide: right
-    body: "<p>Xưởng WOTU nằm ở <strong>Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai</strong>, mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Bạn có thể đến xem mẫu vật liệu, màu sơn, ngồi thử sofa trước khi quyết định. Gọi trước <a href='tel:+84933774708'>0933 774 708</a> để có người tư vấn đón bạn.</p><p>Mua đồ đóng sẵn thì xem <a href='/combo/'>combo</a> và <a href='/san-pham/'>sản phẩm</a>; làm cả căn thì bắt đầu từ <a href='/studio/'>WOTU Studio</a>.</p>"
+    body: "<p>Xưởng WOTU nằm ở <strong>Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai</strong>, mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Bạn có thể đến xem mẫu vật liệu, lớp phủ và đồ đang đóng trước khi quyết định. Gọi trước <a href='tel:+84933774708'>0933 774 708</a> để có người tư vấn đón bạn.</p><p>Đóng lẻ thì xem <a href='/san-pham/'>mẫu sản phẩm</a>; làm cả căn thì bắt đầu từ <a href='/studio/projects/'>công trình đã làm</a>.</p>"
     btnLabel: "Chỉ đường trên Google Maps"
     btnHref: "https://maps.app.goo.gl/eovTsyCiwiSP5YAA6"
 
@@ -109,9 +109,9 @@ blocks:
         answer: "<p>Ghé xưởng WOTU tại <strong>Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai</strong>, mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Có mẫu vật liệu, màu sơn và sản phẩm thật để xem tận tay. Gọi trước <strong>0933 774 708</strong> để có tư vấn viên đón bạn.</p>"
         open: true
       - question: "Một bộ nội thất trọn phòng ở Quy Nhơn giá khoảng bao nhiêu?"
-        answer: "<p>Combo WOTU niêm yết từ <strong>8.900.000đ</strong> (góc làm việc) đến <strong>45.000.000đ</strong> (full căn hộ studio 30m², 11 món, trả góp 0%). Phòng khách trọn bộ 18.900.000đ, phòng ngủ master 22.500.000đ. Xem đầy đủ tại <a href='/combo/'>trang combo</a>.</p>"
+        answer: "<p>Làm một phòng ngủ thường từ <strong>13 đến 34 triệu</strong>, bếp 12 đến 40 triệu, phòng khách 13 đến 31 triệu, tính từ những phòng WOTU đã báo giá năm 2026, chưa gồm VAT. Đóng lẻ thì tủ áo từ 1.950.000đ/m², tủ bếp dưới từ 2.600.000đ mỗi mét dài. Xem <a href='/combo/'>chi phí theo phòng</a>.</p>"
       - question: "Đặt hôm nay thì bao lâu có đồ?"
-        answer: "<p>Hàng có sẵn: giao trong <strong>48 giờ</strong> ở Quy Nhơn. Hàng catalog: 5 đến 10 ngày. Đóng riêng theo kích thước: 20 đến 30 ngày. Combo trọn phòng: dọn vào ở trong 7 đến 28 ngày tuỳ gói.</p>"
+        answer: "<p>Đóng theo kích thước thường <strong>20 đến 30 ngày</strong> kể từ khi chốt bản vẽ. Làm trọn căn hộ khoảng 1 tháng thi công, cộng thời gian thiết kế. WOTU ghi ngày lắp dự kiến ngay trong báo giá.</p>"
       - question: "WOTU có nhận thiết kế và thi công trọn gói cả căn không?"
         answer: "<p>Có, đó là <a href='/studio/'>WOTU Studio</a>: kiến trúc sư đo đạc, dựng 3D cho xem trước, thiết kế theo đúng căn nhà bạn, rồi đồ gỗ đóng tại xưởng WOTU. Nhận nhà phố, biệt thự, căn hộ và cải tạo trọn gói từ thô đến hoàn thiện.</p>"
       - question: "Giao và lắp đặt có mất phí không? Ngoài Quy Nhơn có giao không?"
@@ -119,7 +119,7 @@ blocks:
       - question: "Bảo hành thế nào nếu đồ có vấn đề?"
         answer: "<p>Khung gỗ và cấu trúc chính bảo hành <strong>2 năm</strong>, gấp đôi mặt bằng thị trường. Nội thất rời không vừa ý được đổi trả trong <strong>7 ngày</strong>. Chi tiết từng hạng mục: <a href='/bao-hanh-doi-tra/'>Bảo hành &amp; đổi trả</a>.</p>"
       - question: "Gỗ WOTU dùng là gỗ gì, có phải gỗ tự nhiên không?"
-        answer: "<p>Tuỳ hạng mục, và chúng tôi nói thẳng. <strong>Đồ đóng theo nhà</strong> (tủ bếp, tủ áo, ốp tường, kệ TV) dùng <strong>ván công nghiệp chống ẩm</strong>, phủ melamine, laminate hoặc acrylic, ván có hoá đơn 100%. Ván công nghiệp giữ phẳng tốt hơn gỗ tự nhiên với hệ tủ khổ lớn kịch trần, nên đây là lựa chọn kỹ thuật chứ không phải để rẻ. <strong>Đồ rời</strong> như khung sofa, giường và bàn ăn trong các combo thì dùng gỗ tự nhiên.</p>"
+        answer: "<p>Tuỳ hạng mục, và chúng tôi nói thẳng. <strong>Đồ đóng theo nhà</strong> (tủ bếp, tủ áo, ốp tường, kệ TV) dùng <strong>ván công nghiệp chống ẩm</strong>, phủ melamine, laminate hoặc acrylic, ván có hoá đơn 100%. Ván công nghiệp giữ phẳng tốt hơn gỗ tự nhiên với hệ tủ khổ lớn kịch trần, nên đây là lựa chọn kỹ thuật chứ không phải để rẻ. <strong>Đồ rời</strong> như sofa, bàn ăn thì WOTU chọn mua cùng bạn khi làm trọn gói và ghi rõ chất liệu từng món trong báo giá.</p>"
       - question: "Đặt hàng cần cọc bao nhiêu, thanh toán ra sao?"
         answer: "<p>Quy trình: báo giá trong 24h → ký hợp đồng, cọc <strong>30%</strong> → sản xuất → giao lắp → thanh toán phần còn lại khi nghiệm thu. Nhận chuyển khoản, MoMo hoặc tiền mặt tại xưởng.</p>"
       - question: "Làm nội thất trọn gói một căn nhà ở Quy Nhơn mất bao lâu?"
@@ -141,7 +141,7 @@ blocks:
   - id: cta
     type: bannerCta
     heading: "Bắt đầu từ một cuộc gọi 15 phút"
-    sub: "Để lại số, WOTU gọi lại trong 15 phút, tư vấn 1:1 miễn phí, gợi ý combo hoặc hẹn đo đạc tận nhà. Không ràng buộc mua."
+    sub: "Để lại số, WOTU gọi lại trong giờ làm việc, hỏi nhu cầu và hẹn đo tận nhà miễn phí. Không ràng buộc mua."
     btnLabel: "Đặt tư vấn miễn phí"
     btnHref: "/#contact"
     tone: soft

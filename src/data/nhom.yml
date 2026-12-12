@@ -1,0 +1,191 @@
+# Danh mục sản phẩm đóng theo kích thước. Trang: /san-pham/ và /san-pham/<slug>/.
+# GIÁ = GIÁ KHỞI ĐIỂM, lấy từ báo giá thật đã gửi khách trên app (05 đến 12/2026, mức thấp phổ biến),
+# riêng tủ áo và tủ bếp là mức anh Cris đã chốt và công bố từ 07/2026. Đổi giá phải hỏi anh Cris.
+# Vật liệu: MDF chống ẩm phủ melamine, plywood, acrylic, nhựa, inox. KHÔNG ghi "gỗ sồi tự nhiên".
+luuYGia: "Giá khởi điểm, chưa gồm VAT. Giá cuối tính theo số đo thật, vật liệu và phụ kiện anh chị chọn."
+
+nhom:
+  - slug: tu-quan-ao
+    ten: "Tủ quần áo"
+    anh: /uploads/projects/nha-van-huy-quy-nhon-tu-ao-xam.webp
+    alt: "Tủ áo xám viền đậm cao gần sát trần, WOTU đóng tại Quy Nhơn"
+    phong: phong-ngu
+    moTa: "Kịch trần, cánh mở hoặc cánh kính, chia ngăn theo đồ của từng người."
+    h1: "Tủ quần áo <em>đóng theo phòng</em>"
+    metaTitle: "Mẫu tủ quần áo đóng tại Quy Nhơn, giá từ 1.950.000đ/m² | WOTU"
+    metaDesc: "Mẫu tủ quần áo WOTU đã đóng cho nhà ở Quy Nhơn: kịch trần, cánh kính, vân gỗ. Giá từ 1.950.000đ/m². Nhập kích thước để biết khoảng giá."
+    gioiThieu: "Tủ đóng đúng chiều cao trần và bề ngang mảng tường, nên không còn khe bụi trên nóc hay khoảng trống hai bên. Phần trong chia theo thứ anh chị thật sự có: đồ treo dài, đồ gấp, vali, ngăn kéo khoá."
+    gia:
+      - { loai: "MDF chống ẩm phủ melamine", tu: 1950000, donVi: "m²" }
+      - { loai: "Plywood phủ melamine", tu: 2650000, donVi: "m²" }
+      - { loai: "Cánh acrylic bóng", tu: 3350000, donVi: "m²" }
+    uocTinh: { kieu: dien-tich, ngang: 2.4, cao: 2.7 }
+    hoi:
+      - { q: "Giá tủ áo tính theo mét vuông nào?", a: "Tính theo mặt đứng của tủ: chiều ngang nhân chiều cao. Tủ ngang 2,4m cao 2,7m là 6,48m²." }
+      - { q: "Cánh kính có tính thêm không?", a: "Có. Cánh kính khung nhôm tính phụ thu theo diện tích cánh kính, ghi thành dòng riêng trong báo giá." }
+      - { q: "Tủ kịch trần có lấy được đồ trên cao không?", a: "Khoang trên cùng dành cho đồ ít dùng như chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
+    xemThem: { href: "/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/", label: "Tủ quần áo ở Quy Nhơn giá bao nhiêu" }
+
+  - slug: tu-bep
+    ten: "Tủ bếp"
+    anh: /uploads/projects/nha-anh-phuc-phu-tai-bep-trang-da-den.webp
+    alt: "Tủ bếp trắng kịch trần, đá ốp bếp đen vân vàng tại Phú Tài, Quy Nhơn"
+    phong: bep
+    moTa: "Chữ I, chữ L, kịch trần. Đá, kính ốp và đèn tính riêng từng dòng."
+    h1: "Mẫu tủ bếp <em>WOTU đã đóng</em>"
+    metaTitle: "Mẫu tủ bếp đẹp tại Quy Nhơn, có giá theo mét dài | WOTU"
+    metaDesc: "Mẫu tủ bếp WOTU đã lắp cho nhà phố và căn hộ ở Quy Nhơn. Tủ trên từ 2.350.000đ, tủ dưới từ 2.600.000đ mỗi mét dài. Ước tính giá theo chiều dài bếp."
+    gioiThieu: "Mỗi căn bếp dưới đây là một mặt bằng khác nhau: nhà phố dài, căn hộ studio, căn hộ ba phòng ngủ. Anh chị xem cách bố trí trước, màu và vật liệu đổi được."
+    gia:
+      - { loai: "Tủ bếp trên", tu: 2350000, donVi: "mét dài" }
+      - { loai: "Tủ bếp dưới", tu: 2600000, donVi: "mét dài" }
+      - { loai: "Mặt đá bếp", tu: 2150000, donVi: "mét dài" }
+      - { loai: "Kính ốp tường bếp", tu: 800000, donVi: "mét dài" }
+      - { loai: "Đèn LED hắt sáng", tu: 200000, donVi: "mét dài" }
+    uocTinh: { kieu: bep, ngang: 4 }
+    hoi:
+      - { q: "Đo chiều dài bếp chữ L thế nào?", a: "Cộng chiều dài hai cạnh sát tường. Bếp 3m và 2m thì tính 5 mét dài, phần góc WOTU trừ lại khi đo thật." }
+      - { q: "Bếp gần biển dùng ván nào?", a: "Ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh. Khoang chậu rửa có thể dùng nhựa hoặc inox nếu anh chị muốn chắc hơn." }
+      - { q: "Giá đã gồm bếp từ, máy hút mùi chưa?", a: "Chưa. Thiết bị và giá kéo như giá bát đĩa, giá xoong nồi báo thành dòng riêng để anh chị tự chọn." }
+    xemThem: { href: "/studio/dich-vu/tu-bep-quy-nhon/", label: "Dịch vụ đóng tủ bếp tại Quy Nhơn" }
+
+  - slug: giuong
+    ten: "Giường và tab đầu giường"
+    tenNgan: "Giường"
+    anh: /uploads/projects/can-ho-studio-tms-quy-nhon-giuong-ban-cong.webp
+    alt: "Giường bọc nệm xám cạnh ban công căn hộ TMS Quy Nhơn"
+    phong: phong-ngu
+    moTa: "Giường thành dày, đầu giường bọc nệm, tab cùng bộ với tủ áo."
+    h1: "Giường <em>cùng bộ với phòng</em>"
+    metaTitle: "Mẫu giường ngủ đóng tại Quy Nhơn, giá từ 4.500.000đ | WOTU"
+    metaDesc: "Mẫu giường 1m6, 1m8 và đầu giường bọc nệm WOTU đã đóng cho nhà ở Quy Nhơn. Giá từ 4.500.000đ mỗi chiếc, cùng màu với tủ áo và tab đầu giường."
+    gioiThieu: "Giường đóng cùng tủ áo và tab thì màu ván, chiều cao và khoảng hở đều khớp nhau. Chọn đầu giường gỗ phẳng cho dễ lau, hoặc bọc nệm nếu anh chị hay ngồi tựa."
+    gia:
+      - { loai: "Giường 1m6, MDF phủ melamine", tu: 4500000, donVi: "cái" }
+      - { loai: "Giường 1m8, MDF phủ melamine", tu: 4800000, donVi: "cái" }
+      - { loai: "Tab đầu giường", tu: 1300000, donVi: "cái" }
+      - { loai: "Nệm bọc đầu giường", tu: 1500000, donVi: "m²" }
+    hoi:
+      - { q: "Giá giường đã gồm nệm nằm chưa?", a: "Chưa. Giá là phần khung giường, vạt và đầu giường. Nệm nằm anh chị mua loại mình quen." }
+      - { q: "Đóng giường có ngăn kéo được không?", a: "Được. Ngăn kéo hoặc khoang nâng tính thêm theo số lượng, chọn lúc duyệt bản vẽ." }
+    xemThem: { href: "/studio/projects/nha-van-huy-quy-nhon/", label: "Ba phòng ngủ nhà Vân và Huy" }
+
+  - slug: op-tuong-vach
+    ten: "Ốp tường và vách trang trí"
+    tenNgan: "Ốp tường, vách"
+    anh: /uploads/projects/can-ho-studio-tms-quy-nhon-vach-lam-go-den-hat.webp
+    alt: "Vách lam gỗ có đèn hắt trong căn hộ TMS Quy Nhơn"
+    phong: phong-khach
+    moTa: "Ốp phẳng, lam sóng, lam gỗ, khung vòm. Giấu dây và che tường xấu."
+    h1: "Ốp tường, vách <em>trang trí</em>"
+    metaTitle: "Mẫu ốp tường, vách lam gỗ tại Quy Nhơn từ 750.000đ/m² | WOTU"
+    metaDesc: "Mẫu ốp tường phòng khách, đầu giường, vách lam gỗ và khung vòm WOTU đã thi công ở Quy Nhơn. Giá từ 750.000đ/m², ước tính theo diện tích."
+    gioiThieu: "Một mảng ốp đúng chỗ thay được tranh, đèn và cả lớp sơn mới. Vách cũng là nơi giấu dây tivi, ổ điện và đèn hắt, nên nên chốt trước khi đi điện."
+    gia:
+      - { loai: "Ốp phẳng MDF phủ melamine", tu: 750000, donVi: "m²" }
+      - { loai: "Ốp lam sóng", tu: 1100000, donVi: "m²" }
+    uocTinh: { kieu: dien-tich, ngang: 3, cao: 2.7 }
+    hoi:
+      - { q: "Tường ẩm có ốp được không?", a: "Phải xử lý nguồn thấm trước. WOTU kiểm tra tường khi đo và báo nếu cần chống thấm, vì ốp lên tường đang thấm thì ván nào cũng hỏng." }
+      - { q: "Ốp tường có làm hẹp phòng không?", a: "Lớp ốp phẳng dày vài centimet. Vách có đèn hắt hoặc kệ âm thì dày hơn, phần này thể hiện rõ trên bản vẽ." }
+    xemThem: { href: "/studio/projects/can-ho-studio-tms-quy-nhon/", label: "Căn hộ studio TMS với vách lam gỗ" }
+
+  - slug: ke-tv
+    ten: "Kệ TV"
+    anh: /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp
+    alt: "Kệ tivi treo vân gỗ trên mảng kính xanh, căn hộ TMS Quy Nhơn"
+    phong: phong-khach
+    moTa: "Kệ treo hoặc đặt sàn, đi cùng mảng ốp sau tivi."
+    h1: "Kệ TV <em>treo và đặt sàn</em>"
+    metaTitle: "Mẫu kệ TV đóng tại Quy Nhơn, giá từ 1.650.000đ/mét | WOTU"
+    metaDesc: "Mẫu kệ TV treo tường, kệ TV kèm vách ốp WOTU đã làm cho căn hộ và nhà phố Quy Nhơn. Giá từ 1.650.000đ mỗi mét dài."
+    gioiThieu: "Kệ treo giúp sàn thoáng và dễ lau. Kệ đặt sàn chứa được nhiều hơn. Cả hai đều nên dài hơn tivi mỗi bên ít nhất 20cm để nhìn cân."
+    gia:
+      - { loai: "Kệ TV, MDF phủ melamine", tu: 1650000, donVi: "mét dài" }
+    uocTinh: { kieu: dai, ngang: 2.4 }
+    hoi:
+      - { q: "Kệ treo chịu được bao nhiêu?", a: "Tuỳ tường. Tường gạch bắt được kệ treo bình thường, tường thạch cao cần gia cố xương phía sau trước khi treo." }
+      - { q: "Mảng ốp sau tivi tính riêng không?", a: "Tính riêng theo mét vuông, xem nhóm Ốp tường và vách trang trí." }
+    xemThem: { href: "/san-pham/op-tuong-vach/", label: "Mẫu ốp tường, vách sau tivi" }
+
+  - slug: ban-trang-diem
+    ten: "Bàn trang điểm"
+    anh: /uploads/projects/nha-van-huy-quy-nhon-ban-trang-diem.webp
+    alt: "Bàn trang điểm bo góc cạnh cửa sổ, gương cao và tủ kính có đèn"
+    phong: phong-ngu
+    moTa: "Bàn treo hoặc có chân, gương và đèn đi kèm."
+    h1: "Bàn trang điểm <em>vừa góc phòng</em>"
+    metaTitle: "Mẫu bàn trang điểm đóng tại Quy Nhơn từ 1.950.000đ | WOTU"
+    metaDesc: "Mẫu bàn trang điểm treo tường, bàn có chân kèm gương WOTU đã đóng ở Quy Nhơn. Giá từ 1.950.000đ mỗi mét dài, đóng theo góc phòng."
+    gioiThieu: "Bàn trang điểm thường nằm ở góc còn thừa, nên đóng theo số đo lợi hơn mua sẵn. Đặt gần cửa sổ thì trang điểm đúng màu nhất."
+    gia:
+      - { loai: "Bàn trang điểm, MDF phủ melamine", tu: 1950000, donVi: "mét dài" }
+    uocTinh: { kieu: dai, ngang: 1.2 }
+    hoi:
+      - { q: "Giá đã gồm gương và đèn chưa?", a: "Chưa. Gương tính theo mét vuông, đèn LED tính theo mét dài, ghi dòng riêng trong báo giá." }
+      - { q: "Dùng chung làm bàn làm việc được không?", a: "Được, nếu mặt bàn sâu từ 50cm trở lên. Báo trước để WOTU chừa ổ điện và đường đi dây." }
+    xemThem: { href: "/studio/projects/nha-van-huy-quy-nhon/", label: "Phòng ngủ lớn nhà Vân và Huy" }
+
+  - slug: tu-lavabo
+    ten: "Tủ lavabo"
+    anh: /uploads/mau/tu-lavabo-mat-da-flc.webp
+    alt: "Tủ lavabo đen mặt đá, gương khung vòm trong căn hộ FLC Quy Nhơn"
+    phong: phong-tam
+    moTa: "Treo tường hoặc đặt sàn, mặt đá, gương đi cùng."
+    h1: "Tủ lavabo <em>chịu ẩm</em>"
+    metaTitle: "Mẫu tủ lavabo đóng tại Quy Nhơn, giá từ 4.500.000đ | WOTU"
+    metaDesc: "Mẫu tủ lavabo treo tường, tủ lavabo mặt đá WOTU đã lắp cho nhà ở Quy Nhơn. Giá từ 4.500.000đ mỗi bộ."
+    gioiThieu: "Tủ lavabo chịu nước mỗi ngày, nên vật liệu thùng quan trọng hơn màu cánh. Tủ treo cách sàn giúp lau sàn dễ và chân tủ không ngâm nước."
+    gia:
+      - { loai: "Tủ lavabo", tu: 4500000, donVi: "bộ" }
+    hoi:
+      - { q: "Vì sao giá theo bộ?", a: "Vì tủ lavabo đi theo chậu, mặt đá và gương. WOTU báo rõ từng phần trong bộ trước khi anh chị chốt." }
+      - { q: "Dùng chậu có sẵn được không?", a: "Được. Anh chị gửi ảnh hoặc mã chậu, WOTU đóng tủ theo kích thước chậu đó." }
+    xemThem: { href: "/studio/projects/can-ho-flc-quy-nhon/", label: "Căn hộ FLC Sea Tower" }
+
+# Hạng mục WOTU có nhận đóng nhưng chưa đủ mẫu có ảnh để mở trang riêng (cần ít nhất 2 mẫu).
+khac:
+  - { ten: "Tủ cầu thang", tu: 1900000, donVi: "m²", anh: /uploads/mau/tu-cau-thang-canh-kinh-phu-tai.webp, alt: "Tủ gầm cầu thang cánh kính có đèn, nhà phố Phú Tài" }
+  - { ten: "Bàn học, bàn làm việc", tu: 2500000, donVi: "cái", anh: /uploads/projects/nha-van-huy-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
+  - { ten: "Tủ giày", tu: 1650000, donVi: "m²" }
+  - { ten: "Tủ rượu", tu: 2850000, donVi: "m²" }
+  - { ten: "Bàn thờ, tủ thờ", ghiChu: "Báo giá theo mẫu" }
+
+# Chi phí theo phòng, trang /combo/. Từ báo giá mới nhất của mỗi khách trên app (05 đến 12/2026):
+# khoảng giữa (phân vị 25 đến 75) và mức ở giữa, triệu đồng. Cập nhật lại mỗi quý.
+phong:
+  capNhat: "12/2026"
+  ds:
+    - slug: phong-ngu
+      ten: "Phòng ngủ"
+      tu: 13
+      den: 34
+      giua: 21
+      mau: 61
+      anh: /uploads/projects/nha-van-huy-quy-nhon-phong-ngu-lon.webp
+      alt: "Phòng ngủ tông be nâu với tủ áo kịch trần và giường bọc nệm"
+      thuongCo: ["Tủ quần áo", "Giường 1m6 hoặc 1m8", "Tab đầu giường", "Bàn trang điểm hoặc bàn làm việc"]
+      lamTang: "Tủ kịch trần khổ lớn, cánh kính, ốp vách đầu giường."
+      nhom: ["tu-quan-ao", "giuong", "ban-trang-diem"]
+    - slug: bep
+      ten: "Bếp"
+      tu: 12
+      den: 40
+      giua: 28
+      mau: 30
+      anh: /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
+      alt: "Bếp trắng chữ L và bàn ăn sáu ghế trong nhà phố Phú Tài"
+      thuongCo: ["Tủ bếp trên và dưới", "Mặt đá", "Kính ốp tường", "Đèn LED"]
+      lamTang: "Đá cao cấp, giá kéo, tủ dưới inox hoặc cánh acrylic."
+      nhom: ["tu-bep"]
+    - slug: phong-khach
+      ten: "Phòng khách"
+      tu: 13
+      den: 31
+      giua: 20
+      mau: 30
+      anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
+      alt: "Phòng khách nhà phố Phú Tài với vách ốp trắng và sofa da đen"
+      thuongCo: ["Kệ TV", "Tủ giày", "Mảng ốp sau tivi hoặc sau sofa", "Tủ cầu thang với nhà phố"]
+      lamTang: "Ốp tường cả mảng lớn, trần trang trí, sofa và bàn trà."
+      nhom: ["ke-tv", "op-tuong-vach"]

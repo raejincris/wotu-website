@@ -1,1037 +1,177 @@
 ---
+/**
+ * Trang chủ: lời hứa → công trình thật → nhóm sản phẩm → chi phí theo phòng → quy trình
+ * → cam kết → form. Nội dung ở src/data/shop-home.yml. Chữ đầu trang KHÔNG qua hiệu ứng
+ * ẩn/hiện: đó là phần Google đo tốc độ (LCP) và khách thấy trước tiên.
+ */
 import ShopLayout from '../layouts/ShopLayout.astro';
 import Nav from '../components/shop/Nav.astro';
 import Footer from '../components/shop/Footer.astro';
-import Marquee from '../components/shop/Marquee.astro';
-import Newsletter from '../components/Newsletter.astro';
-import BlockRenderer from '../components/shop/blocks/BlockRenderer.astro';
-import Suggestions from '../components/shop/Suggestions.astro';
+import NhomGrid from '../components/shop/NhomGrid.astro';
+import PhongCost from '../components/shop/PhongCost.astro';
+import QuoteForm from '../components/shop/QuoteForm.astro';
 import ReviewSummary from '../components/shop/ReviewSummary.astro';
-import SplitWords from '../components/SplitWords.astro';
-import site from '../data/site.yml';
+import BlockRenderer from '../components/shop/blocks/BlockRenderer.astro';
 import shopHome from '../data/shop-home.yml';
+import site from '../data/site.yml';
 import { resolveLayout } from '../lib/section-layout';
+import { uploadSrcset } from '../lib/upload-srcset';
 
-const phone = site.hotline;
-const email = site.email;
-
-const { hero, sections, combos, bestsellers, inspo, reviews, reviewsSummary } = shopHome as any;
-// Form đặt tư vấn — fallback nếu YAML thiếu khối `form` (Admin cũ / bản nháp cũ).
-const ctaForm = {
-  nameLabel: 'Tên của bạn', namePlaceholder: 'Anh Minh, chị Lan…',
-  phoneLabel: 'Số điện thoại', phonePlaceholder: '09xx xxx xxx',
-  needLabel: 'Bạn đang cần',
-  needs: ['Combo phòng khách', 'Combo phòng ngủ', 'Trọn căn hộ', 'Thiết kế & thi công riêng'],
-  submit: 'Gọi tôi trong 15 phút', note: 'Thông tin chỉ dùng để WOTU gọi lại tư vấn cho bạn.',
-  ...(sections.cta?.form ?? {}),
-};
+const { hero, sections: S, reviews, reviewsSummary } = shopHome as any;
 const blocks = ((shopHome as any).blocks ?? []) as any[];
-
-// Dải marquee "cam kết" (mới) — đặt trước Reviews. Editable qua YAML, có default.
-const mt = (shopHome as any).marqueeTrust;
-const marqueeTrust: string[] = (Array.isArray(mt) && mt.length ? mt : [
-  'Bảo hành 2 năm khung gỗ', 'Giao & lắp đặt tận nơi', 'Gỗ tự nhiên 100%',
-  'Thiết kế riêng theo nhà bạn', '7 ngày dọn vào ở',
-]).map((s: any) => String(s).trim()).filter(Boolean);
-
-// Bố cục: bật/tắt + thứ tự section (sửa qua admin "Bố cục trang").
-const L = resolveLayout((shopHome as any).layout, [
-  'combos', 'bestsellers', 'inspo', 'whyUs', 'studioBridge', 'reviews', 'cta', 'newsletter',
-]);
-const secStyle = (id: string) => `order:${L.order(id)};${L.on(id) ? '' : 'display:none;'}`;
-
-// Map ảnh minh hoạ line-art (public/uploads/products/). Combo theo phòng,
-// bestseller theo loại suy từ id, inspo theo phòng (cùng thứ tự combo trừ khách).
-const ILLO = '/uploads/products';
-const catFromId = (id: string) => {
-  const k = (id || '').split('-')[1];
-  return ['sofa', 'ban', 'ghe', 'giuong', 'tu', 'ke', 'den', 'tham'].includes(k) ? k : 'combo';
-};
-const inspoRooms = ['studio', 'phong-ngu', 'phong-an', 'lam-viec', 'tre-em'];
-const whyIcons: Record<string, string> = {
-  shield:  `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>`,
-  truck:   `<rect x="1" y="5" width="14" height="13" rx="1"/><polygon points="15 8 19 8 22 11 22 18 15 18"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/>`,
-  refresh: `<path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/>`,
-  chat:    `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>`,
-};
+const L = resolveLayout((shopHome as any).layout, ['projects', 'nhom', 'rooms', 'process', 'whyUs', 'cta']);
+const st = (id: string) => `order:${L.order(id)};${L.on(id) ? '' : 'display:none;'}`;
+const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 ---
-<ShopLayout searchType="Trang chủ">
+<ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ">
   <Nav />
 
-  <!-- ====== HERO ====== -->
-  <header class="hero shop-reveal">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-eyebrow-row" data-hero-item>
-          <span class="pill"><span class="dot"></span> <span data-cms="hero.pill">{hero.pill}</span></span>
-          <span class="eyebrow" data-cms="hero.eyebrow">{hero.eyebrow}</span>
-        </div>
-        <SplitWords tag="h1" text={hero.title} cms="hero.title" base={140} step={60} />
-        <p class="hero-sub" data-cms="hero.sub" data-hero-item>{hero.sub}</p>
-        <div class="hero-actions" data-hero-item>
-          <a class="shop-btn shop-btn-primary" href="#combos" data-magnetic><span data-cms="hero.cta1">{hero.cta1}</span> <span class="arr">→</span></a>
-          <a class="shop-btn shop-btn-ghost" href="/phong-mau/" data-cms="hero.cta2">{hero.cta2}</a>
-        </div>
-        <div class="hero-meta" data-hero-item>
-          {hero.stats.map((s: any) => (
-            <div>
-              <div class="meta-num" data-count set:html={s.num} />
-              <div class="meta-label">{s.label}</div>
-            </div>
-          ))}
+  <header class="hero">
+    <div class="container hero-in">
+      <div class="hero-txt">
+        <h1 data-cms="hero.title" set:html={hero.title} />
+        <p class="hero-sub" data-cms="hero.sub">{hero.sub}</p>
+        <div class="hero-act">
+          <a class="shop-btn shop-btn-primary" href="#contact" data-cms="hero.cta1">{hero.cta1}</a>
+          <a class="shop-btn shop-btn-outline" href="/studio/projects/" data-cms="hero.cta2">{hero.cta2}</a>
         </div>
       </div>
-
-      <div class="hero-visual" data-hero-item>
-        <div class="shop-ph"><span class="shop-ph-label">Phòng khách combo WOTU · 1600×2000</span></div>
-        <img class="shop-illo" data-cms-img="hero.photo" data-parallax data-parallax-speed="24" src={hero.photo || `${ILLO}/combo-phong-khach.webp`} alt={hero.photoAlt || 'Minh hoạ combo phòng khách WOTU'} loading="eager" fetchpriority="high" decoding="async" />
-        <div class="sticker">
-          {hero.sticker}<small>{hero.stickerSub}</small>
-        </div>
-        <div class="hero-tag">
-          <div>
-            <div class="l">{hero.tagLabel || 'Combo Phòng khách · Tổ Ấm'}</div>
-            <div class="v"><s>{hero.tagPriceOld}</s>{hero.tagPriceNew}</div>
-          </div>
-          <a class="combo-cta" href={hero.tagHref || '/combo/to-am/'} aria-label="Xem combo">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
-      </div>
+      <figure>
+        <img src={hero.photo} srcset={uploadSrcset(hero.photo)} sizes="(max-width: 900px) 100vw, 560px" alt={hero.photoAlt} data-cms-img="hero.photo" loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption><a href={hero.tagHref}>{hero.tagLabel}</a></figcaption>
+      </figure>
+      <dl class="hero-stats">
+        {hero.stats.map((s: any) => <div><dd>{s.num}</dd><dt>{s.label}</dt></div>)}
+      </dl>
     </div>
   </header>
 
-  <Marquee />
-
-  <!-- Bố cục động: flex + CSS order cho bật/tắt & sắp xếp section -->
   <div class="cms-sections" style="display:flex; flex-direction:column;">
 
-  <!-- ====== COMBOS ====== -->
-  <section id="combos" class="shop-reveal" data-cms-section="combos" style={secStyle('combos')}>
-    <div class="combos">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.combos.eyebrow">{sections.combos.eyebrow}</span>
-          <SplitWords tag="h2" text={sections.combos.heading} cms="sections.combos.heading" base={90} step={45} />
-        </div>
-        <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.combos.desc} data-cms="sections.combos.desc" />
-      </div>
-
-      <div class="combo-tabs">
-        <button class="combo-tab" type="button" data-active="true" data-room="">Tất cả</button>
-        <button class="combo-tab" type="button" data-room="phong-khach">Phòng khách</button>
-        <button class="combo-tab" type="button" data-room="phong-ngu">Phòng ngủ</button>
-        <button class="combo-tab" type="button" data-room="phong-an">Phòng ăn &amp; bếp</button>
-        <button class="combo-tab" type="button" data-room="lam-viec">Làm việc</button>
-        <button class="combo-tab" type="button" data-room="studio">Căn hộ studio</button>
-        <button class="combo-tab" type="button" data-room="tre-em">Phòng trẻ em</button>
-      </div>
-
-      <div class="combo-grid shop-reveal-stagger" id="combo-grid">
-        {combos.map((c, i) => (
-          <article
-            class={`combo-card${c.feature ? ' feature' : ''}`}
-            data-room={c.room}
-            data-id={c.id}
-            data-price={c.price}
-            data-name={`Combo ${c.nameEm}${c.nameTail ?? ''}`}
-            data-tilt={c.feature ? undefined : ''}
-          >
-            <div class="combo-img">
-              <div class={`shop-ph ${c.tone}`}><span class="shop-ph-label">{c.placeholder}</span></div>
-              <img class="shop-illo" src={c.photo || `${ILLO}/combo-${c.room}.webp`} alt={`${c.photo ? '' : 'Minh hoạ '}${c.placeholder}`} loading="lazy" decoding="async" />
-              {c.badge && (
-                <span class={`combo-badge${c.badgeClass ? ' ' + c.badgeClass : ''}`} style={c.badgeStyle || undefined}>{c.badge}</span>
-              )}
-              {!c.feature && (
-                <button class="combo-fav" type="button" data-fav={c.id} aria-label="Yêu thích">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3 5.97 5.97 0 0 0 12 5a5.97 5.97 0 0 0-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
-                </button>
-              )}
-            </div>
-            <div class="combo-body">
-              <span class="combo-cat" data-cms={`combos.${i}.cat`}>{c.cat}</span>
-              <h3 class="combo-title">
-                <span data-cms={`combos.${i}.name`}>{c.name}</span>{c.feature && <br/>} <em data-cms={`combos.${i}.nameEm`}>{c.nameEm}</em><span data-cms={`combos.${i}.nameTail`}>{c.nameTail}</span>
-              </h3>
-              <p class="combo-includes" data-cms={`combos.${i}.desc`}>{c.desc}</p>
-              <div class="combo-foot">
-                <div class="price"><s data-cms={`combos.${i}.priceOld`}>{c.priceOld}</s><span data-cms={`combos.${i}.priceNew`}>{c.priceNew}</span><small data-cms={`combos.${i}.priceNote`}>{c.priceNote}</small></div>
-                <div class="combo-foot-actions">
-                  <button class="combo-add" type="button" data-add aria-label="Thêm vào giỏ">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-                    <span>Giỏ</span>
-                  </button>
-                  <a class="combo-cta" href={c.href} aria-label="Xem combo">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <p class="combo-empty" id="combo-empty" hidden>Chưa có combo phù hợp danh mục này, chúng tôi đang chuẩn bị. Để lại số ở <a href="#contact">phần liên hệ</a> để được tư vấn riêng.</p>
-
-      <div style="text-align: center; margin-top: 44px;">
-        <a class="shop-btn shop-btn-outline" href="/combo/"><span data-cms="sections.combos.ctaAll">{sections.combos.ctaAll}</span> <span class="arr">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== BESTSELLERS ====== -->
-  <section id="shop" class="shop-reveal" data-cms-section="bestsellers" style={secStyle('bestsellers')}>
+  <section class="projects" data-cms-section="projects" style={st('projects')}>
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.bestsellers.eyebrow">{sections.bestsellers.eyebrow}</span>
-          <SplitWords tag="h2" text={sections.bestsellers.heading} cms="sections.bestsellers.heading" base={90} step={45} />
-        </div>
-        <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.bestsellers.desc} data-cms="sections.bestsellers.desc" />
-      </div>
-
-      <div class="products-grid shop-reveal-stagger">
-        {bestsellers.map((p, i) => (
-          <article
-            class="product-card"
-            data-id={p.id}
-            data-price={p.priceNum}
-            data-name={p.name}
-            data-tilt
-          >
-            <a href={p.href} style="text-decoration: none; display: contents;">
-              <div class="combo-img">
-                <div class={`shop-ph ${p.tone}`}><span class="shop-ph-label">{p.placeholder}</span></div>
-                <img class="shop-illo" src={p.photo || `${ILLO}/cat-${catFromId(p.id)}.webp`} alt={`${p.photo ? '' : 'Minh hoạ '}${p.name}`} loading="lazy" decoding="async" />
-              </div>
-              <div class="product-body">
-                <span class="product-meta" data-cms={`bestsellers.${i}.meta`}>{p.meta}</span>
-                <h4 data-cms={`bestsellers.${i}.name`}>{p.name}</h4>
-                <div class="product-foot">
-                  <div class="price" data-cms={`bestsellers.${i}.price`}>{p.price}</div>
-                </div>
-              </div>
-            </a>
-            <button class="product-add" type="button" data-add aria-label={`Thêm ${p.name} vào giỏ`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-              Thêm giỏ
-            </button>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== INSPIRATION ====== -->
-  <section id="inspo" class="shop-reveal" data-cms-section="inspo" style={secStyle('inspo')}>
-    <div class="inspo">
-      <div class="inspo-blob" data-parallax data-parallax-speed="-48" aria-hidden="true"></div>
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.inspo.eyebrow">{sections.inspo.eyebrow}</span>
-          <SplitWords tag="h2" text={sections.inspo.heading} cms="sections.inspo.heading" base={90} step={45} />
-        </div>
-        <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.inspo.desc} data-cms="sections.inspo.desc" />
-      </div>
-
-      <div class="inspo-grid shop-reveal-stagger">
-        {inspo.map((i, idx) => (
-          <a class={`inspo-card${i.tall ? ' tall' : ''}`} href={i.href}>
-            <div class="shop-ph dark"><span class="shop-ph-label">{i.placeholder}</span></div>
-            <img class="shop-illo" src={`${ILLO}/combo-${inspoRooms[idx] ?? 'phong-khach'}.webp`} alt={`Minh hoạ ${i.placeholder}`} loading="lazy" decoding="async" />
-            <div class="label">
-              <span>{i.label}</span>
-              <span class="arrow">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
-            </div>
+      <div class="head"><h2 data-cms="sections.projects.heading" set:html={S.projects.heading} /><p>{S.projects.desc}</p></div>
+      <div class="pj">
+        {S.projects.items.map((p: any) => (
+          <a href={`/studio/projects/${p.id}/`}>
+            <span class="pj-img"><img src={p.anh} srcset={uploadSrcset(p.anh)} sizes="(max-width: 700px) 92vw, 620px" alt={p.alt} loading="lazy" decoding="async" /></span>
+            <span class="pj-ten">{p.ten}</span>
+            <span class="pj-info">{p.info}{p.gia && <b>{p.gia}</b>}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ====== WHY US ====== -->
-  <section id="why" class="shop-reveal" data-cms-section="whyUs" style={secStyle('whyUs')}>
+  <section class="nhom" id="san-pham" data-cms-section="nhom" style={st('nhom')}>
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.whyUs.eyebrow">{sections.whyUs.eyebrow}</span>
-          <SplitWords tag="h2" text={sections.whyUs.heading} cms="sections.whyUs.heading" base={90} step={45} />
-        </div>
-        <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.whyUs.desc} data-cms="sections.whyUs.desc" />
-      </div>
-
-      <div class="why-grid shop-reveal-stagger">
-        {sections.whyUs.items.map((item: any) => (
-          <div class="why-card">
-            <div class="why-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   set:html={whyIcons[item.icon] ?? ''} />
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </div>
-        ))}
-      </div>
+      <div class="head"><h2 set:html={S.nhom.heading} /><p>{S.nhom.desc} <a href="/san-pham/">{S.nhom.cta}</a></p></div>
+      <NhomGrid />
     </div>
   </section>
 
-  <!-- ====== SHOP ↔ STUDIO BRIDGE ====== -->
-  {sections.studioBridge && (
-    <section id="studio-bridge" class="shop-reveal" data-cms-section="studioBridge" style={secStyle('studioBridge')}>
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.studioBridge.eyebrow">{sections.studioBridge.eyebrow}</span>
-            <SplitWords tag="h2" text={sections.studioBridge.heading} cms="sections.studioBridge.heading" base={90} step={45} />
-          </div>
-          <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.studioBridge.desc} data-cms="sections.studioBridge.desc" />
-        </div>
-
-        <div class="bridge-grid shop-reveal-stagger">
-          {['shop', 'studio'].map((k) => {
-            const p = sections.studioBridge[k];
-            return (
-              <a class={`bridge-card${k === 'studio' ? ' dark' : ''}`} href={p.href}>
-                <span class="bridge-label">{p.label}</span>
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-                <span class="bridge-cta">{p.cta} <span class="arr">→</span></span>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- ====== MARQUEE CAM KẾT (mới) ====== -->
-  <div class="shop-marquee alt" style={`order:${L.order('reviews')}`} aria-label="Cam kết WOTU">
-    <div class="shop-marquee-track">
-      <span>
-        {marqueeTrust.map((t) => (<><span>{t}</span><span class="star" aria-hidden="true"></span></>))}
-      </span>
-      <span aria-hidden="true">
-        {marqueeTrust.map((t) => (<><span>{t}</span><span class="star" aria-hidden="true"></span></>))}
-      </span>
+  <section class="rooms" data-cms-section="rooms" style={st('rooms')}>
+    <div class="container">
+      <div class="head"><h2 set:html={S.rooms.heading} /><p>{S.rooms.desc} <a href="/combo/">{S.rooms.cta}</a></p></div>
+      <PhongCost />
     </div>
-  </div>
+  </section>
 
-  <!-- ====== REVIEWS ====== -->
+  <section class="process" data-cms-section="process" style={st('process')}>
+    <div class="container proc-in">
+      <h2 set:html={S.process.heading} />
+      <ol>{S.process.steps.map((x: any) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="why" id="why" data-cms-section="whyUs" style={st('whyUs')}>
+    <div class="container why-in">
+      <h2 data-cms="sections.whyUs.heading" set:html={S.whyUs.heading} />
+      <ul>{S.whyUs.items.map((x: any) => <li><a href={x.href}>{x.title}</a><p>{x.desc}</p></li>)}</ul>
+    </div>
+  </section>
+
   {reviews?.length > 0 && (
-  <section class="shop-reveal" data-cms-section="reviews" style={secStyle('reviews')}>
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal" data-reveal style="--rev-delay: 0ms" data-cms="sections.reviews.eyebrow">{sections.reviews.eyebrow}</span>
-          <SplitWords tag="h2" text={sections.reviews.heading} cms="sections.reviews.heading" base={90} step={45} />
-        </div>
-        <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.reviews.desc} data-cms="sections.reviews.desc" />
+    <section class="reviews" data-cms-section="reviews" style={st('reviews')}>
+      <div class="container">
+        <h2>Khách kể lại</h2>
+        {reviewsSummary && <ReviewSummary summary={reviewsSummary} />}
+        <div class="rv-grid">{reviews.map((r: any) => <blockquote><p>{r.quote}</p><footer>{r.name}, {r.role}</footer></blockquote>)}</div>
       </div>
-
-      {reviewsSummary && <ReviewSummary summary={reviewsSummary} />}
-
-      <div class="reviews-grid shop-reveal-stagger">
-        {reviews.map((r: any, i: number) => (
-          <div class="review">
-            <span class="stars">★★★★★</span>
-            <p>"<span data-cms={`reviews.${i}.quote`}>{r.quote}</span>"</p>
-            <div class="author">
-              <div class="avatar" data-cms={`reviews.${i}.initial`}>{r.initial}</div>
-              <div>
-                <div class="name" data-cms={`reviews.${i}.name`}>{r.name}</div>
-                <div class="role" data-cms={`reviews.${i}.role`}>{r.role}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
   )}
 
-  <!-- ====== CTA ====== -->
-  <section id="contact" class="shop-reveal" data-cms-section="cta" style={`order:${L.order('cta')};${L.on('cta') ? '' : 'display:none;'} padding-bottom: 0;`}>
-    <div class="cta">
+  <section class="contact" id="contact" data-cms-section="cta" style={st('cta')}>
+    <div class="container ct-in">
       <div>
-        <span class="eyebrow reveal" data-reveal style="color: color-mix(in oklab, var(--shop-bg) 80%, transparent); --rev-delay: 0ms;" data-cms="sections.cta.eyebrow">{sections.cta.eyebrow}</span>
-        <SplitWords tag="h2" text={sections.cta.heading} cms="sections.cta.heading" base={90} step={45} />
-        <p class="reveal" data-reveal style="--rev-delay: 160ms" set:html={`${sections.cta.desc} Hoặc gọi trực tiếp <a href="tel:+84${phone.replace(/\s+/g, '').slice(1)}" style="text-decoration: underline;">${phone}</a> · email <a href="mailto:${email}" style="text-decoration: underline;">${email}</a>.`} />
+        <h2 data-cms="sections.cta.heading" set:html={S.cta.heading} />
+        <p data-cms="sections.cta.desc">{S.cta.desc}</p>
+        <p class="ct-links"><a href={`tel:${tel}`}>{site.hotline}</a><a href={zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></p>
       </div>
-      <form
-        class="cta-form"
-        id="cta-form"
-        action="https://api.web3forms.com/submit"
-        method="POST"
-        data-shop-contact
-      >
-        <input type="hidden" name="access_key" value={site.forms.contactAccessKey} />
-        <input type="hidden" name="subject" value="[WOTU shop] Đặt tư vấn combo" />
-        <input type="hidden" name="from_name" value="WOTU Shop website" />
-        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px; opacity: 0;" aria-hidden="true" />
-        <div class="cta-row">
-          <label class="cta-field">
-            <span>{ctaForm.nameLabel} <b aria-hidden="true">*</b></span>
-            <input type="text" name="name" placeholder={ctaForm.namePlaceholder} autocomplete="name" required minlength="2" maxlength="80" data-error-required="Vui lòng cho biết tên để tiện xưng hô." />
-          </label>
-          <label class="cta-field">
-            <span>{ctaForm.phoneLabel} <b aria-hidden="true">*</b></span>
-            <input type="tel" name="phone" placeholder={ctaForm.phonePlaceholder} autocomplete="tel" inputmode="tel" required pattern="[0-9 +.]{9,15}" />
-          </label>
-        </div>
-        <fieldset class="cta-needs">
-          <legend>{ctaForm.needLabel} <b aria-hidden="true">*</b></legend>
-          <div class="cta-chips">
-            {(ctaForm.needs as string[]).map((n) => (
-              <label class="cta-chip"><input type="radio" name="nhu_cau" value={n} required data-error-required="Vui lòng chọn nhu cầu của bạn." /><span>{n}</span></label>
-            ))}
-          </div>
-        </fieldset>
-        <button type="submit" class="cta-submit">{ctaForm.submit} <span class="arr">→</span></button>
-        <p class="cta-note">{ctaForm.note}</p>
-      </form>
-      {/* Ngoài viên form (pill) — chỉ hiện khi Cloudflare nghi ngờ; nằm trong luồng để không bị cắt. */}
-      {site.forms.turnstileSiteKey && <div class="lead-turnstile cta-turnstile" data-turnstile data-turnstile-for="cta-form" data-sitekey={site.forms.turnstileSiteKey}></div>}
+      <QuoteForm subject="[WOTU] Yêu cầu báo giá từ trang chủ" needs={S.cta.form.needs} needLabel={S.cta.form.needLabel} submit={S.cta.form.submit} note={S.cta.form.note} />
     </div>
   </section>
 
-  <div data-cms-section="newsletter" style={secStyle('newsletter')}>
-    <Newsletter variant="shop" heading="Nhận ưu đãi & cảm hứng nội thất" />
+  {blocks.map((b) => <section class="blk-section" data-cms-section={b.id} style={st(b.id)}><BlockRenderer block={b} /></section>)}
+
   </div>
-
-  {/* Khối nội dung động — vị trí/bật-tắt theo layout (CSS order) */}
-  {blocks.map((b) => (
-    <section class="shop-reveal blk-section" data-cms-section={b.id} style={secStyle(b.id)}>
-      <BlockRenderer block={b} />
-    </section>
-  ))}
-
-  </div><!-- /cms-sections -->
-
-  <Suggestions />
-
   <Footer />
 </ShopLayout>
 
 <style>
-  /* ===== HERO ===== */
-  .hero { padding: 40px 0 var(--shop-section-py); position: relative; }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px;
-    align-items: end;
-  }
-  .hero-eyebrow-row {
-    display: flex; align-items: center; gap: 18px; margin-bottom: 28px;
-    flex-wrap: wrap;
-  }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--shop-warm-soft); color: var(--shop-accent-deep);
-    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-  }
-  .pill .dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--shop-accent);
-    animation: shopPulse 1.6s ease-in-out infinite;
-  }
-  @keyframes shopPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .4; transform: scale(1.3); }
-  }
-  /* h1 render qua SplitWords (component khác → khác cid) nên toàn bộ phải :global. */
-  .hero :global(h1) {
-    font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(48px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.02em;
-    margin: 0 0 26px;
-  }
-  .hero :global(h1 em) { font-style: italic; color: var(--shop-accent); }
-  .hero :global(h1 .stroke) {
-    -webkit-text-stroke: 1.5px var(--shop-ink); color: transparent;
-    font-style: italic;
-  }
-  .hero-sub {
-    font-size: 18px; color: var(--shop-ink-soft); max-width: 480px; line-height: 1.55;
-    margin: 0 0 36px;
-  }
-  .hero-actions { display: flex; gap: 14px; align-items: center; margin-bottom: 44px; flex-wrap: wrap; }
-  .hero-meta {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-    padding-top: 28px; border-top: 1px solid var(--shop-line);
-  }
-  .meta-num { font-family: var(--shop-serif); font-size: 36px; color: var(--shop-ink); line-height: 1; }
-  .meta-num :global(sup) { font-size: 18px; color: var(--shop-accent); margin-left: 2px; }
-  .meta-label { font-size: 12px; color: var(--shop-ink-soft); margin-top: 6px; letter-spacing: 0.04em; }
+  .hero { padding-block: 40px 0; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 40px 72px; }
+  .hero-txt { align-self: center; }
+  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(42px, 6vw, 86px); line-height: .98; letter-spacing: -.02em; margin: 0 0 24px; text-wrap: balance; }
+  h1 :global(em), h2 :global(em) { color: var(--shop-accent-deep); }
+  .hero-sub { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--shop-ink-soft); margin: 0 0 32px; max-width: 46ch; }
+  .hero-act { display: flex; flex-wrap: wrap; gap: 12px; }
+  figure { margin: 0; grid-row: 1 / span 2; grid-column: 2; position: relative; }
+  figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--shop-radius-xl); display: block; }
+  figcaption { font-size: 14px; margin-top: 10px; } figcaption a { color: var(--shop-ink-soft); text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
+  .hero-stats { margin: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 20px 44px; padding-bottom: 64px; }
+  .hero-stats div { display: flex; flex-direction: column; } .hero-stats dd { margin: 0; font-family: var(--shop-serif); font-variant-numeric: lining-nums; font-size: 34px; line-height: 1; } .hero-stats dt { order: 1; font-size: 14px; line-height: 1.4; color: var(--shop-ink-soft); margin-top: 6px; max-width: 16ch; }
 
-  .hero-visual {
-    position: relative; aspect-ratio: 4 / 5;
-    border-radius: var(--shop-radius-xl); overflow: hidden;
-    background: var(--shop-bg-soft);
-  }
-  /* ===== LIQUID GLASS (hero-tag) =====
-     Kính lỏng: blur+saturate mạnh cho ảnh xuyên qua, viền sáng khúc xạ, highlight
-     inset, vệt specular bám con trỏ (--gx/--gy do shop-motion set, lerp). */
-  .hero-tag {
-    position: absolute; left: 22px; bottom: 22px; right: 22px;
-    padding: 16px 18px; border-radius: 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    background: linear-gradient(135deg,
-      color-mix(in oklab, var(--shop-bg-card) 48%, transparent),
-      color-mix(in oklab, var(--shop-bg-card) 20%, transparent));
-    backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
-    -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
-    border: 1px solid color-mix(in oklab, white 42%, transparent);
-    box-shadow:
-      0 12px 40px -16px rgba(40, 28, 18, .35),
-      inset 0 1px 1px rgba(255, 255, 255, .75),
-      inset 0 -10px 22px -12px rgba(255, 255, 255, .28);
-    overflow: hidden; isolation: isolate;
-  }
-  /* Vệt sáng specular bám con trỏ */
-  .hero-tag::before {
-    content: ''; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
-    background: radial-gradient(170px circle at var(--gx, 50%) var(--gy, 0%),
-      rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%);
-    mix-blend-mode: screen; opacity: .85;
-  }
-  /* Sheen tĩnh mép trên (ánh kính) */
-  .hero-tag::after {
-    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46%;
-    z-index: 0; pointer-events: none; border-radius: 20px 20px 0 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0));
-  }
-  .hero-tag > * { position: relative; z-index: 1; }
-  .hero-tag .l { font-size: 12px; color: var(--shop-ink-soft); letter-spacing: .14em; text-transform: uppercase; }
-  .hero-tag .v { font-family: var(--shop-serif); font-size: 22px; color: var(--shop-ink); }
-  .hero-tag .v s { color: var(--shop-ink-soft); font-size: 14px; margin-right: 8px; font-family: var(--shop-sans); }
-  .sticker {
-    position: absolute; top: 22px; right: 22px;
-    width: 176px; height: 176px; border-radius: 50%;
-    background: var(--shop-accent); color: white;
-    display: grid; place-items: center; text-align: center;
-    font-family: var(--shop-serif); font-size: 44px; line-height: 1;
-    transform: rotate(-12deg);
-    box-shadow: 0 14px 30px -14px rgba(0,0,0,.4);
-    animation: shopSway 4s ease-in-out infinite;
-  }
-  .sticker small { display: block; font-family: var(--shop-sans); font-size: 11px; letter-spacing: .12em; margin-top: 6px; font-weight: 700; white-space: nowrap; }
-  @keyframes shopSway {
-    0%,100% { transform: rotate(-12deg) translateY(0); }
-    50% { transform: rotate(-8deg) translateY(-6px); }
-  }
+  h2 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px 64px; align-items: end; margin-bottom: 44px; }
+  .head p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 46ch; } .head a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+  .projects .head p, .nhom .head p { color: var(--shop-ink-soft); } .projects .head a, .nhom .head a { color: var(--shop-ink); }
 
-  /* ===== COMBOS ===== */
-  .combos {
-    background: var(--shop-bg-soft);
-    border-radius: var(--shop-radius-xl);
-    padding: 80px 56px;
-    margin: 0 28px;
-  }
-  .combo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 36px; }
-  .combo-tab {
-    padding: 10px 18px; border-radius: 999px;
-    background: var(--shop-bg-card); color: var(--shop-ink-soft);
-    font-size: 13px; font-weight: 600;
-    border: 1px solid var(--shop-line);
-    transition: all .2s ease;
-    cursor: pointer;
-  }
-  .combo-tab[data-active="true"] {
-    background: var(--shop-ink); color: var(--shop-bg); border-color: var(--shop-ink);
-  }
-  .combo-tab:hover { color: var(--shop-ink); }
+  :global(.shop) .projects { background: var(--shop-bg-soft); }
+  .pj { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px 28px; }
+  .pj a { color: var(--shop-ink); text-decoration: none; display: flex; flex-direction: column; grid-column: span 7; min-width: 0; }
+  .pj a:nth-child(4n + 2), .pj a:nth-child(4n + 3) { grid-column: span 5; }
+  .pj-img { display: block; height: clamp(260px, 34vw, 460px); border-radius: var(--shop-radius-lg); overflow: hidden; background: var(--shop-line); }
+  .pj-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.22,.61,.36,1); } .pj a:hover img { transform: scale(1.025); }
+  .pj-ten { font-family: var(--shop-serif); font-weight: 500; font-size: 28px; line-height: 1.15; margin-top: 16px; } .pj a:hover .pj-ten { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .pj-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; font-size: 16px; line-height: 1.5; color: var(--shop-ink-soft); margin-top: 4px; } .pj-info b { color: var(--shop-ink); font-weight: 600; }
 
-  .combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .combo-card {
-    background: var(--shop-bg-card); border-radius: var(--shop-radius-lg);
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: transform .3s ease, box-shadow .3s ease;
-    border: 1px solid color-mix(in oklab, var(--shop-line) 50%, transparent);
-  }
-  .combo-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgba(58, 42, 30, .18); }
-  .combo-img {
-    aspect-ratio: 4/3; position: relative; overflow: hidden;
-    background: var(--shop-warm-soft);
-  }
-  .combo-badge {
-    position: absolute; top: 14px; left: 14px;
-    background: var(--shop-ink); color: var(--shop-bg);
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; letter-spacing: .08em;
-  }
-  .combo-badge.sage { background: var(--shop-accent-2-deep); color: white; }
-  .combo-badge.terra { background: var(--shop-accent-deep); color: white; }
-  .combo-fav {
-    position: absolute; top: 14px; right: 14px;
-    width: 36px; height: 36px; border-radius: 50%;
-    background: var(--shop-bg-card); display: grid; place-items: center;
-    transition: transform .2s ease;
-    color: var(--shop-ink-soft);
-  }
-  .combo-fav:hover { transform: scale(1.1); color: var(--shop-accent); }
-  .combo-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
-  .combo-cat { font-size: 11px; letter-spacing: .18em; color: var(--shop-ink-soft); text-transform: uppercase; font-weight: 600; }
-  .combo-title { font-family: var(--shop-serif); font-size: 28px; line-height: 1.05; margin: 0; font-weight: 400; }
-  .combo-title em { font-style: italic; color: var(--shop-accent); }
-  .combo-includes { font-size: 13px; color: var(--shop-ink-soft); line-height: 1.5; min-height: 40px; margin: 0; }
-  .combo-foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding-top: 14px; border-top: 1px solid var(--shop-line);
-  }
-  .price { font-family: var(--shop-serif); font-size: 24px; color: var(--shop-ink); }
-  .price s { font-size: 14px; color: var(--shop-ink-soft); font-family: var(--shop-sans); margin-right: 8px; }
-  .price small { display: block; font-size: 11px; color: var(--shop-accent-2-deep); font-family: var(--shop-sans); margin-top: 2px; }
-  .combo-cta {
-    width: 40px; height: 40px; border-radius: 50%; background: var(--shop-warm-soft);
-    display: grid; place-items: center;
-    transition: background .2s ease, color .2s ease, transform .2s ease;
-    color: var(--shop-ink);
-    flex-shrink: 0;
-  }
-  .combo-cta:hover { background: var(--shop-accent); color: white; transform: rotate(-45deg); }
+  :global(.shop) .rooms { background: var(--shop-ink); color: var(--shop-bg); } .rooms h2 :global(em) { color: var(--shop-warm-soft); }
 
-  .combo-card.feature {
-    grid-column: span 2;
-    flex-direction: row;
-    background: linear-gradient(135deg, var(--shop-accent), var(--shop-accent-deep));
-    color: var(--shop-bg);
-    border: 0;
-  }
-  .combo-card.feature .combo-img { width: 50%; aspect-ratio: auto; }
-  .combo-card.feature .combo-body { width: 50%; padding: 36px; gap: 18px; }
-  .combo-card.feature .combo-cat { color: color-mix(in oklab, var(--shop-bg) 80%, transparent); }
-  .combo-card.feature .combo-title { font-size: 38px; color: var(--shop-bg); }
-  .combo-card.feature .combo-title em { color: var(--shop-warm-soft); }
-  .combo-card.feature .combo-includes { color: color-mix(in oklab, var(--shop-bg) 85%, transparent); min-height: 0; font-size: 14px; }
-  .combo-card.feature .combo-foot { border-color: color-mix(in oklab, var(--shop-bg) 25%, transparent); }
-  .combo-card.feature .price { color: var(--shop-bg); }
-  .combo-card.feature .price s { color: color-mix(in oklab, var(--shop-bg) 70%, transparent); }
-  .combo-card.feature .price small { color: var(--shop-warm-soft); }
-  .combo-card.feature .combo-cta { background: var(--shop-bg); color: var(--shop-ink); }
-  .combo-card.feature .combo-cta:hover { background: var(--shop-ink); color: var(--shop-bg); }
+  .proc-in { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 72px; align-items: start; } .proc-in h2 { position: sticky; top: 110px; }
+  ol { list-style: none; counter-reset: b; margin: 0; padding: 0; }
+  ol li { counter-increment: b; display: grid; grid-template-columns: 64px 1fr; padding: 24px 0; border-bottom: 1px solid var(--shop-line); } ol li:first-child { padding-top: 6px; }
+  ol li::before { content: counter(b); grid-row: 1 / span 2; font-family: var(--shop-serif); font-variant-numeric: lining-nums; font-size: 40px; line-height: .9; color: var(--shop-accent-deep); }
+  h3 { font-size: 19px; font-weight: 600; line-height: 1.35; margin: 0; } ol p, .why p { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch; }
 
-  /* Combo card add-to-cart cluster (button + arrow CTA) */
-  .combo-foot-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .combo-add {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 12px; border-radius: 999px;
-    background: var(--shop-warm-soft); color: var(--shop-ink);
-    border: 0; cursor: pointer; font: 600 12px/1 var(--shop-sans);
-    transition: background .2s, color .2s, transform .2s;
-  }
-  .combo-add:hover { background: var(--shop-accent); color: white; transform: translateY(-1px); }
-  .combo-card.feature .combo-add { background: var(--shop-bg); color: var(--shop-ink); }
-  .combo-card.feature .combo-add:hover { background: var(--shop-ink); color: var(--shop-bg); }
+  :global(.shop) .why { padding-top: 0; }
+  .why-in { display: grid; gap: 36px; } .why ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; }
+  .why li a { font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--shop-ink); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-  /* Favorite active state — heart fill */
-  .combo-fav[data-active="true"],
-  .combo-fav[data-active="true"]:hover { color: var(--shop-accent); }
-  .combo-fav[data-active="true"] svg { fill: currentColor; }
+  .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-top: 32px; } blockquote { margin: 0; } blockquote p { font-size: 18px; line-height: 1.6; margin: 0 0 12px; } blockquote footer { font-size: 14px; color: var(--shop-ink-soft); }
 
-  /* Empty state shown when tab filter yields zero combos */
-  .combo-empty {
-    text-align: center; margin: 36px auto 0; max-width: 56ch;
-    color: var(--shop-ink-soft); font-size: 14px; line-height: 1.6;
-  }
-  .combo-empty a { color: var(--shop-accent-deep); border-bottom: 1px solid currentColor; }
+  :global(.shop) .contact { background: #3E5A4B; color: var(--shop-bg); }
+  .ct-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px 72px; align-items: center; } .contact h2 :global(em) { color: var(--shop-warm-soft); }
+  .contact .ct-in > div > p { font-size: 18px; line-height: 1.6; margin: 20px 0 0; max-width: 44ch; }
+  .ct-links { display: flex; flex-wrap: wrap; gap: 4px 28px; } .ct-links a { color: var(--shop-bg); font-weight: 600; font-size: 20px; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 5px; }
 
-  /* ===== BESTSELLERS ===== */
-  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .product-card {
-    background: var(--shop-bg-card); border-radius: var(--shop-radius-lg);
-    overflow: hidden; display: flex; flex-direction: column;
-    border: 1px solid color-mix(in oklab, var(--shop-line) 60%, transparent);
-    transition: transform .3s ease, box-shadow .3s ease;
-    color: var(--shop-ink);
+  @media (max-width: 900px) {
+    .hero { padding-block: 24px 0; } .hero-in { grid-template-columns: 1fr; gap: 28px; } figure { grid-row: auto; grid-column: auto; } figure img { aspect-ratio: 1; border-radius: var(--shop-radius-lg); }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 48px; } .hero-stats dd { font-size: 27px; } .hero-stats dt { font-size: 13px; }
+    .head, .proc-in, .ct-in { grid-template-columns: 1fr; } .head { margin-bottom: 32px; } .proc-in h2 { position: static; } .why ul { grid-template-columns: 1fr; gap: 22px; }
+    .pj { grid-template-columns: minmax(0, 1fr); gap: 36px; } .pj a, .pj a:nth-child(n) { grid-column: auto; } .pj-img { height: auto; aspect-ratio: 4 / 3; }
   }
-  .product-card { position: relative; }
-  .product-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -16px rgba(58,42,30,.16); }
-  .product-card .combo-img { aspect-ratio: 1/1; background: var(--shop-bg-soft); }
-  .product-add {
-    position: absolute; bottom: 14px; right: 14px; z-index: 2;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 12px; border-radius: 999px;
-    background: var(--shop-ink); color: var(--shop-bg);
-    border: 0; cursor: pointer; font: 600 11px/1 var(--shop-sans); letter-spacing: .04em;
-    opacity: 0; transform: translateY(8px);
-    transition: opacity .2s, transform .2s, background .2s;
-  }
-  .product-card:hover .product-add,
-  .product-card:focus-within .product-add { opacity: 1; transform: none; }
-  .product-add:hover { background: var(--shop-accent); }
-  .product-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-  .product-body h4 { font-family: var(--shop-serif); font-size: 22px; margin: 0; line-height: 1.1; font-weight: 400; }
-  .product-meta { font-size: 12px; color: var(--shop-ink-soft); }
-  .product-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; }
-  .product-foot .price { font-size: 18px; }
-  .stars { display: inline-flex; gap: 1px; color: var(--shop-accent-deep); }
-
-  /* ===== INSPIRATION ===== */
-  .inspo {
-    background: var(--shop-ink); color: var(--shop-bg);
-    border-radius: var(--shop-radius-xl);
-    padding: 80px 56px;
-    margin: 0 28px;
-    position: relative; overflow: hidden;
-  }
-  /* h2 render qua SplitWords (khác cid) → :global để override màu trên nền tối.
-     (Hiện vẫn đúng nhờ kế thừa color từ .inspo, nhưng :global cho chắc.) */
-  .inspo .section-head :global(h2) { color: var(--shop-bg); }
-  .inspo .section-head :global(h2 em) { color: var(--shop-accent); }
-  .inspo .section-head .right { color: color-mix(in oklab, var(--shop-bg) 70%, transparent); }
-  .inspo :global(.eyebrow) { color: color-mix(in oklab, var(--shop-bg) 70%, transparent); }
-  .inspo-grid {
-    display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 18px;
-  }
-  .inspo-card {
-    position: relative; border-radius: var(--shop-radius); overflow: hidden;
-    background: color-mix(in oklab, var(--shop-bg) 8%, transparent);
-    color: var(--shop-bg);
-  }
-  .inspo-card.tall { grid-row: span 2; }
-  .inspo-card .label {
-    position: absolute; left: 16px; bottom: 16px; right: 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 14px;
-  }
-  .inspo-card .label span:first-child { background: rgba(0,0,0,.4); backdrop-filter: blur(6px); padding: 6px 12px; border-radius: 999px; font-weight: 600; color: var(--shop-bg); }
-  .inspo-card .label .arrow { width: 36px; height: 36px; border-radius: 50%; background: var(--shop-bg); color: var(--shop-ink); display: grid; place-items: center; }
-
-  /* ===== WHY ===== */
-  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .why-card {
-    background: var(--shop-bg-card); border-radius: var(--shop-radius-lg);
-    padding: 30px 26px; display: flex; flex-direction: column; gap: 14px;
-    border: 1px solid color-mix(in oklab, var(--shop-line) 60%, transparent);
-    transition: transform .3s ease;
-  }
-  .why-card:hover { transform: translateY(-4px); }
-  .why-icon {
-    width: 54px; height: 54px; border-radius: 16px;
-    background: var(--shop-warm-soft); color: var(--shop-accent);
-    display: grid; place-items: center;
-  }
-  .why-card:nth-child(2) .why-icon { background: var(--shop-accent-2-soft); color: var(--shop-accent-2); }
-  .why-card:nth-child(3) .why-icon { background: color-mix(in oklab, var(--shop-yellow) 35%, white); color: #B4892B; }
-  .why-card:nth-child(4) .why-icon { background: var(--shop-warm-soft); color: var(--shop-accent-deep); }
-  .why-card h3 { font-family: var(--shop-serif); font-size: 24px; margin: 0; line-height: 1.1; font-weight: 400; }
-  .why-card p { margin: 0; font-size: 14px; color: var(--shop-ink-soft); line-height: 1.55; }
-
-  /* ===== SHOP ↔ STUDIO BRIDGE ===== */
-  .bridge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .bridge-card {
-    display: flex; flex-direction: column; gap: 14px;
-    background: var(--shop-bg-card); color: var(--shop-ink);
-    border: 1px solid color-mix(in oklab, var(--shop-line) 60%, transparent);
-    border-radius: var(--shop-radius-lg); padding: 40px 36px;
-    text-decoration: none;
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
-  .bridge-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -20px rgba(58, 42, 30, .18); }
-  .bridge-card.dark { background: var(--shop-ink); color: var(--shop-bg); border: 0; }
-  .bridge-label {
-    font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
-    color: var(--shop-accent-deep);
-  }
-  .bridge-card.dark .bridge-label { color: var(--shop-warm-soft); }
-  .bridge-card h3 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; margin: 0; }
-  .bridge-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 44ch; }
-  .bridge-card.dark p { color: color-mix(in oklab, var(--shop-bg) 78%, transparent); }
-  .bridge-cta {
-    margin-top: auto; padding-top: 18px;
-    font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
-    color: var(--shop-accent-deep);
-  }
-  .bridge-card.dark .bridge-cta { color: var(--shop-bg); }
-  .bridge-cta .arr { transition: transform .2s ease; }
-  .bridge-card:hover .bridge-cta .arr { transform: translateX(4px); }
-
-  /* ===== REVIEWS ===== */
-  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .review {
-    background: var(--shop-bg-card); border-radius: var(--shop-radius-lg);
-    padding: 28px; border: 1px solid color-mix(in oklab, var(--shop-line) 60%, transparent);
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .review .stars { font-size: 18px; }
-  .review p { margin: 0; font-family: var(--shop-serif); font-size: 22px; line-height: 1.3; color: var(--shop-ink); font-weight: 400; }
-  .review .author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--shop-line); }
-  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--shop-warm-soft); display: grid; place-items: center; font-family: var(--shop-serif); font-size: 20px; color: var(--shop-accent); }
-  .author .name { font-weight: 600; font-size: 14px; }
-  .author .role { font-size: 12px; color: var(--shop-ink-soft); }
-
-  /* ===== CTA STRIPE ===== */
-  .cta {
-    /* 2-deep thay accent-2: text trắng/kem trên nền sage đạt 4.5:1 (axe 12/06). */
-    background: var(--shop-accent-2-deep);
-    border-radius: var(--shop-radius-xl);
-    margin: 0 28px;
-    padding: 70px 56px;
-    color: var(--shop-bg);
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
-    position: relative; overflow: hidden;
-  }
-  .cta :global(h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1; margin: 0; letter-spacing: -.015em; color: var(--shop-bg); }
-  .cta :global(h2 em) { font-style: italic; color: var(--shop-warm-soft); }
-  .cta p { color: var(--shop-bg); margin: 18px 0 0; max-width: 540px; line-height: 1.6; }
-  .cta p a { color: var(--shop-bg); }
-  .cta-turnstile:not(:empty) { margin-top: 12px; }
-  /* Thẻ form đặt tư vấn (14/11): Tên + SĐT, chip nhu cầu, nút rộng. Cả 3 bắt buộc (14/11). */
-  .cta-form {
-    background: var(--shop-bg-card); color: var(--shop-ink);
-    border-radius: 22px;
-    padding: 22px;
-    display: flex; flex-direction: column; gap: 16px;
-    box-shadow: 0 24px 48px -24px rgba(0,0,0,.35);
-    min-width: 0;
-  }
-  .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .cta-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .cta-field > span, .cta-needs legend {
-    font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: var(--shop-ink);
-  }
-  .cta-field em, .cta-needs legend em { font-style: normal; font-weight: 400; color: var(--shop-ink-soft); }
-  .cta-field b, .cta-needs legend b { color: var(--shop-accent-deep); font-weight: 600; }
-  .cta-field input {
-    width: 100%; min-width: 0; box-sizing: border-box;
-    border: 1px solid color-mix(in oklab, var(--shop-ink) 16%, transparent); border-radius: 12px;
-    background: var(--shop-bg); outline: 0;
-    font: inherit; font-size: 15px; color: var(--shop-ink);
-    padding: 12px 14px; min-height: 46px;
-    transition: border-color .2s ease, box-shadow .2s ease;
-  }
-  .cta-field input::placeholder { color: var(--shop-ink-soft); opacity: .8; }
-  .shop .cta-field input:focus-visible {
-    border-color: var(--shop-accent);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--shop-accent) 18%, transparent);
-    outline: 0;
-  }
-  .cta-needs { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .cta-needs legend { padding: 0; margin-bottom: 8px; }
-  .cta-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta-chip { position: relative; cursor: pointer; }
-  .cta-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-  .cta-chip span {
-    display: inline-flex; align-items: center; min-height: 38px;
-    padding: 8px 14px; border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--shop-ink) 16%, transparent);
-    font-size: 13.5px; color: var(--shop-ink); background: var(--shop-bg);
-    transition: background .15s ease, border-color .15s ease, color .15s ease;
-  }
-  .cta-chip:hover span { border-color: var(--shop-ink); }
-  .cta-chip input:checked + span { background: var(--shop-ink); border-color: var(--shop-ink); color: var(--shop-bg); }
-  .cta-chip input:focus-visible + span { outline: 2px solid var(--shop-accent); outline-offset: 2px; }
-  .cta-submit {
-    background: var(--shop-ink); color: var(--shop-bg); border-radius: 999px;
-    padding: 14px 22px; min-height: 50px; font-weight: 600; font-size: 15px;
-    transition: background .2s ease;
-    border: 0; cursor: pointer; font-family: inherit;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .cta-submit:hover { background: var(--shop-accent-deep); }
-  .cta-submit:disabled { opacity: .7; cursor: wait; }
-  .cta-submit .arr { transition: transform .2s ease; }
-  .cta-submit:hover .arr { transform: translateX(4px); }
-  /* .cta .cta-note: phải thắng `.cta p` (chữ kem + margin 18px) của khối CTA. */
-  .cta .cta-note { margin: -6px 0 0; max-width: none; font-size: 12px; line-height: 1.4; color: var(--shop-ink-soft); text-align: center; }
-  @media (max-width: 480px) {
-    .cta-row { grid-template-columns: 1fr; }
-    .cta-form { padding: 18px; }
-  }
-
-  /* ===== ANIMATION NÂNG CAO ===== */
-  /* Ambient glow mềm sau hero (CSS thuần, drift chậm) */
-  .hero::before {
-    content: ''; position: absolute; z-index: -1; pointer-events: none;
-    top: -8%; right: -4%; width: 52%; height: 82%;
-    background: radial-gradient(circle at 62% 42%,
-      color-mix(in oklab, var(--shop-accent) 22%, transparent), transparent 70%);
-    filter: blur(60px); opacity: .55; will-change: transform;
-    animation: heroGlow 16s ease-in-out infinite alternate;
-  }
-  @keyframes heroGlow {
-    0%   { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-30px, 22px) scale(1.12); }
-  }
-
-  /* Blob chiều sâu trong panel inspo (parallax khi cuộn) */
-  .inspo-blob {
-    position: absolute; z-index: 0; pointer-events: none;
-    width: 380px; height: 380px; border-radius: 50%;
-    top: -130px; right: -90px;
-    background: radial-gradient(circle,
-      color-mix(in oklab, var(--shop-accent) 42%, transparent), transparent 70%);
-    filter: blur(44px); opacity: .5; will-change: transform;
-  }
-  .inspo .section-head, .inspo-grid { position: relative; z-index: 1; }
-
-  /* 3D tilt — transform do JS lerp điều khiển (mượt 60fps). CSS chỉ là fallback
-     no-JS: giữ hover-lift qua --lift, KHÔNG transition transform (tránh đè JS). */
-  .combo-card[data-tilt], .product-card[data-tilt] {
-    transform: perspective(720px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-    transition: box-shadow .3s ease;
-  }
-  .combo-card[data-tilt]:hover { --lift: -6px; }
-  .product-card[data-tilt]:hover { --lift: -4px; }
-
-  /* Ảnh card: zoom-settle khi cuộn vào + Ken Burns khi hover.
-     CHỈ ảnh trong card (stagger), KHÔNG đụng .shop-illo hero (đang parallax inline). */
-  .shop-reveal-stagger .shop-illo {
-    transform: scale(1.07);
-    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .shop-reveal-stagger.is-visible .shop-illo { transform: scale(1); }
-  .combo-card:hover .shop-illo,
-  .product-card:hover .shop-illo,
-  .inspo-card:hover .shop-illo { transform: scale(1.06); }
-
-  /* Spotlight con trỏ trên panel tối .inspo (vị trí --mx/--my do JS set) */
-  .inspo::after {
-    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in oklab, var(--shop-accent) 20%, transparent), transparent 62%);
-    opacity: 0; transition: opacity .5s ease;
-  }
-  .inspo.spotting::after { opacity: 1; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero::before { animation: none; }
-    .shop-reveal-stagger .shop-illo,
-    .combo-card:hover .shop-illo,
-    .product-card:hover .shop-illo,
-    .inspo-card:hover .shop-illo { transform: none !important; transition: none !important; }
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 1100px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    /* Glow right:-4% thò khỏi viewport → trang pan ngang được ~16px khi lướt
-       trên touch. right:0 giữ mép phải ≤ viewport suốt vòng heroGlow
-       (scale 1.12 được bù bởi translate -30px). Desktop giữ nguyên. */
-    .hero::before { right: 0; }
-    .combo-grid, .products-grid, .why-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
-    .combo-card.feature { grid-column: span 2; flex-direction: column; }
-    .combo-card.feature .combo-img, .combo-card.feature .combo-body { width: 100%; }
-    .inspo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px 220px; }
-    .inspo-card.tall { grid-row: span 1; grid-column: span 2; }
-    .cta { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 680px) {
-    .combo-grid, .products-grid, .why-grid, .reviews-grid, .bridge-grid { grid-template-columns: 1fr; }
-    .bridge-card { padding: 30px 24px; }
-    .combo-card.feature { grid-column: span 1; }
-    .combos, .inspo, .cta { margin: 0 12px; padding: 50px 22px; }
-    /* Giá (2 mức + note) + cụm nút "Giỏ"/mũi tên không đủ 1 hàng ở card hẹp —
-       không wrap thì cụm nút bị card (overflow hidden) cắt cụt. */
-    .combo-foot { flex-wrap: wrap; row-gap: 10px; }
-    .hero-meta { grid-template-columns: 1fr; gap: 12px; }
-    .inspo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 200px); }
-    .inspo-card.tall { grid-column: span 1; }
-  }
+  @media (max-width: 480px) { .hero-act .shop-btn { flex: 1 1 100%; justify-content: center; } ol li { grid-template-columns: 48px 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .pj-img img { transition: none; } .pj a:hover img { transform: none; } }
 </style>
-
-<script>
-  import { addToCart, toggleFavorite, isFavorite, onChange, toast } from '../lib/shop-store';
-  import { viValidate } from '../lib/form-vi';
-  import { sendLeadToApp } from '../lib/app-lead';
-  import { attachTurnstile } from '../lib/turnstile';
-
-  // Lớp animation nâng cao (lib `motion` ~75KB) chỉ là enhancement → tải LƯỜI
-  // khi idle, không chặn critical path. Gate reduce/?cms=1 NGAY ĐÂY để 2 nhóm
-  // này không tải chunk motion (shop-motion tự gọi initShopMotion khi import).
-  {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cms = window.location.search.includes('cms=1');
-    if (!reduce && !cms) {
-      const load = () => import('../lib/shop-motion');
-      if ('requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(load, { timeout: 2000 });
-      } else {
-        setTimeout(load, 200);
-      }
-    }
-  }
-
-  // ===== Combo tabs filter =====
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.combo-tab');
-  const grid = document.getElementById('combo-grid');
-  const empty = document.getElementById('combo-empty');
-
-  function applyComboFilter(room: string): void {
-    if (!grid) return;
-    let visible = 0;
-    grid.querySelectorAll<HTMLElement>('.combo-card').forEach((card) => {
-      const match = !room || card.dataset.room === room;
-      card.style.display = match ? '' : 'none';
-      if (match) visible++;
-    });
-    if (empty) empty.hidden = visible > 0;
-  }
-
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabs.forEach((b) => (b.dataset.active = 'false'));
-      btn.dataset.active = 'true';
-      applyComboFilter(btn.dataset.room ?? '');
-    });
-  });
-
-  // ===== Add to cart (combo + bestseller cards) =====
-  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const card = btn.closest<HTMLElement>('[data-id]');
-      if (!card) return;
-      const id = card.dataset.id ?? '';
-      const name = card.dataset.name ?? 'Sản phẩm';
-      const price = Number(card.dataset.price ?? 0);
-      addToCart({ id, name, price }, 1);
-      toast(`✓ Đã thêm "${name}" vào giỏ`);
-    });
-  });
-
-  // ===== Favorite toggle =====
-  function syncFavUi(): void {
-    document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => {
-      const id = b.dataset.fav ?? '';
-      b.dataset.active = isFavorite(id) ? 'true' : 'false';
-    });
-  }
-  document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => {
-    b.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const id = b.dataset.fav ?? '';
-      const nowOn = toggleFavorite(id);
-      b.dataset.active = nowOn ? 'true' : 'false';
-      toast(nowOn ? '♥ Đã lưu vào yêu thích' : 'Đã bỏ yêu thích', { type: 'info' });
-    });
-  });
-  syncFavUi();
-  onChange(syncFavUi);
-
-  // ===== Contact form =====
-  const form = document.querySelector<HTMLFormElement>('form[data-shop-contact]');
-  if (form) viValidate(form);
-  attachTurnstile(form);
-  let ctaSending = false;
-  form?.addEventListener('submit', async (e) => {
-    // Form native (web3forms) chuyển trang ngay → chặn lại, chờ lấy token Turnstile + phát bản
-    // gửi sang app (keepalive, tối đa ~6s, thường đã có sẵn vì giải từ lúc khách focus ô SĐT),
-    // rồi mới submit native. `form.submit()` không bắn lại sự kiện submit.
-    e.preventDefault();
-    if (ctaSending) return;
-    ctaSending = true;
-    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.innerHTML = 'Đang gửi…'; }
-    await sendLeadToApp('tu_van_combo', new FormData(form), form);
-    HTMLFormElement.prototype.submit.call(form);
-    if (btn) {
-      setTimeout(() => {
-        btn.innerHTML = 'Đã nhận ✓';
-        form.reset();
-      }, 100);
-    }
-  });
-</script>

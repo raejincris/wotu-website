@@ -85,14 +85,14 @@ test.describe('studio homepage screenshot', () => {
 // ROUTES SMOKE — text checks key pages
 // ---------------------------------------------------------------------------
 test.describe('routes smoke', () => {
-  test('shop homepage h1 chứa "Trọn bộ"', async ({ page }) => {
+  test('shop homepage h1 đúng', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1').first()).toContainText('Trọn bộ');
+    await expect(page.locator('h1').first()).toContainText('thi công nội thất');
   });
 
-  test('/san-pham/ h1 chứa "sản phẩm"', async ({ page }) => {
+  test('/san-pham/ h1 đúng', async ({ page }) => {
     await page.goto('/san-pham/');
-    await expect(page.locator('h1').first()).toContainText('sản phẩm');
+    await expect(page.locator('h1').first()).toContainText('chụp tại nhà khách');
   });
 
   test('/studio/ loads — #services section exists', async ({ page }) => {
@@ -110,13 +110,8 @@ test.describe('routes smoke', () => {
     await expect(page.locator('h1').first()).toContainText('không vội');
   });
 
-  test('/combo/to-am/ h1 chứa "Tổ Ấm"', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tổ Ấm');
-  });
-
-  test('/yeu-thich/ h1 chứa "Yêu thích"', async ({ page }) => {
-    await page.goto('/yeu-thich/');
-    await expect(page.locator('h1').first()).toContainText('Yêu thích');
+  test('/combo/ h1 đúng', async ({ page }) => {
+    await page.goto('/combo/');
+    await expect(page.locator('h1').first()).toContainText('hết bao nhiêu');
   });
 });

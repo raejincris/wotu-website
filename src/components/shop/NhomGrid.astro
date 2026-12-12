@@ -1,0 +1,37 @@
+---
+/** Lưới nhóm sản phẩm (trang chủ + /san-pham/). Nhóm đầu to gấp đôi. */
+import { nhomList, giaTu } from '../../lib/danh-muc';
+import { uploadSrcset } from '../../lib/upload-srcset';
+interface Props { eager?: boolean; }
+const { eager = false } = Astro.props;
+---
+<ul class="ng">
+  {nhomList.map((n, i) => (
+    <li>
+      <a href={`/san-pham/${n.slug}/`}>
+        <span class="ng-img"><img src={n.anh} srcset={uploadSrcset(n.anh)} sizes={i === 0 || i > 4 ? '(max-width: 700px) 92vw, 620px' : '(max-width: 700px) 46vw, 300px'} alt={n.alt} loading={eager && i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
+        <span class="ng-ten">{n.tenNgan ?? n.ten}</span>
+        <span class="ng-gia">{giaTu(n)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .ng { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .ng li:first-child { grid-column: span 2; grid-row: span 2; }
+  .ng a { display: flex; flex-direction: column; height: 100%; color: var(--shop-ink); text-decoration: none; }
+  .ng-img { display: block; aspect-ratio: 1; border-radius: var(--shop-radius-lg); overflow: hidden; background: var(--shop-bg-soft); }
+  .ng li:first-child .ng-img { aspect-ratio: auto; flex: 1; min-height: 300px; position: relative; }
+  .ng li:first-child img { position: absolute; inset: 0; }
+  /* 7 nhóm: ô lớn 2×2 + 4 ô + 2 ô rộng, lấp kín lưới 4 cột. */
+  .ng li:nth-child(n + 6) { grid-column: span 2; } .ng li:nth-child(n + 6) .ng-img { aspect-ratio: 2 / 1; }
+  .ng img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+  .ng a:hover img { transform: scale(1.03); }
+  .ng-ten { font-family: var(--shop-serif); font-weight: 500; font-size: 24px; line-height: 1.15; margin-top: 14px; }
+  .ng li:first-child .ng-ten { font-size: 32px; }
+  .ng a:hover .ng-ten { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .ng-gia { font-size: 15px; color: var(--shop-ink-soft); margin-top: 4px; }
+  @media (max-width: 900px) { .ng { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } .ng li:first-child { grid-row: auto; } .ng li:first-child .ng-img { flex: none; aspect-ratio: 4 / 3; min-height: 0; } .ng li:nth-child(n + 6) { grid-column: auto; } .ng li:nth-child(n + 6) .ng-img { aspect-ratio: 1; } .ng-ten { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { .ng img { transition: none; } .ng a:hover img { transform: none; } }
+</style>

@@ -7,9 +7,8 @@
  * Routing mới:
  *   /              → Shop homepage (mới)
  *   /san-pham/     → Catalog sản phẩm
- *   /san-pham/sofa-may/ → Chi tiết sản phẩm
- *   /combo/to-am/  → Chi tiết combo
- *   /yeu-thich/    → Wishlist
+ *   /san-pham/<nhom>/ → Trang nhóm (xem catalog.spec.ts)
+ *   /combo/         → Chi phí theo phòng
  *   /studio/       → Studio homepage (cũ, đã move)
  *   /studio/projects/ + /studio/projects/[slug]
  *   /studio/blog/  + /studio/blog/[slug]
@@ -34,10 +33,10 @@ test.describe('1 · Routing — all routes return 200', () => {
   const routes = [
     '/',
     '/san-pham/',
-    '/san-pham/sofa-may/',
+    '/san-pham/tu-quan-ao/',
+    '/san-pham/tu-bep/',
     '/combo/',
-    '/combo/to-am/',
-    '/yeu-thich/',
+    '/tim-kiem/',
     '/studio/',
     '/studio/projects/',
     '/studio/projects/can-ho-flc-quy-nhon',
@@ -65,15 +64,15 @@ test.describe('1 · Routing — all routes return 200', () => {
 // 2. SHOP HOMEPAGE (/) — smoke tests
 // ---------------------------------------------------------------------------
 test.describe('2 · Shop homepage — smoke', () => {
-  test('hero h1 chứa "Trọn bộ"', async ({ page }) => {
+  test('hero h1 nói đúng việc WOTU làm', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1').first()).toContainText('Trọn bộ');
+    await expect(page.locator('h1').first()).toContainText('thi công nội thất');
   });
 
   // Nav desktop: link chính top-level, link phụ gom vào dropdown "Thêm" (15/07 —
   // 9 link phẳng từng làm label bẻ 2 dòng đè logo).
-  const NAV_TOP = ['/combo/', '/san-pham/', '/phong-mau/', '/studio/', '/#contact'];
-  const NAV_MORE = ['/#inspo', '/#why', '/bao-gia/', '/noi-that-quy-nhon/'];
+  const NAV_TOP = ['/studio/projects/', '/san-pham/', '/combo/', '/studio/dich-vu/', '/studio/'];
+  const NAV_MORE = ['/studio/blog/', '/bao-gia/', '/noi-that-quy-nhon/'];
 
   test('Nav: link chính visible; link phụ trong dropdown "Thêm" (desktop) / attached (mobile)', async ({ page }, testInfo) => {
     await page.goto('/');
@@ -116,7 +115,7 @@ test.describe('2 · Shop homepage — smoke', () => {
     await expect(more).not.toHaveAttribute('open', '');
   });
 
-  test('Nav drawer mobile: hamburger mở/đóng, đủ 9 link, aria-expanded + focus', async ({ page }, testInfo) => {
+  test('Nav drawer mobile: hamburger mở/đóng, đủ link, aria-expanded + focus', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'desktop', 'hamburger chỉ hiện ≤1100px');
     await page.goto('/');
     const toggle = page.locator('.shop-nav-toggle');
@@ -126,7 +125,7 @@ test.describe('2 · Shop homepage — smoke', () => {
     await toggle.click();
     await expect(drawer).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(drawer.locator('.shop-drawer-nav a')).toHaveCount(9);
+    await expect(drawer.locator('.shop-drawer-nav a')).toHaveCount(NAV_TOP.length + NAV_MORE.length);
     for (const href of [...NAV_TOP, ...NAV_MORE]) {
       await expect(drawer.locator(`a[href="${href}"]`)).toBeVisible();
     }
@@ -145,7 +144,7 @@ test.describe('2 · Shop homepage — smoke', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test('Nav search inline: mở thanh → gõ "sofa" → ra kết quả Pagefind; Esc đóng', async ({ page }) => {
+  test('Nav search inline: mở thanh → gõ "tu ao" → ra kết quả Pagefind; Esc đóng', async ({ page }) => {
     await page.goto('/');
     const wrap = page.locator('[data-shop-search]');
     const input = wrap.locator('.shop-search-input');
@@ -156,7 +155,7 @@ test.describe('2 · Shop homepage — smoke', () => {
     await expect(wrap).toHaveClass(/open/);
     await expect(input).toBeVisible();
     // Gõ query → panel kết quả có link tới sản phẩm (Pagefind chạy ở bản build).
-    await input.fill('sofa');
+    await input.fill('tu ao');
     await expect(panel).toBeVisible({ timeout: 6000 });
     await expect(panel.locator('a.shop-search-result').first()).toBeVisible({ timeout: 6000 });
     // Esc → đóng.
@@ -165,28 +164,15 @@ test.describe('2 · Shop homepage — smoke', () => {
     await expect(panel).toBeHidden();
   });
 
-  test('combo grid hiển thị đủ 6 cards', async ({ page }) => {
-    await page.goto('/');
-    // combo-card count in the combo-grid
-    const cards = page.locator('#combo-grid .combo-card');
-    await expect(cards).toHaveCount(6);
-  });
-
-  test('bestseller grid hiển thị 4 product-card', async ({ page }) => {
-    await page.goto('/');
-    const cards = page.locator('#shop .products-grid .product-card');
-    await expect(cards).toHaveCount(4);
-  });
-
   test('section layout: các section bọc data-cms-section trong .cms-sections + có order', async ({ page }) => {
     await page.goto('/');
     const wrap = page.locator('.cms-sections');
     await expect(wrap).toBeAttached();
-    for (const id of ['combos', 'bestsellers', 'inspo', 'whyUs', 'cta', 'newsletter']) {
+    for (const id of ['projects', 'nhom', 'rooms', 'process', 'whyUs', 'cta']) {
       await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
     }
-    // combos là section đầu tiên (order 0 theo layout mặc định)
-    const order = await page.locator('[data-cms-section="combos"]').evaluate((el) => getComputedStyle(el).order);
+    // công trình là section đầu tiên (order 0 theo layout mặc định)
+    const order = await page.locator('[data-cms-section="projects"]').evaluate((el) => getComputedStyle(el).order);
     expect(order).toBe('0');
   });
 
@@ -201,226 +187,35 @@ test.describe('2 · Shop homepage — smoke', () => {
 
     // patch tiêu đề section (combos)
     await page.evaluate(() =>
-      window.postMessage({ type: 'patch', key: 'sections.combos.heading', value: 'TIÊU ĐỀ COMBO TEST' }, location.origin));
-    await expect(page.locator('[data-cms="sections.combos.heading"]')).toContainText('TIÊU ĐỀ COMBO TEST');
+      window.postMessage({ type: 'patch', key: 'sections.projects.heading', value: 'TIÊU ĐỀ COMBO TEST' }, location.origin));
+    await expect(page.locator('[data-cms="sections.projects.heading"]')).toContainText('TIÊU ĐỀ COMBO TEST');
 
     // tắt section combos → ẩn
     await page.evaluate(() =>
-      window.postMessage({ type: 'section', id: 'combos', on: false }, location.origin));
-    await expect(page.locator('[data-cms-section="combos"]')).toBeHidden();
+      window.postMessage({ type: 'section', id: 'projects', on: false }, location.origin));
+    await expect(page.locator('[data-cms-section="projects"]')).toBeHidden();
 
-    // sắp xếp lại: newsletter lên đầu (order 0)
+    // sắp xếp lại: form lên đầu (order 0)
     await page.evaluate(() =>
-      window.postMessage({ type: 'reorder', order: ['newsletter', 'combos'] }, location.origin));
-    await expect(page.locator('[data-cms-section="newsletter"]')).toHaveCSS('order', '0');
+      window.postMessage({ type: 'reorder', order: ['cta', 'projects'] }, location.origin));
+    await expect(page.locator('[data-cms-section="cta"]')).toHaveCSS('order', '0');
 
     // đổi ảnh hero (data URL 1px)
     const px = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     await page.evaluate((src) =>
       window.postMessage({ type: 'img', key: 'hero.photo', src }, location.origin), px);
     await expect(page.locator('[data-cms-img="hero.photo"]')).toHaveAttribute('src', px);
-
-    // patch theo hàng (combo đầu tiên — giá khuyến mãi)
-    await page.evaluate(() =>
-      window.postMessage({ type: 'patch', key: 'combos.0.priceNew', value: '9.999.999đ' }, location.origin));
-    await expect(page.locator('[data-cms="combos.0.priceNew"]')).toContainText('9.999.999đ');
   });
 
-  test('hero CTA "Xem combo nổi bật" tồn tại và dẫn đến #combos', async ({ page }) => {
+  test('hero CTA dẫn tới form #contact', async ({ page }) => {
     await page.goto('/');
-    const cta = page.locator('a[href="#combos"]').first();
-    await expect(cta).toBeVisible();
-  });
-
-  test('#combos section tồn tại trong DOM', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#combos')).toBeAttached();
-  });
-
-  test('#inspo section và #why section tồn tại', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#inspo')).toBeAttached();
-    await expect(page.locator('#why')).toBeAttached();
+    await expect(page.locator('.hero a[href="#contact"]')).toBeVisible();
   });
 
   test('#contact section tồn tại và có form', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#contact')).toBeAttached();
-    await expect(page.locator('form[data-shop-contact]')).toBeAttached();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 3. CATALOG SẢN PHẨM (/san-pham/) — smoke tests
-// ---------------------------------------------------------------------------
-test.describe('3 · /san-pham/ — catalog smoke', () => {
-  test('h1 chứa "sản phẩm"', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await expect(page.locator('h1').first()).toContainText('sản phẩm');
-  });
-
-  test('cat tiles hiển thị đủ 9 tiles', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const tiles = page.locator('.cat-tile');
-    await expect(tiles).toHaveCount(9);
-  });
-
-  test('filter sidebar có 5 nhóm filter (details.fgrp)', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const groups = page.locator('.filters .fgrp');
-    const count = await groups.count();
-    // 5 nhóm: Theo phòng / Khoảng giá / Chất liệu / Màu sắc / Trạng thái.
-    // ("Danh mục" sidebar bị bỏ — duplicate với cat tiles ở top.)
-    expect(count).toBeGreaterThanOrEqual(5);
-  });
-
-  test('product grid có ít nhất 7 product-card-item', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const cards = page.locator('.card.product-card-item');
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(7);
-  });
-
-  test('sort dropdown tồn tại với đúng options', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const select = page.locator('select[aria-label="Sắp xếp"]');
-    await expect(select).toBeVisible();
-    const options = await select.locator('option').allInnerTexts();
-    expect(options).toContain('Bán chạy nhất');
-    expect(options).toContain('Giá thấp → cao');
-  });
-
-  test('cat tile "Sofa" tồn tại với data-cat="sofa"', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const sofaTile = page.locator('.cat-tile[data-cat="sofa"]');
-    await expect(sofaTile).toBeAttached();
-  });
-
-  test('filter sidebar có input data-filter-room cho phong-ngu', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const roomFilter = page.locator('input[data-filter-room="phong-ngu"]');
-    await expect(roomFilter).toBeAttached();
-  });
-
-  test('feature combo card dẫn đến /combo/to-am/', async ({ page }) => {
-    await page.goto('/san-pham/');
-    const featureCard = page.locator('.card.feature[href="/combo/to-am/"]');
-    await expect(featureCard).toBeVisible();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 4. TRANG CHI TIẾT SẢN PHẨM (/san-pham/sofa-may/)
-// ---------------------------------------------------------------------------
-test.describe('4 · /san-pham/sofa-may/ — product detail', () => {
-  test('h1 chứa tên sản phẩm "Mây"', async ({ page }) => {
-    await page.goto('/san-pham/sofa-may/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Mây');
-  });
-
-  test('"Thêm vào giỏ" button tồn tại', async ({ page }) => {
-    await page.goto('/san-pham/sofa-may/');
-    const addBtn = page.locator('#addCart');
-    await expect(addBtn).toBeVisible();
-    await expect(addBtn).toContainText('Thêm vào giỏ');
-  });
-
-  test('gallery thumbnail buttons có ít nhất 3 swatches vải', async ({ page }) => {
-    await page.goto('/san-pham/sofa-may/');
-    // fabric swatches
-    const swatches = page.locator('.swatches .swatch');
-    const count = await swatches.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-  });
-
-  test('thông số kỹ thuật (specs) hiển thị với kích thước', async ({ page }) => {
-    await page.goto('/san-pham/sofa-may/');
-    const body = await page.content();
-    expect(body).toContain('Kích thước');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 5. TRANG CHI TIẾT COMBO (/combo/to-am/)
-// ---------------------------------------------------------------------------
-test.describe('5 · /combo/to-am/ — combo detail', () => {
-  test('h1 chứa "Tổ Ấm"', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tổ Ấm');
-  });
-
-  test('reading nav tồn tại với links (items, desc, faq)', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    const readNav = page.locator('nav.read-nav');
-    await expect(readNav).toBeVisible();
-    await expect(readNav.locator('a[href="#items"]')).toBeVisible();
-    await expect(readNav.locator('a[href="#faq"]')).toBeVisible();
-  });
-
-  test('#items section tồn tại và có các sản phẩm trong combo', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    await expect(page.locator('#items')).toBeAttached();
-    const items = page.locator('.item-card');
-    const count = await items.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-  });
-
-  test('#faq section tồn tại với ít nhất 4 details accordion', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    const faqSection = page.locator('#faq');
-    await expect(faqSection).toBeAttached();
-    const accordions = faqSection.locator('details');
-    const count = await accordions.count();
-    expect(count).toBeGreaterThanOrEqual(4);
-  });
-
-  test('"Thêm vào giỏ" button tồn tại', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    const addBtn = page.locator('#pdAdd');
-    await expect(addBtn).toBeVisible();
-    await expect(addBtn).toContainText('Thêm combo vào giỏ');
-  });
-
-  test('breadcrumb hiển thị đường dẫn đúng', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    const crumb = page.locator('.crumb');
-    await expect(crumb).toBeVisible();
-    await expect(crumb.locator('a[href="/"]')).toBeVisible();
-  });
-
-  test('combo động /combo/an-cu/ có bảng giá đồ rời + tổng', async ({ page }) => {
-    await page.goto('/combo/an-cu/');
-    const quote = page.locator('.pd-quote');
-    await expect(quote).toBeVisible();
-    await expect(quote.getByRole('heading', { level: 2 })).toContainText('Bảng giá đồ rời');
-    await expect(quote.locator('.pq-total')).toContainText('Tổng giá trị đồ rời');
-  });
-
-  test('combo động chưa có items thì KHÔNG hiện bảng giá', async ({ page }) => {
-    await page.goto('/combo/an-yen/');
-    await expect(page.locator('.pd-quote')).toHaveCount(0);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 6. WISHLIST (/yeu-thich/) — empty state
-// ---------------------------------------------------------------------------
-test.describe('6 · /yeu-thich/ — wishlist', () => {
-  test('empty state hiển thị khi localStorage trống', async ({ page }) => {
-    // Goto trước để page load, rồi clear storage và reload
-    await page.goto('/yeu-thich/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-    // wait for client-side JS to run
-    await page.evaluate(() => new Promise((r) => setTimeout(r, 300)));
-    const emptyEl = page.locator('#wl-empty');
-    await expect(emptyEl).not.toHaveAttribute('hidden');
-  });
-
-  test('h1 chứa "Yêu thích"', async ({ page }) => {
-    await page.goto('/yeu-thich/');
-    await expect(page.locator('h1').first()).toContainText('Yêu thích');
+    await expect(page.locator('#contact form[data-quote-form]')).toBeAttached();
   });
 });
 
@@ -904,375 +699,6 @@ test.describe('15 · Reveal animations & accessibility', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 16. CART INTERACTION — add to cart + cart drawer
-// ---------------------------------------------------------------------------
-test.describe('16 · Cart interaction', () => {
-  test('click "Giỏ" button trên combo card → cart badge increment → cart drawer mở và hiển thị item', async ({ page }) => {
-    await page.goto('/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    // cart badge ban đầu phải hidden
-    const badge = page.locator('#wotu-cart-badge');
-    await expect(badge).toHaveAttribute('hidden', '');
-
-    // scroll đến combo section và click "Giỏ" button đầu tiên (trên combo card không phải feature)
-    await page.locator('#combos').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-
-    // combo-add button: "Giỏ" button trên combo card thường (không phải feature card)
-    const addBtn = page.locator('.combo-card:not(.feature) .combo-add').first();
-    await addBtn.scrollIntoViewIfNeeded();
-    await addBtn.click();
-
-    // sau khi click: badge phải hiện và count = 1
-    await expect(badge).not.toHaveAttribute('hidden');
-    await expect(badge).toHaveText('1');
-
-    // click cart button → drawer mở
-    const cartBtn = page.locator('#wotu-cart-btn');
-    await cartBtn.click();
-    const drawer = page.locator('#wotu-cart-drawer');
-    await expect(drawer).not.toHaveAttribute('hidden');
-    await expect(drawer).toBeVisible();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 17. FILTER TEST — cat tile filter trên /san-pham/
-// ---------------------------------------------------------------------------
-test.describe('17 · Filter — cat tile filter', () => {
-  test.beforeEach(async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop only — layout phụ thuộc viewport');
-  });
-
-  test('click cat tile "Sofa" → chỉ còn cards data-cat="sofa" visible', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
-
-    // click tile sofa
-    const sofaTile = page.locator('.cat-tile[data-cat="sofa"]');
-    await sofaTile.click();
-    await page.waitForTimeout(300);
-
-    // sau khi filter: cards visible phải có data-cat="sofa"
-    const visibleCards = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll<HTMLElement>('.card.product-card-item'))
-        .filter((el) => el.style.display !== 'none' && el.offsetParent !== null)
-        .map((el) => el.dataset.cat ?? '');
-    });
-
-    // phải có ít nhất 1 sofa card visible
-    expect(visibleCards.filter((c) => c === 'sofa').length).toBeGreaterThanOrEqual(1);
-    // không có card cat khác sofa đang visible
-    const nonSofa = visibleCards.filter((c) => c !== 'sofa' && c !== '');
-    expect(nonSofa.length).toBe(0);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 18. /combo/ — catalog combo smoke + filter + cart
-// ---------------------------------------------------------------------------
-test.describe('18 · /combo/ — catalog combo', () => {
-  test('h1 chứa "combo"', async ({ page }) => {
-    await page.goto('/combo/');
-    await expect(page.locator('h1').first()).toContainText('combo');
-  });
-
-  test('room tiles hiển thị đủ 7 tiles (Tất cả + 6 phòng)', async ({ page }) => {
-    await page.goto('/combo/');
-    await expect(page.locator('.cat-tile')).toHaveCount(7);
-  });
-
-  test('grid có đủ 6 combo (product-card-item)', async ({ page }) => {
-    await page.goto('/combo/');
-    await expect(page.locator('.product-card-item')).toHaveCount(6);
-  });
-
-  test('feature card dẫn đến /combo/an-cu/', async ({ page }) => {
-    await page.goto('/combo/');
-    const featureCard = page.locator('.card.feature[href="/combo/an-cu/"]');
-    await expect(featureCard).toBeVisible();
-  });
-
-  test('filter sidebar có nhóm Khoảng giá + Trạng thái', async ({ page }) => {
-    await page.goto('/combo/');
-    const groups = page.locator('.filters .fgrp');
-    expect(await groups.count()).toBeGreaterThanOrEqual(2);
-    await expect(page.locator('input[data-filter-tag="bestseller"]')).toBeAttached();
-  });
-
-  test('Nav "Combo nội thất" trỏ tới /combo/ và active highlight', async ({ page }) => {
-    await page.goto('/combo/');
-    const link = page.locator('.shop-nav-links a[href="/combo/"]');
-    await expect(link).toBeAttached();
-    await expect(link).toHaveAttribute('aria-current', 'page');
-  });
-
-  test('nút "Xem tất cả combo" trên trang chủ trỏ /combo/', async ({ page }) => {
-    await page.goto('/');
-    const cta = page.locator('a.shop-btn-outline[href="/combo/"]');
-    await expect(cta.first()).toBeAttached();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 19. /combo/ — room tile filter + cart (desktop only)
-// ---------------------------------------------------------------------------
-test.describe('19 · /combo/ — room filter & cart', () => {
-  test.beforeEach(async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop only — layout phụ thuộc viewport');
-  });
-
-  test('click tile "Phòng ngủ" → chỉ còn combo data-cat="phong-ngu" visible', async ({ page }) => {
-    await page.goto('/combo/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
-
-    await page.locator('.cat-tile[data-cat="phong-ngu"]').click();
-    await page.waitForTimeout(300);
-
-    const visible = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll<HTMLElement>('.product-card-item'))
-        .filter((el) => !el.hidden && el.offsetParent !== null)
-        .map((el) => el.dataset.cat ?? '');
-    });
-    expect(visible.length).toBeGreaterThanOrEqual(1);
-    expect(visible.every((c) => c === 'phong-ngu')).toBe(true);
-  });
-
-  test('click "Thêm nhanh vào giỏ" → badge increment', async ({ page }) => {
-    await page.goto('/combo/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    const badge = page.locator('#wotu-cart-badge');
-    await expect(badge).toHaveAttribute('hidden', '');
-
-    const addBtn = page.locator('.product-card-item:not(.feature) [data-add]').first();
-    await addBtn.scrollIntoViewIfNeeded();
-    await addBtn.click();
-
-    await expect(badge).not.toHaveAttribute('hidden');
-    await expect(badge).toHaveText('1');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 20. /phong-mau/ — gallery phòng mẫu + chi tiết (isometric hotspot)
-// ---------------------------------------------------------------------------
-test.describe('20 · /phong-mau/ — phòng mẫu', () => {
-  test('nút "Khám phá phòng mẫu" trên trang chủ trỏ /phong-mau/', async ({ page }) => {
-    await page.goto('/');
-    const cta = page.locator('a.shop-btn-ghost[href="/phong-mau/"]');
-    await expect(cta.first()).toBeAttached();
-  });
-
-  test('gallery hiển thị đủ 4 phòng (1 live + 3 sắp ra mắt)', async ({ page }) => {
-    await page.goto('/phong-mau/');
-    await expect(page.locator('.pm-card')).toHaveCount(4);
-    await expect(page.locator('.pm-card.soon')).toHaveCount(3);
-    // Phòng live là một <a> link sang chi tiết.
-    await expect(page.locator('a.pm-card[href="/phong-mau/to-am/"]')).toBeAttached();
-  });
-
-  test('hero carousel: nút › đổi cả cụm (chữ + ảnh)', async ({ page }) => {
-    await page.goto('/phong-mau/');
-    const copies = page.locator('.pm-hero-copy');
-    const imgs = page.locator('.pm-img-slide');
-    await expect(copies).toHaveCount(4);
-    await expect(imgs).toHaveCount(4);
-    await expect(copies.nth(0)).toHaveClass(/active/);
-    await expect(imgs.nth(0)).toHaveClass(/active/);
-    await page.locator('.pm-nav.next').click();
-    await expect(copies.nth(1)).toHaveClass(/active/);
-    await expect(imgs.nth(1)).toHaveClass(/active/);
-    await expect(copies.nth(0)).not.toHaveClass(/active/);
-  });
-
-  test('chi tiết Tổ Ấm: có isometric hotspot, sơ đồ mặt bằng, 4 sản phẩm', async ({ page }) => {
-    await page.goto('/phong-mau/to-am/');
-    await expect(page.locator('h1')).toContainText('Tổ Ấm');
-    await expect(page.locator('.iso-dot[data-hotspot]')).toHaveCount(4);
-    await expect(page.locator('.dim-svg')).toBeAttached();
-    await expect(page.locator('.prod-card')).toHaveCount(4);
-  });
-
-  test('click hotspot → popover hiện; Escape → đóng', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop only — popover phụ thuộc con trỏ');
-    await page.goto('/phong-mau/to-am/');
-    const firstDot = page.locator('.iso-dot[data-hotspot="0"]');
-    const firstPop = page.locator('.iso-pop[data-pop="0"]');
-    await expect(firstPop).toBeHidden();
-    await firstDot.click();
-    await expect(firstPop).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(firstPop).toBeHidden();
-  });
-
-  test('"+ Giỏ" trên product card → badge increment', async ({ page }) => {
-    await page.goto('/phong-mau/to-am/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    const badge = page.locator('#wotu-cart-badge');
-    await expect(badge).toHaveAttribute('hidden', '');
-
-    const addBtn = page.locator('.prod-card .prod-add').first();
-    await addBtn.scrollIntoViewIfNeeded();
-    await addBtn.click();
-
-    await expect(badge).not.toHaveAttribute('hidden');
-    await expect(badge).toHaveText('1');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 21 · Shop UX Pack (P2 — lightbox, qty, empty-state, bulk add, viValidate)
-// ---------------------------------------------------------------------------
-test.describe('21 · Shop UX Pack', () => {
-  test('Lightbox: click ảnh chính → dialog mở; Escape → đóng (sofa-may)', async ({ page }) => {
-    await page.goto('/san-pham/sofa-may/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const trigger = page.locator('[data-lightbox]').first();
-    await trigger.scrollIntoViewIfNeeded();
-    await trigger.click();
-
-    const dialog = page.locator('#wotu-lightbox');
-    await expect(dialog).toBeVisible();
-
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-  });
-
-  test('Lightbox: click ảnh chính → dialog mở; Escape → đóng (combo/to-am)', async ({ page }) => {
-    await page.goto('/combo/to-am/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const trigger = page.locator('[data-lightbox]').first();
-    await trigger.scrollIntoViewIfNeeded();
-    await trigger.click();
-
-    const dialog = page.locator('#wotu-lightbox');
-    await expect(dialog).toBeVisible();
-
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-  });
-
-  test('Qty stepper: nút + tăng qty; nút − giảm qty (san-pham/[id])', async ({ page }) => {
-    await page.goto('/san-pham/ban-tra-nang-mai/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const input = page.locator('#pdQty');
-    const plus = page.locator('.pd-qty [data-q="1"]');
-    const minus = page.locator('.pd-qty [data-q="-1"]');
-
-    await expect(input).toHaveValue('1');
-    await plus.click();
-    await expect(input).toHaveValue('2');
-    await minus.click();
-    await expect(input).toHaveValue('1');
-    // Không giảm xuống dưới 1
-    await minus.click();
-    await expect(input).toHaveValue('1');
-  });
-
-  test('Empty state lọc: filter không có kết quả → catalog-empty hiển thị; Xoá bộ lọc → ẩn', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const emptyEl = page.locator('#catalog-empty');
-    await expect(emptyEl).toBeHidden();
-
-    // Đặt khoảng giá tối đa rất thấp để không có sản phẩm nào khớp
-    const maxInput = page.locator('.range-inputs input:last-child');
-    await maxInput.scrollIntoViewIfNeeded();
-    await maxInput.fill('100');
-    await maxInput.dispatchEvent('change');
-
-    await expect(emptyEl).toBeVisible();
-
-    const clearBtn = page.locator('#catalog-empty-clear');
-    await clearBtn.click();
-    await expect(emptyEl).toBeHidden();
-  });
-
-  test('Wishlist bulk add: "Thêm hết vào giỏ" → badge tăng đúng số lượng', async ({ page }) => {
-    await page.goto('/yeu-thich/');
-    await clearStorage(page);
-
-    // Seed 2 item yêu thích vào localStorage (dùng ID thực từ shop-home.yml)
-    await page.evaluate(() => {
-      localStorage.setItem('wotu-shop-fav-v1', JSON.stringify(['combo-to-am', 'combo-an-cu']));
-    });
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    const addAllBtn = page.locator('#wl-add-all');
-    await expect(addAllBtn).toBeVisible();
-
-    const badge = page.locator('#wotu-cart-badge');
-    await addAllBtn.click();
-
-    await expect(badge).not.toHaveAttribute('hidden');
-    // 2 items thêm vào → badge = 2
-    await expect(badge).toHaveText('2');
-  });
-
-  test('Back-to-top nút hiển thị sau khi scroll xuống (san-pham/)', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const btn = page.locator('#wotu-btt');
-    // Ban đầu chưa có class .on
-    await expect(btn).not.toHaveClass(/\bon\b/);
-
-    // Scroll xuống đủ xa (> 1.2 × innerHeight)
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.5));
-    await page.waitForTimeout(400);
-
-    await expect(btn).toHaveClass(/\bon\b/);
-  });
-
-  test('Form validation tiếng Việt: submit CartDrawer form thiếu tên → custom message', async ({ page }) => {
-    await page.goto('/');
-    await clearStorage(page);
-    await page.evaluate(() => {
-      localStorage.setItem('wotu-shop-cart-v1', JSON.stringify([
-        { id: 'c-to-am', name: 'Combo Tổ Ấm', price: 28500000, qty: 1 }
-      ]));
-    });
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    // Mở cart drawer
-    await page.evaluate(() => (window as any).__wotuOpenCart?.());
-    const drawer = page.locator('#wotu-cart-drawer');
-    await expect(drawer).not.toHaveAttribute('hidden');
-
-    // Submit form trống
-    const form = page.locator('#cart-form');
-    const nameInput = form.locator('input[name="name"]');
-    await expect(nameInput).toBeVisible();
-
-    // Kiểm tra HTML5 validation sẽ chặn submit — browser native, không fetch
-    const submitBtn = form.locator('button[type="submit"]');
-    await submitBtn.click();
-
-    // Kiểm tra validationMessage tiếng Việt via evaluate
-    const msg = await nameInput.evaluate((el: HTMLInputElement) => el.validationMessage);
-    expect(msg).not.toBe('');
-    expect(msg).toMatch(/vui lòng|điền/i);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // 22 · Studio reading & gallery (Sprint 1+2 — progress, share, post-nav, gallery)
 // ---------------------------------------------------------------------------
 test.describe('22 · Studio reading & gallery', () => {
@@ -1314,178 +740,6 @@ test.describe('22 · Studio reading & gallery', () => {
 
     const copyBtns = page.locator('.contact-copy');
     expect(await copyBtns.count()).toBeGreaterThanOrEqual(2);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 23 · Shop Sprint 3 (tồn kho urgency, specs, suggestions)
-// ---------------------------------------------------------------------------
-test.describe('23 · Shop Sprint 3', () => {
-  test('Detail: bảng thông số (specs) hiển thị', async ({ page }) => {
-    await page.goto('/san-pham/ban-tra-nang-mai/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('.pd-specs')).toBeVisible();
-  });
-
-  test('Suggestions: section hiện sau khi có lịch sử xem', async ({ page }) => {
-    // Seed lịch sử xem 2 sản phẩm cùng hạng mục "Bàn".
-    await page.goto('/');
-    await page.evaluate(() => {
-      localStorage.setItem('wotu-shop-recent-v1', JSON.stringify(['p-ban-tra-nang-mai']));
-    });
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-    const sg = page.locator('#wotu-suggest');
-    await expect(sg).toBeVisible();
-    expect(await sg.locator('.sg-card').count()).toBeGreaterThanOrEqual(1);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 24 · Shop Sprint 4 (so sánh, review summary, a11y range slider)
-// ---------------------------------------------------------------------------
-test.describe('24 · Shop Sprint 4', () => {
-  // Click nút so sánh thứ n, đưa về giữa viewport trước (tránh bị thanh sticky che).
-  async function clickCompare(page: import('@playwright/test').Page, n: number) {
-    // dispatchEvent: bắn thẳng 'click' vào nút (thanh so sánh sticky có thể che
-    // toạ độ → click thường trượt sang overlay). Chỉ cần verify wiring store.
-    await page.locator('[data-compare]').nth(n).dispatchEvent('click');
-  }
-
-  test('So sánh: chọn 2 SP → bar hiện → mở modal bảng', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    await clickCompare(page, 0);
-    await clickCompare(page, 1);
-
-    const bar = page.locator('#wotu-compare-bar');
-    await expect(bar).toBeVisible();
-    await expect(page.locator('#cmp-count')).toHaveText('2');
-
-    await page.locator('#cmp-open').click();
-    const modal = page.locator('#wotu-compare-modal');
-    await expect(modal).toBeVisible();
-    await expect(modal.locator('.cmp-table')).toBeVisible();
-
-    await page.keyboard.press('Escape');
-    await expect(modal).toBeHidden();
-  });
-
-  test('So sánh: giới hạn 3 sản phẩm', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await clearStorage(page);
-    await page.reload();
-    await page.waitForLoadState('domcontentloaded');
-
-    for (let i = 0; i < 4; i++) await clickCompare(page, i);
-    await expect(page.locator('#cmp-count')).toHaveText('3');
-  });
-
-  test('Range slider: thumb focusable + phím mũi tên đổi aria-valuenow', async ({ page }) => {
-    await page.goto('/san-pham/');
-    await page.waitForLoadState('domcontentloaded');
-    const lo = page.locator('.range-thumb.lo');
-    await expect(lo).toHaveAttribute('role', 'slider');
-    const before = await lo.getAttribute('aria-valuenow');
-    await lo.focus();
-    await page.keyboard.press('ArrowRight');
-    const after = await lo.getAttribute('aria-valuenow');
-    expect(Number(after)).toBeGreaterThan(Number(before));
-  });
-});
-
-test.describe('25 · Search nâng cấp — product index + Pagefind', () => {
-  test('/search-index.json: 28 entries (18 SP + 6 combo + 4 phòng), kw không dấu', async ({ request }) => {
-    const res = await request.get('/search-index.json');
-    expect(res.ok()).toBeTruthy();
-    const data = await res.json();
-    expect(data.length).toBe(28);
-    const byType: Record<string, number> = {};
-    for (const e of data) byType[e.type] = (byType[e.type] ?? 0) + 1;
-    expect(byType).toMatchObject({ product: 18, combo: 6, room: 4 });
-    expect(data.every((e: any) => !/[àáảãạăâêôơưđ]/i.test(e.kw))).toBeTruthy();
-  });
-
-  test('/tim-kiem/: trống → 28 card; lọc Combo → URL ?cat=combo; còn hàng thu hẹp', async ({ page }) => {
-    await page.goto('/tim-kiem/');
-    await expect(page.locator('#ts-products .ts-card')).toHaveCount(28, { timeout: 8000 });
-    // Mobile: filter nằm trong bảng trượt → mở nút "Lọc" trước khi chạm chip.
-    const toggle = page.locator('#ts-filter-toggle');
-    if (await toggle.isVisible()) await toggle.click();
-    await page.locator('.ts-chips[data-group="cat"] .ts-chip[data-val="combo"]').click();
-    await expect(page.locator('#ts-products .ts-card')).toHaveCount(6);
-    await expect(page).toHaveURL(/[?&]cat=combo/);
-    await page.locator('#ts-clear').click();
-    const all = await page.locator('#ts-products .ts-card').count();
-    await page.locator('#ts-stock').check();
-    expect(await page.locator('#ts-products .ts-card').count()).toBeLessThan(all);
-  });
-
-  test('/tim-kiem/: tìm KHÔNG DẤU "sofa may" ra Sofa Mây + nhóm nội dung Pagefind', async ({ page }) => {
-    await page.goto('/tim-kiem/?q=sofa%20may');
-    const cards = page.locator('#ts-products .ts-card');
-    await expect(cards.first()).toBeVisible({ timeout: 8000 });
-    await expect(cards.first().locator('.ts-card-title')).toContainText('Mây');
-    await expect(cards.first().locator('.ts-card-price')).toContainText('đ');
-    await expect(page.locator('#ts-content-sec')).toBeVisible({ timeout: 8000 });
-  });
-
-  test('Nav search: Cmd/Ctrl+K mở + chip gợi ý; gõ "sofa may" ra SP có giá; Enter → /tim-kiem/?q=', async ({ page }) => {
-    await page.goto('/');
-    const wrap = page.locator('[data-shop-search]');
-    await page.keyboard.press('Control+k');
-    await expect(wrap).toHaveClass(/open/);
-    await expect(wrap.locator('.shop-search-chip').first()).toBeVisible();
-    await wrap.locator('.shop-search-input').fill('sofa may');
-    const prod = wrap.locator('.shop-search-result.ssp');
-    await expect(prod.first()).toBeVisible({ timeout: 6000 });
-    await expect(prod.first().locator('.ssp-price')).toContainText('đ');
-    await wrap.locator('.shop-search-input').press('Enter');
-    await page.waitForURL(/\/tim-kiem\/\?q=/, { timeout: 6000 });
-  });
-
-  test('/tim-kiem/: đồng nghĩa "salon"→sofa, fuzzy "sofaa", sort giá tăng, facet count, highlight', async ({ page }) => {
-    await page.goto('/tim-kiem/');
-    await page.waitForFunction(() => document.querySelectorAll('#ts-products .ts-card').length > 0, null, { timeout: 8000 });
-    // #1 đồng nghĩa
-    await page.locator('#ts-input').fill('salon');
-    await expect(page.locator('#ts-products .ts-card-title').first()).toContainText('Sofa', { timeout: 4000 });
-    // #3 fuzzy (thừa 1 ký tự)
-    await page.locator('#ts-input').fill('sofaa');
-    await expect(page.locator('#ts-products .ts-card').first()).toBeVisible({ timeout: 4000 });
-    // #6 highlight
-    await page.locator('#ts-input').fill('sofa may');
-    await expect(page.locator('#ts-products .ts-card-title mark').first()).toBeVisible({ timeout: 4000 });
-    // #5 facet count trên chip
-    await expect(page.locator('.ts-chips[data-group="cat"] .ts-chip .ts-chip-n').first()).toHaveText(/\d/);
-    // #4 sort giá tăng → URL + card đầu rẻ nhất (Ghế Sum Vầy 850k)
-    await page.locator('#ts-input').fill('');
-    await page.locator('#ts-sort').selectOption('price-asc');
-    await expect(page).toHaveURL(/sap=price-asc/);
-    await expect(page.locator('.ts-card-price').first()).toHaveText('850.000đ');
-  });
-
-  test('/tim-kiem/ mobile: nút Lọc mở bảng filter trượt', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'mobile', 'chỉ mobile');
-    await page.goto('/tim-kiem/');
-    await expect(page.locator('#ts-filter-toggle')).toBeVisible();
-    await page.locator('#ts-filter-toggle').click();
-    await expect(page.locator('#ts-filters')).toHaveClass(/is-open/);
-    await page.locator('#ts-filter-close').click();
-    await expect(page.locator('#ts-filters')).not.toHaveClass(/is-open/);
-  });
-
-  test('Nav search: phím ↓ chọn kết quả (is-active)', async ({ page }) => {
-    await page.goto('/');
-    const wrap = page.locator('[data-shop-search]');
-    await page.keyboard.press('Control+k');
-    await wrap.locator('.shop-search-input').fill('ban');
-    await expect(wrap.locator('.shop-search-result').first()).toBeVisible({ timeout: 6000 });
-    await wrap.locator('.shop-search-input').press('ArrowDown');
-    await expect(wrap.locator('.shop-search-result.is-active')).toHaveCount(1);
   });
 });
 
@@ -1625,7 +879,7 @@ test.describe('26b · Admin — dialog cảnh báo khi Đăng', () => {
 
     const dlg = page.locator('dialog.conflict-dialog');
     await expect(dlg).toBeVisible();
-    await expect(dlg).toContainText('Trang chủ Shop');
+    await expect(dlg).toContainText('Trang chủ (src/data/shop-home.yml)');
     await expect(dlg).toContainText('quan-tri: đăng 1 thay đổi');
 
     await dlg.locator('[data-act="cancel"]').click();

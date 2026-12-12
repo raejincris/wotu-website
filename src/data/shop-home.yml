@@ -1,307 +1,88 @@
+# Trang chủ wotu.vn. Thiết kế lại 13/12/2026: ưu tiên thiết kế, thi công trọn gói (anh Cris duyệt).
+# Sản phẩm, giá từng nhóm và chi phí theo phòng nằm ở nhom.yml, KHÔNG lặp lại ở đây.
 hero:
-  pill: Combo trọn gói · tiết kiệm đến 35%
-  eyebrow: Bộ sưu tập 2026
-  title: Trọn bộ <em>nội thất</em><br/>cho <span class="stroke">tổ ấm</span>
-  sub: WOTU đóng sẵn từng gói combo phòng khách, phòng ngủ, phòng ăn, chuẩn tỉ lệ, đồng bộ tông màu, dọn vào ở trong 7 đến 28 ngày. Bảo hành 2 năm, giao và lắp đặt tận nơi tại Quy Nhơn.
-  cta1: Xem combo nổi bật
-  cta2: Khám phá phòng mẫu
+  title: Thiết kế, thi công nội thất <em>trọn gói</em> tại Quy Nhơn
+  sub: WOTU đo tại nhà, vẽ, đóng tại xưởng riêng rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
+  cta1: Nhận báo giá
+  cta2: Xem công trình
+  photo: /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp
+  photoAlt: Căn hộ TMS Quy Nhơn với vách lam gỗ, mảng kính xanh và kệ tivi treo do WOTU đóng
+  tagLabel: Căn hộ studio TMS, Quy Nhơn
+  tagHref: /studio/projects/can-ho-studio-tms-quy-nhon/
   stats:
-    - num: 4+
-      label: Năm làm nội thất tại Quy Nhơn
+    - num: 160+
+      label: công trình đã bàn giao
+    - num: "2022"
+      label: bắt đầu làm nghề tại Quy Nhơn
     - num: 2 năm
-      label: Bảo hành khung gỗ và kết cấu
-    - num: 500+
-      label: Tổ ấm đã hoàn thiện và đưa vào sử dụng
-  sticker: −35%
-  stickerSub: Combo trọn gói
-  photo: /uploads/hero/hero-1780206085267-dije9.webp
-  photoAlt: Minh hoạ combo phòng khách WOTU
-  tagLabel: Combo Phòng khách · Tổ Ấm
-  tagPriceOld: 28.900.000đ
-  tagPriceNew: 18.900.000đ
-  tagHref: /combo/to-am/
-marquee:
-  - text: Ván có hóa đơn 100%
-  - text: Bảo hành 2 năm
-  - text: Miễn phí giao & lắp đặt
-  - text: Đổi trả trong 7 ngày
-  - text: Combo trọn gói, 21 ngày dọn vào ở
-    italic: true
-  - text: Tư vấn 1:1 miễn phí
-marqueeTrust:
-  - Bảo hành 2 năm khung gỗ
-  - Giao & lắp đặt tận nơi
-  - Gỗ tự nhiên 100%
-  - Thiết kế riêng theo nhà bạn
-  - 7 ngày dọn vào ở
+      label: bảo hành phần khung
 sections:
-  combos:
-    eyebrow: Combo nội thất
-    heading: Mua trọn bộ, về <em>là ở ngay</em>.
-    desc: Mỗi combo do đội nội thất WOTU tự dựng và đóng tại xưởng Quy Nhơn, chuẩn tỉ lệ, đồng bộ chất liệu & tông màu. Bạn không phải mất hàng tuần đi gom từng món cho khớp nhau.
-    ctaAll: Xem tất cả 6 combo
-  bestsellers:
-    eyebrow: Sản phẩm bán chạy
-    heading: Mua lẻ <em>cũng tinh tế</em>.
-    desc: Những món được khách hàng WOTU đặt mua nhiều nhất 30 ngày qua. Có sẵn, giao trong 48 giờ tại Quy Nhơn & các tỉnh lân cận.
-  inspo:
-    eyebrow: Phòng cảm hứng
-    heading: Trông trước, <em>hình dung sau.</em>
-    desc: Gợi ý cách phối cho từng phòng. Muốn xem căn nhà đã làm xong, mời bạn ghé mục Dự án.
+  projects:
+    heading: Nhà thật, <em>chi phí thật</em>
+    desc: Bốn căn WOTU đã bàn giao ở Quy Nhơn. Bấm vào để xem từng phòng.
+    items:
+      - id: nha-anh-phuc-phu-tai
+        ten: Nhà anh Phúc, Phú Tài
+        info: Nhà phố, làm cả nhà trong 1 tháng
+        gia: Khoảng 380 triệu
+        anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
+        alt: Phòng khách nhà phố Phú Tài tông trắng đen, sofa da và vách ốp trắng
+      - id: can-ho-flc-quy-nhon
+        ten: Căn hộ FLC Sea Tower
+        info: Căn hộ phong cách Indochine, 1 tháng
+        gia: Khoảng 285 triệu
+        anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
+        alt: Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh
+      - id: nha-van-huy-quy-nhon
+        ten: Nhà Vân và Huy
+        info: Ba phòng ngủ, bàn giao tháng 11/2026
+        anh: /uploads/projects/nha-van-huy-quy-nhon-phong-ngu-lon.webp
+        alt: Phòng ngủ tông be nâu với tủ áo kịch trần và giường bọc nệm
+      - id: can-ho-studio-tms-quy-nhon
+        ten: Căn hộ studio TMS
+        info: Một không gian, bếp và giường chung phòng
+        gia: Khoảng 80 đến 100 triệu
+        anh: /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp
+        alt: Căn studio TMS với bàn ăn tròn cạnh giường bọc nỉ xám
+  nhom:
+    heading: Đóng lẻ <em>từng món</em>
+    desc: Ảnh chụp tại nhà khách. Giá là mức khởi điểm, chưa gồm VAT.
+    cta: Xem tất cả mẫu
+  rooms:
+    heading: Một phòng <em>hết bao nhiêu?</em>
+    desc: Tính từ những phòng WOTU đã báo giá cho khách năm 2026, chưa gồm VAT.
+    cta: Xem từng phòng gồm những gì
+  process:
+    heading: Từ lúc gọi <em>đến lúc dọn vào</em>
+    steps:
+      - { t: "Đo tại nhà", d: "WOTU tới đo, ghi vị trí điện, nước, cửa. Miễn phí tại Quy Nhơn." }
+      - { t: "Báo giá từng dòng", d: "Trong 24 giờ sau khi đo. Vật liệu nào, bao nhiêu tiền, ghi riêng." }
+      - { t: "Duyệt bản vẽ", d: "Xem phối cảnh trước, sửa tới khi ưng rồi mới cắt ván." }
+      - { t: "Đóng tại xưởng Hoa Lư", d: "Thường 20 đến 30 ngày. Bạn ghé xưởng xem lúc nào cũng được, thứ 2 đến thứ 7." }
+      - { t: "Lắp và bàn giao", d: "Lắp, căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận." }
   whyUs:
-    eyebrow: Tại sao chọn Wotu
-    heading: Cam kết <em>vững như gỗ</em>.
-    desc: Bốn điều dưới đây được viết thành cam kết, không phải khẩu hiệu. Mọi đơn hàng WOTU đều có, kể cả khi bạn chỉ mua một món lẻ.
+    heading: Ba điều WOTU <em>giữ đúng</em>
     items:
-      - icon: shield
-        title: Bảo hành 2 năm
-        desc: Khung gỗ và cấu trúc chính được bảo hành 2 năm, gấp đôi mặt bằng thị trường nội thất Việt.
-      - icon: truck
-        title: Giao & lắp miễn phí
-        desc: Miễn phí giao và lắp đặt tận nhà tại Quy Nhơn, Gia Lai, đội kỹ thuật riêng, không qua bên thứ ba.
-      - icon: refresh
-        title: Đổi trả 07 ngày
-        desc: Không vừa ý vì bất kỳ lý do gì? Đổi trả miễn phí trong 07 ngày, cho những nội thất rời.
-      - icon: chat
-        title: Tư vấn 1:1
-        desc: WOTU tư vấn miễn phí qua Zalo, đo đạc, dựng 3D phòng & gợi ý combo phù hợp.
-  reviews:
-    eyebrow: Khách hàng nói gì
-    heading: Nghe khách hàng <em>kể lại</em>.
-    desc: Đánh giá của khách đã làm nội thất cùng WOTU.
-  studioBridge:
-    eyebrow: Bạn đang cần gì?
-    heading: Hai cách để <em>bắt đầu</em>.
-    desc: WOTU có một cửa hàng và một studio, cùng một xưởng, hai cách phục vụ. Chọn lối phù hợp với bạn.
-    shop:
-      label: Bạn đang ở đây
-      title: Mua nội thất đóng sẵn
-      desc: Combo và món lẻ thiết kế sẵn, giá niêm yết rõ ràng, giao & lắp trong 7 đến 28 ngày. Hợp với căn hộ cần dọn vào ở nhanh.
-      cta: Xem combo
-      href: /combo/
-    studio:
-      label: WOTU Studio
-      title: Thiết kế & thi công riêng cả căn
-      desc: Kiến trúc sư đo đạc, thiết kế theo nhà bạn, đồ gỗ đóng riêng tại xưởng. Hợp với nhà phố, biệt thự, cải tạo trọn gói.
-      cta: Khám phá Studio
-      href: /studio/
+      - { title: "Bảo hành 2 năm phần khung", desc: "Vải bọc và đệm mút 1 năm.", href: "/bao-hanh-doi-tra/" }
+      - { title: "Ván chống ẩm, dán kín bốn cạnh", desc: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", href: "/noi-that-quy-nhon/" }
+      - { title: "Đóng tại xưởng của mình", desc: "Lô 17-18 Hoa Lư, không đặt gia công bên ngoài.", href: "/studio/dich-vu/xuong-noi-that-quy-nhon/" }
   cta:
-    eyebrow: Đặt tư vấn miễn phí
-    heading: Để chuyên gia WOTU<br/>chọn combo <em>cho tổ ấm</em> của bạn.
-    desc: Để lại số điện thoại, chúng tôi gọi lại trong 15 phút, tư vấn 1:1 và gợi ý combo hợp căn nhà bạn, hoàn toàn miễn phí, không ràng buộc mua. Cần thiết kế & thi công riêng cho cả căn? Ghé thêm WOTU Studio.
-    # Form đặt tư vấn — cả 3 ô bắt buộc (anh Cris chốt 14/11: khách có nhu cầu thật không ngại điền).
+    heading: Kể WOTU nghe <em>về căn nhà của bạn</em>
+    desc: Để lại số, WOTU gọi lại trong giờ làm việc để hỏi nhu cầu và hẹn ngày đo.
     form:
-      nameLabel: Tên của bạn
-      namePlaceholder: Anh Minh, chị Lan…
-      phoneLabel: Số điện thoại
-      phonePlaceholder: 09xx xxx xxx
-      needLabel: Bạn đang cần
-      needs:
-        - Combo phòng khách
-        - Combo phòng ngủ
-        - Trọn căn hộ
-        - Thiết kế & thi công riêng
-      submit: Gọi tôi trong 15 phút
-      note: Thông tin chỉ dùng để WOTU gọi lại tư vấn cho bạn.
+      needLabel: Bạn định làm
+      needs: ["Cả căn nhà", "Một vài phòng", "Đóng lẻ vài món", "Cần tư vấn thêm"]
+      submit: Nhận báo giá
+      note: WOTU chỉ dùng thông tin này để gọi lại cho bạn.
 layout:
-  - id: combos
-    "on": true
-  - id: bestsellers
-    "on": true
-  - id: inspo
-    "on": true
-  - id: whyUs
-    "on": true
-  - id: studioBridge
-    "on": true
-  - id: reviews
-    "on": false
-  - id: cta
-    "on": true
-  - id: newsletter
-    "on": true
+  - { id: projects, "on": true }
+  - { id: nhom, "on": true }
+  - { id: rooms, "on": true }
+  - { id: process, "on": true }
+  - { id: whyUs, "on": true }
+  - { id: cta, "on": true }
 blocks: []
-combos:
-  - feature: true
-    id: combo-an-cu
-    room: studio
-    cat: Combo căn hộ · 30m²
-    name: Combo Studio
-    nameEm: An Cư
-    nameTail: " 30m²"
-    desc: "Trọn bộ 11 món cho căn hộ studio: sofa giường, bàn trà, kệ TV, giường 1m6, tủ áo 4 cánh, bàn ăn 4 ghế, bàn làm việc, kệ bếp, đèn trang trí, thảm và rèm cửa."
-    priceOld: 59.900.000đ
-    priceNew: 45.000.000đ
-    price: 45000000
-    priceNote: · trả góp 0% trong 12 tháng
-    badge: ★ Bestseller
-    badgeStyle: "background: var(--shop-bg); color: var(--shop-ink);"
-    placeholder: Combo Căn hộ studio 30m², full nội thất
-    tone: ""
-    href: /combo/an-cu/
-    photo: /uploads/combos/combos-1780205697249-y4ewy.webp
-    items:
-      - name: Sofa giường
-        dim: ""
-        price: 0
-      - name: Bàn trà
-        dim: ""
-        price: 0
-      - name: Kệ TV
-        dim: ""
-        price: 0
-      - name: Giường 1m6
-        dim: ""
-        price: 0
-      - name: Tủ áo 4 cánh
-        dim: ""
-        price: 0
-      - name: Bàn ăn 4 ghế
-        dim: ""
-        price: 0
-      - name: Bàn làm việc
-        dim: ""
-        price: 0
-      - name: Kệ bếp
-        dim: ""
-        price: 0
-      - name: Đèn trang trí
-        dim: ""
-        price: 0
-      - name: Thảm
-        dim: ""
-        price: 0
-      - name: Rèm cửa
-        dim: ""
-        price: 0
-  - id: combo-to-am
-    room: phong-khach
-    cat: Phòng khách
-    name: Combo
-    nameEm: Tổ Ấm
-    desc: Sofa văng 3 chỗ · bàn trà gỗ sồi · kệ TV 1m8 · thảm dệt tay.
-    priceOld: 28.900.000đ
-    priceNew: 18.900.000đ
-    price: 18900000
-    priceNote: · tiết kiệm 10 triệu
-    badge: Hot
-    badgeClass: terra
-    placeholder: Combo phòng khách Tổ Ấm
-    tone: ""
-    href: /combo/to-am/
-    photo: /uploads/combos/combos-1780206358790-trsvv.webp
-  - id: combo-an-yen
-    room: phong-ngu
-    cat: Phòng ngủ master
-    name: Combo
-    nameEm: An Yên
-    desc: Giường 1m8 · tủ áo 4 cánh · bàn trang điểm · 2 tab đầu giường.
-    priceOld: 32.500.000đ
-    priceNew: 22.500.000đ
-    price: 22500000
-    priceNote: · tiết kiệm 10 triệu
-    badge: Mới
-    badgeClass: sage
-    placeholder: Combo phòng ngủ An Yên
-    tone: sage
-    href: /combo/an-yen/
-  - id: combo-sum-vay
-    room: phong-an
-    cat: Phòng ăn · 6 chỗ
-    name: Combo
-    nameEm: Sum Vầy
-    desc: Bàn ăn gỗ sồi 1m6 · 6 ghế bọc nệm · tủ chén 3 cánh.
-    priceOld: 18.500.000đ
-    priceNew: 12.800.000đ
-    price: 12800000
-    priceNote: · tặng bộ chén Bát Tràng
-    placeholder: Combo phòng ăn Sum Vầy
-    tone: ""
-    href: /combo/sum-vay/
-  - id: combo-tap-trung
-    room: lam-viec
-    cat: Phòng làm việc tại nhà
-    name: Combo
-    nameEm: Tập Trung
-    desc: Bàn làm việc 1m4 · ghế công thái học · kệ sách 5 tầng · đèn LED.
-    priceOld: 12.900.000đ
-    priceNew: 8.900.000đ
-    price: 8900000
-    priceNote: · tặng đệm lưng
-    placeholder: Combo bàn làm việc Tập Trung
-    tone: sage
-    href: /combo/tap-trung/
-    photo: /uploads/combos/combos-1780206360760-ezlv3.webp
-  - id: combo-vuon-co-tich
-    room: tre-em
-    cat: Phòng trẻ em · 4 đến 10 tuổi
-    name: Combo
-    nameEm: Vườn Cổ Tích
-    desc: Giường tầng gỗ thông · bàn học · kệ đồ chơi · ghế nhỏ.
-    priceOld: 19.900.000đ
-    priceNew: 14.500.000đ
-    price: 14500000
-    priceNote: · sơn không độc hại
-    badge: −28%
-    badgeClass: terra
-    placeholder: Combo phòng trẻ em Vườn Cổ Tích
-    tone: ""
-    href: /combo/vuon-co-tich/
-bestsellers:
-  - id: p-sofa-may-3
-    meta: Sofa · 3 chỗ ngồi
-    name: Sofa văng "Mây"
-    price: 6.900.000đ
-    priceNum: 6900000
-    stars: ★★★★★
-    placeholder: Sofa văng Mây
-    tone: ""
-    href: /san-pham/sofa-may/
-  - id: p-ban-doan-vien
-    meta: Bàn ăn · gỗ sồi tự nhiên
-    name: Bàn ăn "Đoàn Viên"
-    price: 4.500.000đ
-    priceNum: 4500000
-    stars: ★★★★★
-    placeholder: Bàn ăn Đoàn Viên
-    tone: sage
-    href: /san-pham/ban-doan-vien/
-  - id: p-giuong-trang-non
-    meta: Giường · 1m6
-    name: Giường "Trăng Non"
-    price: 5.900.000đ
-    priceNum: 5900000
-    stars: ★★★★★
-    placeholder: Giường ngủ Trăng Non
-    tone: ""
-    href: /san-pham/giuong-trang-non/
-  - id: p-tu-moc
-    meta: Tủ quần áo · 4 cánh
-    name: Tủ áo "Mộc"
-    price: 7.200.000đ
-    priceNum: 7200000
-    stars: ★★★★☆
-    placeholder: Tủ quần áo Mộc
-    tone: sage
-    href: /san-pham/tu-moc/
-inspo:
-  - tall: true
-    label: Phòng khách · Tổ Ấm
-    placeholder: Phòng khách lớn · combo Tổ Ấm
-    href: /combo/to-am/
-  - label: Phòng ngủ · An Yên
-    placeholder: Phòng ngủ An Yên
-    href: /san-pham/?room=phong-ngu
-  - label: Bếp + phòng ăn · Sum Vầy
-    placeholder: Phòng ăn Sum Vầy
-    href: /san-pham/?room=phong-an
-  - label: Góc làm việc · Tập Trung
-    placeholder: Bàn làm việc Tập Trung
-    href: /san-pham/?room=lam-viec
-  - label: Phòng bé · Vườn Cổ Tích
-    placeholder: Phòng trẻ em Vườn Cổ Tích
-    href: /san-pham/?room=tre-em
-# Để trống = trang chủ không hiện khối đánh giá. Chỉ điền lời khách CÓ NGUỒN truy được
-# (link Google review, tin nhắn khách đồng ý cho đăng). Gỡ bản cũ 13/12/2026: không có nguồn.
+# Lời khách: để trống = không hiện. Chỉ điền lời khách CÓ NGUỒN truy được (link Google review,
+# tin nhắn khách đồng ý cho đăng). Bản cũ gỡ 13/12/2026 vì không có nguồn.
 reviewsSummary: null
 reviews: []

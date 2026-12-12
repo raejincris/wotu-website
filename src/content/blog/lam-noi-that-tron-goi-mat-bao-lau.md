@@ -52,13 +52,13 @@ Theo các công trình đã bàn giao, chậm tiến độ hiếm khi đến t�
 
 ### Nếu bạn đang gấp
 
-Có ba đường rút ngắn, xếp theo mức độ nhanh dần.
+Có ba đường rút ngắn.
 
-Cần đồ trong **48 giờ**: chọn sản phẩm lẻ đang có sẵn tại xưởng, giao và lắp trong nội thành Quy Nhơn.
+Chia đợt: làm trước những món bắt buộc phải có để dọn vào, như giường, tủ áo, tủ bếp. Vách ốp và kệ trang trí để đợt sau.
 
-Cần một phòng hoặc cả căn studio trong **7 đến 28 ngày**: chọn [combo đóng sẵn](/combo/), giá niêm yết công khai từ 8,9 triệu, tỉ lệ và tông màu đã cân sẵn với nhau.
+Chọn theo [mẫu đã đóng](/san-pham/): bản vẽ có sẵn, chỉ chỉnh số đo và màu, nên đỡ được vòng thiết kế từ đầu.
 
-Cần đồ đóng riêng nhưng vẫn muốn nhanh: giữ nguyên phương án sau vòng sửa thứ hai, và tránh các hạng mục phải đặt vật liệu. Chỉ riêng hai việc đó đã cắt được vài tuần.
+Giữ nguyên phương án sau vòng sửa thứ hai, và tránh các hạng mục phải đặt vật liệu. Chỉ riêng hai việc đó đã cắt được vài tuần.
 
 Ngược lại, nếu nhà bạn còn 3 tháng nữa mới nhận, đây là lúc tốt nhất để bắt đầu. Thiết kế thong thả bao giờ cũng ra kết quả tốt hơn thiết kế chạy deadline.
 

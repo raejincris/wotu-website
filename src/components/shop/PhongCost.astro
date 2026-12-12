@@ -1,0 +1,29 @@
+---
+/** Chi phí theo phòng: thanh khoảng giá trên cùng một thang, số từ báo giá thật (nhom.yml). */
+import { phongData } from '../../lib/danh-muc';
+const max = 45;
+const pct = (n: number) => `${(n / max) * 100}%`;
+---
+<div class="pc">
+  {phongData.ds.map((p) => (
+    <div class="pc-row">
+      <div class="pc-name"><strong>{p.ten}</strong><span>{p.mau} {p.slug === 'bep' ? 'căn bếp' : 'phòng'} đã báo giá</span></div>
+      <div class="pc-bar" role="img" aria-label={`${p.ten}: thường từ ${p.tu} đến ${p.den} triệu, mức ở giữa ${p.giua} triệu`}>
+        <i style={`left:${pct(p.tu)};width:${pct(p.den - p.tu)}`}></i><b style={`left:${pct(p.giua)}`}></b>
+      </div>
+      <div class="pc-val"><strong>{p.tu} đến {p.den} triệu</strong><span>ở giữa: {p.giua} triệu</span></div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .pc { border-top: 1px solid currentColor; }
+  .pc-row { display: grid; grid-template-columns: 180px 1fr 190px; gap: 12px 32px; align-items: center; padding: 22px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
+  .pc-name strong { display: block; font-family: var(--shop-serif); font-weight: 500; font-size: 28px; line-height: 1.1; }
+  .pc-name span, .pc-val span { font-size: 14px; opacity: .78; }
+  .pc-bar { position: relative; height: 18px; border-radius: 9px; background: color-mix(in oklab, currentColor 12%, transparent); }
+  .pc-bar i { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: var(--shop-accent); }
+  .pc-bar b { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: currentColor; }
+  .pc-val { text-align: right; } .pc-val strong { display: block; font-size: 19px; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 760px) { .pc-row { grid-template-columns: 1fr auto; } .pc-bar { grid-column: 1 / -1; grid-row: 2; } .pc-name strong { font-size: 24px; } .pc-val strong { font-size: 17px; } }
+</style>

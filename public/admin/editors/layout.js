@@ -18,14 +18,13 @@ const escTxt = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;
 
 const PAGES = {
   shop: {
-    label: 'Trang chủ Shop',
+    label: 'Trang chủ',
     file: 'src/data/shop-home.yml',
     preview: 'https://www.wotu.vn/',
-    defaults: ['combos', 'bestsellers', 'inspo', 'whyUs', 'reviews', 'cta', 'newsletter'],
+    defaults: ['projects', 'nhom', 'rooms', 'process', 'whyUs', 'cta'],
     labels: {
-      combos: 'Combo nội thất', bestsellers: 'Sản phẩm bán chạy', inspo: 'Phòng cảm hứng',
-      whyUs: 'Cam kết (Why Us)', reviews: 'Đánh giá khách hàng', cta: 'CTA liên hệ',
-      newsletter: 'Đăng ký nhận tin',
+      projects: 'Công trình', nhom: 'Nhóm sản phẩm', rooms: 'Chi phí theo phòng',
+      process: 'Quy trình', whyUs: 'Cam kết', cta: 'Form báo giá', reviews: 'Lời khách',
     },
   },
   studio: {

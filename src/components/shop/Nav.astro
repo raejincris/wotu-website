@@ -15,18 +15,17 @@ const pathname = Astro.url.pathname;
 // vỡ dòng đè logo (fix 15/07). Trang tuỳ chỉnh (admin, nav:true) vào dropdown
 // để menu không phình khi thêm trang mới.
 const primaryLinks: NavLink[] = [
-  { label: 'Combo nội thất', href: '/combo/' },
+  { label: 'Công trình', href: '/studio/projects/' },
   { label: 'Sản phẩm', href: '/san-pham/' },
-  { label: 'Phòng mẫu', href: '/phong-mau/' },
+  { label: 'Chi phí theo phòng', href: '/combo/' },
+  { label: 'Dịch vụ', href: '/studio/dich-vu/' },
 ];
 const moreLinks: NavLink[] = [
-  { label: 'Cảm hứng', href: '/#inspo' },
-  { label: 'Bảo hành', href: '/#why' },
+  { label: 'Nhật ký', href: '/studio/blog/' },
   ...navPages('shop').map((p) => ({ label: p.title, href: `/${p.slug}/` })),
 ];
 const tailLinks: NavLink[] = [
   { label: 'Studio ↗', href: '/studio/' },
-  { label: 'Tư vấn', href: '/#contact' },
 ];
 // Drawer mobile: đủ mọi link, phẳng, đúng thứ tự cũ.
 const allLinks: NavLink[] = [...primaryLinks, ...moreLinks, ...tailLinks];
@@ -72,11 +71,7 @@ const linkAttrs = (l: NavLink) => ({
           <div class="shop-search-results"></div>
         </div>
       </div>
-      <button class="shop-icon-btn" id="wotu-cart-btn" aria-label="Mở giỏ hàng" type="button" style="position: relative;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span class="shop-badge-dot" id="wotu-cart-badge" hidden>0</span>
-      </button>
-      <a class="shop-btn shop-btn-primary" href="/#contact">Đặt tư vấn <span class="arr">→</span></a>
+      <a class="shop-btn shop-btn-primary" href="/#contact">Nhận báo giá</a>
       <button type="button" class="shop-icon-btn shop-nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="wotu-shop-drawer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
@@ -101,39 +96,7 @@ const linkAttrs = (l: NavLink) => ({
 </div>
 
 <script>
-  import { getCartCount, onChange } from '../../lib/shop-store';
   import { loadIndex, filterProducts, highlightMatch, logSearch, loadTop, type SearchEntry } from '../../lib/search/client';
-
-  const btn = document.getElementById('wotu-cart-btn');
-  const badge = document.getElementById('wotu-cart-badge');
-
-  let prevN = -1;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function refreshBadge(): void {
-    if (!badge) return;
-    const n = getCartCount();
-    if (n <= 0) {
-      badge.hidden = true;
-    } else {
-      badge.hidden = false;
-      badge.textContent = String(n);
-      // Pulse khi số lượng tăng (không khi load/giảm), gate reduced-motion.
-      if (!reduce && prevN >= 0 && n > prevN) {
-        badge.classList.remove('pulse');
-        void badge.offsetWidth; // restart animation
-        badge.classList.add('pulse');
-      }
-    }
-    prevN = n;
-  }
-
-  btn?.addEventListener('click', () => {
-    const fn = (window as unknown as { __wotuOpenCart?: () => void }).__wotuOpenCart;
-    if (typeof fn === 'function') fn();
-  });
-
-  refreshBadge();
-  onChange(refreshBadge);
 
   // ===== Dropdown "Thêm" (desktop) — <details> native, JS chỉ enhancement =====
   const more = document.querySelector<HTMLDetailsElement>('.shop-nav-more');
@@ -203,7 +166,7 @@ const linkAttrs = (l: NavLink) => ({
     const sResults = searchWrap.querySelector<HTMLElement>('.shop-search-results')!;
 
     const PRODUCT_CAP = 4, CONTENT_CAP = 4;
-    const SUGGEST = ['Sofa', 'Combo', 'Bàn ăn', 'Giường', 'Thảm', 'Kệ TV'];
+    const SUGGEST = ['Tủ quần áo', 'Tủ bếp', 'Giường', 'Kệ TV', 'Ốp tường'];
     const RKEY = 'wotu-recent-search';
     const getRecent = (): string[] => { try { return (JSON.parse(localStorage.getItem(RKEY) || '[]') as string[]).slice(0, 6); } catch { return []; } };
     const pushRecent = (q: string) => {

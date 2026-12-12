@@ -1,6 +1,6 @@
 /**
  * app.js — WOTU Admin SPA
- * Hash router: #dashboard | #site | #sofa | #combo | #shop-home | #home-hero
+ * Hash router: #dashboard | #site | #home-hero
  * Layout: sidebar nav (desktop persistent, mobile drawer) + content panels
  */
 
@@ -163,15 +163,13 @@ function setupPreview() {
 
 /** Tên dễ đọc cho vài file hay sửa — fallback là chính đường dẫn. */
 const FILE_LABEL = {
-  'src/data/shop-home.yml': 'Trang chủ Shop',
+  'src/data/shop-home.yml': 'Trang chủ',
   'src/data/home.yml': 'Trang chủ Studio',
   'src/data/site.yml': 'Thông tin chung',
   'src/data/footer.yml': 'Chân trang',
-  'src/data/shop-products.yml': 'Sản phẩm',
   'src/data/theme.yml': 'Giao diện',
   'src/data/services.yml': 'Dịch vụ',
   'src/data/tuyen-dung.yml': 'Trang tuyển dụng',
-  'src/data/phong-mau.yml': 'Phòng mẫu',
 };
 const fileLabel = (p) => (FILE_LABEL[p] ? `${FILE_LABEL[p]} (${p})` : p);
 
@@ -309,8 +307,8 @@ function relabelSaveButtons() {
 
 const PANELS = [
   'panel-dashboard',
-  'panel-site', 'panel-sofa', 'panel-combo', 'panel-shop-home', 'panel-home-hero',
-  'panel-shop-hero', 'panel-products', 'panel-phong-mau', 'panel-footer',
+  'panel-site', 'panel-home-hero',
+  'panel-footer',
   'panel-studio-home', 'panel-services', 'panel-privacy', 'panel-theme',
   'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung',
 ];
@@ -319,13 +317,7 @@ const HASH_MAP = {
   '':            'panel-dashboard',
   'dashboard':   'panel-dashboard',
   'site':        'panel-site',
-  'sofa':        'panel-sofa',
-  'combo':       'panel-combo',
-  'shop-home':   'panel-shop-home',
   'home-hero':   'panel-home-hero',
-  'shop-hero':   'panel-shop-hero',
-  'products':    'panel-products',
-  'phong-mau':   'panel-phong-mau',
   'footer':      'panel-footer',
   'studio-home': 'panel-studio-home',
   'services':    'panel-services',
@@ -340,13 +332,7 @@ const HASH_MAP = {
 const PANEL_META = {
   'panel-dashboard': { title: 'Dashboard',                preview: null },
   'panel-site':      { title: 'Thông tin liên hệ',        preview: 'https://www.wotu.vn/studio/' },
-  'panel-sofa':      { title: 'Sofa Mây',                 preview: 'https://www.wotu.vn/san-pham/sofa-may/' },
-  'panel-combo':     { title: 'Combo Tổ Ấm',              preview: 'https://www.wotu.vn/combo/to-am/' },
-  'panel-shop-home': { title: 'Combo trang chủ',          preview: 'https://www.wotu.vn/' },
   'panel-home-hero': { title: 'Trang chủ Studio',         preview: 'https://www.wotu.vn/studio/' },
-  'panel-shop-hero': { title: 'Trang chủ Shop',           preview: 'https://www.wotu.vn/' },
-  'panel-products':  { title: 'Catalog sản phẩm',         preview: 'https://www.wotu.vn/san-pham/' },
-  'panel-phong-mau': { title: 'Phòng mẫu',                preview: 'https://www.wotu.vn/phong-mau/to-am/' },
   'panel-footer':    { title: 'Footer & Menu',            preview: 'https://www.wotu.vn/studio/' },
   'panel-studio-home': { title: 'Studio — Các section',   preview: 'https://www.wotu.vn/studio/' },
   'panel-services':  { title: 'Trang dịch vụ',            preview: 'https://www.wotu.vn/studio/dich-vu/' },
@@ -360,13 +346,7 @@ const PANEL_META = {
 
 const EDITOR_MAP = {
   'site':       '/admin/editors/site-info.js',
-  'sofa':       '/admin/editors/sofa-may.js',
-  'combo':      '/admin/editors/combo.js',
-  'shop-home':  '/admin/editors/shop-home.js',
   'home-hero':  '/admin/editors/home-hero.js',
-  'shop-hero':  '/admin/editors/shop-hero.js',
-  'products':   '/admin/editors/products.js',
-  'phong-mau':  '/admin/editors/phong-mau.js',
   'footer':     '/admin/editors/footer.js',
   'studio-home': '/admin/editors/studio-home.js',
   'services':   '/admin/editors/services.js',
@@ -379,13 +359,6 @@ const EDITOR_MAP = {
 };
 
 const FILE_STATUS_CONFIG = [
-  // Shop · Trang bán hàng
-  { name: 'Trang chủ Shop',    path: 'src/data/shop-home.yml',       hash: 'shop-hero' },
-  { name: 'Combo trang chủ',   path: 'src/data/shop-home.yml',       hash: 'shop-home' },
-  { name: 'Catalog sản phẩm',  path: 'src/data/shop-products.yml',   hash: 'products' },
-  { name: 'Combo Tổ Ấm',       path: 'src/data/combo-to-am.yml',     hash: 'combo' },
-  { name: 'Sofa Mây',          path: 'src/data/shop-sofa-may.yml',   hash: 'sofa' },
-  { name: 'Phòng mẫu',         path: 'src/data/phong-mau-to-am.yml', hash: 'phong-mau' },
   // Studio · Trang thiết kế
   { name: 'Trang chủ Studio',  path: 'src/data/home.yml',            hash: 'home-hero' },
   { name: 'Studio — section',  path: 'src/data/home.yml',            hash: 'studio-home' },

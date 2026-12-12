@@ -40,6 +40,6 @@ Ba con số này không phải bảng giá. Chúng là chi phí thật của ba 
 
 Trọn gói đáng chọn khi nhà bạn có kích thước khó, khi bạn muốn cả căn đồng bộ một tông, hoặc khi bạn không có thời gian điều phối nhiều bên. Đổi lại, bạn giao gần như toàn bộ quyết định cho một đơn vị, nên việc chọn đúng người quan trọng hơn chọn đúng giá. Năm câu nên hỏi trước khi đặt cọc, chúng tôi viết riêng trong [bài này](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).
 
-Ngược lại, nếu nhà mới xây và ngân sách còn hạn chế, làm từng đợt lại hợp lý hơn. Lấp phần cất đồ trước, phần trang trí để sau. Hoặc bắt đầu bằng [combo đóng sẵn](/combo/) với giá niêm yết công khai từ 8,9 triệu, rồi bổ sung dần.
+Ngược lại, nếu nhà mới xây và ngân sách còn hạn chế, làm từng đợt lại hợp lý hơn. Lấp phần cất đồ trước, phần trang trí để sau. Hoặc bắt đầu bằng một phòng, xem trước [từng phòng hết khoảng bao nhiêu](/combo/), rồi bổ sung dần.
 
 Nhà anh chị đang ở Quy Nhơn và cần một đơn vị chịu trách nhiệm từ bản vẽ đến bàn giao? [WOTU Studio](/studio/) đo đạc, dựng 3D và gửi báo giá chi tiết từng hạng mục trong 24 giờ, miễn phí và không ràng buộc. Gọi 0933 774 708, hoặc xem trước cách WOTU tính giá tại [trang báo giá](/bao-gia/) và [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).
