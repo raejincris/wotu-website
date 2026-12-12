@@ -41,7 +41,7 @@ blocks:
     type: richText
     eyebrow: "Mục 5"
     heading: "Giao nhận &amp; lắp đặt"
-    body: "<p>WOTU giao và lắp đặt <strong>miễn phí trong nội thành Quy Nhơn và bán kính 20km</strong>. Khu vực xa hơn được báo phí vận chuyển thực tế trước khi chốt đơn.</p><p>Thời gian giao phụ thuộc hạng mục: hàng có sẵn thường trong vài ngày, hàng đóng theo yêu cầu tính theo tiến độ sản xuất đã thống nhất trong hợp đồng. Chúng tôi liên hệ chốt lịch cụ thể và báo trước 24 giờ.</p><p>Chi tiết đầy đủ ở trang <a href=\"/giao-hang-lap-dat/\">Giao hàng &amp; Lắp đặt</a>.</p>"
+    body: "<p>WOTU giao và lắp đặt <strong>miễn phí trong nội thành Quy Nhơn</strong>. Ngoài nội thành được báo phí vận chuyển thực tế trước khi chốt đơn.</p><p>Thời gian giao phụ thuộc hạng mục: hàng có sẵn thường trong vài ngày, hàng đóng theo yêu cầu tính theo tiến độ sản xuất đã thống nhất trong hợp đồng. Chúng tôi liên hệ chốt lịch cụ thể và báo trước 24 giờ.</p><p>Chi tiết đầy đủ ở trang <a href=\"/giao-hang-lap-dat/\">Giao hàng &amp; Lắp đặt</a>.</p>"
     align: left
 
   - id: bao-hanh

@@ -55,7 +55,7 @@ services:
     - num: /02
       title: Xây dựng
       em: '& cải tạo'
-      desc: Đội thi công tại chỗ, quản lý chất lượng vật liệu và tiến độ minh bạch theo tuần. Cam kết bảo hành kết cấu trọn đời.
+      desc: Đội thi công tại chỗ, quản lý chất lượng vật liệu và tiến độ minh bạch theo tuần. Bảo hành kết cấu theo cam kết riêng trong hợp đồng.
       tags:
         - Phần thô
         - Cải tạo
@@ -107,14 +107,14 @@ about:
   body: WOTU là studio thiết kế và thi công nội thất, đặt cơ sở tại Quy Nhơn từ 2022. Chúng tôi nhận có giới hạn, để mỗi dự án đều được dõi theo bằng đôi mắt của chính những người đã vẽ ra chúng.
   ctaLabel: Về chúng tôi
   stats:
-    - n: '042'
-      l: Dự án hoàn thiện · 2022 đến 2026
+    - n: 500+
+      l: Tổ ấm đã hoàn thiện
     - n: '07'
       l: Tỉnh thành đã đồng hành
     - n: '2022'
       l: Năm WOTU bắt đầu tại Quy Nhơn
-    - n: 100%
-      l: Bảo hành kết cấu trọn đời
+    - n: 2 năm
+      l: Bảo hành phần khung
 quote:
   number: /06
   label: Lời kể của khách

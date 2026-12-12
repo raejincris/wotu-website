@@ -19,8 +19,8 @@ blocks:
     items:
       - value: "2022"
         label: "Làm nội thất tại Quy Nhơn từ"
-      - value: "160+"
-        label: "Công trình đã bàn giao"
+      - value: "500+"
+        label: "Tổ ấm đã hoàn thiện"
       - value: "2 năm"
         label: "Bảo hành khung gỗ, gấp đôi mặt bằng chung"
 
@@ -115,7 +115,7 @@ blocks:
       - question: "WOTU có nhận thiết kế và thi công trọn gói cả căn không?"
         answer: "<p>Có, đó là <a href='/studio/'>WOTU Studio</a>: kiến trúc sư đo đạc, dựng 3D cho xem trước, thiết kế theo đúng căn nhà bạn, rồi đồ gỗ đóng tại xưởng WOTU. Nhận nhà phố, biệt thự, căn hộ và cải tạo trọn gói từ thô đến hoàn thiện.</p>"
       - question: "Giao và lắp đặt có mất phí không? Ngoài Quy Nhơn có giao không?"
-        answer: "<p>Miễn phí giao và lắp đặt tận nhà tại <strong>Quy Nhơn, Gia Lai</strong> với đội kỹ thuật riêng của WOTU, không qua bên thứ ba. Ngoài tỉnh vẫn giao toàn quốc bằng xe chuyên dụng, phí tính theo khoảng cách và báo trước khi bạn xác nhận. Chi tiết: <a href='/giao-hang-lap-dat/'>Giao hàng &amp; lắp đặt</a>.</p>"
+        answer: "<p>Miễn phí giao và lắp đặt tận nhà trong <strong>nội thành Quy Nhơn</strong> với đội kỹ thuật riêng của WOTU, không qua bên thứ ba. Ngoài tỉnh vẫn giao toàn quốc bằng xe chuyên dụng, phí tính theo khoảng cách và báo trước khi bạn xác nhận. Chi tiết: <a href='/giao-hang-lap-dat/'>Giao hàng &amp; lắp đặt</a>.</p>"
       - question: "Bảo hành thế nào nếu đồ có vấn đề?"
         answer: "<p>Khung gỗ và cấu trúc chính bảo hành <strong>2 năm</strong>, gấp đôi mặt bằng thị trường. Nội thất rời không vừa ý được đổi trả trong <strong>7 ngày</strong>. Chi tiết từng hạng mục: <a href='/bao-hanh-doi-tra/'>Bảo hành &amp; đổi trả</a>.</p>"
       - question: "Gỗ WOTU dùng là gỗ gì, có phải gỗ tự nhiên không?"

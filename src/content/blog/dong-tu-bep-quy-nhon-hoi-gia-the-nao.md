@@ -19,6 +19,6 @@ Con số cuối thì phải đo mới có. Quy trình qua [WOTU Studio](/studio/
 
 Còn nếu muốn ước lượng khung ngân sách trước khi gọi ai, có hai mốc thật để bám: những căn bếp WOTU đã báo giá năm 2026 thường nằm trong khoảng **12 đến 40 triệu**, ở giữa là **28 triệu**, chưa gồm VAT. Muốn sát hơn thì nhập chiều dài bếp vào [ô ước tính ở trang tủ bếp](/san-pham/tu-bep/). Đo xong mới có con số cuối.
 
-Một mẹo khi đi hỏi giá bất kỳ đâu, kể cả chúng tôi: yêu cầu báo giá ghi rõ *loại ván, loại phụ kiện, thời gian bảo hành* trên giấy. WOTU dùng ván có hoá đơn 100%, bảo hành 2 năm khung gỗ ghi trong hợp đồng, giao lắp miễn phí trong Quy Nhơn, Gia Lai. Đơn vị nào ngại viết ra ba dòng đó, con số của họ rẻ vì một lý do.
+Một mẹo khi đi hỏi giá bất kỳ đâu, kể cả chúng tôi: yêu cầu báo giá ghi rõ *loại ván, loại phụ kiện, thời gian bảo hành* trên giấy. WOTU dùng ván có hoá đơn 100%, bảo hành 2 năm khung gỗ ghi trong hợp đồng, giao lắp miễn phí trong nội thành Quy Nhơn. Đơn vị nào ngại viết ra ba dòng đó, con số của họ rẻ vì một lý do.
 
 Bếp là phòng duy nhất trong nhà vừa chịu nước, vừa chịu nhiệt, vừa mở ra đóng vào mỗi ngày vài chục lần. Đáng để hỏi kỹ hơn một câu "bao nhiêu một mét". Ghé xưởng WOTU ở Lô 17-18 Hoa Lư, Quy Nhơn (thứ 2 đến thứ 7, 8h đến 17h30), hoặc bắt đầu từ trang tổng quan [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).

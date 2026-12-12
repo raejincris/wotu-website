@@ -138,7 +138,7 @@ services:
       - q: "WOTU có xưởng riêng hay đặt gia công bên ngoài?"
         a: "Có xưởng riêng tại Lô 17-18 Hoa Lư, Quy Nhơn, cùng địa chỉ với văn phòng. Đồ gỗ đóng tại xưởng và do chính đội của WOTU lắp. Bạn có thể ghé xem từ thứ 2 đến thứ 7, 8h đến 17h30."
       - q: "WOTU có thi công ngoài Quy Nhơn không?"
-        a: "Có. WOTU đã làm ở An Nhơn và Sông Cầu. Giao và lắp miễn phí trong bán kính 20km từ Quy Nhơn; xa hơn thì phí vận chuyển được báo trước khi chốt đơn."
+        a: "Có. WOTU đã làm ở An Nhơn và Sông Cầu. Giao và lắp miễn phí trong nội thành Quy Nhơn; ngoài nội thành thì phí vận chuyển được báo trước khi chốt đơn."
     relatedHeading: "Công trình đã bàn giao"
     relatedIntro: "Từ cuối tháng 6 đến đầu tháng 12/2026, WOTU bàn giao 27 đơn lớn nhỏ: 13 căn nhà và phòng lẻ, 5 bộ tủ, 4 căn bếp, một cửa hàng, còn lại là kệ, bàn và việc sửa chữa. Các địa chỉ nằm ở phường Quy Nhơn, Quy Nhơn Nam, Quy Nhơn Bắc, Quy Nhơn Đông, An Nhơn, xa nhất là Sông Cầu."
 
@@ -218,7 +218,7 @@ services:
       - "Thùng tủ, cánh và hệ ngăn kéo đóng tại xưởng Hoa Lư"
       - "Lắp ray trượt, bản lề giảm chấn, phụ kiện kéo"
       - "Mặt đá, kính ốp tường và đèn LED (nếu chọn)"
-      - "Giao lắp miễn phí tại Quy Nhơn, Gia Lai"
+      - "Giao lắp miễn phí trong nội thành Quy Nhơn"
       - "Bảo hành 2 năm khung gỗ"
     process:
       - { t: "Đo tại nhà", d: "Đo tường thật, ghi nhận vị trí ống nước, ổ điện, cửa sổ." }
@@ -265,7 +265,7 @@ services:
       - "Ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh"
       - "Phủ bề mặt melamine, laminate hoặc acrylic theo yêu cầu"
       - "Sơn hoàn thiện và xử lý bề mặt tại chỗ"
-      - "Giao và lắp miễn phí tại Quy Nhơn, Gia Lai; giao toàn quốc"
+      - "Giao và lắp miễn phí trong nội thành Quy Nhơn; giao toàn quốc"
       - "Bảo hành 2 năm khung gỗ"
     process:
       - { t: "Gửi kích thước", d: "Bản vẽ, ảnh mẫu hoặc chỉ cần số đo, chúng tôi đọc được hết." }

@@ -41,3 +41,11 @@ for (const path of ['/', '/studio/', '/noi-that-quy-nhon/', '/san-pham/', '/comb
     expect(html).not.toMatch(/Nguyễn Hà My|Trần Quốc Trung|Lê Phương Linh|NGUYỄN ANH M\./);
   });
 }
+
+// Anh Cris chốt 13/12/2026: 500+ tổ ấm, giao lắp miễn phí CHỈ trong nội thành Quy Nhơn, bảo hành khung 2 năm.
+for (const path of ['/', '/studio/', '/noi-that-quy-nhon/', '/bao-gia/', '/giao-hang-lap-dat/', '/dieu-khoan/', '/cau-hoi-thuong-gap/', '/studio/dich-vu/tu-bep-quy-nhon/', '/studio/dich-vu/thi-cong-noi-that/']) {
+  test(`${path} — phí giao, số công trình, bảo hành nói một giọng`, async ({ request }) => {
+    const html = await (await request.get(path)).text();
+    expect(html).not.toMatch(/20 ?km|160\+|trọn đời|miễn phí[^.<]{0,25}Gia Lai/i);
+  });
+}

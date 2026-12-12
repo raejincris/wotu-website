@@ -1,5 +1,5 @@
 title: "Giao hàng & Lắp đặt"
-description: "Chính sách giao hàng và lắp đặt nội thất WOTU: miễn phí trong Quy Nhơn và vùng lân cận, lịch hẹn linh hoạt, đội thợ lành nghề tận tình."
+description: "Chính sách giao hàng và lắp đặt nội thất WOTU: miễn phí trong nội thành Quy Nhơn, lịch hẹn linh hoạt, đội thợ lành nghề tận tình."
 template: shop
 blocks:
   - id: hero
@@ -15,7 +15,7 @@ blocks:
     items:
       - icon: "🚚"
         heading: "Miễn phí trong Quy Nhơn"
-        text: "Giao & lắp đặt hoàn toàn miễn phí trong nội thành Quy Nhơn và các vùng lân cận (bán kính 20km)."
+        text: "Giao & lắp đặt hoàn toàn miễn phí trong nội thành Quy Nhơn. Ngoài nội thành, WOTU báo phí trước khi bạn chốt đơn."
       - icon: "📅"
         heading: "Lịch hẹn linh hoạt"
         text: "Đặt lịch theo ca sáng/chiều, kể cả cuối tuần. Chúng tôi xác nhận giờ cụ thể trước 24h để bạn chủ động."
@@ -38,7 +38,7 @@ blocks:
     heading: "Câu hỏi thường gặp"
     items:
       - question: "Giao hàng có mất phí không?"
-        answer: "<p>Miễn phí trong nội thành Quy Nhơn và bán kính 20km. Đối với khu vực xa hơn (Bình Định, Phú Yên, toàn quốc), chúng tôi báo phí vận chuyển thực tế dựa trên khoảng cách và khối lượng, thông thường 200.000 đến 600.000đ/chuyến.</p>"
+        answer: "<p>Miễn phí trong nội thành Quy Nhơn. Ngoài nội thành (Bình Định, Phú Yên, toàn quốc), chúng tôi báo phí vận chuyển thực tế dựa trên khoảng cách và khối lượng, thông thường 200.000 đến 600.000đ/chuyến.</p>"
         open: true
       - question: "Tôi có thể chọn ngày giờ giao không?"
         answer: "<p>Có. Sau khi đặt cọc, nhân viên WOTU sẽ liên hệ để bạn chọn ca sáng (8 đến 12h) hoặc chiều (13 đến 17h), kể cả thứ 7 và chủ nhật.</p>"
