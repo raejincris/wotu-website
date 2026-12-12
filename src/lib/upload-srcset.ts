@@ -1,6 +1,6 @@
 /**
- * srcset cho ảnh tự host trong /uploads/ (bản `-640.webp` sinh bởi `npm run thumbs`).
- * Chạy lúc build: CHỈ khai bản 640 khi file có thật, nên ảnh mới upload chưa có thumb
+ * srcset cho ảnh tự host trong /uploads/ (bản `-640`, `-1024` sinh bởi `npm run thumbs`).
+ * Chạy lúc build: CHỈ khai bản nhỏ khi file có thật, nên ảnh mới upload chưa có thumb
  * vẫn hiện bình thường bằng ảnh gốc (không 404).
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,12 +25,12 @@ export function uploadSrcset(src?: string): string | undefined {
   if (!src || !src.startsWith('/uploads/') || !src.endsWith('.webp')) return undefined;
   if (cache.has(src)) return cache.get(src);
   const full = join(PUBLIC, src);
-  const small = src.replace(/\.webp$/, '-640.webp');
+  const parts = [640, 1024]
+    .map((w) => ({ w, url: src.replace(/\.webp$/, `-${w}.webp`) }))
+    .filter((x) => existsSync(join(PUBLIC, x.url)));
   let out: string | undefined;
-  if (existsSync(full) && existsSync(join(PUBLIC, small))) {
-    const w = webpWidth(full);
-    if (w && w > 640) out = `${small} 640w, ${src} ${w}w`;
-  }
+  const w = existsSync(full) && parts.length ? webpWidth(full) : null;
+  if (w && w > 640) out = [...parts.map((x) => `${x.url} ${x.w}w`), `${src} ${w}w`].join(', ');
   cache.set(src, out);
   return out;
 }

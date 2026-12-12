@@ -25,8 +25,9 @@ const ROOT = resolve(__dirname, '..', 'public', 'uploads');
 // Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products/blog (line-art
 // ~20KB, không đáng).
 const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau'];
-const THUMB_W = 640;
-const SUFFIX = '-640.webp';
+// 640 cho card lưới, 1024 cho ảnh đầu trang trên điện thoại (màn 2x đến 3x).
+const SIZES = [{ w: 640, q: 74 }, { w: 1024, q: 74 }];
+const IS_THUMB = /-(640|1024)\.webp$/;
 
 let made = 0, skipped = 0, tiny = 0;
 
@@ -34,30 +35,18 @@ for (const folder of FOLDERS) {
   const dir = join(ROOT, folder);
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir)) {
-    if (!name.endsWith('.webp') || name.endsWith(SUFFIX)) continue;
+    if (!name.endsWith('.webp') || IS_THUMB.test(name)) continue;
     const src = join(dir, name);
-    const out = join(dir, name.replace(/\.webp$/, SUFFIX));
-
-    // Skip nếu thumb đã mới hơn source.
-    if (existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs) {
-      skipped++;
-      continue;
+    const { width = 0 } = await sharp(src).metadata();
+    for (const { w, q } of SIZES) {
+      // Bản 640 luôn có (card cũ khai cứng `-640.webp`); bản 1024 chỉ khi ảnh gốc lớn hơn hẳn.
+      if (w > 640 && width <= w * 1.1) continue;
+      const out = join(dir, name.replace(/\.webp$/, `-${w}.webp`));
+      if (existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs) { skipped++; continue; }
+      if (width <= w) { await sharp(src).webp({ quality: 80 }).toFile(out); tiny++; continue; }
+      await sharp(src).resize({ width: w, withoutEnlargement: true }).webp({ quality: q }).toFile(out);
+      made++;
     }
-
-    const meta = await sharp(src).metadata();
-    if ((meta.width ?? 0) <= THUMB_W) {
-      // Source đã nhỏ — vẫn ghi bản copy để srcset luôn hợp lệ.
-      await sharp(src).webp({ quality: 80 }).toFile(out);
-      tiny++;
-      continue;
-    }
-    await sharp(src)
-      .resize({ width: THUMB_W, withoutEnlargement: true })
-      .webp({ quality: 74 })
-      .toFile(out);
-    made++;
-    const sz = (statSync(out).size / 1024).toFixed(0);
-    console.log(`  ✓ ${folder}/${name} → ${name.replace(/\.webp$/, SUFFIX)} (${sz}KB)`);
   }
 }
 
