@@ -33,10 +33,10 @@ sections:
         gia: Khoảng 285 triệu
         anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
         alt: Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh
-      - id: nha-van-huy-quy-nhon
-        ten: Nhà Vân và Huy
-        info: Ba phòng ngủ, bàn giao tháng 11/2026
-        anh: /uploads/projects/nha-van-huy-quy-nhon-phong-ngu-lon.webp
+      - id: noi-that-mau-be-quy-nhon
+        ten: Nội thất màu be
+        info: Nhà ở, ba phòng ngủ, bàn giao tháng 11/2026
+        anh: /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
         alt: Phòng ngủ tông be nâu với tủ áo kịch trần và giường bọc nệm
       - id: can-ho-studio-tms-quy-nhon
         ten: Căn hộ studio TMS

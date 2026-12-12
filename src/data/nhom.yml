@@ -7,7 +7,7 @@ luuYGia: "Giá khởi điểm, chưa gồm VAT. Giá cuối tính theo số đo 
 nhom:
   - slug: tu-quan-ao
     ten: "Tủ quần áo"
-    anh: /uploads/projects/nha-van-huy-quy-nhon-tu-ao-xam.webp
+    anh: /uploads/projects/noi-that-mau-be-quy-nhon-tu-ao-xam.webp
     alt: "Tủ áo xám viền đậm cao gần sát trần, WOTU đóng tại Quy Nhơn"
     phong: phong-ngu
     moTa: "Kịch trần, cánh mở hoặc cánh kính, chia ngăn theo đồ của từng người."
@@ -68,7 +68,7 @@ nhom:
     hoi:
       - { q: "Giá giường đã gồm nệm nằm chưa?", a: "Chưa. Giá là phần khung giường, vạt và đầu giường. Nệm nằm anh chị mua loại mình quen." }
       - { q: "Đóng giường có ngăn kéo được không?", a: "Được. Ngăn kéo hoặc khoang nâng tính thêm theo số lượng, chọn lúc duyệt bản vẽ." }
-    xemThem: { href: "/studio/projects/nha-van-huy-quy-nhon/", label: "Ba phòng ngủ nhà Vân và Huy" }
+    xemThem: { href: "/studio/projects/noi-that-mau-be-quy-nhon/", label: "Ba phòng ngủ trong nhà nội thất màu be" }
 
   - slug: op-tuong-vach
     ten: "Ốp tường và vách trang trí"
@@ -110,7 +110,7 @@ nhom:
 
   - slug: ban-trang-diem
     ten: "Bàn trang điểm"
-    anh: /uploads/projects/nha-van-huy-quy-nhon-ban-trang-diem.webp
+    anh: /uploads/projects/noi-that-mau-be-quy-nhon-ban-trang-diem.webp
     alt: "Bàn trang điểm bo góc cạnh cửa sổ, gương cao và tủ kính có đèn"
     phong: phong-ngu
     moTa: "Bàn treo hoặc có chân, gương và đèn đi kèm."
@@ -124,7 +124,7 @@ nhom:
     hoi:
       - { q: "Giá đã gồm gương và đèn chưa?", a: "Chưa. Gương tính theo mét vuông, đèn LED tính theo mét dài, ghi dòng riêng trong báo giá." }
       - { q: "Dùng chung làm bàn làm việc được không?", a: "Được, nếu mặt bàn sâu từ 50cm trở lên. Báo trước để WOTU chừa ổ điện và đường đi dây." }
-    xemThem: { href: "/studio/projects/nha-van-huy-quy-nhon/", label: "Phòng ngủ lớn nhà Vân và Huy" }
+    xemThem: { href: "/studio/projects/noi-that-mau-be-quy-nhon/", label: "Phòng ngủ lớn màu be, làm trọn phòng" }
 
   - slug: tu-lavabo
     ten: "Tủ lavabo"
@@ -146,7 +146,7 @@ nhom:
 # Hạng mục WOTU có nhận đóng nhưng chưa đủ mẫu có ảnh để mở trang riêng (cần ít nhất 2 mẫu).
 khac:
   - { ten: "Tủ cầu thang", tu: 1900000, donVi: "m²", anh: /uploads/mau/tu-cau-thang-canh-kinh-phu-tai.webp, alt: "Tủ gầm cầu thang cánh kính có đèn, nhà phố Phú Tài" }
-  - { ten: "Bàn học, bàn làm việc", tu: 2500000, donVi: "cái", anh: /uploads/projects/nha-van-huy-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
+  - { ten: "Bàn học, bàn làm việc", tu: 2500000, donVi: "cái", anh: /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
   - { ten: "Tủ giày", tu: 1650000, donVi: "m²" }
   - { ten: "Tủ rượu", tu: 2850000, donVi: "m²" }
   - { ten: "Bàn thờ, tủ thờ", ghiChu: "Báo giá theo mẫu" }
@@ -162,7 +162,7 @@ phong:
       den: 34
       giua: 21
       mau: 61
-      anh: /uploads/projects/nha-van-huy-quy-nhon-phong-ngu-lon.webp
+      anh: /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
       alt: "Phòng ngủ tông be nâu với tủ áo kịch trần và giường bọc nệm"
       thuongCo: ["Tủ quần áo", "Giường 1m6 hoặc 1m8", "Tab đầu giường", "Bàn trang điểm hoặc bàn làm việc"]
       lamTang: "Tủ kịch trần khổ lớn, cánh kính, ốp vách đầu giường."
