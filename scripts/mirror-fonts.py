@@ -1,4 +1,7 @@
 """
+⚠️ fonts.css đã chỉnh tay 13/12/2026 (unicode-range latin-ext bỏ ký tự VN, font fallback).
+Chạy lại script này sẽ GHI ĐÈ, phải áp lại 2 chỉnh đó. Xem đầu file fonts.css.
+
 mirror-fonts.py — tải Google Fonts static instances về self-host.
 
 Đọc google-raw.css (đã fetch với Chrome UA), lọc vietnamese/latin-ext/latin,
@@ -88,7 +91,7 @@ for b in blocks:
     slug_sub  = SUBSET_SLUG[b['subset']]
     style_s   = 'italic' if b['style'] == 'italic' else 'normal'
     weight_s  = b['weight']
-    fname     = f"{slug_fam}-{style_s}-{weight_s}-{slug_sub}.woff2"
+    fname     = f"{slug_fam}-{style_s}-{slug_sub}.woff2"  # KHÔNG kèm weight: mọi weight là cùng 1 variable font
     b['local'] = fname
     seen_files[b['url']] = fname
 

@@ -24,8 +24,8 @@
   --line-soft: rgba(43, 35, 28, 0.06);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+  --font-sans:    'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, monospace;
 
   /* Spacing scale (8pt base) */

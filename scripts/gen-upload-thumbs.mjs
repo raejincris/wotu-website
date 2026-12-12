@@ -23,8 +23,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..', 'public', 'uploads');
 
 // Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products/blog (line-art
-// ~20KB, không đáng) và projects (rỗng).
-const FOLDERS = ['phong-mau', 'combos', 'hero'];
+// ~20KB, không đáng).
+const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau'];
 const THUMB_W = 640;
 const SUFFIX = '-640.webp';
 

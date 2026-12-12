@@ -26,8 +26,8 @@
   --shop-yellow: #E9C46A;
 
   /* Match studio fonts (Cormorant Garamond + Inter) — đồng bộ identity hai phần. */
-  --shop-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --shop-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --shop-serif: "Cormorant Garamond", "Cormorant Fallback", "Iowan Old Style", Georgia, serif;
+  --shop-sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
   --shop-radius-sm: 8px;
   --shop-radius: 14px;

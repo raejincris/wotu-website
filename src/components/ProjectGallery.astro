@@ -8,6 +8,7 @@
  * gallery item: { src: Unsplash ID | '/uploads/...', alt? }
  */
 import { img } from '../lib/unsplash';
+import { uploadSrcset } from '../lib/upload-srcset';
 
 interface Item { src: string; alt?: string; }
 interface Props {
@@ -29,6 +30,8 @@ const full = (s: string) => (isLocal(s) ? s : img(s, 2000, '16/9'));
         <button type="button" class="pg__cell" data-pg-open={i} aria-label={`Phóng to ảnh ${i + 1}`}>
           <img
             src={thumb(it.src)}
+            srcset={uploadSrcset(it.src)}
+            sizes="(max-width: 768px) 50vw, 400px"
             data-pg-full={full(it.src)}
             alt={it.alt?.trim() ? it.alt : `${projectName} · ảnh ${i + 1}`}
             loading="lazy"

@@ -1,5 +1,6 @@
 ---
 import { img, imgSrcset } from '../lib/unsplash';
+import { uploadSrcset } from '../lib/upload-srcset';
 
 type Tone = 'warm' | 'deep' | 'light' | 'dark';
 type Ratio = '4/5' | '3/4' | '16/9' | '1/1' | '4/3' | '5/4';
@@ -59,6 +60,8 @@ const wrapStyle = [
   {photo && localSrc ? (
     <img
       src={localSrc}
+      srcset={uploadSrcset(localSrc)}
+      sizes={sizes}
       alt={alt ?? label}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"

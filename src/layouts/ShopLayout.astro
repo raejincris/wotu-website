@@ -102,9 +102,10 @@ const shopAccentCss = [
     <slot name="head" />
 
     <!-- Preload critical woff2 (VN + Latin) — self-hosted, không CDN, không blocking. -->
-    <link rel="preload" href="/fonts/cormorant-normal-400-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/cormorant-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-normal-400-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-normal-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-normal-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     {shopAccentCss && <style set:html={`body.shop{${shopAccentCss}}`} />}
   </head>
   <body class="shop" data-shop-palette={shopPalette} data-shop-density={shopDensity}>
