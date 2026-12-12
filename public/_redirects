@@ -1,0 +1,3 @@
+# Chuyển hướng link cũ. Cú pháp: <link cũ> <link mới> 301 (mỗi dòng một cặp, ghi cả dạng có và không có "/" cuối).
+/studio/projects/nha-van-huy-quy-nhon/ /studio/projects/noi-that-mau-be-quy-nhon/ 301
+/studio/projects/nha-van-huy-quy-nhon /studio/projects/noi-that-mau-be-quy-nhon/ 301
