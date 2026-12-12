@@ -1,5 +1,5 @@
 # Trang trụ cột SEO, target keyword "nội thất quy nhơn".
-# Mọi số liệu dùng canonical facts (trust audit 13/07): 2022/4+ năm, 4.9★/184,
+# Mọi số liệu dùng canonical facts (trust audit 13/07): 2022/4+ năm,
 # bảo hành 2 năm khung gỗ, giá combo niêm yết thật. KHÔNG bịa số liệu mới.
 title: "Nội thất Quy Nhơn"
 description: "WOTU là xưởng nội thất tại Quy Nhơn từ 2022. Combo phòng khách, phòng ngủ, phòng ăn đóng sẵn giao trong 48 giờ; thiết kế & thi công trọn gói cả căn. Bảo hành 2 năm khung gỗ, giao lắp miễn phí tại Quy Nhơn, Gia Lai."
@@ -19,8 +19,6 @@ blocks:
     items:
       - value: "2022"
         label: "Làm nội thất tại Quy Nhơn từ"
-      - value: "4.9★"
-        label: "184 đánh giá trên Shopee, Google & Facebook"
       - value: "48h"
         label: "Giao đồ có sẵn trong nội thành Quy Nhơn"
       - value: "2 năm"
@@ -102,11 +100,6 @@ blocks:
     heading: "Làm nội thất ở <em>thành phố biển</em>"
     body: "<p>Quy Nhơn cách biển vài cây số, và không khí ở đây mang theo hai thứ mà phòng trưng bày máy lạnh không cho bạn thấy: <strong>độ ẩm cao và hơi muối</strong>. Đồ làm ẩu ở khí hậu này sẽ tự khai báo sau một mùa mưa: cạnh tủ phồng lên ở chỗ khuất, chân tủ ngậm nước mềm ra khi ấn tay, bản lề rẻ tiền bắt đầu rỉ ở khe.</p><p>Hệ tủ đóng theo nhà ở WOTU làm bằng <strong>ván công nghiệp chống ẩm</strong>, phủ melamine, laminate hoặc acrylic tuỳ vị trí, ván có hoá đơn đầy đủ, bạn hỏi là chúng tôi đưa. Với ván công nghiệp, rủi ro thật không phải cong vênh mà là <strong>trương nở</strong>, và nước luôn đi vào từ cạnh cắt hoặc lỗ khoan chứ không phải từ bề mặt. Vì vậy chúng tôi <strong>dán cạnh kín đủ bốn cạnh</strong>, kể cả cạnh khuất phía trong mà không ai nhìn thấy, và xử lý khoang chậu rửa kỹ hơn phần còn lại. Hơi muối thì ăn ngũ kim trước khi ăn ván, nên bản lề và ray trượt là khoản đáng trả thêm ở đây.</p><p>Phần bạn nên cân nhắc kỹ nhất là <strong>bề mặt tiếp xúc hằng ngày</strong>. Vỏ bọc vải tháo giặt được sẽ dễ sống hơn ở nơi hơi muối bám lên mọi thứ; da thì lau một đường là sạch nhưng cần dưỡng định kỳ, nếu bỏ mặc sẽ khô nứt nhanh hơn trong khí hậu mặn ẩm. Chúng tôi gửi <strong>mẫu vải miễn phí</strong> về tận nhà để bạn sờ thử dưới đúng ánh sáng phòng khách của mình, vì vải nhìn trên màn hình và vải dưới nắng chiều Quy Nhơn là hai thứ khác nhau.</p><p>Bảo hành: <strong>2 năm khung gỗ</strong> và cấu trúc chính, <strong>1 năm vải và đệm</strong>, ghi trong hợp đồng chứ không nói miệng.</p>"
     align: left
-
-  - id: review
-    type: quote
-    text: "Đặt nguyên combo Tổ Ấm, đội WOTU giao và lắp trong buổi sáng. Cuối ngày là đã ngồi xem TV với gia đình. Quá tiện cho người mới về nhà mới."
-    author: "Nguyễn Hà My, Nhơn Bình, Quy Nhơn"
 
   - id: faq
     type: faq

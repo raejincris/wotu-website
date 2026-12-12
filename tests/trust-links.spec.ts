@@ -49,3 +49,13 @@ test('Giỏ hàng đóng: không đổ bóng, không nhận focus; mở ra thì 
   await expect(drawer).toHaveCSS('visibility', 'visible');
   await expect(panel).not.toHaveCSS('box-shadow', 'none');
 });
+
+// Gỡ 13/12/2026 theo yêu cầu anh Cris: số 4,9★/184 và lời khách không có nguồn.
+// Test này fail = nội dung cũ bị đưa lại (vd đăng nháp Admin cũ), kiểm tra git log trước khi sửa test.
+for (const path of ['/', '/studio/', '/noi-that-quy-nhon/', '/san-pham/', '/combo/to-am/']) {
+  test(`${path} — không còn số 4,9★/184 và lời khách không nguồn`, async ({ request }) => {
+    const html = await (await request.get(path)).text();
+    expect(html).not.toMatch(/184 đánh giá|4[.,]9 ?★|4[.,]9\/5/);
+    expect(html).not.toMatch(/Nguyễn Hà My|Trần Quốc Trung|Lê Phương Linh|NGUYỄN ANH M\./);
+  });
+}

@@ -8,8 +8,8 @@ hero:
   stats:
     - num: 4+
       label: Năm làm nội thất tại Quy Nhơn
-    - num: 4.9★
-      label: 184 đánh giá trên Shopee & Google
+    - num: 2 năm
+      label: Bảo hành khung gỗ và kết cấu
     - num: 500+
       label: Tổ ấm đã hoàn thiện và đưa vào sử dụng
   sticker: −35%
@@ -68,7 +68,7 @@ sections:
   reviews:
     eyebrow: Khách hàng nói gì
     heading: Nghe khách hàng <em>kể lại</em>.
-    desc: Trung bình 4.9/5 sao từ 184 đánh giá thật trên Shopee, Google và Facebook, chúng tôi để khách hàng nói thay.
+    desc: Đánh giá của khách đã làm nội thất cùng WOTU.
   studioBridge:
     eyebrow: Bạn đang cần gì?
     heading: Hai cách để <em>bắt đầu</em>.
@@ -115,7 +115,7 @@ layout:
   - id: studioBridge
     "on": true
   - id: reviews
-    "on": true
+    "on": false
   - id: cta
     "on": true
   - id: newsletter
@@ -301,25 +301,7 @@ inspo:
   - label: Phòng bé · Vườn Cổ Tích
     placeholder: Phòng trẻ em Vườn Cổ Tích
     href: /san-pham/?room=tre-em
-reviewsSummary:
-  average: 4.9
-  total: 184
-  distribution:
-    - 93
-    - 5
-    - 1
-    - 1
-    - 0
-reviews:
-  - quote: Đặt nguyên combo Tổ Ấm, đội WOTU giao và lắp trong buổi sáng. Cuối ngày là đã ngồi xem TV với gia đình. Quá tiện cho người mới về nhà mới.
-    name: Nguyễn Hà My
-    role: Nhơn Bình · Quy Nhơn
-    initial: "N"
-  - quote: Gỗ thật, đường ráp gọn, không có mùi sơn công nghiệp như mấy chỗ rẻ. Trẻ con nhà mình ngủ trong combo Vườn Cổ Tích từ tháng đầu vẫn ổn.
-    name: Trần Quốc Trung
-    role: Trần Phú · Quy Nhơn
-    initial: T
-  - quote: Mình là dân thiết kế nên khá kỹ tính. WOTU tư vấn xong còn dựng 3D phòng cho xem trước. Combo An Yên hợp tông căn hộ của mình bất ngờ.
-    name: Lê Phương Linh
-    role: Tuy Phước · Bình Định
-    initial: L
+# Để trống = trang chủ không hiện khối đánh giá. Chỉ điền lời khách CÓ NGUỒN truy được
+# (link Google review, tin nhắn khách đồng ý cho đăng). Gỡ bản cũ 13/12/2026: không có nguồn.
+reviewsSummary: null
+reviews: []

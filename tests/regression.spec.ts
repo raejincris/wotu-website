@@ -182,7 +182,7 @@ test.describe('2 · Shop homepage — smoke', () => {
     await page.goto('/');
     const wrap = page.locator('.cms-sections');
     await expect(wrap).toBeAttached();
-    for (const id of ['combos', 'bestsellers', 'inspo', 'whyUs', 'reviews', 'cta', 'newsletter']) {
+    for (const id of ['combos', 'bestsellers', 'inspo', 'whyUs', 'cta', 'newsletter']) {
       await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
     }
     // combos là section đầu tiên (order 0 theo layout mặc định)
@@ -474,7 +474,7 @@ test.describe('8 · /studio/ — studio homepage', () => {
   test('section layout: sections bọc data-cms-section trong .cms-sections', async ({ page }) => {
     await page.goto('/studio/');
     await expect(page.locator('.cms-sections')).toBeAttached();
-    for (const id of ['philosophy', 'services', 'projects', 'process', 'about', 'quote', 'contact']) {
+    for (const id of ['philosophy', 'services', 'projects', 'process', 'about', 'contact']) {
       await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
     }
   });
@@ -1322,13 +1322,6 @@ test.describe('23 · Shop Sprint 3', () => {
 // 24 · Shop Sprint 4 (so sánh, review summary, a11y range slider)
 // ---------------------------------------------------------------------------
 test.describe('24 · Shop Sprint 4', () => {
-  test('Review summary: thanh phân bố sao hiển thị trên trang chủ', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('.rs-bars')).toBeAttached();
-    await expect(page.locator('.rs-avg')).toContainText(/\d/);
-  });
-
   // Click nút so sánh thứ n, đưa về giữa viewport trước (tránh bị thanh sticky che).
   async function clickCompare(page: import('@playwright/test').Page, n: number) {
     // dispatchEvent: bắn thẳng 'click' vào nút (thanh so sánh sticky có thể che

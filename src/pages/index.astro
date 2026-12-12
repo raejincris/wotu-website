@@ -320,6 +320,7 @@ const whyIcons: Record<string, string> = {
   </div>
 
   <!-- ====== REVIEWS ====== -->
+  {reviews?.length > 0 && (
   <section class="shop-reveal" data-cms-section="reviews" style={secStyle('reviews')}>
     <div class="container">
       <div class="section-head">
@@ -330,10 +331,10 @@ const whyIcons: Record<string, string> = {
         <div class="right reveal" data-reveal style="--rev-delay: 140ms" set:html={sections.reviews.desc} data-cms="sections.reviews.desc" />
       </div>
 
-      <ReviewSummary summary={reviewsSummary} />
+      {reviewsSummary && <ReviewSummary summary={reviewsSummary} />}
 
       <div class="reviews-grid shop-reveal-stagger">
-        {reviews.map((r, i) => (
+        {reviews.map((r: any, i: number) => (
           <div class="review">
             <span class="stars">★★★★★</span>
             <p>"<span data-cms={`reviews.${i}.quote`}>{r.quote}</span>"</p>
@@ -349,6 +350,7 @@ const whyIcons: Record<string, string> = {
       </div>
     </div>
   </section>
+  )}
 
   <!-- ====== CTA ====== -->
   <section id="contact" class="shop-reveal" data-cms-section="cta" style={`order:${L.order('cta')};${L.on('cta') ? '' : 'display:none;'} padding-bottom: 0;`}>

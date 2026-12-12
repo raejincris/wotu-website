@@ -6,7 +6,7 @@ layout:
   - { id: projects, on: true }
   - { id: process, on: true }
   - { id: about, on: true }
-  - { id: quote, on: true }
+  - { id: quote, on: false }  # lời khách chưa có nguồn, tắt 13/12/2026
   - { id: contact, on: true }
 
 # Khối nội dung động trang Studio (thêm qua admin "Khối nội dung" → chọn Studio).
