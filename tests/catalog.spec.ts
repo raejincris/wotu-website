@@ -113,3 +113,13 @@ test('_redirects: mọi URL sản phẩm, combo, phòng mẫu cũ đều có đ�
   }
   for (const u of live) expect(hit(u), `${u} không được dính rule`).toBeUndefined();
 });
+
+test('menu bám theo khi cuộn, kể cả trang page-builder', async ({ page }) => {
+  for (const path of ['/', '/noi-that-quy-nhon/', '/bao-gia/', '/san-pham/tu-bep/']) {
+    await page.goto(path);
+    await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+    await page.waitForTimeout(200);
+    expect(await page.locator('.shop-nav').evaluate((n) => Math.round(n.getBoundingClientRect().top)), path).toBe(0);
+    expect(await page.evaluate(() => { scrollTo(200, scrollY); return scrollX; }), path).toBe(0);
+  }
+});
