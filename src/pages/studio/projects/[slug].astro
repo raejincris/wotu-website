@@ -63,7 +63,7 @@ const ogImage = heroPhoto
 // `type` (nhãn in nguyên URL, không ngắt dòng → tràn ngang). Thumbnail đã có sẵn từ
 // meta `image` Pagefind tự lấy từ ảnh đầu trang.
 ---
-<BaseLayout title={`${p.name} · WOTU`} description={p.excerpt} ogImage={ogImage} schemaType="project">
+<BaseLayout title={p.metaTitle ?? `${p.name} · WOTU`} description={p.excerpt} ogImage={ogImage} schemaType="project">
   <Nav variant="inner" homeRoute="/studio/" />
   <ArticleProgress />
   <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects' }, { name: p.name }]} />

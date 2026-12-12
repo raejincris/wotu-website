@@ -1,5 +1,6 @@
 ---
 name: Nhà anh Phúc
+metaTitle: "Nội thất nhà phố Phú Tài, Quy Nhơn: tông trắng đen, ~380 triệu | WOTU"
 id: '018'
 loc: Phú Tài, Quy Nhơn · 2026
 cat: Nhà ở

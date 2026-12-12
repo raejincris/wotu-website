@@ -1,5 +1,6 @@
 ---
 name: "Café Bạch trà"
+metaTitle: "Nội thất quán trà 42m² ở Quy Nhơn: Café Bạch Trà | WOTU"
 id: "009"
 loc: "Quy Nhơn · 2024"
 cat: "F&B"

@@ -1,5 +1,6 @@
 ---
 name: "Căn hộ studio TMS"
+metaTitle: "Nội thất căn hộ studio TMS Quy Nhơn 35–40m², thi công 3 tuần | WOTU"
 id: "017"
 loc: "TMS Quy Nhơn · 2026"
 cat: "Căn hộ"

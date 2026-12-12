@@ -1,5 +1,6 @@
 ---
 name: "Căn hộ FLC Sea Tower"
+metaTitle: "Nội thất căn hộ FLC Sea Tower Quy Nhơn: Indochine, ~285 triệu | WOTU"
 id: "016"
 loc: "FLC Sea Tower, Quy Nhơn · 2024"
 cat: "Căn hộ"

@@ -76,6 +76,7 @@ collections:
     sortable_fields: ['order', 'year', 'name']
     fields:
       - { name: name, label: 'Tên dự án', widget: string, hint: 'VD: Nhà giữa đồi thông' }
+      - { name: metaTitle, label: 'Tiêu đề trên Google (SEO)', widget: string, required: false, hint: 'Có loại nhà + khu vực. Bỏ trống sẽ dùng tên dự án.' }
       - { name: id, label: 'Mã số', widget: string, hint: '3 chữ số, VD: 014' }
       - { name: loc, label: 'Địa điểm', widget: string, hint: 'VD: Đà Lạt · 2025' }
       - name: cat

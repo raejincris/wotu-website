@@ -5,6 +5,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     name: z.string(),
+    metaTitle: z.string().optional(),   // <title> cho Google; bỏ trống → `${name} · WOTU`
     id: z.string(),
     loc: z.string(),
     cat: z.string(),

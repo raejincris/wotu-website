@@ -44,9 +44,11 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/can-ho-studio-tms-quy-nhon',
     '/studio/projects/cafe-bach-tra',
     '/studio/projects/nha-anh-phuc-phu-tai',
+    '/studio/projects/nha-van-huy-quy-nhon',
     '/studio/blog/',
     '/studio/blog/vat-lieu-gia-dep-theo-thoi-gian',
     '/studio/blog/anh-sang-truoc-do-noi-that',
+    '/studio/blog/lam-noi-that-truoc-tet-2027',
     '/tuyen-dung/',
     '/bao-mat',
   ];
