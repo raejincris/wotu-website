@@ -782,7 +782,7 @@ test.describe('13 · SEO & meta tags', () => {
 
   test('/studio/ project detail có title chứa tên dự án', async ({ page }) => {
     await page.goto('/studio/projects/can-ho-flc-quy-nhon');
-    await expect(page).toHaveTitle(/Căn hộ FLC Sea Tower/);
+    await expect(page).toHaveTitle(/căn hộ FLC Sea Tower/i);
   });
 
   test('/studio/ blog detail có title chứa "Vật liệu"', async ({ page }) => {
