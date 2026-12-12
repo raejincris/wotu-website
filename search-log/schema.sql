@@ -7,3 +7,11 @@ CREATE TABLE IF NOT EXISTS searches (
 );
 CREATE INDEX IF NOT EXISTS idx_searches_ts ON searches(ts);
 CREATE INDEX IF NOT EXISTS idx_searches_q  ON searches(q);
+
+-- Lượt liên hệ từ web. e = tel|zalo|form, p = đường dẫn trang. KHÔNG số điện thoại/PII/IP/cookie.
+CREATE TABLE IF NOT EXISTS contacts (
+  e  TEXT    NOT NULL,
+  p  TEXT    NOT NULL,
+  ts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_contacts_ts ON contacts(ts);

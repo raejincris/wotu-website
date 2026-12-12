@@ -48,7 +48,7 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
 // meta `image` Pagefind tự lấy từ ảnh đầu trang.
 ---
 <BaseLayout
-  title={`${entry.data.title} · WOTU`}
+  title={entry.data.metaTitle ?? `${entry.data.title} · WOTU`}
   description={entry.data.excerpt}
   ogImage={ogImage}
   schemaType="article"

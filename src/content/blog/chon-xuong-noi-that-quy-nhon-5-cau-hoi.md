@@ -1,5 +1,6 @@
 ---
 title: "Chọn xưởng nội thất ở Quy Nhơn: 5 câu nên hỏi trước khi đặt cọc"
+metaTitle: "Chọn xưởng nội thất Quy Nhơn: 5 câu nên hỏi trước khi cọc | WOTU"
 date: 2026-07-28
 excerpt: "Đặt cọc 30% xong mới phát hiện điều không ưng thì đã muộn. Năm câu hỏi lọc được phần lớn rủi ro ngay từ lần gặp đầu."
 category: "Kinh nghiệm"

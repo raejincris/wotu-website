@@ -12,6 +12,7 @@
  *   https://challenges.cloudflare.com (BaseLayout + ShopLayout + _headers).
  */
 import { takeTurnstileToken } from './turnstile';
+import { trackContact } from './contact-track';
 
 export type AppLeadKind = 'lien_he' | 'tu_van_combo' | 'gio_hang';
 
@@ -27,6 +28,7 @@ export async function sendLeadToApp(
     const phone = get('phone');
     if (!phone) return;
     const hp = get('botcheck');
+    if (!hp) trackContact('form');
     // Bot dính bẫy thì khỏi tốn công giải Turnstile — app tự bỏ qua theo `hp`.
     const ts = hp ? '' : await takeTurnstileToken(form ?? null);
     const need = get('nhu_cau');

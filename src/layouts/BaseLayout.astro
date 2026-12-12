@@ -114,6 +114,10 @@ const studioThemeCss = `html[data-theme]{--earth:${studioEarth};--accent:${studi
     <main id="main" data-pagefind-body data-pagefind-meta={searchType ? `type:${searchType}` : undefined}><slot /></main>
 
     <script>
+      import { initContactTrack } from '../lib/contact-track';
+      initContactTrack();
+    </script>
+    <script>
       import { initReveal } from '../lib/reveal';
       import { applyStoredDensity } from '../lib/density';
       applyStoredDensity();

@@ -1,5 +1,6 @@
 ---
 title: "Làm nội thất trọn gói mất bao lâu? Lịch trình thật của 3 công trình ở Quy Nhơn"
+metaTitle: "Làm nội thất trọn gói mất bao lâu? Lịch trình thật | WOTU"
 date: 2026-08-10
 excerpt: "Câu trả lời ngắn: 3 tuần đến 1 tháng thi công, cộng thời gian thiết kế trước đó. Đây là mốc thật của ba căn WOTU đã bàn giao, kèm những chỗ hay làm chậm tiến độ."
 category: "Kinh nghiệm"

@@ -1,5 +1,6 @@
 ---
 title: "Nội thất trọn gói Quy Nhơn gồm những gì? 4 phần và 3 mức giá thật"
+metaTitle: "Nội thất trọn gói Quy Nhơn gồm gì, giá bao nhiêu? | WOTU"
 date: 2026-07-28
 excerpt: "Trọn gói đúng nghĩa phải đủ 4 phần: thiết kế, sản xuất, thi công, bảo hành. Kèm 3 mức chi phí thật từ 80 đến 380 triệu của công trình WOTU đã bàn giao ở Quy Nhơn."
 category: "Chi phí"

@@ -20,6 +20,7 @@ sections:
         <li><strong>Mô tả dự án</strong>: để chúng tôi hiểu nhu cầu trước khi gặp mặt.</li>
       </ul>
       <p>Khi bạn duyệt website, hệ thống tự động ghi nhận một số thông tin kỹ thuật ẩn danh: trình duyệt, hệ điều hành, quốc gia (chỉ cấp quốc gia, không định vị chính xác), trang đã xem. Dữ liệu này <strong>không gắn với danh tính cá nhân</strong>, không sử dụng cookie tracking, và được cung cấp bởi Cloudflare Web Analytics.</p>
+      <p>Chúng tôi cũng đếm số lượt bấm nút gọi, nút Zalo và gửi form theo từng trang. Phần đếm này chỉ gồm loại nút, trang và thời điểm, <strong>không kèm số điện thoại, địa chỉ IP hay cookie</strong>.</p>
 
   - heading: "2. Mục đích sử dụng"
     body: |

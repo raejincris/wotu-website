@@ -1,5 +1,6 @@
 ---
 title: "Công ty thi công nội thất ở Quy Nhơn: 3 kiểu đơn vị bạn sẽ gặp, và cách chọn đúng"
+metaTitle: "Công ty thi công nội thất Quy Nhơn: cách chọn đúng | WOTU"
 date: 2026-08-17
 excerpt: "Tìm 'công ty thi công nội thất Quy Nhơn' trên Google, bạn sẽ ra ba loại đơn vị hoàn toàn khác nhau. Biết mình đang cần loại nào trước khi gọi điện, đỡ mất vài buổi hẹn vô ích."
 category: "Kinh nghiệm"

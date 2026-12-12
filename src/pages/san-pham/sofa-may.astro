@@ -279,9 +279,9 @@ const breadcrumbSchema = {
       </div>
 
       <div style="padding-top: 20px; border-top: 1px solid var(--line);">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
           <span class="eyebrow">Tất cả 24 lựa chọn</span>
-          <div style="display: flex; gap: 6px; font-size: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px;">
             <button class="opt-btn" data-active="true" type="button" style="padding: 6px 12px; font-size: 12px;">Tất cả</button>
             <button class="opt-btn" type="button" style="padding: 6px 12px; font-size: 12px;">Linen</button>
             <button class="opt-btn" type="button" style="padding: 6px 12px; font-size: 12px;">Bouclé</button>
@@ -637,14 +637,14 @@ const breadcrumbSchema = {
   .btn-ghost:hover { color: var(--accent); }
 
   /* CRUMB */
-  .crumb { padding: 22px 0 6px; }
+  .crumb { padding-block: 22px 6px; }
   .crumb-list { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-soft); align-items: center; }
   .crumb-list a:hover { color: var(--accent); }
   .crumb-list .sep { opacity: .5; }
   .crumb-list .here { color: var(--ink); font-weight: 600; }
 
   /* PRODUCT HERO */
-  .ph-hero { padding: 18px 0 60px; }
+  .ph-hero { padding-block: 18px 60px; }
   .ph-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: flex-start; }
 
   .gallery { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -738,7 +738,7 @@ const breadcrumbSchema = {
   .read-nav a:hover { color: var(--ink); }
   .read-nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
 
-  section.block { padding: 50px 0; scroll-margin-top: 140px; }
+  section.block { padding-block: 50px; scroll-margin-top: 140px; }
   .block-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 36px; }
   .block-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -.01em; margin: 12px 0 0; max-width: 720px; }
   .block-head h2 em { font-style: italic; color: var(--accent); }

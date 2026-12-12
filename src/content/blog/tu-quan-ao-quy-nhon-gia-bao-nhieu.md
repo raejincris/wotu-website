@@ -1,5 +1,6 @@
 ---
 title: "Tủ quần áo Quy Nhơn giá bao nhiêu? Đóng theo kích thước so với mua sẵn"
+metaTitle: "Tủ quần áo Quy Nhơn giá bao nhiêu? Đóng hay mua sẵn | WOTU"
 date: 2026-08-17
 excerpt: "Tủ quần áo đóng theo kích thước ở Quy Nhơn bắt đầu từ 1.950.000đ/m². Nhưng con số đó chỉ có nghĩa khi bạn biết tủ mua sẵn tính m² theo cách khác hẳn."
 category: "Chi phí"

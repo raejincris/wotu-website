@@ -1,5 +1,6 @@
 ---
 title: "Làm nội thất trước Tết 2027 ở Quy Nhơn: món nào còn kịp, món nào nên để sau Tết"
+metaTitle: "Làm nội thất trước Tết 2027 ở Quy Nhơn: món nào còn kịp | WOTU"
 date: 2026-12-12
 excerpt: "WOTU nhận đơn trước Tết đến hết 15/01/2027. Hàng trong catalog còn thoải mái, tủ bếp và đồ đóng riêng phải chốt bản vẽ sớm hơn. Đây là mốc cho từng loại."
 category: "Kinh nghiệm"

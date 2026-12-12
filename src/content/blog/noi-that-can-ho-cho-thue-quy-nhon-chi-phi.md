@@ -1,5 +1,6 @@
 ---
 title: "Làm nội thất căn hộ cho thuê ở Quy Nhơn: đầu tư bao nhiêu thì hợp lý?"
+metaTitle: "Nội thất căn hộ cho thuê Quy Nhơn: đầu tư bao nhiêu? | WOTU"
 date: 2026-07-28
 excerpt: "Căn hộ cho thuê không cần đồ đẹp nhất, mà cần đồ đúng ngân sách, bền với khách lạ và lên hình tốt. Ba mức đầu tư thật để bạn chọn."
 category: "Chi phí"

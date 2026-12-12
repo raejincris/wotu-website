@@ -5,7 +5,11 @@
 // QUYỀN RIÊNG TƯ: chỉ lưu q (từ khoá, cắt ≤100 ký tự) + n (số kết quả) + ts.
 // KHÔNG lưu IP, user-agent, cookie, hay bất kỳ định danh nào. Không đặt cookie.
 //
+// Ngoài ra đếm lượt liên hệ (bấm gọi / Zalo / gửi form): chỉ loại + đường dẫn + ts.
+//
 // Endpoints:
+//   POST /event { e, p }          → e = tel|zalo|form, p = đường dẫn trang. 204.
+//        (không có GET: số liên hệ là số kinh doanh, chỉ đọc qua wrangler d1, xem README)
 //   POST /log  { q, n }            → chèn 1 dòng (fire-and-forget từ client). 204.
 //   GET  /top?limit=8&days=90&zero=0
 //        zero=0 → top từ khoá CÓ kết quả (n>0) → gợi ý phổ biến cho khách
@@ -57,6 +61,29 @@ export default {
           .run();
       } catch {
         // Nuốt lỗi — logging không được ảnh hưởng trải nghiệm.
+      }
+      return new Response(null, { status: 204, headers: cors });
+    }
+
+    // ---- POST /event ----
+    if (method === 'POST' && pathname === '/event') {
+      const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim());
+      if (!allowed.includes(origin)) return new Response(null, { status: 403, headers: cors });
+      let body;
+      try {
+        body = JSON.parse((await request.text()).slice(0, 500));
+      } catch {
+        return new Response(null, { status: 400, headers: cors });
+      }
+      const e = String(body?.e ?? '');
+      const p = String(body?.p ?? '');
+      if (!['tel', 'zalo', 'form'].includes(e) || !/^\/[a-z0-9\-/]{0,150}$/.test(p)) {
+        return new Response(null, { status: 400, headers: cors });
+      }
+      try {
+        await env.DB.prepare('INSERT INTO contacts (e, p, ts) VALUES (?, ?, ?)').bind(e, p, Date.now()).run();
+      } catch {
+        // Nuốt lỗi như /log.
       }
       return new Response(null, { status: 204, headers: cors });
     }

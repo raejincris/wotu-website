@@ -1,5 +1,6 @@
 ---
 title: "Nghiệm thu nội thất ở Quy Nhơn: kiểm tra gì trước khi ký biên bản bàn giao"
+metaTitle: "Nghiệm thu nội thất Quy Nhơn: cần kiểm tra gì? | WOTU"
 date: 2026-08-18
 excerpt: "Ký biên bản nghiệm thu là lúc bạn trả nốt phần tiền còn lại, và cũng là lúc đòn bẩy thương lượng lớn nhất nằm trong tay bạn. Sau đó, mọi thứ dựa vào bảo hành."
 category: "Kinh nghiệm"

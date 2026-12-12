@@ -45,3 +45,16 @@ npx wrangler d1 execute wotu-search-log --remote \
 ```
 
 Hoặc mở `https://wotu-search-log.raejin-cris.workers.dev/top?zero=1&limit=30`.
+
+## Lượt liên hệ (bấm gọi, Zalo, gửi form)
+
+Client: [`src/lib/contact-track.ts`](../src/lib/contact-track.ts). Bảng `contacts`. Bật lần đầu:
+chạy lại bước 2 (schema dùng `IF NOT EXISTS`, không mất dữ liệu cũ) rồi bước 3.
+
+```bash
+# Theo loại và trang, 30 ngày qua:
+npx wrangler d1 execute wotu-search-log --remote -c wrangler.toml \
+  --command="SELECT e, p, COUNT(*) c FROM contacts WHERE ts>(strftime('%s','now','-30 days')*1000) GROUP BY e, p ORDER BY c DESC"
+```
+
+Đây là lượt bấm, không phải số khách: khách bấm gọi rồi tắt vẫn tính 1.
