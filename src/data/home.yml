@@ -83,7 +83,7 @@ process:
   number: /04
   label: Quy trình
   heading: Năm <em>chương</em>,<br/>một câu chuyện.
-  intro: Trung bình một dự án nhà ở tại WOTU kéo dài 6–9 tháng. Chúng tôi không vội, vì những thứ bền lâu thì cần thời gian.
+  intro: Trung bình một dự án nhà ở tại WOTU kéo dài 6 đến 9 tháng. Chúng tôi không vội, vì những thứ bền lâu thì cần thời gian.
   steps:
     - n: '01'
       t: Lắng nghe
@@ -108,7 +108,7 @@ about:
   ctaLabel: Về chúng tôi
   stats:
     - n: '042'
-      l: Dự án hoàn thiện · 2022–2026
+      l: Dự án hoàn thiện · 2022 đến 2026
     - n: '07'
       l: Tỉnh thành đã đồng hành
     - n: '2022'

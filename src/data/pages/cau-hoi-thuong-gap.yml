@@ -21,17 +21,17 @@ blocks:
       - question: "Màu sắc thực tế có khác ảnh trên web không?"
         answer: "<p>Chênh lệch nhỏ là không thể tránh do màn hình mỗi người hiển thị khác nhau. Để chắc chắn, bạn có thể yêu cầu mẫu vật liệu (chip vải, tấm gỗ mẫu) gửi qua đường bưu điện, miễn phí trong nội tỉnh Bình Định.</p>"
       - question: "Tôi có thể đặt kích thước tuỳ chỉnh không?"
-        answer: "<p>Có. WOTU nhận đặt hàng theo kích thước riêng cho hầu hết sản phẩm gỗ. Thời gian sản xuất thêm 5–10 ngày so với hàng catalog. Giá tuỳ chỉnh báo sau khi xác nhận bản vẽ.</p>"
+        answer: "<p>Có. WOTU nhận đặt hàng theo kích thước riêng cho hầu hết sản phẩm gỗ. Thời gian sản xuất thêm 5 đến 10 ngày so với hàng catalog. Giá tuỳ chỉnh báo sau khi xác nhận bản vẽ.</p>"
 
   - id: faq-dat-hang
     type: faq
     heading: "Đặt hàng &amp; Thanh toán"
     items:
       - question: "Quy trình đặt hàng như thế nào?"
-        answer: "<p>1. Liên hệ qua form tư vấn hoặc hotline → 2. Nhận báo giá chi tiết trong 24h → 3. Ký hợp đồng + đặt cọc 30% → 4. Sản xuất 15–25 ngày → 5. Giao và lắp đặt → 6. Thanh toán phần còn lại khi nghiệm thu.</p>"
+        answer: "<p>1. Liên hệ qua form tư vấn hoặc hotline → 2. Nhận báo giá chi tiết trong 24h → 3. Ký hợp đồng + đặt cọc 30% → 4. Sản xuất 15 đến 25 ngày → 5. Giao và lắp đặt → 6. Thanh toán phần còn lại khi nghiệm thu.</p>"
         open: true
       - question: "Tôi có thể xem hàng trực tiếp trước khi đặt không?"
-        answer: "<p>Có. Xưởng WOTU tại <strong>Lô 17-18 Hoa Lư, Quy Nhơn</strong> mở cửa thứ 2–thứ 7, 8h–17h30. Bạn có thể đến xem mẫu vật liệu, màu sơn và sản phẩm mẫu. Gọi trước để chúng tôi chuẩn bị tư vấn viên.</p>"
+        answer: "<p>Có. Xưởng WOTU tại <strong>Lô 17-18 Hoa Lư, Quy Nhơn</strong> mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Bạn có thể đến xem mẫu vật liệu, màu sơn và sản phẩm mẫu. Gọi trước để chúng tôi chuẩn bị tư vấn viên.</p>"
       - question: "Chấp nhận những hình thức thanh toán nào?"
         answer: "<p>Chuyển khoản ngân hàng (Vietcombank, Techcombank, MB), ví MoMo, tiền mặt tại xưởng. Chưa hỗ trợ thẻ tín dụng quẹt trực tiếp.</p>"
       - question: "Tôi có thể huỷ đơn sau khi đặt cọc không?"
@@ -42,7 +42,7 @@ blocks:
     heading: "Giao hàng &amp; Lắp đặt"
     items:
       - question: "Thời gian giao hàng là bao lâu?"
-        answer: "<p>Hàng có sẵn trong catalog: <strong>5–10 ngày</strong>. Đặt riêng theo yêu cầu: <strong>20–30 ngày</strong>. Thời gian chạy từ khi ký hợp đồng và đặt cọc.</p>"
+        answer: "<p>Hàng có sẵn trong catalog: <strong>5 đến 10 ngày</strong>. Đặt riêng theo yêu cầu: <strong>20 đến 30 ngày</strong>. Thời gian chạy từ khi ký hợp đồng và đặt cọc.</p>"
         open: true
       - question: "Giao hàng ngoài Quy Nhơn có được không?"
         answer: "<p>Có. WOTU giao toàn quốc qua xe tải chuyên dụng. Phí vận chuyển tính theo khoảng cách và khối lượng, chúng tôi báo cụ thể trước khi bạn xác nhận.</p>"

@@ -28,13 +28,13 @@ export const PHOTOS = {
   detailNhaCuaMe:    { id: '1712169603032-7b7b2ff1ea2f', alt: 'Bàn gỗ với bình hoa, không gian thân mật ấm' },
 
   // Blog
-  blogMaterials:     { id: '1523755231516-e43fd2e8dca5', alt: 'Bàn gỗ tự nhiên — vân và bề mặt thô' },
+  blogMaterials:     { id: '1523755231516-e43fd2e8dca5', alt: 'Bàn gỗ tự nhiên, vân và bề mặt thô' },
   blogLight:         { id: '1567016376408-0226e4d0c1ea', alt: 'Sofa da nâu trong phòng tone trung tính' },
 
   // Generic / fallback
   projectListingHero: { id: '1753552502151-93914d36ecf2', alt: 'Phòng truyền thống Nhật Bản, vật liệu tự nhiên' },
   studio:            { id: '1777041097323-2f2ab6734a82', alt: 'Phòng ăn thanh lịch với bàn gỗ và tone ấm' },
-  reserve1:          { id: '1593286364015-f4e749862918', alt: 'Tách thuỷ tinh trên khay gỗ — chi tiết café' },
+  reserve1:          { id: '1593286364015-f4e749862918', alt: 'Tách thuỷ tinh trên khay gỗ, chi tiết café' },
   reserve2:          { id: '1663860135564-aedfa0274ef6', alt: 'Tách cà phê trên bàn gỗ trong ánh sáng ấm' },
   reserve3:          { id: '1724582586529-62622e50c0b3', alt: 'Phòng khách với cửa sổ lớn, ánh sáng tự nhiên' },
 } as const satisfies Record<string, Photo>;

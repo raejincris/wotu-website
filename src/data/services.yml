@@ -32,7 +32,7 @@ services:
       - q: "Chi phí thiết kế nội thất ở Quy Nhơn tính thế nào?"
         a: "Phí thiết kế tính theo m² sàn và mức độ chi tiết của hồ sơ. WOTU báo giá minh bạch sau buổi khảo sát đầu tiên, và phí thiết kế được khấu trừ một phần nếu bạn thi công trọn gói cùng chúng tôi."
       - q: "Thời gian hoàn thành hồ sơ thiết kế mất bao lâu?"
-        a: "Một căn hộ thường mất 2–4 tuần cho concept và 3D, thêm 1–2 tuần cho hồ sơ kỹ thuật. Nhà phố hoặc biệt thự có thể lâu hơn tùy quy mô."
+        a: "Một căn hộ thường mất 2 đến 4 tuần cho concept và 3D, thêm 1 đến 2 tuần cho hồ sơ kỹ thuật. Nhà phố hoặc biệt thự có thể lâu hơn tùy quy mô."
       - q: "WOTU có nhận thiết kế ngoài Quy Nhơn không?"
         a: "Có. Studio đặt tại Quy Nhơn (Gia Lai) nhưng nhận dự án ở Bình Định cũ, Gia Lai và các tỉnh lân cận. Phần lớn trao đổi có thể làm online, chỉ cần một vài buổi khảo sát tại công trình."
       - q: "Tôi chỉ cần thiết kế, không thi công có được không?"
@@ -72,7 +72,7 @@ services:
       - q: "Tôi có bản vẽ từ đơn vị khác, WOTU thi công được không?"
         a: "Được. Chúng tôi nhận thi công theo hồ sơ thiết kế có sẵn. Đội kỹ thuật sẽ kiểm tra tính khả thi và tư vấn điều chỉnh nếu bản vẽ thiếu chi tiết thi công."
       - q: "Thời gian thi công nội thất một căn hộ mất bao lâu?"
-        a: "Tùy khối lượng, một căn hộ hoàn thiện thường mất 4–8 tuần kể từ khi chốt bản vẽ, gồm cả thời gian sản xuất đồ gỗ tại xưởng."
+        a: "Tùy khối lượng, một căn hộ hoàn thiện thường mất 4 đến 8 tuần kể từ khi chốt bản vẽ, gồm cả thời gian sản xuất đồ gỗ tại xưởng."
     relatedHeading: "Những công trình đã hoàn thiện"
 
   - slug: xay-dung
@@ -143,7 +143,7 @@ services:
     # ⚠️ TẠM: câu "bếp chữ L 4 mét thường 20–35 triệu" là ƯỚC TÍNH của Claude
     # (4m × giá sàn tủ trên + tủ dưới ≈ 19,8tr, nới lên theo vật liệu), KHÔNG có
     # trong DB và anh Cris chưa xác nhận (31/07). Có số thật thì thay vào.
-    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. Một căn bếp chữ L dài 4 mét thường rơi vào khoảng 20–35 triệu cho phần tủ. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
+    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. Một căn bếp chữ L dài 4 mét thường rơi vào khoảng 20 đến 35 triệu cho phần tủ. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
     includesTitle: "Bao gồm khi đóng tủ bếp"
     includes:
       - "Đo đạc tại nhà, xử lý tường lệch và góc chết"
@@ -160,13 +160,13 @@ services:
       - { t: "Lắp & nghiệm thu", d: "Lắp tại nhà, căn chỉnh cánh, dọn sạch rồi bàn giao." }
     faq:
       - q: "Đóng tủ bếp ở Quy Nhơn giá bao nhiêu một mét dài?"
-        a: "Tủ bếp trên bắt đầu từ 2.350.000đ mỗi mét dài, tủ bếp dưới từ 2.600.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.150.000đ mỗi mét dài. Một căn bếp chữ L dài khoảng 4 mét thường rơi vào 20–35 triệu cho phần tủ, tùy loại ván, lớp phủ và ngũ kim."
+        a: "Tủ bếp trên bắt đầu từ 2.350.000đ mỗi mét dài, tủ bếp dưới từ 2.600.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.150.000đ mỗi mét dài. Một căn bếp chữ L dài khoảng 4 mét thường rơi vào 20 đến 35 triệu cho phần tủ, tùy loại ván, lớp phủ và ngũ kim."
       - q: "Vì sao tủ bếp có loại 2,3 triệu, có loại hơn 6 triệu một mét?"
         a: "Chênh lệch nằm ở ba thứ: lớp phủ bề mặt (melamine ở mức phổ thông, laminate và acrylic ở mức cao hơn), ngũ kim (ray trượt và bản lề giảm chấn nhập khẩu đắt hơn hàng phổ thông đáng kể), và độ phức tạp của hệ tủ. WOTU báo giá tách riêng từng phần để bạn thấy rõ tiền đi vào đâu."
       - q: "Tủ bếp có bị hỏng vì độ ẩm ở Quy Nhơn không?"
         a: "Rủi ro thật của ván công nghiệp không phải cong vênh mà là trương nở, và nước luôn đi vào từ cạnh cắt hoặc lỗ khoan chứ không phải từ bề mặt. Vì vậy xưởng WOTU dùng ván chống ẩm và dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất phía trong. Riêng khoang chậu rửa xử lý kỹ hơn phần còn lại. Chúng tôi bảo hành 2 năm phần khung và kết cấu chính."
       - q: "Đóng tủ bếp mất bao lâu?"
-        a: "Thường 2–3 tuần kể từ khi chốt bản vẽ: khoảng 10–14 ngày sản xuất tại xưởng và 1–2 ngày lắp đặt tại nhà. Nếu làm cùng lúc với hạng mục khác trong nhà, chúng tôi xếp lịch để không phải dọn nhà nhiều lần."
+        a: "Thường 2 đến 3 tuần kể từ khi chốt bản vẽ: khoảng 10 đến 14 ngày sản xuất tại xưởng và 1 đến 2 ngày lắp đặt tại nhà. Nếu làm cùng lúc với hạng mục khác trong nhà, chúng tôi xếp lịch để không phải dọn nhà nhiều lần."
       - q: "Có làm tủ bếp cho căn hộ chung cư không?"
         a: "Có. Căn hộ chung cư thường vướng trần thấp và hộp kỹ thuật, nên phần đo đạc quan trọng hơn nhà phố. Chúng tôi đã làm bếp cho căn hộ ở FLC Sea Tower và TMS, đều là chung cư tại Quy Nhơn."
     relatedHeading: "Những căn bếp chúng tôi đã làm"
@@ -182,7 +182,7 @@ services:
     lede: "Phần lớn đơn vị nội thất ở Quy Nhơn đặt gia công bên ngoài rồi gắn tên mình lên. Chúng tôi có xưởng riêng, và bạn được vào xem."
     intro:
       - "Xưởng WOTU đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, cùng địa chỉ với văn phòng, không phải xưởng thuê ở tỉnh khác. Máy CNC cắt theo file bản vẽ nên mối nối khít và các chi tiết giống hệt nhau giữa các món cùng bộ."
-      - "Có xưởng riêng đổi được ba thứ cho khách: giá không phải cõng phần trung gian, sai sót sửa được ngay trong ngày thay vì chờ bên gia công, và bạn có thể ghé tận nơi sờ vào vật liệu trước khi chốt. Xưởng mở cửa thứ 2 đến thứ 7, 8h–17h30."
+      - "Có xưởng riêng đổi được ba thứ cho khách: giá không phải cõng phần trung gian, sai sót sửa được ngay trong ngày thay vì chờ bên gia công, và bạn có thể ghé tận nơi sờ vào vật liệu trước khi chốt. Xưởng mở cửa thứ 2 đến thứ 7, 8h đến 17h30."
     pricingTitle: "Giá đóng đồ gỗ tham khảo"
     pricing:
       - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }
@@ -206,7 +206,7 @@ services:
       - { t: "Giao & lắp", d: "Lắp tại nhà, căn chỉnh, dọn sạch rồi bàn giao." }
     faq:
       - q: "Xưởng nội thất WOTU ở đâu tại Quy Nhơn?"
-        a: "Xưởng đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai, cùng địa chỉ với văn phòng. Bạn có thể ghé xem vật liệu và sản phẩm thật từ thứ 2 đến thứ 7, 8h00–17h30. Gọi trước hotline 0933 774 708 để có người dẫn xem."
+        a: "Xưởng đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai, cùng địa chỉ với văn phòng. Bạn có thể ghé xem vật liệu và sản phẩm thật từ thứ 2 đến thứ 7, 8h00 đến 17h30. Gọi trước hotline 0933 774 708 để có người dẫn xem."
       - q: "Đóng đồ gỗ tại xưởng giá bao nhiêu?"
         a: "Tủ quần áo bắt đầu từ 1.950.000đ mỗi mét vuông, tủ bếp từ 2.350.000đ mỗi mét dài. Giá phụ thuộc loại gỗ và ngũ kim đi kèm. Gửi kích thước qua hotline 0933 774 708, WOTU báo giá chi tiết trong 24 giờ, miễn phí."
       - q: "Có nhận đóng đồ lẻ không, hay chỉ làm trọn gói?"

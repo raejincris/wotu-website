@@ -38,14 +38,14 @@ blocks:
     heading: "Câu hỏi thường gặp"
     items:
       - question: "Giao hàng có mất phí không?"
-        answer: "<p>Miễn phí trong nội thành Quy Nhơn và bán kính 20km. Đối với khu vực xa hơn (Bình Định, Phú Yên, toàn quốc), chúng tôi báo phí vận chuyển thực tế dựa trên khoảng cách và khối lượng, thông thường 200.000–600.000đ/chuyến.</p>"
+        answer: "<p>Miễn phí trong nội thành Quy Nhơn và bán kính 20km. Đối với khu vực xa hơn (Bình Định, Phú Yên, toàn quốc), chúng tôi báo phí vận chuyển thực tế dựa trên khoảng cách và khối lượng, thông thường 200.000 đến 600.000đ/chuyến.</p>"
         open: true
       - question: "Tôi có thể chọn ngày giờ giao không?"
-        answer: "<p>Có. Sau khi đặt cọc, nhân viên WOTU sẽ liên hệ để bạn chọn ca sáng (8–12h) hoặc chiều (13–17h), kể cả thứ 7 và chủ nhật.</p>"
+        answer: "<p>Có. Sau khi đặt cọc, nhân viên WOTU sẽ liên hệ để bạn chọn ca sáng (8 đến 12h) hoặc chiều (13 đến 17h), kể cả thứ 7 và chủ nhật.</p>"
       - question: "Nếu nhà tôi chưa sơn xong khi hàng đến thì sao?"
         answer: "<p>Bạn có thể dời lịch miễn phí 1 lần nếu báo trước 48h. Trường hợp hoàn cảnh bất khả kháng, chúng tôi cũng linh hoạt sắp xếp lại, gọi hotline <strong>0933 774 708</strong> để trao đổi.</p>"
       - question: "Lắp đặt mất bao lâu?"
-        answer: "<p>Phụ thuộc số lượng: một bộ sofa + bàn trà mất khoảng 1–2 giờ; một phòng ngủ đầy đủ (giường + tủ + đầu giường) khoảng 3–5 giờ. Combo căn hộ trọn gói thường chia 2 đợt.</p>"
+        answer: "<p>Phụ thuộc số lượng: một bộ sofa + bàn trà mất khoảng 1 đến 2 giờ; một phòng ngủ đầy đủ (giường + tủ + đầu giường) khoảng 3 đến 5 giờ. Combo căn hộ trọn gói thường chia 2 đợt.</p>"
       - question: "Thợ có cần tôi có mặt suốt quá trình không?"
         answer: "<p>Bạn nên có mặt khi thợ đến và lúc nghiệm thu. Trong quá trình lắp, bạn không cần đứng theo dõi liên tục, chúng tôi sẽ gọi bạn khi cần xác nhận vị trí đặt đồ.</p>"
 

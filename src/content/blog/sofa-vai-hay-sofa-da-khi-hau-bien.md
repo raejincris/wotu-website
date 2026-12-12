@@ -21,4 +21,4 @@ Kinh nghiệm chúng tôi hay nói với khách: đừng chọn theo ảnh Pinte
 
 Về giá, theo niêm yết hiện tại: sofa Mây 3 chỗ **6,9 triệu** (giá gốc 8,5 triệu), bản 2 chỗ **5,5 triệu**, với thư viện hơn 20 chất liệu bọc, từ linen, bouclé, velvet đến da bò Ý. Tất cả cùng khung gỗ sồi ghép mộng âm dương, đệm mút D40, bảo hành 2 năm khung gỗ và 1 năm vải/đệm, ghi trong hợp đồng, không nói miệng.
 
-Muốn ngồi thử cả hai trước khi quyết? Xưởng WOTU ở Lô 17-18 Hoa Lư, Quy Nhơn mở cửa thứ 2–7, 8h–17h30. Hoặc xem toàn cảnh dịch vụ tại [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).
+Muốn ngồi thử cả hai trước khi quyết? Xưởng WOTU ở Lô 17-18 Hoa Lư, Quy Nhơn mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Hoặc xem toàn cảnh dịch vụ tại [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).

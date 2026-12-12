@@ -569,7 +569,7 @@ const itemListSchema = {
       const fmt = (n: number) => new Intl.NumberFormat('vi-VN').format(n);
       const lbl =
         state.priceMin > 0 && state.priceMax < Number.POSITIVE_INFINITY
-          ? `${fmt(state.priceMin)} – ${fmt(state.priceMax)}đ`
+          ? `${fmt(state.priceMin)} đến ${fmt(state.priceMax)}đ`
           : state.priceMin > 0
             ? `Từ ${fmt(state.priceMin)}đ`
             : `Dưới ${fmt(state.priceMax)}đ`;

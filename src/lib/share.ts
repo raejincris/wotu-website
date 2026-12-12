@@ -86,7 +86,7 @@ export function initShareRows(): void {
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         const ok = await copyLink(url);
-        studioToast(ok ? 'Đã sao chép liên kết' : 'Không sao chép được — hãy thử lại');
+        studioToast(ok ? 'Đã sao chép liên kết' : 'Không sao chép được, hãy thử lại');
       });
     }
   });

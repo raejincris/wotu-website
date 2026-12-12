@@ -23,7 +23,7 @@ Nội thất là khoản chi vài chục đến vài trăm triệu, làm xong d�
 
 ### 3. Tôi ghé xem xưởng thật được không?
 
-Một xưởng thật luôn mời bạn tới xem. Được đứng trước tấm gỗ sắp thành tủ áo nhà mình, sờ mẫu vật liệu, ngồi thử sofa, đó là cách kiểm tra nhanh nhất xem "xưởng" có tồn tại hay chỉ là gian trưng bày lấy hàng nơi khác. Xưởng WOTU ở **Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai**, mở cửa thứ 2–7, 8h–17h30; gọi trước 0933 774 708 để có người đón.
+Một xưởng thật luôn mời bạn tới xem. Được đứng trước tấm gỗ sắp thành tủ áo nhà mình, sờ mẫu vật liệu, ngồi thử sofa, đó là cách kiểm tra nhanh nhất xem "xưởng" có tồn tại hay chỉ là gian trưng bày lấy hàng nơi khác. Xưởng WOTU ở **Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai**, mở cửa thứ 2 đến thứ 7, 8h đến 17h30; gọi trước 0933 774 708 để có người đón.
 
 ### 4. Báo giá có tách từng hạng mục không?
 

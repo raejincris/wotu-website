@@ -1,8 +1,8 @@
 hero:
   title: Phòng khách
   titleEm: Tổ Ấm
-  subtitle: Một phòng khách Japandi ấm cho căn hộ 2PN, gỗ sồi tự nhiên, vải bố mềm và ánh sáng dịu. Bố cục được KTS WOTU cân chỉnh để vừa vặn 16–22 m².
-  area: 17–22 m²
+  subtitle: Một phòng khách Japandi ấm cho căn hộ 2PN, gỗ sồi tự nhiên, vải bố mềm và ánh sáng dịu. Bố cục được KTS WOTU cân chỉnh để vừa vặn 16 đến 22 m².
+  area: 17 đến 22 m²
   style: Japandi ấm
   room: phong-khach
   badges:
@@ -31,7 +31,7 @@ iso:
       label: Thảm dệt tay
 floorplan:
   caption: Sơ đồ bố trí điển hình cho phòng khách căn hộ 2PN, bạn có thể gửi mặt bằng để WOTU dựng riêng.
-  heading: Bố trí trên <em>16–22 m²</em>.
+  heading: Bố trí trên <em>16 đến 22 m²</em>.
   svg: |
     <svg class="dim-svg" viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet">
       <rect class="room" x="40" y="40" width="460" height="260" rx="2" />

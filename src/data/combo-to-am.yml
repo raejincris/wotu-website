@@ -86,12 +86,12 @@ colors:
     from: "#F4ECDD"
     to: "#D9CDB6"
 
-sizeLabel: "Sofa văng 3 chỗ · phù hợp 16–22m²"
+sizeLabel: "Sofa văng 3 chỗ · phù hợp 16 đến 22m²"
 sizes:
   - b: "S"
     small: "2 chỗ · 12m²"
   - b: "M"
-    small: "3 chỗ · 16–22m²"
+    small: "3 chỗ · 16 đến 22m²"
     active: true
   - b: "L"
     small: "chữ L · 25m²+"
@@ -116,12 +116,12 @@ descBlocks:
     imgTone: sage
     eyebrow: "02 · Tỉ lệ phòng"
     h3: "Đo bằng mét, ngắm bằng mắt KTS"
-    body: "Sofa cao 80cm, vừa tầm ngồi cho người Việt 1m55–1m75. Bàn trà thấp hơn mép sofa 6cm, đúng nguyên tắc nhân trắc học. Kệ TV dài 1m8, đặt vừa khít TV 55\"–65\" để lại 18cm hai bên cho loa hoặc cây cảnh nhỏ."
+    body: "Sofa cao 80cm, vừa tầm ngồi cho người Việt 1m55 đến 1m75. Bàn trà thấp hơn mép sofa 6cm, đúng nguyên tắc nhân trắc học. Kệ TV dài 1m8, đặt vừa khít TV 55\" đến 65\" để lại 18cm hai bên cho loa hoặc cây cảnh nhỏ."
     list:
-      - "Phù hợp phòng 16–22m² · trần > 2.6m"
+      - "Phù hợp phòng 16 đến 22m² · trần > 2.6m"
       - "Sofa cao 80cm · ghế ngồi 42cm"
       - "Bàn trà cao 36cm · phù hợp tầm rót trà"
-      - "Kệ TV 1m8, phù hợp TV 55\"–65\""
+      - "Kệ TV 1m8, phù hợp TV 55\" đến 65\""
 
 specs:
   - title: 'Sofa văng "Mây"'
@@ -145,7 +145,7 @@ specs:
       - { k: "Kích thước (D × R × C)", v: "180 × 40 × 45 cm" }
       - { k: "Khung", v: "Gỗ sồi tự nhiên" }
       - { k: "Ngăn kéo", v: "3 ngăn · ray giảm chấn" }
-      - { k: "Hỗ trợ TV", v: '55"–65" (~40 kg)' }
+      - { k: "Hỗ trợ TV", v: '55" đến 65" (~40 kg)' }
       - { k: "Trọng lượng", v: "38 kg" }
       - { k: "Tải trọng mặt kệ", v: "60 kg" }
   - title: 'Thảm "Tổ Ấm"'
@@ -159,7 +159,7 @@ specs:
 
 dimensions:
   caption: "Sơ đồ phòng khách điển hình cho căn hộ 2PN, bạn có thể tải bản vẽ DWG để in."
-  headingHtml: "Bố trí trên <em>16–22m²</em>."
+  headingHtml: "Bố trí trên <em>16 đến 22m²</em>."
   svg: |
     <svg class="dim-svg" viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet">
       <rect class="room" x="40" y="40" width="460" height="260" rx="2" />
@@ -240,11 +240,11 @@ reviews:
 
 faq:
   - question: "Tôi đang ở chung cư 2PN, phòng khách 18m², combo này có hợp không?"
-    answer: "Cực kỳ phù hợp. Combo Tổ Ấm size M được thiết kế chuẩn cho phòng khách 16–22m². Sofa 3 chỗ dài 2.1m vừa khít tường thông thường (3.4–3.8m). Nếu phòng nhỏ hơn 16m², chọn size S. Để chắc, hãy gửi mặt bằng cho KTS Wotu, chúng tôi dựng 3D miễn phí trong 24h."
+    answer: "Cực kỳ phù hợp. Combo Tổ Ấm size M được thiết kế chuẩn cho phòng khách 16 đến 22m². Sofa 3 chỗ dài 2.1m vừa khít tường thông thường (3.4 đến 3.8m). Nếu phòng nhỏ hơn 16m², chọn size S. Để chắc, hãy gửi mặt bằng cho KTS Wotu, chúng tôi dựng 3D miễn phí trong 24h."
     open: true
 
   - question: "Thời gian giao hàng và lắp đặt mất bao lâu?"
-    answer: "Trong nội thành Quy Nhơn và vùng lân cận Bình Định: <strong>48 giờ</strong> kể từ khi xác nhận đơn. Đội kỹ thuật của Wotu (không qua bên thứ ba) lắp đặt trong 2–3 giờ tại nhà bạn, kê dọn sạch và mang bao bì đi. Giao tỉnh xa: 5–7 ngày, có tính phí vận chuyển."
+    answer: "Trong nội thành Quy Nhơn và vùng lân cận Bình Định: <strong>48 giờ</strong> kể từ khi xác nhận đơn. Đội kỹ thuật của Wotu (không qua bên thứ ba) lắp đặt trong 2 đến 3 giờ tại nhà bạn, kê dọn sạch và mang bao bì đi. Giao tỉnh xa: 5 đến 7 ngày, có tính phí vận chuyển."
 
   - question: "Nếu sau khi lắp tôi không ưng, có đổi trả được không?"
     answer: "Có. Wotu áp dụng chính sách <strong>đổi trả miễn phí 30 ngày</strong> kể cả combo đã lắp đặt. Chỉ cần sản phẩm chưa hư hỏng nặng, đội Wotu sẽ tháo, mang đi và hoàn lại 100% giá trị (trừ chi phí giao tỉnh, nếu có)."

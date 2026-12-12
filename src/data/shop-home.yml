@@ -2,7 +2,7 @@ hero:
   pill: Combo trọn gói · tiết kiệm đến 35%
   eyebrow: Bộ sưu tập 2026
   title: Trọn bộ <em>nội thất</em><br/>cho <span class="stroke">tổ ấm</span>
-  sub: WOTU đóng sẵn từng gói combo phòng khách, phòng ngủ, phòng ăn, chuẩn tỉ lệ, đồng bộ tông màu, dọn vào ở trong 7–28 ngày. Bảo hành 2 năm, giao và lắp đặt tận nơi tại Quy Nhơn.
+  sub: WOTU đóng sẵn từng gói combo phòng khách, phòng ngủ, phòng ăn, chuẩn tỉ lệ, đồng bộ tông màu, dọn vào ở trong 7 đến 28 ngày. Bảo hành 2 năm, giao và lắp đặt tận nơi tại Quy Nhơn.
   cta1: Xem combo nổi bật
   cta2: Khám phá phòng mẫu
   stats:
@@ -76,7 +76,7 @@ sections:
     shop:
       label: Bạn đang ở đây
       title: Mua nội thất đóng sẵn
-      desc: Combo và món lẻ thiết kế sẵn, giá niêm yết rõ ràng, giao & lắp trong 7–28 ngày. Hợp với căn hộ cần dọn vào ở nhanh.
+      desc: Combo và món lẻ thiết kế sẵn, giá niêm yết rõ ràng, giao & lắp trong 7 đến 28 ngày. Hợp với căn hộ cần dọn vào ở nhanh.
       cta: Xem combo
       href: /combo/
     studio:
@@ -234,7 +234,7 @@ combos:
     photo: /uploads/combos/combos-1780206360760-ezlv3.webp
   - id: combo-vuon-co-tich
     room: tre-em
-    cat: Phòng trẻ em · 4–10 tuổi
+    cat: Phòng trẻ em · 4 đến 10 tuổi
     name: Combo
     nameEm: Vườn Cổ Tích
     desc: Giường tầng gỗ thông · bàn học · kệ đồ chơi · ghế nhỏ.

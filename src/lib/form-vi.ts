@@ -19,7 +19,7 @@ function messageFor(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectEleme
   }
   if (v.patternMismatch) {
     if (d.errorPattern) return d.errorPattern;
-    if ((el as HTMLInputElement).type === 'tel') return 'Số điện thoại gồm 9–12 chữ số.';
+    if ((el as HTMLInputElement).type === 'tel') return 'Số điện thoại gồm 9 đến 12 chữ số.';
     return 'Định dạng chưa đúng, bạn kiểm tra lại giúp nhé.';
   }
   if (v.typeMismatch) {

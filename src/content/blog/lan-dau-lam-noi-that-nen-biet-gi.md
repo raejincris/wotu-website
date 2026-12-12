@@ -11,11 +11,11 @@ photoAlt: "Phòng khách phong cách Indochine do WOTU thiết kế và thi côn
 
 Phần lớn khách của WOTU làm nội thất lần đầu trong đời. Không ai dạy việc này ở trường, nên người ta học bằng cách trả giá, theo cả hai nghĩa. Sáu điều dưới đây là những gì chúng tôi ước khách nào cũng biết trước buổi tư vấn đầu tiên, dù cuối cùng bạn chọn WOTU hay không.
 
-**Một: hỏi xem xưởng trước khi hỏi giá.** Đơn vị có xưởng thật sẽ mời bạn đến xem; đơn vị đi mua hàng về bán sẽ tìm cách nói lảng. Xem xưởng cho bạn biết ván dùng loại gì, cạnh có được dán kín không, và ai thật sự làm đồ cho nhà mình. Xưởng WOTU ở Lô 17-18 Hoa Lư, Quy Nhơn, mở cửa thứ 2–7, cứ ghé.
+**Một: hỏi xem xưởng trước khi hỏi giá.** Đơn vị có xưởng thật sẽ mời bạn đến xem; đơn vị đi mua hàng về bán sẽ tìm cách nói lảng. Xem xưởng cho bạn biết ván dùng loại gì, cạnh có được dán kín không, và ai thật sự làm đồ cho nhà mình. Xưởng WOTU ở Lô 17-18 Hoa Lư, Quy Nhơn, mở cửa thứ 2 đến thứ 7, cứ ghé.
 
 **Hai: mọi con số phải nằm trong hợp đồng.** Giá từng hạng mục, loại ván (có hoá đơn hay không), thời gian bàn giao, mức cọc, và bảo hành bao lâu cho phần nào. Ở WOTU: cọc 30%, thanh toán phần còn lại khi nghiệm thu, bảo hành 2 năm khung gỗ ghi thành điều khoản. Lời hứa miệng không sửa được tủ bung cánh.
 
-**Ba: biết timeline thật để không bị hứa ẩu.** Đồ có sẵn giao trong 48 giờ ở Quy Nhơn. Hàng catalog 5–10 ngày. Đóng riêng theo kích thước 20–30 ngày. Ai hứa đóng riêng nguyên căn trong một tuần thì hoặc làm ẩu, hoặc sẽ trễ. Bạn chọn được nhận tin xấu lúc nào, trước hay sau khi ký.
+**Ba: biết timeline thật để không bị hứa ẩu.** Đồ có sẵn giao trong 48 giờ ở Quy Nhơn. Hàng catalog 5 đến 10 ngày. Đóng riêng theo kích thước 20 đến 30 ngày. Ai hứa đóng riêng nguyên căn trong một tuần thì hoặc làm ẩu, hoặc sẽ trễ. Bạn chọn được nhận tin xấu lúc nào, trước hay sau khi ký.
 
 **Bốn: đòi xem 3D trước khi duyệt.** Bản vẽ 3D không phải để đẹp lòng. Nó là cách rẻ nhất để cãi nhau với chính mình trước khi tấm gỗ đầu tiên bị cắt. Đổi màu, đổi bố cục trên màn hình mất một buổi; đổi ngoài đời mất vài triệu. WOTU dựng 3D miễn phí khi tư vấn.
 

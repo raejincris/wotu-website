@@ -10,7 +10,7 @@ export async function GET(context) {
 
   return rss({
     title: 'WOTU · Nhật ký',
-    description: 'Ghi chép về vật liệu, ánh sáng và những thứ không gấp — từ studio thiết kế & thi công nội thất WOTU, Quy Nhơn.',
+    description: 'Ghi chép về vật liệu, ánh sáng và những thứ không gấp, từ studio thiết kế & thi công nội thất WOTU, Quy Nhơn.',
     site: context.site,
     items: sorted.map((post) => ({
       title: post.data.title,
