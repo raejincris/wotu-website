@@ -13,6 +13,7 @@ const projects = defineCollection({
     tone: z.enum(['warm', 'deep', 'light', 'dark']).default('warm'),
     ratio: z.string().default('4/5'),
     order: z.number().default(0),
+    hidden: z.boolean().default(false), // true = ẩn khỏi web, xem src/lib/projects.ts
     excerpt: z.string().optional(),
     photo: z.string().optional(),       // Unsplash ID for card cover
     photoDetail: z.string().optional(), // Unsplash ID for detail-page hero

@@ -95,6 +95,7 @@ collections:
         options: ['4/5', '3/4', '16/9', '1/1']
         default: '4/5'
       - { name: order, label: 'Thứ tự hiển thị', widget: number, value_type: int, default: 0, hint: 'Số nhỏ hơn hiển thị trước' }
+      - { name: hidden, label: 'Ẩn khỏi web', widget: boolean, default: false, required: false, hint: 'Bật: dự án không hiện trên web nhưng nội dung vẫn giữ nguyên. Tắt: hiện lại.' }
       - { name: excerpt, label: 'Tóm tắt 1 dòng', widget: text, required: false }
       - name: photo
         label: 'Ảnh bìa (card)'

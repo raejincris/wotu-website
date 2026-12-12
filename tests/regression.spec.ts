@@ -42,7 +42,6 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/',
     '/studio/projects/can-ho-flc-quy-nhon',
     '/studio/projects/can-ho-studio-tms-quy-nhon',
-    '/studio/projects/cafe-bach-tra',
     '/studio/projects/nha-anh-phuc-phu-tai',
     '/studio/projects/nha-van-huy-quy-nhon',
     '/studio/blog/',
@@ -497,8 +496,15 @@ test.describe('9 · Studio content collections', () => {
     await page.goto('/studio/projects/');
     await expect(page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon/"]')).toBeAttached();
     await expect(page.locator('a[href="/studio/projects/can-ho-studio-tms-quy-nhon/"]')).toBeAttached();
-    await expect(page.locator('a[href="/studio/projects/cafe-bach-tra/"]')).toBeAttached();
     await expect(page.locator('a[href="/studio/projects/nha-anh-phuc-phu-tai/"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/nha-van-huy-quy-nhon/"]')).toBeAttached();
+  });
+
+  test('dự án bật hidden không lên web: không có trong danh sách, trang riêng trả 404', async ({ page }) => {
+    await page.goto('/studio/projects/');
+    await expect(page.locator('a[href*="cafe-bach-tra"]')).toHaveCount(0);
+    const response = await page.goto('/studio/projects/cafe-bach-tra/');
+    expect(response?.status()).toBe(404);
   });
 
   test('/studio/projects/can-ho-flc-quy-nhon — frontmatter render đúng', async ({ page }) => {
@@ -509,8 +515,8 @@ test.describe('9 · Studio content collections', () => {
     expect(body).toContain('2024');
   });
 
-  test('/studio/projects/cafe-bach-tra — back link về /studio/projects/', async ({ page }) => {
-    await page.goto('/studio/projects/cafe-bach-tra');
+  test('/studio/projects/nha-anh-phuc-phu-tai: back link về /studio/projects/', async ({ page }) => {
+    await page.goto('/studio/projects/nha-anh-phuc-phu-tai');
     const backLink = page.getByRole('link', { name: '← Tất cả dự án' });
     await expect(backLink).toBeVisible();
   });

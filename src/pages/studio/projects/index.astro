@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
 import ProjectItem from '../../../components/ProjectItem.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 
-const all = await getCollection('projects');
+const all = await getVisibleProjects();
 const projects = all
   .sort((a, b) => a.data.order - b.data.order)
   .map((p) => ({

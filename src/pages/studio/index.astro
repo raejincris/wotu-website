@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getVisibleProjects } from '../../lib/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Hero from '../../components/Hero.astro';
@@ -22,7 +22,7 @@ const L = resolveLayout((home as any).layout, [
 ]);
 const blocks = ((home as any).blocks ?? []) as any[];
 
-const all = await getCollection('projects');
+const all = await getVisibleProjects();
 const projects = all
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4)

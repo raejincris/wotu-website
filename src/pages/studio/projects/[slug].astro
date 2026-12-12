@@ -1,5 +1,6 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
@@ -14,7 +15,7 @@ import { img } from '../../../lib/unsplash';
 import site from '../../../data/site.yml';
 
 export async function getStaticPaths() {
-  const all = await getCollection('projects');
+  const all = await getVisibleProjects();
   return all.map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
 }
 
@@ -24,7 +25,7 @@ const { Content } = await render(entry);
 const p = entry.data;
 
 // Dự án liên quan: ưu tiên cùng hạng mục (cat), sau đó lấp bằng dự án khác.
-const allProjects = await getCollection('projects');
+const allProjects = await getVisibleProjects();
 const others = allProjects.filter((x) => x.id !== entry.id);
 
 // Điều hướng dự án trước / sau (giữ thứ tự collection — theo tên file/id).
