@@ -13,6 +13,7 @@
  */
 import { takeTurnstileToken } from './turnstile';
 import { trackContact } from './contact-track';
+import { readLanding } from './landing';
 
 export type AppLeadKind = 'lien_he' | 'tu_van_combo' | 'gio_hang';
 
@@ -33,6 +34,7 @@ export async function sendLeadToApp(
     const ts = hp ? '' : await takeTurnstileToken(form ?? null);
     const need = get('nhu_cau');
     const message = [need && `Nhu cầu: ${need}`, get('message'), get('note'), get('cart')].filter(Boolean).join('\n\n');
+    const landing = readLanding();
     const body = JSON.stringify({
       kind,
       name: get('name'),
@@ -40,6 +42,8 @@ export async function sendLeadToApp(
       email: get('email'),
       message: message.slice(0, 3000),
       page: location.pathname,
+      landing: landing?.path ?? '',
+      utm: landing?.utm ?? null,
       hp,
       ts,
     });

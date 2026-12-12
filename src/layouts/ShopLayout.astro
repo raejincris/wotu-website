@@ -170,6 +170,8 @@ const shopAccentCss = [
     {/* Xem trước trực tiếp cho admin — tự gate ?cms=1, no-op trên trang công khai */}
     <script>
       import { initContactTrack } from '../lib/contact-track';
+      import { rememberLanding } from '../lib/landing';
+      rememberLanding();
       initContactTrack();
     </script>
     <script>
