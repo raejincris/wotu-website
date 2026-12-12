@@ -1,5 +1,6 @@
-# 3 trang dịch vụ Studio (local SEO landing), /studio/dich-vu/[slug]
-# Nội dung text, không phụ thuộc ảnh thật. Render qua [slug].astro.
+# 5 trang dịch vụ Studio (local SEO landing), /studio/dich-vu/[slug]. Render qua [slug].astro.
+# Khối tuỳ chọn: costs, pricing, compare, sections, relatedIntro, process[].time. Thêm khối
+# mới phải khai luôn trong public/admin/config.yml, nếu không CMS có thể làm mất khi lưu.
 # Mỗi dịch vụ là dịch vụ THẬT của WOTU (xem .claude/rules/company-info.md).
 
 services:
@@ -39,41 +40,107 @@ services:
         a: "Hoàn toàn được. Bạn nhận trọn bộ hồ sơ kỹ thuật và 3D để tự thi công hoặc thuê đội khác. Tuy vậy thiết kế và thi công cùng một nơi giúp tránh sai lệch giữa bản vẽ và thực tế."
     relatedHeading: "Một vài không gian chúng tôi đã thiết kế"
 
+  # ─────────────────────────────────────────────────────────────────────────
+  # Trang chính cho từ khoá "thi công nội thất quy nhơn" (WOTU SEO, mục A4).
+  # `costs`: giá trị hợp đồng của 27 đơn đã bàn giao 25/06 → 08/12/2026, đọc từ
+  # WOTU APP ngày 12/12/2026 (scripts/noi-dung/doc-nguon.ts). Không ghi tên khách.
+  # Muốn cập nhật: chạy lại script đó, KHÔNG tự ước lượng.
+  # Ba dòng cuối bảng là số đã công bố ở case study, phải khớp với trang dự án.
+  # ─────────────────────────────────────────────────────────────────────────
   - slug: thi-cong-noi-that
     order: 2
     eyebrow: "Dịch vụ /02"
     navName: "Thi công"
-    title: "Thi công nội thất hoàn thiện"
-    titleEm: "hoàn thiện"
-    metaTitle: "Thi công nội thất Quy Nhơn, đồ gỗ đặt riêng | WOTU"
-    metaDescription: "WOTU thi công nội thất hoàn thiện tại Quy Nhơn: đồ gỗ đặt riêng từ xưởng nội bộ, ánh sáng, vải vóc và styling. Chìa khoá trao tay, bảo hành 2 năm khung gỗ."
-    lede: "Chìa khoá trao tay. Bạn chỉ cần mở cửa và bước vào. Từ tấm ván gỗ thô đến căn nhà sẵn sàng để sống, mọi thứ làm tại xưởng nội bộ của chúng tôi ở Quy Nhơn."
+    title: "Thi công nội thất tại Quy Nhơn"
+    titleEm: "tại Quy Nhơn"
+    metaTitle: "Thi công nội thất Quy Nhơn: chi phí công trình thật | WOTU"
+    metaDescription: "WOTU thi công nội thất tại Quy Nhơn bằng xưởng riêng và đội thợ của mình. Xem khoảng giá thật từ bộ tủ áo đến cả căn nhà phố, báo giá trong 24 giờ."
+    lede: "WOTU thi công nội thất tại Quy Nhơn cho căn hộ, nhà phố và cửa hàng. Đồ đóng ở xưởng riêng tại Hoa Lư, chính đội của WOTU đến lắp. Một bộ tủ áo thường 7 đến 17 triệu, trọn một căn từ 80 đến 380 triệu, làm tại nhà trong 3 tuần đến 1 tháng."
     intro:
-      - "WOTU sở hữu xưởng sản xuất riêng tại Quy Nhơn, nơi đồ gỗ được đóng theo đúng kích thước bản vẽ, không phải hàng có sẵn cắt cho vừa. Điều này cho phép kiểm soát chất lượng vân gỗ, mối nối và lớp hoàn thiện đến từng chi tiết."
-      - "Hoàn thiện nội thất không chỉ là kê đồ. Đó là ánh sáng đúng nhiệt độ màu, vải vóc đúng chất, và cách mọi thứ ăn nhập với nhau. Chúng tôi thi công trọn gói để không gian khi bàn giao đúng như bản 3D đã duyệt."
-    includesTitle: "Bao gồm trong dịch vụ thi công"
+      - "Thi công là lúc bản vẽ gặp bức tường thật. Tường hiếm khi vuông, trần hiếm khi phẳng, và một cánh tủ lệch vài milimet thì ngày nào bạn cũng nhìn thấy. Vì vậy WOTU giữ cả hai đầu trong tay mình: đóng đồ tại xưởng, rồi tự đến lắp. Sai ở đâu sửa ở đó, không có bên thứ ba để đổ lỗi."
+      - "Bạn có thể giao cả căn, một phòng, hoặc chỉ một hệ tủ. Đã có bản vẽ từ kiến trúc sư khác cũng được: đội kỹ thuật đọc hồ sơ, chỉ ra chỗ còn thiếu chi tiết rồi mới báo giá."
+      - "Cần một đơn vị lo từ bản vẽ đến bàn giao thì đọc trước <a href='/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/'>nội thất trọn gói Quy Nhơn gồm những gì</a>, để biết mình đang trả tiền cho phần nào."
+    includesTitle: "Phần việc WOTU làm"
     includes:
-      - "Đồ gỗ đặt riêng từ xưởng nội bộ (tủ, kệ, giường, bàn…)"
-      - "Hệ thống ánh sáng theo thiết kế (đèn âm, đèn trang trí)"
-      - "Vải vóc, rèm, đệm và phụ kiện mềm"
-      - "Lắp đặt thiết bị & styling hoàn thiện"
-      - "Vệ sinh, nghiệm thu và bàn giao chìa khoá trao tay"
-      - "Bảo hành 2 năm cho đồ gỗ nội thất"
+      - "Tủ áo, tủ bếp, kệ, giường, bàn đóng theo số đo thật"
+      - "Ốp tường, vách đầu giường, vách và trần trang trí"
+      - "Đèn hắt, đèn trong tủ và đèn trang trí theo thiết kế"
+      - "Rèm, đệm và đồ vải"
+      - "Vận chuyển, lắp đặt, căn chỉnh từng cánh tủ"
+      - "Che chắn sàn khi làm, dọn sạch trước khi rời đi"
+      - "Nghiệm thu từng món cùng bạn, có biên bản"
+      - "Bảo hành 2 năm khung gỗ và kết cấu, 1 năm vải và đệm"
+    costs:
+      heading: "Thi công nội thất Quy Nhơn giá bao nhiêu"
+      intro: "Không ai báo giá đúng qua điện thoại được, nhưng bạn có quyền biết người khác đã trả bao nhiêu. Đây là giá trị hợp đồng của các công trình WOTU đã bàn giao, phần lớn trong nửa cuối năm 2026."
+      rows:
+        - { item: "Một bộ tủ áo, tủ đồ", price: "7 đến 17 triệu", basis: "5 đơn" }
+        - { item: "Một căn bếp cỡ vừa", price: "14 đến 33 triệu", basis: "3 đơn" }
+        - { item: "Một phòng ngủ hoặc phòng khách", price: "18 đến 33 triệu", basis: "2 đơn" }
+        - { item: "Nhà ở, làm từng phần", price: "16 đến 146 triệu", basis: "7 nhà" }
+        - { item: "Căn hộ chung cư", price: "73 đến 115 triệu", basis: "3 căn ở Ecolife và Lamer 2" }
+        - { item: "Căn studio 35 đến 40m², full nội thất", price: "80 đến 100 triệu", basis: "<a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn hộ studio TMS</a>" }
+        - { item: "Căn hộ 2 phòng ngủ, thiết kế riêng", price: "khoảng 285 triệu", basis: "<a href='/studio/projects/can-ho-flc-quy-nhon/'>Căn hộ FLC Sea Tower</a>" }
+        - { item: "Nhà phố, full nội thất", price: "khoảng 380 triệu", basis: "<a href='/studio/projects/nha-anh-phuc-phu-tai/'>Nhà anh Phúc, Phú Tài</a>" }
+      note: "Cùng một diện tích, chi phí chênh nhau chủ yếu ở ba chỗ: lớp phủ bề mặt, ngũ kim, và số hạng mục phải làm tại nhà như ốp đá hay vách kịch trần. Căn studio TMS tính ra khoảng 2 đến 2,9 triệu mỗi mét vuông sàn, nhưng đừng lấy con số đó nhân với nhà mình. Gửi kích thước hoặc vài tấm ảnh phòng qua <a href='tel:0933774708'>0933 774 708</a>, chúng tôi nói cho bạn biết nhà mình nằm ở khoảng nào."
+    pricingTitle: "Đơn giá khởi điểm từng hạng mục"
+    pricing:
+      - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }
+      - { item: "Tủ quần áo cánh kính", price: "từ 3.200.000đ", unit: "mét vuông" }
+      - { item: "Tủ bếp trên", price: "từ 2.350.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp dưới", price: "từ 2.600.000đ", unit: "mét dài" }
+      - { item: "Mặt đá bếp", price: "từ 2.150.000đ", unit: "mét dài" }
+    pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách, thay đổi theo loại ván, lớp phủ và ngũ kim. Xem cách tính cụ thể ở bài <a href='/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/'>tủ quần áo ở Quy Nhơn giá bao nhiêu</a> và trang <a href='/studio/dich-vu/tu-bep-quy-nhon/'>đóng tủ bếp Quy Nhơn</a>."
+    compare:
+      heading: "Cùng một góc phòng, lúc lắp và lúc bàn giao"
+      items:
+        - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-dang-lap.webp", label: "Đang lắp", alt: "Thi công nội thất phòng ngủ ở Quy Nhơn: thùng tủ và khung giường đã ráp, đèn trong hộc tủ đang bật thử, chưa lắp cánh" }
+        - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-ban-giao.webp", label: "Bàn giao", alt: "Cùng phòng ngủ đó khi bàn giao: tủ áo trắng kịch trần đã lắp cánh, hộc đèn vàng ở đầu giường, giường gỗ màu nâu" }
+      note: "Một phòng ngủ ở đường Phạm Ngũ Lão, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
+    sections:
+      - heading: "Những loại nhà WOTU nhận thi công"
+        items:
+          - h: "Căn hộ chung cư"
+            body: "Chung cư hay vướng trần thấp và hộp kỹ thuật, nên đo kỹ quan trọng hơn nhà phố. WOTU đã làm ở FLC Sea Tower, TMS, Ecolife và Lamer 2. Muốn tính thử cho căn của mình, xem <a href='/studio/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu/'>nội thất chung cư Quy Nhơn giá bao nhiêu</a>."
+          - h: "Nhà phố"
+            body: "Nhà ống sâu và hẹp, sáng hai đầu, tối khúc giữa. Ở <a href='/studio/projects/nha-anh-phuc-phu-tai/'>nhà anh Phúc, Phú Tài</a>, khúc tối đó được mở ra bằng mảng trần gương và vách ốp chạy liền từ phòng khách tới bếp."
+          - h: "Căn hộ cho thuê"
+            body: "Khách thuê nhìn ảnh vài giây rồi quyết định, nên đồ phải đồng bộ, dễ lau và chịu được nhiều người dùng. <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn studio TMS</a> làm xong trong 3 tuần. Với nhà cho thuê, xong sớm một tuần là có tiền thuê sớm một tuần."
+          - h: "Cửa hàng, văn phòng"
+            body: "Tiến độ bám theo ngày khai trương chứ không theo lịch của thợ. Gần đây WOTU thiết kế và thi công một shop thời trang ở Sông Cầu, hoàn thành tháng 11/2026."
+      - heading: "Ba câu nên hỏi trước khi chọn nơi thi công"
+        intro: "Hỏi ba câu này với bất kỳ đơn vị nào ở Quy Nhơn, kể cả WOTU."
+        items:
+          - h: "Đồ được đóng ở đâu?"
+            body: "Nơi có xưởng riêng chủ động được tiến độ và sửa sai ngay trong ngày. <a href='/studio/dich-vu/xuong-noi-that-quy-nhon/'>Xưởng nội thất WOTU</a> ở Lô 17-18 Hoa Lư, cùng địa chỉ với văn phòng, mở cửa thứ 2 đến thứ 7. Bạn vào xem được tấm ván sắp thành tủ nhà mình."
+          - h: "Vật liệu có chịu được gần biển không?"
+            body: "Ở Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, còn hơi muối ăn bản lề trước khi ăn ván. WOTU dùng ván công nghiệp chống ẩm có hoá đơn, dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất. Đọc thêm: <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
+          - h: "Báo giá có tách từng dòng không?"
+            body: "Một con số trọn gói không cho bạn cách nào để so sánh. Báo giá của WOTU ghi loại ván, lớp phủ, hãng phụ kiện, số mét và nhân công, gửi trong 24 giờ sau khi đo. Bạn cầm đi so ở đâu cũng được."
     process:
-      - { t: "Nhận bản vẽ", d: "Bóc tách khối lượng, lên kế hoạch sản xuất tại xưởng." }
-      - { t: "Sản xuất tại xưởng", d: "Đóng đồ gỗ theo kích thước thật, kiểm tra trước khi lắp." }
-      - { t: "Thi công tại nhà", d: "Lắp đặt, đi đèn, vải vóc, styling từng không gian." }
-      - { t: "Nghiệm thu & bàn giao", d: "Kiểm tra cùng bạn, vệ sinh, trao chìa khoá." }
+      - { t: "Đo và báo giá", time: "1 đến 3 ngày", d: "Kỹ thuật đến đo tường thật, ghi vị trí ổ điện, cửa và đường nước. Báo giá tách từng hạng mục gửi trong 24 giờ sau khi đủ số đo." }
+      - { t: "Duyệt 3D, ký hợp đồng", time: "1 đến 3 tuần", d: "Bạn xem phòng trên bản 3D và sửa đến khi ưng. Hợp đồng ghi rõ vật liệu, thời hạn, bảo hành. Cọc 30%." }
+      - { t: "Đóng tại xưởng", time: "20 đến 30 ngày", d: "Cắt CNC theo bản vẽ, dán cạnh kín đủ bốn cạnh. Bạn ghé xưởng xem giữa chừng được." }
+      - { t: "Lắp và nghiệm thu", time: "3 tuần đến 1 tháng cho cả căn", d: "Món nào xong trước lắp trước, nên phần này chạy song song với xưởng. Kiểm từng món cùng bạn rồi mới ký biên bản." }
     faq:
-      - q: "WOTU có xưởng sản xuất riêng không?"
-        a: "Có. Chúng tôi có xưởng nội bộ tại Quy Nhơn, tự đóng đồ gỗ theo bản vẽ thay vì mua hàng có sẵn. Nhờ vậy kiểm soát được chất lượng vật liệu và độ chính xác kích thước."
-      - q: "Bảo hành nội thất bao lâu?"
-        a: "Đồ gỗ nội thất do WOTU sản xuất được bảo hành 2 năm khung gỗ. Kết cấu xây dựng (nếu làm trọn gói) được bảo hành theo cam kết riêng trong hợp đồng."
+      - q: "Thi công nội thất ở Quy Nhơn giá bao nhiêu?"
+        a: "Theo các công trình WOTU đã bàn giao, một bộ tủ áo thường 7 đến 17 triệu, một căn bếp cỡ vừa 14 đến 33 triệu, căn studio full nội thất 80 đến 100 triệu, căn hộ 2 phòng ngủ thiết kế riêng khoảng 285 triệu và nhà phố full nội thất khoảng 380 triệu. Giá cuối phụ thuộc diện tích, vật liệu và số hạng mục."
+      - q: "Thi công nội thất một căn hộ mất bao lâu?"
+        a: "Thường 4 đến 8 tuần kể từ khi chốt bản vẽ, gồm cả thời gian đóng đồ tại xưởng. Tính từ cuộc gọi đầu tiên đến ngày dọn vào ở, bạn nên dự trù 6 đến 10 tuần."
+      - q: "Chỉ làm một phòng hoặc một món thì có nhận không?"
+        a: "Có. Bạn có thể chỉ đóng một tủ áo, một hệ kệ tivi hoặc làm một phòng ngủ. Nhiều khách bắt đầu bằng một món rồi quay lại làm tiếp các phòng khác."
       - q: "Tôi có bản vẽ từ đơn vị khác, WOTU thi công được không?"
-        a: "Được. Chúng tôi nhận thi công theo hồ sơ thiết kế có sẵn. Đội kỹ thuật sẽ kiểm tra tính khả thi và tư vấn điều chỉnh nếu bản vẽ thiếu chi tiết thi công."
-      - q: "Thời gian thi công nội thất một căn hộ mất bao lâu?"
-        a: "Tùy khối lượng, một căn hộ hoàn thiện thường mất 4 đến 8 tuần kể từ khi chốt bản vẽ, gồm cả thời gian sản xuất đồ gỗ tại xưởng."
-    relatedHeading: "Những công trình đã hoàn thiện"
+        a: "Được. Đội kỹ thuật kiểm tra hồ sơ, tư vấn chỗ còn thiếu chi tiết thi công, rồi báo giá theo đúng bản vẽ của bạn."
+      - q: "Thanh toán thế nào?"
+        a: "Thường cọc 30% khi ký hợp đồng, phần còn lại thanh toán khi nghiệm thu, sau khi bạn đã kiểm tra từng món. WOTU nhận tiền mặt hoặc chuyển khoản vào tài khoản công ty và xuất hoá đơn giá trị gia tăng theo yêu cầu."
+      - q: "Bảo hành nội thất bao lâu?"
+        a: "Khung gỗ và kết cấu bảo hành 2 năm, vải và đệm 1 năm, tính từ ngày ký biên bản nghiệm thu và ghi trong hợp đồng."
+      - q: "WOTU có xưởng riêng hay đặt gia công bên ngoài?"
+        a: "Có xưởng riêng tại Lô 17-18 Hoa Lư, Quy Nhơn, cùng địa chỉ với văn phòng. Đồ gỗ đóng tại xưởng và do chính đội của WOTU lắp. Bạn có thể ghé xem từ thứ 2 đến thứ 7, 8h đến 17h30."
+      - q: "WOTU có thi công ngoài Quy Nhơn không?"
+        a: "Có. WOTU đã làm ở An Nhơn và Sông Cầu. Giao và lắp miễn phí trong bán kính 20km từ Quy Nhơn; xa hơn thì phí vận chuyển được báo trước khi chốt đơn."
+    relatedHeading: "Công trình đã bàn giao"
+    relatedIntro: "Từ cuối tháng 6 đến đầu tháng 12/2026, WOTU bàn giao 27 đơn lớn nhỏ: 13 căn nhà và phòng lẻ, 5 bộ tủ, 4 căn bếp, một cửa hàng, còn lại là kệ, bàn và việc sửa chữa. Các địa chỉ nằm ở phường Quy Nhơn, Quy Nhơn Nam, Quy Nhơn Bắc, Quy Nhơn Đông, An Nhơn, xa nhất là Sông Cầu."
 
   - slug: xay-dung
     order: 3
@@ -183,6 +250,7 @@ services:
     intro:
       - "Xưởng WOTU đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, cùng địa chỉ với văn phòng, không phải xưởng thuê ở tỉnh khác. Máy CNC cắt theo file bản vẽ nên mối nối khít và các chi tiết giống hệt nhau giữa các món cùng bộ."
       - "Có xưởng riêng đổi được ba thứ cho khách: giá không phải cõng phần trung gian, sai sót sửa được ngay trong ngày thay vì chờ bên gia công, và bạn có thể ghé tận nơi sờ vào vật liệu trước khi chốt. Xưởng mở cửa thứ 2 đến thứ 7, 8h đến 17h30."
+      - "Cần làm cả phòng hoặc cả căn, từ đo đạc đến lắp đặt, xem khoảng giá và cách làm ở trang <a href='/studio/dich-vu/thi-cong-noi-that/'>thi công nội thất Quy Nhơn</a>."
     pricingTitle: "Giá đóng đồ gỗ tham khảo"
     pricing:
       - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }

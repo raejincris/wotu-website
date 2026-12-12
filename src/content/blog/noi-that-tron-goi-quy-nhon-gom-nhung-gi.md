@@ -20,7 +20,7 @@ Vấn đề của hai chữ "trọn gói" là mỗi nơi hiểu một kiểu. C�
 
 **Sản xuất tại xưởng.** Hệ tủ đóng theo đúng kích thước căn nhà chứ không phải kích thước trung bình. Hỏi rõ ván loại gì, có phải ván chống ẩm không, có hoá đơn không, và cạnh ván dán kín đủ bốn cạnh chưa. Ở Quy Nhơn gần biển, hơi ẩm đi vào hệ tủ từ cạnh cắt và lỗ khoan, không phải từ bề mặt.
 
-**Thi công tại công trình.** Phần này quyết định chất lượng cuối cùng nhiều hơn người ta tưởng. Đồ đẹp mà lắp lệch, tường không vuông mà không xử lý, thì kết quả vẫn hỏng. Đội thi công nên là người của chính đơn vị đó, không phải thợ thuê ngoài theo ngày.
+**Thi công tại công trình.** Phần này quyết định chất lượng cuối cùng nhiều hơn người ta tưởng. Đồ đẹp mà lắp lệch, tường không vuông mà không xử lý, thì kết quả vẫn hỏng. Đội thi công nên là người của chính đơn vị đó, không phải thợ thuê ngoài theo ngày. Từng bước và thời gian của phần này, chúng tôi ghi ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).
 
 **Bàn giao và bảo hành.** Nghiệm thu cùng nhau, ký biên bản, và bảo hành ghi thành điều khoản chứ không nói miệng. WOTU bảo hành khung gỗ 2 năm, vải và đệm 1 năm, ghi trong hợp đồng.
 

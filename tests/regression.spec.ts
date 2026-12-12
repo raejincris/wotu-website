@@ -44,6 +44,7 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/can-ho-studio-tms-quy-nhon',
     '/studio/projects/nha-anh-phuc-phu-tai',
     '/studio/projects/noi-that-mau-be-quy-nhon',
+    '/studio/dich-vu/thi-cong-noi-that/',
     '/studio/blog/',
     '/studio/blog/vat-lieu-gia-dep-theo-thoi-gian',
     '/studio/blog/anh-sang-truoc-do-noi-that',
@@ -505,6 +506,22 @@ test.describe('9 · Studio content collections', () => {
     await expect(page.locator('a[href*="cafe-bach-tra"]')).toHaveCount(0);
     const response = await page.goto('/studio/projects/cafe-bach-tra/');
     expect(response?.status()).toBe(404);
+  });
+
+  test('trang thi công: bảng khoảng giá khớp với trang dự án, điện thoại thấy đủ giá và đơn vị', async ({ page }) => {
+    await page.goto('/studio/dich-vu/thi-cong-noi-that/');
+    await expect(page.locator('h1')).toHaveText('Thi công nội thất tại Quy Nhơn');
+    // Ba dòng có link phải trùng con số đã công bố ở case study.
+    const published = { 'can-ho-studio-tms-quy-nhon': '80 đến 100 triệu', 'can-ho-flc-quy-nhon': '285 triệu', 'nha-anh-phuc-phu-tai': '380 triệu' };
+    for (const [slug, price] of Object.entries(published)) {
+      const row = page.locator('.svc-table--basis tr', { has: page.locator(`a[href="/studio/projects/${slug}/"]`) });
+      await expect(row).toContainText(price);
+      const html = await (await page.request.get(`/studio/projects/${slug}/`)).text();
+      expect(html).toContain(price);
+    }
+    // Cột đơn vị từng bị khuất trên điện thoại vì bảng phải cuộn ngang.
+    const hidden = await page.locator('.svc-table tbody td').evaluateAll((tds) => tds.filter((td) => td.getBoundingClientRect().right > innerWidth).length);
+    expect(hidden).toBe(0);
   });
 
   test('/studio/projects/can-ho-flc-quy-nhon — frontmatter render đúng', async ({ page }) => {

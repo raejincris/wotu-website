@@ -28,7 +28,7 @@ Một xưởng thật luôn mời bạn tới xem. Được đứng trước t�
 
 ### 4. Báo giá có tách từng hạng mục không?
 
-Một con số "trọn gói 120 triệu" không cho bạn cách nào so sánh, cũng không biết chỗ nào bị cắt. Yêu cầu báo giá tách rõ: từng món, loại vật liệu, loại phụ kiện, thời gian bảo hành. WOTU đo đạc, dựng 3D và gửi **báo giá chi tiết từng hạng mục trong 24 giờ**, miễn phí, cầm đi so ở đâu cũng được. Báo giá minh bạch không sợ bị so; báo giá gộp một cục thường có lý do để giấu. Muốn biết một tờ báo giá [nội thất trọn gói Quy Nhơn](/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/) đầy đủ phải có bao nhiêu phần, chúng tôi liệt kê riêng trong bài đó.
+Một con số "trọn gói 120 triệu" không cho bạn cách nào so sánh, cũng không biết chỗ nào bị cắt. Yêu cầu báo giá tách rõ: từng món, loại vật liệu, loại phụ kiện, thời gian bảo hành. WOTU đo đạc, dựng 3D và gửi **báo giá chi tiết từng hạng mục trong 24 giờ**, miễn phí, cầm đi so ở đâu cũng được. Báo giá minh bạch không sợ bị so; báo giá gộp một cục thường có lý do để giấu. Cần một mốc để so, xem khoảng giá của các công trình đã bàn giao ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/). Muốn biết một tờ báo giá [nội thất trọn gói Quy Nhơn](/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/) đầy đủ phải có bao nhiêu phần, chúng tôi liệt kê riêng trong bài đó.
 
 ### 5. Cọc bao nhiêu, thanh toán theo mốc nào?
 

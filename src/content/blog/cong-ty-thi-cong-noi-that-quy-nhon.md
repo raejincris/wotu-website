@@ -7,7 +7,7 @@ category: "Kinh nghiệm"
 tags: ["công ty thi công", "kinh nghiệm", "quy nhơn", "chọn đơn vị"]
 tone: warm
 photo: "/uploads/blog/cong-ty-thi-cong-noi-that-quy-nhon.webp"
-photoAlt: "Đội thi công WOTU lắp đặt nội thất tại công trình nhà anh Phúc, Phú Tài, Quy Nhơn"
+photoAlt: "Bìa bài viết: Công ty thi công nội thất ở Quy Nhơn, 3 kiểu đơn vị bạn sẽ gặp"
 ---
 
 Gõ "công ty thi công nội thất Quy Nhơn" hay "thiết kế và thi công nội thất ở Quy Nhơn", bạn sẽ ra một danh sách trộn lẫn **ba loại đơn vị khác hẳn nhau**, dù tất cả đều tự gọi mình là "công ty nội thất". Gọi nhầm loại không hợp với nhu cầu là nguyên nhân phổ biến nhất khiến người lần đầu làm nhà đi vài buổi hẹn mà vẫn chưa tìm được ai làm đúng ý.
@@ -32,7 +32,7 @@ Hợp khi: bạn đã có bản vẽ hoặc ý tưởng rõ ràng, chỉ cần n
 
 Cái được là tính đồng bộ: người vẽ bản thiết kế cũng là người biết xưởng làm được gì, nên bản vẽ không hứa hẹn thứ xưởng không đóng nổi. Và khi có sai lệch giữa bản vẽ với thực tế công trình, sửa được ngay trong nội bộ thay vì hai bên đổ lỗi cho nhau. Cái đánh đổi là bạn giao phần lớn quyết định cho một đơn vị, nên **việc chọn đúng người quan trọng hơn chọn đúng giá**, và cần kiểm tra kỹ hơn trước khi đặt cọc.
 
-Hợp khi: nhà mới, chưa có bản vẽ, muốn một đầu mối chịu trách nhiệm từ đầu đến cuối, hoặc không có thời gian điều phối nhiều bên riêng lẻ.
+Hợp khi: nhà mới, chưa có bản vẽ, muốn một đầu mối chịu trách nhiệm từ đầu đến cuối, hoặc không có thời gian điều phối nhiều bên riêng lẻ. Cách WOTU làm, kèm khoảng giá thật của từng loại việc, có ở trang [thi công nội thất tại Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).
 
 ### Vì sao ba loại này hay bị gọi chung một tên
 

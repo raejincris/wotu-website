@@ -9,7 +9,7 @@ blocks:
     type: richText
     eyebrow: "Báo giá"
     heading: "Báo giá nội thất <em>không vòng vo</em>"
-    body: "<p>Ở WOTU có hai kiểu giá, cả hai đều minh bạch. <strong>Đồ đóng sẵn</strong> (combo và sản phẩm lẻ): giá niêm yết công khai ngay trên web, xem là biết, không cần gọi. <strong>Thiết kế &amp; thi công riêng</strong>: WOTU đo đạc tận nơi, dựng 3D và gửi báo giá chi tiết từng hạng mục trong <strong>24 giờ</strong>, miễn phí, không ràng buộc mua.</p><p>Trang này gom cả hai, kèm giải thích báo giá của WOTU gồm những gì, để bạn so sánh được với bất kỳ đơn vị nào khác ở Quy Nhơn.</p>"
+    body: "<p>Ở WOTU có hai kiểu giá, cả hai đều minh bạch. <strong>Đồ đóng sẵn</strong> (combo và sản phẩm lẻ): giá niêm yết công khai ngay trên web, xem là biết, không cần gọi. <strong>Thiết kế &amp; thi công riêng</strong>: WOTU đo đạc tận nơi, dựng 3D và gửi báo giá chi tiết từng hạng mục trong <strong>24 giờ</strong>, miễn phí, không ràng buộc mua. Muốn biết trước nhà mình nằm ở khoảng nào, xem <a href='/studio/dich-vu/thi-cong-noi-that/'>khoảng giá thi công theo từng loại việc</a>.</p><p>Trang này gom cả hai, kèm giải thích báo giá của WOTU gồm những gì, để bạn so sánh được với bất kỳ đơn vị nào khác ở Quy Nhơn.</p>"
     align: left
 
   - id: bang-gia-combo

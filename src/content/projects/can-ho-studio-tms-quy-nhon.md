@@ -45,4 +45,4 @@ Phần đóng tại xưởng gồm hệ tủ áo kịch trần chạy liền m�
 
 Toàn bộ hạng mục gồm thiết kế, sản xuất tại xưởng Hoa Lư và thi công hoàn thiện, gói trong **3 tuần**, chi phí khoảng **80 đến 100 triệu** cho full nội thất căn studio. Với một căn cho thuê, thời gian thi công cũng là tiền: rút ngắn được ba tuần là sớm được ba tuần doanh thu.
 
-Nếu bạn có một căn hộ nhỏ ở Quy Nhơn cần làm nội thất để cho thuê, hoặc chỉ đơn giản là muốn tận dụng hết từng mét vuông, thì [WOTU Studio](/studio/) đo đạc, dựng 3D và báo giá chi tiết trong 24 giờ.
+Nếu bạn có một căn hộ nhỏ ở Quy Nhơn cần làm nội thất để cho thuê, hoặc chỉ đơn giản là muốn tận dụng hết từng mét vuông, thì [WOTU Studio](/studio/) đo đạc, dựng 3D và báo giá chi tiết trong 24 giờ. Quy trình và thời gian từng bước có ở trang [thi công nội thất tại Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).

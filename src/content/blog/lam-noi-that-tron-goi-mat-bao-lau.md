@@ -34,7 +34,7 @@ Con số dưới đây là thời gian thi công thật, không phải cam kết
 
 **Sản xuất tại xưởng: 20 đến 30 ngày với đồ đóng riêng.** Ván được cắt CNC theo file bản vẽ tại xưởng Hoa Lư, rồi dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Đây là chỗ không nên ép tiến độ. Ở thành phố biển, hơi ẩm đi vào hệ tủ từ những cạnh cắt bị bỏ qua, và một tấm ván đã trương nở thì không co lại như cũ được nữa.
 
-**Thi công và lắp đặt: 3 tuần đến 1 tháng.** Đội kỹ thuật vào nhà, che chắn, lắp hệ tủ, xử lý những chỗ tường không vuông. Phần này chạy song song một phần với sản xuất, vì hạng mục nào xong trước thì chở tới trước.
+**Thi công và lắp đặt: 3 tuần đến 1 tháng.** Đội kỹ thuật vào nhà, che chắn, lắp hệ tủ, xử lý những chỗ tường không vuông. Phần này chạy song song một phần với sản xuất, vì hạng mục nào xong trước thì chở tới trước. Muốn biết chi phí đi kèm, xem khoảng giá ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).
 
 **Nghiệm thu và bàn giao: 1 buổi.** Đi từng món, chỉnh cánh, chỉnh ray, hướng dẫn vệ sinh, rồi thanh toán phần còn lại.
 

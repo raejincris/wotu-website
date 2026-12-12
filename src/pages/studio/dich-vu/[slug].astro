@@ -75,13 +75,11 @@ const serviceSchema = {
 
   <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
     <div class="svc-grid" style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: start;">
-      <div style="font-family: var(--font-sans); font-size: 17px; line-height: 1.8; color: var(--ink); max-width: 60ch;">
-        {s.intro.map((para: string) => <p style="margin-bottom: 1.4em;">{para}</p>)}
+      <div class="svc-prose" style="font-family: var(--font-sans); font-size: 17px; line-height: 1.8; color: var(--ink); max-width: 60ch;">
+        {s.intro.map((para: string) => <p style="margin-bottom: 1.4em;" set:html={para} />)}
       </div>
       <aside>
-        <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: 20px;">
-          {s.includesTitle}
-        </div>
+        <h2 class="svc-label" style="letter-spacing: 0.16em; padding-top: 16px; margin-bottom: 20px;">{s.includesTitle}</h2>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
           {s.includes.map((it: string) => (
             <li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--ink);">
@@ -93,50 +91,97 @@ const serviceSchema = {
     </div>
   </section>
 
+  {/* Khoảng giá theo loại việc — optional `costs`, lấy từ công trình đã bàn giao.
+      Câu hỏi đầu tiên của khách là giá, nên đặt ngay sau phần mở đầu. */}
+  {s.costs?.rows?.length > 0 && (
+    <section class="svc-sec">
+      <h2 class="svc-h2">{s.costs.heading}</h2>
+      {s.costs.intro && <p class="svc-lead" set:html={s.costs.intro} />}
+      <table class="svc-table svc-table--basis">
+        <thead>
+          <tr><th scope="col">Loại việc</th><th scope="col">Khoảng giá</th><th scope="col">Tính từ</th></tr>
+        </thead>
+        <tbody>
+          {s.costs.rows.map((row: any) => (
+            <tr>
+              <th scope="row">{row.item}</th>
+              <td class="svc-table__price">{row.price}</td>
+              <td class="svc-table__sub" set:html={row.basis} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {s.costs.note && <p class="svc-note" set:html={s.costs.note} />}
+    </section>
+  )}
+
   {/* Bảng giá — optional, chỉ render khi service khai `pricing`.
       <table> thật (không div) để Google/AI trích được số liệu — xem
       WOTU SEO/ke-hoach-seo-aeo-geo-wotu.md giai đoạn 4 mục 2 & 6. */}
   {s.pricing?.length > 0 && (
     <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 32px;">
-        {s.pricingTitle ?? 'Giá tham khảo'}
-      </div>
-      <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 420px;">
-          <thead>
+      <h2 class="svc-label">{s.pricingTitle ?? 'Giá tham khảo'}</h2>
+      <table class="svc-table svc-table--unit">
+        <thead>
+          <tr><th scope="col">Hạng mục</th><th scope="col">Giá</th><th scope="col">Đơn vị</th></tr>
+        </thead>
+        <tbody>
+          {s.pricing.map((row: any) => (
             <tr>
-              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid currentColor; font-weight: 400; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">Hạng mục</th>
-              <th style="text-align: right; padding: 10px 12px; border-bottom: 2px solid currentColor; font-weight: 400; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">Giá từ</th>
-              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid currentColor; font-weight: 400; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">Đơn vị</th>
+              <th scope="row">{row.item}</th>
+              <td class="svc-table__price">{row.price}</td>
+              <td class="svc-table__sub"><span class="svc-table__per">mỗi </span>{row.unit}</td>
             </tr>
-          </thead>
-          <tbody>
-            {s.pricing.map((row: any) => (
-              <tr>
-                <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,.08); color: var(--ink);">{row.item}</td>
-                <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,.08); text-align: right; color: var(--bark);"><strong>{row.price}</strong></td>
-                <td style="padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,.08); color: var(--earth);">{row.unit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
       {s.pricingNote && (
-        <p style="margin-top: 18px; font-size: 15px; line-height: 1.7; color: var(--earth); max-width: 62ch;" set:html={s.pricingNote} />
+        <p class="svc-note" set:html={s.pricingNote} />
       )}
     </section>
   )}
 
+  {/* Cặp ảnh cùng góc, lúc lắp và lúc bàn giao — optional `compare` */}
+  {s.compare?.items?.length > 0 && (
+    <section class="svc-sec">
+      <h2 class="svc-h2">{s.compare.heading}</h2>
+      <div class="svc-compare">
+        {s.compare.items.map((it: any) => (
+          <figure>
+            <img src={it.src} alt={it.alt} width="960" height="1080" loading="lazy" decoding="async" />
+            <figcaption>{it.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {s.compare.note && <p class="svc-note" set:html={s.compare.note} />}
+    </section>
+  )}
+
+  {/* Khối nội dung — optional `sections`: tiêu đề + các ý ngắn, mỗi ý một H3 */}
+  {s.sections?.filter((sec: any) => sec.items?.length > 0).map((sec: any) => (
+    <section class="svc-sec">
+      <h2 class="svc-h2">{sec.heading}</h2>
+      {sec.intro && <p class="svc-lead" set:html={sec.intro} />}
+      <div class="svc-items" style={`--n: ${sec.items.length};`}>
+        {sec.items.map((it: any) => (
+          <div>
+            <h3>{it.h}</h3>
+            <p set:html={it.body} />
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
   {/* Quy trình */}
   <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 40px;">
-      Quy trình
-    </div>
+    <h2 class="svc-label" style="margin-bottom: 40px;">Quy trình</h2>
     <div class="svc-steps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
       {s.process.map((step: any, i: number) => (
         <div>
           <div style="font-family: var(--font-mono); font-size: 12px; color: var(--earth); margin-bottom: 12px;">/{String(i + 1).padStart(2, '0')}</div>
           <h3 style="font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--bark); margin-bottom: 8px;">{step.t}</h3>
+          {step.time && <div class="svc-time">{step.time}</div>}
           <p style="font-size: 14px; line-height: 1.6; color: var(--earth);">{step.d}</p>
         </div>
       ))}
@@ -146,9 +191,8 @@ const serviceSchema = {
   {/* Dự án liên quan */}
   {related.length > 0 && (
     <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px;">
-        {s.relatedHeading}
-      </div>
+      <h2 class="svc-label" style={`margin-bottom: ${s.relatedIntro ? 24 : 48}px;`}>{s.relatedHeading}</h2>
+      {s.relatedIntro && <p class="svc-lead" style="margin-bottom: 48px;">{s.relatedIntro}</p>}
       <div class="svc-projects" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
         {related.map((r, i) => <ProjectItem p={r} delay={i * 80} />)}
       </div>
@@ -157,9 +201,7 @@ const serviceSchema = {
 
   {/* FAQ */}
   <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 880px; margin: 0 auto;">
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 8px;">
-      Câu hỏi thường gặp
-    </div>
+    <h2 class="svc-label" style="margin-bottom: 8px;">Câu hỏi thường gặp</h2>
     {s.faq.map((f: any) => (
       <details class="svc-faq">
         <summary>{f.q}</summary>
@@ -190,6 +232,68 @@ const serviceSchema = {
 </BaseLayout>
 
 <style>
+  .svc-label {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--earth);
+    text-transform: uppercase;
+    border-top: 1px solid var(--ink);
+    padding-top: 28px;
+    margin: 0 0 32px;
+  }
+  .svc-sec { padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto; }
+  .svc-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.08;
+    color: var(--bark);
+    text-wrap: balance;
+    border-top: 1px solid var(--ink);
+    padding-top: 28px;
+    margin: 0 0 24px;
+  }
+  .svc-lead { font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 62ch; margin: 0 0 36px; }
+  .svc-note { margin: 22px 0 0; font-size: 15px; line-height: 1.7; color: var(--earth); max-width: 66ch; }
+  .svc-time { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--accent-deep); margin-bottom: 10px; }
+
+  /* Link trong đoạn văn (nội dung chèn bằng set:html nên phải :global) */
+  .svc-prose :global(a),
+  .svc-lead :global(a),
+  .svc-note :global(a),
+  .svc-items :global(a),
+  .svc-table :global(a) {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .svc-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .svc-table th, .svc-table td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+  .svc-table thead th {
+    font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--earth); border-bottom: 1px solid var(--ink);
+  }
+  .svc-table tbody th { font-weight: 400; color: var(--ink); width: 44%; }
+  .svc-table .svc-table__price { color: var(--bark); font-weight: 600; white-space: nowrap; width: 24%; }
+  .svc-table .svc-table__sub { color: var(--earth); }
+  .svc-table__per { display: none; }
+
+  .svc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 960px; }
+  .svc-compare figure { margin: 0; }
+  .svc-compare img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .svc-compare figcaption {
+    margin-top: 12px; font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth);
+  }
+
+  .svc-items { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 40px; margin-top: 36px; }
+  .svc-items h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--bark); margin: 0 0 10px; }
+  .svc-items p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--earth); }
+
   .svc-faq {
     border-top: 1px solid var(--line);
     padding: 20px 0;
@@ -211,9 +315,22 @@ const serviceSchema = {
     .svc-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
     .svc-steps { grid-template-columns: 1fr 1fr !important; }
     .svc-projects { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+    .svc-items { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 600px) {
     .svc-steps { grid-template-columns: 1fr !important; }
     .svc-projects { grid-template-columns: 1fr !important; }
+    .svc-items { grid-template-columns: 1fr; gap: 28px; }
+    .svc-compare { gap: 10px; }
+    /* Bảng giá trên điện thoại: hạng mục + giá một dòng, thông tin phụ xuống dòng dưới
+       (trước đây cột đơn vị bị khuất vì phải cuộn ngang). */
+    .svc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .svc-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .svc-table tbody th, .svc-table td { display: block; width: auto !important; padding: 0; border: 0; }
+    .svc-table .svc-table__price { text-align: right; }
+    .svc-table .svc-table__sub { margin-top: 2px; font-size: 14px; }
+    .svc-table--basis .svc-table__sub { grid-column: 1 / -1; }
+    .svc-table--unit .svc-table__sub { grid-column: 2; text-align: right; }
+    .svc-table__per { display: inline; }
   }
 </style>

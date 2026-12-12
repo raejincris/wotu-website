@@ -43,4 +43,4 @@ Món chúng tôi tâm đắc nhất, cũng là món gia chủ nhắc đến nhi�
 
 Toàn bộ hạng mục, từ thiết kế, sản xuất tại xưởng đến thi công hoàn thiện, gói trong **1 tháng**, chi phí khoảng **285 triệu** cho full nội thất căn hộ hai phòng ngủ. Bàn giao xong, căn hộ đi vào khai thác cho thuê ngay mùa cao điểm.
 
-Nếu bạn cũng có một căn hộ ở Quy Nhơn cần khác biệt để cho thuê, hoặc đơn giản là muốn ở trong một không gian có cá tính, thì [WOTU Studio](/studio/) đo đạc, dựng 3D và báo giá chi tiết trong 24 giờ.
+Nếu bạn cũng có một căn hộ ở Quy Nhơn cần khác biệt để cho thuê, hoặc đơn giản là muốn ở trong một không gian có cá tính, thì [WOTU Studio](/studio/) đo đạc, dựng 3D và báo giá chi tiết trong 24 giờ. Xem thêm khoảng giá các loại công trình khác ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).

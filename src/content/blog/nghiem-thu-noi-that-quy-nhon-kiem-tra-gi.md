@@ -7,7 +7,7 @@ category: "Kinh nghiệm"
 tags: ["nghiệm thu", "bảo hành", "kinh nghiệm", "quy nhơn", "bàn giao"]
 tone: warm
 photo: "/uploads/blog/nghiem-thu-noi-that-quy-nhon-kiem-tra-gi.webp"
-photoAlt: "Chi tiết cạnh tủ bếp và ngăn kéo hoàn thiện tại công trình Quy Nhơn do WOTU thi công"
+photoAlt: "Bìa bài viết: Nghiệm thu nội thất ở Quy Nhơn, kiểm tra gì trước khi ký biên bản bàn giao"
 ---
 
 Ngày nghiệm thu là ngày bạn có nhiều quyền nhất trong toàn bộ quá trình làm nội thất. Trước đó bạn đang chờ; sau khi ký biên bản và trả nốt phần tiền còn lại, mọi thứ chuyển sang giai đoạn bảo hành, nghĩa là bạn cần chứng minh lỗi thay vì chỉ cần chỉ tay. Mười lăm phút kiểm tra kỹ trước khi ký đáng giá hơn nhiều so với vài tuần đi lại đòi sửa sau đó.
@@ -46,4 +46,4 @@ Biên bản không chỉ là chữ ký cho có. Nó cần ghi: ngày bàn giao c
 
 Nếu bạn đi theo quy trình chuẩn (báo giá 24h → ký hợp đồng, cọc 30% → sản xuất → giao lắp → nghiệm thu), phần tiền còn lại chỉ nên trả **sau khi** đã kiểm tra và ký biên bản nghiệm thu, không phải trước hay ngay lúc thợ vừa lắp xong. Đây chính là lý do bước kiểm tra ở trên đáng làm kỹ: đó là thời điểm duy nhất bạn còn giữ đòn bẩy tài chính để yêu cầu sửa trước khi hoàn tất.
 
-Nếu bạn đang chuẩn bị nghiệm thu một công trình do WOTU thi công, mang đúng danh sách này ra kiểm tra cùng đội kỹ thuật. Muốn ôn lại những câu nên hỏi từ trước khi đặt cọc, đọc thêm bài [chọn xưởng nội thất ở Quy Nhơn: 5 câu nên hỏi](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).
+Nếu bạn đang chuẩn bị nghiệm thu một công trình do WOTU [thi công nội thất](/studio/dich-vu/thi-cong-noi-that/), mang đúng danh sách này ra kiểm tra cùng đội kỹ thuật. Muốn ôn lại những câu nên hỏi từ trước khi đặt cọc, đọc thêm bài [chọn xưởng nội thất ở Quy Nhơn: 5 câu nên hỏi](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).

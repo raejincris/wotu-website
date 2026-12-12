@@ -655,7 +655,7 @@ collections:
     label: 'Studio — Trang dịch vụ'
     files:
       - name: services
-        label: '3 trang dịch vụ (thiết kế · thi công · xây dựng)'
+        label: '5 trang dịch vụ (thiết kế · thi công · xây dựng · tủ bếp · xưởng)'
         file: 'src/data/services.yml'
         fields:
           - name: services
@@ -672,14 +672,77 @@ collections:
               - { name: metaTitle, label: 'Meta title (SEO)', widget: string }
               - { name: metaDescription, label: 'Meta description (SEO)', widget: text }
               - { name: lede, label: 'Lede (câu mở đầu)', widget: text }
-              - { name: intro, label: 'Đoạn intro', widget: list, field: { name: para, widget: text } }
+              - { name: intro, label: 'Đoạn intro', widget: list, field: { name: para, widget: text }, hint: 'Cho phép thẻ a để gắn link.' }
               - { name: includesTitle, label: 'Tiêu đề mục "Bao gồm"', widget: string }
               - { name: includes, label: 'Bao gồm trong dịch vụ', widget: list, field: { name: item, widget: string } }
+              # Các khối dưới đây là tuỳ chọn. PHẢI khai báo ở đây: field không khai báo có
+              # nguy cơ bị mất khi lưu qua CMS (từng xảy ra với gallery của dự án).
+              - name: costs
+                label: 'Bảng khoảng giá theo loại việc'
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: heading, label: 'Tiêu đề', widget: string }
+                  - { name: intro, label: 'Đoạn dẫn', widget: text, required: false }
+                  - name: rows
+                    label: 'Các dòng'
+                    widget: list
+                    summary: '{{fields.item}}: {{fields.price}}'
+                    fields:
+                      - { name: item, label: 'Loại việc', widget: string }
+                      - { name: price, label: 'Khoảng giá', widget: string, hint: 'VD: 7 đến 17 triệu. Chỉ ghi số thật từ công trình đã bàn giao.' }
+                      - { name: basis, label: 'Tính từ', widget: string, hint: 'VD: 5 đơn, hoặc link tới dự án (cho phép thẻ a).' }
+                  - { name: note, label: 'Ghi chú dưới bảng', widget: text, required: false }
+              - { name: pricingTitle, label: 'Bảng đơn giá: tiêu đề', widget: string, required: false }
+              - name: pricing
+                label: 'Bảng đơn giá từng hạng mục'
+                widget: list
+                required: false
+                summary: '{{fields.item}}: {{fields.price}}'
+                fields:
+                  - { name: item, label: 'Hạng mục', widget: string }
+                  - { name: price, label: 'Giá', widget: string, hint: 'VD: từ 1.950.000đ' }
+                  - { name: unit, label: 'Đơn vị', widget: string, hint: 'VD: mét dài' }
+              - { name: pricingNote, label: 'Bảng đơn giá: ghi chú', widget: text, required: false }
+              - name: compare
+                label: 'Cặp ảnh lúc lắp và lúc bàn giao'
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: heading, label: 'Tiêu đề', widget: string }
+                  - name: items
+                    label: 'Hai ảnh (cùng góc chụp, tỉ lệ 8:9)'
+                    widget: list
+                    min: 2
+                    max: 2
+                    fields:
+                      - { name: src, label: 'Ảnh', widget: image }
+                      - { name: label, label: 'Nhãn dưới ảnh', widget: string }
+                      - { name: alt, label: 'Mô tả ảnh (alt text, SEO)', widget: string }
+                  - { name: note, label: 'Ghi chú dưới ảnh', widget: text, required: false }
+              - name: sections
+                label: 'Khối nội dung thêm'
+                widget: list
+                required: false
+                summary: '{{fields.heading}}'
+                fields:
+                  - { name: heading, label: 'Tiêu đề khối', widget: string }
+                  - { name: intro, label: 'Đoạn dẫn', widget: text, required: false }
+                  - name: items
+                    label: 'Các ý'
+                    widget: list
+                    summary: '{{fields.h}}'
+                    fields:
+                      - { name: h, label: 'Tiêu đề ý', widget: string }
+                      - { name: body, label: 'Nội dung (cho phép thẻ a)', widget: text }
               - name: process
                 label: 'Quy trình'
                 widget: list
                 fields:
                   - { name: t, label: 'Tên bước', widget: string }
+                  - { name: time, label: 'Thời gian', widget: string, required: false, hint: 'VD: 1 đến 3 ngày' }
                   - { name: d, label: 'Mô tả', widget: text }
               - name: faq
                 label: 'Câu hỏi thường gặp'
@@ -688,6 +751,7 @@ collections:
                   - { name: q, label: 'Câu hỏi', widget: string }
                   - { name: a, label: 'Trả lời', widget: text }
               - { name: relatedHeading, label: 'Tiêu đề khối dự án liên quan', widget: string }
+              - { name: relatedIntro, label: 'Đoạn dẫn khối dự án liên quan', widget: text, required: false }
 
   # ============================================================
   # 11. CHUNG — Chính sách bảo mật (/bao-mat)
