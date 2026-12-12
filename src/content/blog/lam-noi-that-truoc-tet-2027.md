@@ -18,11 +18,11 @@ Tết Đinh Mùi rơi vào 06/02/2027. Các mốc dưới đây tính lùi từ 
 | Bạn cần | Thời gian làm | Nên chốt trước |
 |---|---|---|
 | Món lẻ có sẵn tại xưởng | Giao trong 48 giờ ở Quy Nhơn | 15/01 |
-| Sản phẩm trong catalog | 5–10 ngày | 15/01 |
-| Tủ bếp | 2–3 tuần từ khi chốt bản vẽ | **08/01** |
-| Tủ áo, kệ, giường đóng riêng | 20–30 ngày | **31/12** |
+| Sản phẩm trong catalog | 5 đến 10 ngày | 15/01 |
+| Tủ bếp | 2 đến 3 tuần từ khi chốt bản vẽ | **08/01** |
+| Tủ áo, kệ, giường đóng riêng | 20 đến 30 ngày | **31/12** |
 | Cả căn, đã có bản vẽ | 3 tuần đến 1 tháng thi công | **25/12** |
-| Cả căn, chưa có bản vẽ | 6–10 tuần từ cuộc gọi đầu tiên | Sau Tết |
+| Cả căn, chưa có bản vẽ | 6 đến 10 tuần từ cuộc gọi đầu tiên | Sau Tết |
 
 Mốc tính từ lúc **bản vẽ đã duyệt và đã đặt cọc**, không phải từ lúc gọi hỏi giá. Nếu chưa đo nhà, hãy cộng thêm 1 đến 3 ngày để đo và báo giá.
 

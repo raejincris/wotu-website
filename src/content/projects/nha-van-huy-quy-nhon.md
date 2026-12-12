@@ -1,5 +1,5 @@
 ---
-name: "Nhà Vân – Huy"
+name: "Nhà Vân và Huy"
 metaTitle: "Nội thất 3 phòng ngủ nhà ở Quy Nhơn: tủ áo, bàn học đóng riêng | WOTU"
 id: "019"
 loc: "Quy Nhơn · 2026"
@@ -35,7 +35,7 @@ gallery:
     alt: "Tủ áo trắng viền vân gỗ với kệ mở bên hông"
 ---
 
-Ba phòng ngủ, ba người dùng khác nhau, nên không có lý do gì để ba phòng giống nhau. Ở nhà Vân – Huy, WOTU đóng nội thất riêng cho từng phòng: một phòng lớn, một phòng cho trẻ và một phòng gọn nhẹ hơn. Việc bắt đầu giữa tháng 9 và hoàn tất đầu tháng 11/2026.
+Ba phòng ngủ, ba người dùng khác nhau, nên không có lý do gì để ba phòng giống nhau. Ở nhà Vân và Huy, WOTU đóng nội thất riêng cho từng phòng: một phòng lớn, một phòng cho trẻ và một phòng gọn nhẹ hơn. Việc bắt đầu giữa tháng 9 và hoàn tất đầu tháng 11/2026.
 
 ### Phòng lớn: tủ, vách và giường là một khối
 
