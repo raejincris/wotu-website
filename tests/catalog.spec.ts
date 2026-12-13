@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 // Danh mục mới (13/12/2026): nhóm + mẫu thật, ước tính giá, form báo giá, chuyển hướng URL cũ.
-const NHOM = ['tu-quan-ao', 'tu-bep', 'giuong', 'op-tuong-vach', 'ke-tv', 'ban-trang-diem', 'tu-lavabo'];
+const NHOM = ['tu-quan-ao', 'tu-bep', 'giuong', 'op-tuong-vach', 'ke-tv', 'ban-trang-diem', 'tu-lavabo', 'tu-cau-thang'];
 const MAU = readdirSync('src/content/mau').filter((f) => f.endsWith('.md'));
 
-test('/san-pham/: đủ 7 nhóm, mỗi nhóm có trang và ít nhất 2 mẫu có ảnh', async ({ request }) => {
+test('/san-pham/: đủ 8 nhóm, mỗi nhóm có trang và ít nhất 2 mẫu có ảnh', async ({ request }) => {
   const index = await (await request.get('/san-pham/')).text();
   for (const s of NHOM) {
     expect(index).toContain(`href="/san-pham/${s}/"`);
@@ -14,13 +14,13 @@ test('/san-pham/: đủ 7 nhóm, mỗi nhóm có trang và ít nhất 2 mẫu c�
   }
 });
 
-test('mọi mẫu: ảnh có thật trong /uploads/, đúng nhóm, công trình đang hiện trên web', async ({ request }) => {
+test('mọi mẫu: ảnh có thật trong /uploads/, đúng nhóm, công trình (nếu có) đang hiện trên web', async ({ request }) => {
   for (const f of MAU) {
     const t = readFileSync(`src/content/mau/${f}`, 'utf8');
     const get = (k: string) => t.match(new RegExp(`^${k}: "?([^"\\n]+)"?$`, 'm'))?.[1] ?? '';
     expect(existsSync(`public${get('anh')}`), f).toBe(true);
     expect(NHOM, f).toContain(get('nhom'));
-    expect((await request.get(`/studio/projects/${get('congTrinh')}/`)).status(), f).toBe(200);
+    if (get('congTrinh')) expect((await request.get(`/studio/projects/${get('congTrinh')}/`)).status(), f).toBe(200);
   }
 });
 
@@ -96,7 +96,7 @@ test('/tim-kiem/: gõ không dấu "tu ao" ra tủ quần áo; lọc theo nhóm'
   await page.goto('/tim-kiem/?q=tu%20ao');
   await expect(page.locator('#ts-products .ts-card').first()).toContainText(/tủ/i);
   await page.goto('/tim-kiem/?cat=tu-bep');
-  await expect(page.locator('#ts-products .ts-card')).toHaveCount(4); // 1 nhóm + 3 mẫu
+  await expect(page.locator('#ts-products .ts-card')).toHaveCount(5); // 1 nhóm + 4 mẫu
 });
 
 test('_redirects: mọi URL sản phẩm, combo, phòng mẫu cũ đều có đích còn sống', async ({ request }) => {

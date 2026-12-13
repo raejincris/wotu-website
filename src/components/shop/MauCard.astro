@@ -21,7 +21,7 @@ const m = mau.data;
     </dl>
   )}
   <div class="mau-foot">
-    {congTrinhLink ? <a href={`/studio/projects/${m.congTrinh}/`}>{m.congTrinhTen}</a> : <span>{m.congTrinhTen}</span>}
+    {congTrinhLink && m.congTrinh ? <a href={`/studio/projects/${m.congTrinh}/`}>{m.congTrinhTen}</a> : <span>{m.congTrinhTen}</span>}
     {pick && <button type="button" data-pick={m.ten}>Báo giá mẫu này</button>}
   </div>
 </article>

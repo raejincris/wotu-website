@@ -62,7 +62,7 @@ const mau = defineCollection({
     nhom: z.string(),                          // slug trong src/data/nhom.yml
     anh: z.string().startsWith('/uploads/'),
     alt: z.string(),
-    congTrinh: z.string(),                     // id trong src/content/projects
+    congTrinh: z.string().optional(),          // id trong src/content/projects; bỏ trống khi nhà đó chưa có bài riêng
     congTrinhTen: z.string(),
     kichThuoc: z.string().optional(),
     vatLieu: z.string().optional(),            // chỉ điền khi có trong báo giá thật

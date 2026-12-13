@@ -426,9 +426,10 @@ collections:
           - { label: 'Kệ TV', value: ke-tv }
           - { label: 'Bàn trang điểm', value: ban-trang-diem }
           - { label: 'Tủ lavabo', value: tu-lavabo }
+          - { label: 'Tủ gầm cầu thang', value: tu-cau-thang }
       - { name: anh, label: 'Ảnh thật', widget: image, hint: 'Bắt buộc. Không có mặt người, di ảnh, số nhà. Gia chủ đã đồng ý.' }
       - { name: alt, label: 'Mô tả ảnh (cho Google)', widget: string }
-      - { name: congTrinh, label: 'Công trình', widget: relation, collection: projects, value_field: '{{slug}}', search_fields: ['name'], display_fields: ['name'] }
+      - { name: congTrinh, label: 'Công trình (bỏ trống nếu chưa có bài riêng)', widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: ['name'], display_fields: ['name'] }
       - { name: congTrinhTen, label: 'Tên công trình hiện trên thẻ', widget: string }
       - { name: kichThuoc, label: 'Kích thước', widget: string, required: false, hint: 'VD: 2,6 × 3,05m, sâu 60cm' }
       - { name: vatLieu, label: 'Vật liệu', widget: string, required: false, hint: 'Chỉ ghi đúng như báo giá' }

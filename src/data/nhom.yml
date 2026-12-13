@@ -143,9 +143,27 @@ nhom:
       - { q: "Dùng chậu có sẵn được không?", a: "Được. Anh chị gửi ảnh hoặc mã chậu, WOTU đóng tủ theo kích thước chậu đó." }
     xemThem: { href: "/studio/projects/can-ho-flc-quy-nhon/", label: "Căn hộ FLC Sea Tower" }
 
+  - slug: tu-cau-thang
+    ten: "Tủ gầm cầu thang"
+    tenNgan: "Tủ cầu thang"
+    anh: /uploads/mau/tu-gam-cau-thang-canh-vat.webp
+    alt: "Tủ gầm cầu thang vân gỗ sáng, cánh cắt vát theo bậc thang tại Quy Nhơn"
+    phong: phong-khach
+    moTa: "Dùng trọn khoảng trống dưới bậc thang, cánh cắt theo dốc."
+    h1: "Tủ gầm cầu thang <em>không bỏ phí góc nào</em>"
+    metaTitle: "Mẫu tủ gầm cầu thang tại Quy Nhơn từ 1.900.000đ/m² | WOTU"
+    metaDesc: "Mẫu tủ gầm cầu thang WOTU đã đóng cho nhà phố Quy Nhơn: cánh vát theo bậc, cánh kính có đèn. Giá từ 1.900.000đ/m², ước tính theo kích thước."
+    gioiThieu: "Gầm cầu thang nhà phố thường rộng vài mét vuông mà chỉ để chất đồ. Đóng tủ theo đúng độ dốc thì chứa được giày dép, đồ dọn nhà, và nhìn gọn ngay từ cửa vào."
+    gia:
+      - { loai: "Tủ gầm cầu thang, MDF phủ melamine", tu: 1900000, donVi: "m²" }
+    uocTinh: { kieu: dien-tich, ngang: 2, cao: 1.7 }
+    hoi:
+      - { q: "Tủ hình tam giác thì tính mét vuông thế nào?", a: "Tính theo khung chữ nhật bao ngoài: chiều ngang nhân chiều cao chỗ cao nhất. Phần vát vẫn phải cắt ván và làm cánh riêng." }
+      - { q: "Gầm cầu thang ẩm có đóng tủ được không?", a: "Được, nếu tường không thấm. WOTU kiểm tra khi đo, dùng ván chống ẩm và kê chân để đáy tủ không chạm sàn ướt." }
+    xemThem: { href: "/studio/projects/nha-anh-phuc-phu-tai/", label: "Nhà phố Phú Tài với tủ cầu thang cánh kính" }
+
 # Hạng mục WOTU có nhận đóng nhưng chưa đủ mẫu có ảnh để mở trang riêng (cần ít nhất 2 mẫu).
 khac:
-  - { ten: "Tủ cầu thang", tu: 1900000, donVi: "m²", anh: /uploads/mau/tu-cau-thang-canh-kinh-phu-tai.webp, alt: "Tủ gầm cầu thang cánh kính có đèn, nhà phố Phú Tài" }
   - { ten: "Bàn học, bàn làm việc", tu: 2500000, donVi: "cái", anh: /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
   - { ten: "Tủ giày", tu: 1650000, donVi: "m²" }
   - { ten: "Tủ rượu", tu: 2850000, donVi: "m²" }
