@@ -4,7 +4,7 @@ import { phongData } from '../../lib/danh-muc';
 const max = 45;
 const pct = (n: number) => `${(n / max) * 100}%`;
 ---
-<div class="pc">
+<div class="pc shop-reveal-stagger">
   {phongData.ds.map((p) => (
     <div class="pc-row">
       <div class="pc-name"><strong>{p.ten}</strong><span>{p.mau} {p.slug === 'bep' ? 'căn bếp' : 'phòng'} đã báo giá</span></div>
@@ -17,8 +17,8 @@ const pct = (n: number) => `${(n / max) * 100}%`;
 </div>
 
 <style>
-  .pc { border-top: 1px solid currentColor; }
-  .pc-row { display: grid; grid-template-columns: 180px 1fr 190px; gap: 12px 32px; align-items: center; padding: 22px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
+  .pc { display: grid; gap: 8px; }
+  .pc-row { display: grid; grid-template-columns: 180px 1fr 190px; gap: 12px 32px; align-items: center; padding: 20px 24px; border-radius: var(--shop-radius); background: color-mix(in oklab, currentColor 6%, transparent); }
   .pc-name strong { display: block; font-family: var(--shop-serif); font-weight: 500; font-size: 28px; line-height: 1.1; }
   .pc-name span, .pc-val span { font-size: 14px; opacity: .78; }
   .pc-bar { position: relative; height: 18px; border-radius: 9px; background: color-mix(in oklab, currentColor 12%, transparent); }

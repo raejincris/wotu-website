@@ -13,7 +13,8 @@
   --shop-bg-soft: #F4ECDD;
   --shop-bg-card: #FFFFFF;
   --shop-ink: #2A2520;
-  --shop-ink-soft: #6B6259;
+  /* Đậm hơn 13/12/2026 (5,6 → 8,1:1 trên nền): chữ thân bài phải đọc rõ, không xám nhạt. */
+  --shop-ink-soft: #524A43;
   --shop-line: #E8DFCE;
   /* Contrast (axe 12/06): accent đạt 3:1 large-text trên cả bg-soft; deep đạt 4.5:1
      trên bg/bg-soft/warm-soft cho text chức năng; 2-deep cho text/badge sage. */
@@ -113,7 +114,7 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
   /* Solid bg để text product card phía sau không bleed-through khi cuộn —
      88% opacity + backdrop blur trước không đủ che chữ trên page bg cùng tông. */
   background: var(--shop-bg);
-  border-bottom: 1px solid color-mix(in oklab, var(--shop-line) 70%, transparent);
+  /* Không kẻ đường dưới: nền đặc đã tách menu khỏi nội dung cuộn bên dưới. */
   /* View Transitions: nav đứng yên khi chuyển trang trong shop (Chrome 126+). */
   view-transition-name: shop-nav;
 }
@@ -172,13 +173,14 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-nav-more.is-current summary { color: var(--shop-accent-deep); }
 .shop-nav-more .chev { font-size: 13px; transition: transform .2s ease; }
 .shop-nav-more[open] .chev { transform: rotate(180deg); }
+/* Bóng chỉ khi menu mở (lớp nổi thật); lúc đóng không có bóng nằm sẵn trong trang. */
+.shop-nav-more[open] .shop-nav-more-menu { box-shadow: 0 18px 40px -18px rgba(20, 16, 12, .25); }
 .shop-nav-more-menu {
   /* Neo mép phải (dropdown là link phải-cùng, sau "Tư vấn") → không tràn viewport. */
   position: absolute; top: calc(100% + 10px); right: 0;
   min-width: 220px; z-index: 60;
   background: var(--shop-bg-card); border: 1px solid var(--shop-line);
   border-radius: 14px; padding: 8px;
-  box-shadow: 0 18px 40px -18px rgba(20, 16, 12, .25);
   display: flex; flex-direction: column;
 }
 .shop-nav-more-menu a { padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
@@ -204,7 +206,6 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
   border: 1px solid var(--shop-line); border-radius: 999px;
   background: var(--shop-bg-card); color: var(--shop-ink);
   font: 400 14px/1 var(--shop-sans);
-  box-shadow: 0 6px 22px -12px rgba(20, 16, 12, .28);
   opacity: 0; pointer-events: none;
   clip-path: inset(0 0 0 100% round 999px);
   transition: clip-path .42s cubic-bezier(.22, .61, .36, 1), opacity .28s ease;
@@ -228,7 +229,6 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
   /* GIỮ pill: rule focus chung set border-radius:3px (thắng 999px base ở lúc focus)
      → góc viền vuông, lệch khỏi nền bo tròn (clip-path round 999px). Ép lại 999px. */
   border-radius: 999px;
-  box-shadow: 0 6px 22px -12px rgba(20, 16, 12, .28);
 }
 .shop-search-toggle { transition: background .22s ease, color .22s ease; }
 .shop-search.open .shop-search-toggle { background: var(--shop-warm-soft); color: var(--shop-accent-deep); }
@@ -495,9 +495,10 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px;
 }
 .shop-foot-grid h5 {
-  font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
-  color: color-mix(in oklab, var(--shop-bg) 60%, transparent);
-  margin: 0 0 18px; font-weight: 700;
+  /* Chữ thường, cỡ đọc được: không dùng nhãn nhỏ in hoa giãn chữ (13/12/2026). */
+  font-size: 16px; letter-spacing: 0; text-transform: none;
+  color: var(--shop-bg);
+  margin: 0 0 18px; font-weight: 600;
 }
 .shop-foot-col ul {
   list-style: none; padding: 0; margin: 0;
@@ -514,7 +515,6 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop-foot-about p { font-size: 14px; max-width: 320px; line-height: 1.55; }
 .shop-foot-bottom {
   margin-top: 50px; padding-top: 24px;
-  border-top: 1px solid color-mix(in oklab, var(--shop-bg) 12%, transparent);
   display: flex; justify-content: space-between; font-size: 13px;
   color: color-mix(in oklab, var(--shop-bg) 55%, transparent);
 }
@@ -558,7 +558,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
    REVEAL ANIMATIONS — fade + slide up khi vào viewport.
    Init bởi IntersectionObserver trong ShopLayout. One-shot.
    ============================================================ */
-.shop .shop-reveal {
+.js-reveal .shop .shop-reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -566,28 +566,28 @@ html.wotu-shop-drawer-open { overflow: hidden; }
     transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-.shop .shop-reveal.is-visible {
+.js-reveal .shop .shop-reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 /* Staggered children */
-.shop .shop-reveal-stagger > * {
+.js-reveal .shop .shop-reveal-stagger > * {
   opacity: 0;
   transform: translateY(20px);
   transition:
     opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.shop .shop-reveal-stagger.is-visible > * {
+.js-reveal .shop .shop-reveal-stagger.is-visible > * {
   opacity: 1;
   transform: none;
 }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 80ms; }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 160ms; }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 240ms; }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 320ms; }
-.shop .shop-reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 400ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 80ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 160ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 240ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 320ms; }
+.js-reveal .shop .shop-reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 400ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .shop .shop-reveal,
@@ -693,7 +693,6 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   border: 1px solid var(--shop-line); border-radius: 999px;
   background: var(--shop-bg-card); color: var(--shop-ink);
   font: 400 16px/1 var(--shop-sans);
-  box-shadow: 0 6px 22px -14px rgba(20, 16, 12, .28);
 }
 .shop .ts-input::placeholder { color: var(--shop-ink-soft); }
 .shop .ts-input:focus-visible {

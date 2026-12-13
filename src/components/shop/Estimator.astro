@@ -26,7 +26,7 @@ const bep = u.kieu === 'bep';
       {nhom.gia.map((g, i) => <label class="est-opt"><input type="radio" name="gia" value={g.tu} data-loai={g.loai} checked={i === 0} /><span>{g.loai}</span></label>)}
     </fieldset>
   ) : <input type="hidden" name="gia" value={nhom.gia[0].tu} data-loai={nhom.gia[0].loai} />}
-  <p class="est-out" aria-live="polite"><span>Khoảng từ</span> <strong data-est-out>{vnd(0)}</strong> <small data-est-calc></small></p>
+  <p class="est-out" aria-live="polite"><strong data-est-out>{vnd(0)}</strong> <small data-est-calc></small></p>
   <button type="button" class="shop-btn shop-btn-primary" data-est-send>Gửi kích thước này để nhận báo giá</button>
 </form>
 
@@ -40,7 +40,7 @@ const bep = u.kieu === 'bep';
   legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 6px; }
   .est-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
   .est-opt input { width: 20px; height: 20px; accent-color: var(--shop-ink); flex: none; }
-  .est-out { margin: 0; padding-top: 16px; border-top: 1px solid color-mix(in oklab, var(--shop-ink) 18%, transparent); font-size: 15px; }
+  .est-out { margin: 36px 0 0; padding: 20px 22px; border-radius: 14px; background: var(--shop-bg-card); font-size: 15px; } /* ô kết quả riêng, tách khỏi lựa chọn phía trên */
   .est-out strong { font-family: var(--shop-serif); font-weight: 500; font-variant-numeric: lining-nums; font-size: 38px; line-height: 1.1; display: block; }
   .est-out small { color: var(--shop-ink-soft); font-size: 14px; }
 </style>
@@ -60,7 +60,7 @@ const bep = u.kieu === 'bep';
       const total = qty * unit;
       // Làm tròn 100.000đ: số lẻ gợi cảm giác chính xác mà ước tính không có.
       const t = Math.round(total / 1e5) * 1e5;
-      out.textContent = t ? `${vi(t / 1e6)} triệu` : 'Nhập kích thước';
+      out.textContent = t ? `Từ ${vi(t / 1e6)} triệu` : 'Nhập kích thước';
       calc.textContent = t ? (area ? `${vi(ngang)} × ${vi(cao)}m = ${vi(qty)}m²` : `${vi(ngang)} mét dài`) : '';
       const loai = picked().map((i) => i.dataset.loai).join(', ');
       topic = `${f.dataset.ten}: ${area ? `${vi(ngang)} × ${vi(cao)}m` : `${vi(ngang)}m dài`}, ${loai}. Ước tính từ ${vi(t / 1e6)} triệu.`;

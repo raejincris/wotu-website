@@ -1,8 +1,9 @@
 # Trang chủ wotu.vn. Thiết kế lại 13/12/2026: ưu tiên thiết kế, thi công trọn gói (anh Cris duyệt).
 # Sản phẩm, giá từng nhóm và chi phí theo phòng nằm ở nhom.yml, KHÔNG lặp lại ở đây.
 hero:
-  title: Thiết kế, thi công nội thất <em>trọn gói</em> tại Quy Nhơn
-  sub: WOTU đo tại nhà, vẽ, đóng tại xưởng riêng rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
+  # Tiêu đề ≤ 2 dòng ở mọi cỡ màn (13/12/2026). Thẻ <title> giữ "Thiết kế, thi công nội thất trọn gói tại Quy Nhơn".
+  title: Nội thất <em>trọn gói</em> tại Quy Nhơn
+  sub: WOTU thiết kế, đo tại nhà, đóng tại xưởng riêng rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
   cta1: Nhận báo giá
   cta2: Xem công trình
   photo: /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp

@@ -10,9 +10,10 @@ const { items, label = 'Trong trang này', style } = Astro.props;
 ---
 {items.length > 1 && (
   <nav class="anchor-nav" aria-label={label} style={style} data-anchor-nav data-pagefind-ignore>
-    <ul class="container">
+    {/* Lề nằm ở khung ngoài, phần trượt ngang nằm trong: chữ bị cắt ở lề trang chứ không ở mép màn hình. */}
+    <div class="container"><ul>
       {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
-    </ul>
+    </ul></div>
   </nav>
 )}
 
@@ -21,12 +22,11 @@ const { items, label = 'Trong trang này', style } = Astro.props;
   :global(html) { scroll-padding-top: 124px; }
   .anchor-nav {
     position: sticky; top: 65px; z-index: 40;
-    background: color-mix(in oklab, var(--shop-bg) 94%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-block: 1px solid var(--shop-line);
+    /* Bậc nền thay đường kẻ: thanh neo tách khỏi menu và nội dung. */
+    background: var(--shop-bg-soft);
   }
   ul {
-    list-style: none; margin: 0 auto; display: flex; gap: 4px;
+    list-style: none; margin: 0; padding: 0; display: flex; gap: 4px;
     overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   ul::-webkit-scrollbar { display: none; }
@@ -38,6 +38,8 @@ const { items, label = 'Trong trang này', style } = Astro.props;
   li:first-child a { padding-left: 0; }
   a:hover { color: var(--shop-ink); }
   a[aria-current='true'] { color: var(--shop-accent-deep); border-bottom-color: currentColor; }
+  /* Điện thoại: 5 mục vừa một hàng 390px, không phải trượt ngang (trượt thì mục đầu dồn sát mép). */
+  @media (max-width: 600px) { ul { gap: 0; } a { padding: 0 9px; } }
 </style>
 
 <script>
@@ -58,7 +60,10 @@ const { items, label = 'Trong trang này', style } = Astro.props;
       links.forEach((a) => {
         if (id && a.hash.slice(1) === id) {
           a.setAttribute('aria-current', 'true');
-          ul.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+          // Chỉ cuộn khi mục khuất, chừa lề 24px (trước đây kéo mục đầu sát mép màn).
+          const pad = 24;
+          if (a.offsetLeft - pad < ul.scrollLeft) ul.scrollTo({ left: Math.max(0, a.offsetLeft - pad), behavior: 'smooth' });
+          else if (a.offsetLeft + a.offsetWidth + pad > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: a.offsetLeft + a.offsetWidth + pad - ul.clientWidth, behavior: 'smooth' });
         } else a.removeAttribute('aria-current');
       });
     };

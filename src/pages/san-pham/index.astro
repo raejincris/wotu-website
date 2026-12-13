@@ -19,7 +19,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
 <ShopLayout title="Mẫu nội thất đóng theo kích thước tại Quy Nhơn | WOTU" description={`${mau.length} mẫu tủ áo, tủ bếp, giường, kệ TV, ốp tường WOTU đã lắp tại Quy Nhơn, ảnh chụp thật, có giá khởi điểm từng loại và ô ước tính theo kích thước.`} searchType="Sản phẩm">
   <script slot="head" type="application/ld+json" set:html={jsonLd(schema)} />
   <Nav active="Sản phẩm" />
-  <div class="container crumb"><a href="/">Trang chủ</a> / <span aria-current="page">Sản phẩm</span></div>
+  <nav class="container crumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a> / <span aria-current="page">Sản phẩm</span></nav>
 
   <header class="container top">
     <h1>Đồ đã đóng,<br /><em>chụp tại nhà khách</em></h1>
@@ -30,7 +30,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
 
   <section class="moi"><div class="container">
     <h2>Vài mẫu để bắt đầu</h2>
-    <div class="grid">{moi.map((m) => <MauCard mau={m!} />)}</div>
+    <div class="grid shop-reveal-stagger">{moi.map((m) => <MauCard mau={m!} />)}</div>
   </div></section>
 
   <section class="khac"><div class="container khac-in">
@@ -38,7 +38,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
       <h2>Cũng nhận đóng</h2>
       <p class="note">Các món này WOTU làm thường xuyên, chưa kịp chụp đủ ảnh để mở trang riêng. {luuYGia}</p>
     </div>
-    <ul>
+    <ul class="shop-reveal-stagger">
       {khacList.map((k) => (
         <li>
           {k.anh && <img src={k.anh} srcset={uploadSrcset(k.anh)} style={uploadBg(k.anh) || undefined} sizes="96px" alt={k.alt} loading="lazy" decoding="async" />}
@@ -70,11 +70,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
   .khac-in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; align-items: start; } .khac h2 { margin-bottom: 16px; }
   .note { font-size: 15px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 44ch; }
   .khac ul { list-style: none; margin: 0; padding: 0; }
-  .khac li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--shop-line); font-size: 17px; }
+  .khac li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px 12px 12px; border-radius: var(--shop-radius); background: var(--shop-bg-card); margin-bottom: 8px; font-size: 17px; }
   .khac li img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; flex: none; } .khac li span { flex: 1; } .khac li b { font-weight: 600; font-size: 15px; text-align: right; }
-  :global(.shop) .bg { border-top: 1px solid var(--shop-line); }
   .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; } .bg h2 { margin-bottom: 16px; } .bg p { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
-  .bg :global(.qf) { border: 1px solid var(--shop-line); }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 800px) { .top, .khac-in, .bg-in { grid-template-columns: 1fr; } .top { padding-block: 16px 32px; } :global(.shop) .moi, :global(.shop) .khac, :global(.shop) .bg { padding-block: 56px; } .nhom { padding-block: 0 56px; } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 40px; } }

@@ -27,19 +27,19 @@ test('mọi mẫu: ảnh có thật trong /uploads/, đúng nhóm, công trình 
 test('ước tính tủ áo: 2,4 × 2,7m MDF = 12,6 triệu; đổi kích thước và vật liệu thì đổi theo', async ({ page }) => {
   await page.goto('/san-pham/tu-quan-ao/');
   const out = page.locator('[data-est-out]');
-  await expect(out).toHaveText('12,6 triệu');
+  await expect(out).toHaveText('Từ 12,6 triệu');
   await page.locator('input[name="ngang"]').fill('3');
   await page.locator('input[name="cao"]').fill('2.8');
-  await expect(out).toHaveText('16,4 triệu');          // 8,4m² × 1.950.000
+  await expect(out).toHaveText('Từ 16,4 triệu');          // 8,4m² × 1.950.000
   await page.getByText('Plywood phủ melamine').last().click();
-  await expect(out).toHaveText('22,3 triệu');          // 8,4m² × 2.650.000
+  await expect(out).toHaveText('Từ 22,3 triệu');          // 8,4m² × 2.650.000
 });
 
 test('ước tính tủ bếp 4m: trên + dưới + đá = 28,4 triệu; bỏ đá còn 19,8', async ({ page }) => {
   await page.goto('/san-pham/tu-bep/');
-  await expect(page.locator('[data-est-out]')).toHaveText('28,4 triệu');
+  await expect(page.locator('[data-est-out]')).toHaveText('Từ 28,4 triệu');
   await page.locator('.est').getByText('Mặt đá bếp').click();
-  await expect(page.locator('[data-est-out]')).toHaveText('19,8 triệu');
+  await expect(page.locator('[data-est-out]')).toHaveText('Từ 19,8 triệu');
 });
 
 test('"Báo giá mẫu này" điền sẵn tên mẫu vào form; gửi (mock) → báo đã nhận, kèm mẫu', async ({ page }) => {

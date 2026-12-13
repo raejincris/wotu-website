@@ -69,7 +69,9 @@ test.describe('1 · Routing — all routes return 200', () => {
 test.describe('2 · Shop homepage — smoke', () => {
   test('hero h1 nói đúng việc WOTU làm', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1').first()).toContainText('thi công nội thất');
+    // Tiêu đề rút còn 2 dòng 13/12/2026, vẫn phải giữ cụm từ khoá "nội thất trọn gói ... Quy Nhơn".
+    await expect(page.locator('h1').first()).toContainText('trọn gói');
+    await expect(page.locator('h1').first()).toContainText('Quy Nhơn');
   });
 
   // Nav desktop: link chính top-level, link phụ gom vào dropdown "Thêm" (15/07 —

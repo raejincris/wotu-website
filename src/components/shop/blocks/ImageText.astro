@@ -14,7 +14,7 @@ const href = block.btnHref || '';
       : <div class="blk-imgtext-ph" data-cms-img={`blk.${id}.image`}><span>Ảnh minh hoạ</span></div>}
   </div>
   <div class="blk-imgtext-text">
-    {block.eyebrow && <span class="eyebrow" data-cms={`blk.${id}.eyebrow`}>{block.eyebrow}</span>}
+    {/* `eyebrow` giữ trong YAML nhưng không hiện (13/12/2026), như khối chữ. */}
     {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
     {block.body && <div class="blk-body" data-cms={`blk.${id}.body`} set:html={block.body} />}
     {block.btnLabel && href && (

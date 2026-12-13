@@ -10,7 +10,7 @@ export const BLOCK_TYPES = {
     icon: '📝',
     desc: 'Eyebrow + tiêu đề + đoạn văn',
     fields: [
-      { key: 'eyebrow', label: 'Eyebrow (dòng nhỏ)', type: 'text' },
+      { key: 'eyebrow', label: 'Eyebrow (dòng nhỏ, không còn hiện trên web từ 13/12/2026)', type: 'text' },
       { key: 'heading', label: 'Tiêu đề', type: 'text', hint: 'Cho phép &lt;em&gt; in nghiêng' },
       { key: 'body', label: 'Nội dung', type: 'area', hint: 'Cho phép &lt;em&gt;, &lt;a&gt;, &lt;br/&gt;' },
       { key: 'image', label: 'Ảnh (tuỳ chọn)', type: 'image' },
@@ -62,7 +62,7 @@ export const BLOCK_TYPES = {
       { key: 'imageSide', label: 'Ảnh nằm bên', type: 'select', options: [
         { value: 'left', label: 'Trái' }, { value: 'right', label: 'Phải' },
       ] },
-      { key: 'eyebrow', label: 'Eyebrow (dòng nhỏ)', type: 'text' },
+      { key: 'eyebrow', label: 'Eyebrow (dòng nhỏ, không còn hiện trên web từ 13/12/2026)', type: 'text' },
       { key: 'heading', label: 'Tiêu đề', type: 'text', hint: 'Cho phép &lt;em&gt; in nghiêng' },
       { key: 'body', label: 'Nội dung', type: 'area', hint: 'Cho phép &lt;em&gt;, &lt;a&gt;, &lt;br/&gt;' },
       { key: 'btnLabel', label: 'Chữ trên nút (tuỳ chọn)', type: 'text' },

@@ -94,7 +94,8 @@ const extraPages = navPages('shop');
     .shop-foot-bottom { flex-direction: column; gap: 4px; }
     .shop-foot-grid { gap: 0 !important; }
     .shop-foot-about { padding-bottom: 28px; }
-    .shop-foot-col { border-top: 1px solid color-mix(in oklab, var(--shop-bg) 14%, transparent); }
+    /* Tách từng dòng gập bằng bậc nền, không kẻ đường. */
+    .shop-foot-col { background: color-mix(in oklab, var(--shop-bg) 5%, transparent); border-radius: 12px; padding-inline: 14px; margin-bottom: 8px; }
     .shop-foot-col summary {
       cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between;
     }
@@ -110,7 +111,7 @@ const extraPages = navPages('shop');
   .shop-foot-legal {
     margin-top: 44px;
     padding-top: 24px;
-    border-top: 1px solid color-mix(in oklab, var(--shop-bg) 12%, transparent);
+
     display: flex;
     justify-content: space-between;
     align-items: flex-start;

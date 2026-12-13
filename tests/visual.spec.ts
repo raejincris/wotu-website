@@ -87,7 +87,7 @@ test.describe('studio homepage screenshot', () => {
 test.describe('routes smoke', () => {
   test('shop homepage h1 đúng', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1').first()).toContainText('thi công nội thất');
+    await expect(page.locator('h1').first()).toContainText('trọn gói');
   });
 
   test('/san-pham/ h1 đúng', async ({ page }) => {

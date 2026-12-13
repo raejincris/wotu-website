@@ -18,7 +18,7 @@ const hero = id === 'hero';
 const fold = block.fold === true || block.fold === 'true';
 ---
 <div class="container blk-richtext" data-align={align}>
-  {block.eyebrow && <span class="eyebrow" data-cms={`blk.${id}.eyebrow`}>{block.eyebrow}</span>}
+  {/* `eyebrow` (nhãn nhỏ trên tiêu đề) vẫn giữ trong YAML nhưng không hiện từ 13/12/2026: nhãn nhỏ in hoa đọc như trang mẫu. */}
   {block.heading && <Heading data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {block.body && <div class="blk-body" data-cms={`blk.${id}.body`} set:html={block.body} />}
   {block.body && fold && (
@@ -38,14 +38,20 @@ const fold = block.fold === true || block.fold === 'true';
 <style>
   .blk-richtext { display: flex; flex-direction: column; gap: 14px; max-width: var(--shop-maxw); }
   .blk-richtext[data-align="center"] { align-items: center; text-align: center; }
-  .blk-richtext .eyebrow {
-    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--shop-ink-soft); font-weight: 600;
-  }
   .blk-richtext :is(h1, h2) {
     font-family: var(--shop-serif); font-weight: 400;
     font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -0.01em;
     color: var(--shop-ink); margin: 0;
+  }
+  .blk-richtext h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; }
+  /* Máy tính: tiêu đề cột trái, nội dung cột phải, ảnh trải hết. Trước đây chữ dồn nửa trái,
+     bỏ trống 44% bề ngang (skill thiết kế báo "lopsided"). Khối căn giữa giữ nguyên. */
+  @media (min-width: 1000px) {
+    .blk-richtext[data-align="left"] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); row-gap: 14px; align-items: start; }
+    .blk-richtext[data-align="left"] > :is(h1, h2) { grid-column: 1; grid-row: 1 / span 3; }
+    .blk-richtext[data-align="left"] > :not(h1, h2, .blk-img) { grid-column: 2; }
+    .blk-richtext[data-align="left"] > .blk-img { grid-column: 1 / -1; }
+    .blk-richtext[data-align="left"]:not(:has(> :is(h1, h2))) > * { grid-column: 1 / -1; }
   }
   .blk-richtext :global(:is(h1, h2) em) { font-style: italic; color: var(--shop-accent); }
   .blk-body { font-size: 17px; line-height: 1.7; color: var(--shop-ink-soft); max-width: 720px; }

@@ -51,8 +51,8 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 
   <section class="projects" data-cms-section="projects" style={st('projects')}>
     <div class="container">
-      <div class="head"><h2 data-cms="sections.projects.heading" set:html={S.projects.heading} /><p>{S.projects.desc}</p></div>
-      <div class="pj">
+      <div class="head shop-reveal-stagger"><h2 data-cms="sections.projects.heading" set:html={S.projects.heading} /><p>{S.projects.desc}</p></div>
+      <div class="pj shop-reveal-stagger">
         {S.projects.items.map((p: any) => (
           <a href={`/studio/projects/${p.id}/`}>
             <span class="pj-img"><img src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 700px) 92vw, 620px" alt={p.alt} loading="lazy" decoding="async" /></span>
@@ -66,14 +66,14 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 
   <section class="nhom" id="san-pham" data-cms-section="nhom" style={st('nhom')}>
     <div class="container">
-      <div class="head"><h2 set:html={S.nhom.heading} /><p>{S.nhom.desc} <a href="/san-pham/">{S.nhom.cta}</a></p></div>
+      <div class="head shop-reveal-stagger"><h2 set:html={S.nhom.heading} /><p>{S.nhom.desc} <a href="/san-pham/">{S.nhom.cta}</a></p></div>
       <NhomGrid />
     </div>
   </section>
 
   <section class="rooms" data-cms-section="rooms" style={st('rooms')}>
     <div class="container">
-      <div class="head"><h2 set:html={S.rooms.heading} /><p>{S.rooms.desc} <a href="/combo/">{S.rooms.cta}</a></p></div>
+      <div class="head shop-reveal-stagger"><h2 set:html={S.rooms.heading} /><p>{S.rooms.desc} <a href="/combo/">{S.rooms.cta}</a></p></div>
       <PhongCost />
     </div>
   </section>
@@ -81,16 +81,16 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
   <section class="process" data-cms-section="process" style={st('process')}>
     <div class="container proc-in">
       <h2 set:html={S.process.heading} />
-      <ol>{S.process.steps.map((x: any) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+      <ol class="shop-reveal-stagger">{S.process.steps.map((x: any) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
     </div>
   </section>
 
   {S.xuong?.items?.length > 0 && (
     <section class="xuong" id="xuong" data-cms-section="xuong" style={st('xuong')}>
       <div class="container">
-        <div class="head"><h2 set:html={S.xuong.heading} /><p>{S.xuong.desc} {S.xuong.href && <a href={S.xuong.href}>{S.xuong.cta}</a>}</p></div>
+        <div class="head shop-reveal-stagger"><h2 set:html={S.xuong.heading} /><p>{S.xuong.desc} {S.xuong.href && <a href={S.xuong.href}>{S.xuong.cta}</a>}</p></div>
         {/* Không dùng <figure>: trang này có rule chung `figure img` cho ảnh đầu trang. */}
-        <div class="xg">
+        <div class="xg shop-reveal-stagger">
           {S.xuong.items.map((x: any, i: number) => (
             <div class:list={['xg-it', { 'xg-lead': i === 0 }]}>
               <span class="xg-img"><img src={x.anh} srcset={uploadSrcset(x.anh)} style={uploadBg(x.anh) || undefined}
@@ -106,7 +106,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
   <section class="why" id="why" data-cms-section="whyUs" style={st('whyUs')}>
     <div class="container why-in">
       <h2 data-cms="sections.whyUs.heading" set:html={S.whyUs.heading} />
-      <ul>{S.whyUs.items.map((x: any) => <li><a href={x.href}>{x.title}</a><p>{x.desc}</p></li>)}</ul>
+      <ul class="shop-reveal-stagger">{S.whyUs.items.map((x: any) => <li><a href={x.href}>{x.title}</a><p>{x.desc}</p></li>)}</ul>
     </div>
   </section>
 
@@ -169,7 +169,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 
   .proc-in { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 72px; align-items: start; } .proc-in h2 { position: sticky; top: 110px; }
   ol { list-style: none; counter-reset: b; margin: 0; padding: 0; }
-  ol li { counter-increment: b; display: grid; grid-template-columns: 64px 1fr; padding: 24px 0; border-bottom: 1px solid var(--shop-line); } ol li:first-child { padding-top: 6px; }
+  ol li { counter-increment: b; display: grid; grid-template-columns: 64px 1fr; padding: 20px 0; } ol li:first-child { padding-top: 6px; }
   ol li::before { content: counter(b); grid-row: 1 / span 2; font-family: var(--shop-serif); font-variant-numeric: lining-nums; font-size: 40px; line-height: .9; color: var(--shop-accent-deep); }
   h3 { font-size: 19px; font-weight: 600; line-height: 1.35; margin: 0; } ol p, .why p { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch; }
 
@@ -186,7 +186,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
   .xg-lead .xg-img { aspect-ratio: auto; flex: 1; min-height: 320px; }
   .xg-lead .xg-img img { object-position: 50% 70%; }
   .xg-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .xg-cap { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--shop-ink-soft); }
+  .xg-cap { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--shop-ink-soft); }
 
   .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-top: 32px; } blockquote { margin: 0; } blockquote p { font-size: 18px; line-height: 1.6; margin: 0 0 12px; } blockquote footer { font-size: 14px; color: var(--shop-ink-soft); }
 
@@ -199,7 +199,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
     .hero { padding-block: 24px 0; } .hero-in { grid-template-columns: 1fr; gap: 28px; } figure { grid-row: auto; grid-column: auto; } figure img { aspect-ratio: 1; border-radius: var(--shop-radius-lg); }
     .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 48px; } .hero-stats dd { font-size: 27px; } .hero-stats dt { font-size: 13px; }
     .head, .proc-in, .ct-in { grid-template-columns: 1fr; } .head { margin-bottom: 32px; } .proc-in h2 { position: static; } .why ul { grid-template-columns: 1fr; gap: 22px; }
-    .xg { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .xg-lead { grid-row: auto; grid-column: 1 / -1; } .xg-img { aspect-ratio: 1; } .xg-lead .xg-img { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
+    .xg { grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-bottom: 32px; } .xg-lead { grid-row: auto; grid-column: 1 / -1; } .xg-img { aspect-ratio: 1; } .xg-lead .xg-img { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
     .pj { grid-template-columns: minmax(0, 1fr); gap: 36px; } .pj a, .pj a:nth-child(n) { grid-column: auto; } .pj-img { height: auto; aspect-ratio: 4 / 3; }
   }
   @media (max-width: 480px) { .hero-act .shop-btn { flex: 1 1 100%; justify-content: center; } ol li { grid-template-columns: 48px 1fr; } }
