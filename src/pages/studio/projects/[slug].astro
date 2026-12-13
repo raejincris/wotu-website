@@ -76,7 +76,7 @@ const ogImage = heroPhoto
 <BaseLayout title={p.metaTitle ?? `${p.name} · WOTU`} description={p.excerpt} ogImage={ogImage} schemaType="project">
   <Nav />
   <ArticleProgress />
-  <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects/' }, { name: p.name }]} />
+  <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects/' }, { name: p.name }]} />
 
   <header style="padding: 40px var(--pad-x) 64px;"
     data-pagefind-meta="type:Dự án" data-pagefind-filter="type:Dự án">
@@ -102,25 +102,26 @@ const ogImage = heroPhoto
 
   <article class="project-body" style="padding: var(--pad-section) var(--pad-x);">
     <div class="project-meta-grid" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--gap); align-items: start; max-width: 1280px; margin: 0 auto;">
-      <aside class="pm" style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); line-height: 1.8;">
-        <div style="border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: 24px;">
-          <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Hạng mục</div>
-          <div style="color: var(--ink);">{p.cat}</div>
+      {/* Cột thông tin: ô nền thay các đường kẻ (13/12/2026). */}
+      <aside class="pm" style="font-size: 16px; color: var(--shop-ink); line-height: 1.6; background: var(--shop-bg-soft); border-radius: var(--shop-radius-lg); padding: 24px;">
+        <div style="margin-bottom: 20px;">
+          <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Hạng mục</div>
+          <div style="color: var(--shop-ink); font-weight: 600;">{p.cat}</div>
         </div>
-        <div style="border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 24px;">
-          <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Địa điểm</div>
-          <div style="color: var(--ink);">{p.loc}</div>
+        <div style="margin-bottom: 20px;">
+          <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Địa điểm</div>
+          <div style="color: var(--shop-ink); font-weight: 600;">{p.loc}</div>
         </div>
         {p.year && (
-          <div style="border-top: 1px solid var(--line); padding-top: 16px;">
-            <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Hoàn thành</div>
-            <div style="color: var(--ink);">{p.year}</div>
+          <div>
+            <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Hoàn thành</div>
+            <div style="color: var(--shop-ink); font-weight: 600;">{p.year}</div>
           </div>
         )}
         {[['Thời gian thi công', p.duration], ['Chi phí', p.cost]].filter(([, v]) => v).map(([k, v]) => (
-          <div style="border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px;">
-            <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">{k}</div>
-            <div style="color: var(--ink);">{v}</div>
+          <div style="margin-top: 20px;">
+            <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">{k}</div>
+            <div style="color: var(--shop-ink); font-weight: 600;">{v}</div>
           </div>
         ))}
       </aside>
@@ -135,7 +136,7 @@ const ogImage = heroPhoto
   <ProjectGallery items={p.gallery} projectName={p.name} />
 
   {/* Chia sẻ đặt sau ảnh: khách xem nhà trước, chia sẻ khi đã xem xong. */}
-  <div style="padding: 0 var(--pad-x) 56px; max-width: 1280px; margin: 0 auto;">
+  <div style="padding: 0 var(--pad-x) 56px;">
     <ShareRow url={canonical} title={p.name} />
   </div>
 
@@ -152,10 +153,10 @@ const ogImage = heroPhoto
   </section>
 
   {related.length > 0 && (
-    <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-      <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 14px; color: var(--earth);">
-        Dự án liên quan
-      </div>
+    <section style="padding: 0 var(--pad-x) var(--pad-section);">
+      <h2 style="font-family: var(--shop-serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; margin: 0 0 32px;">
+        Công trình khác
+      </h2>
       <div class="related-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
         {related.map((r, i) => <ProjectItem p={r} delay={i * 80} />)}
       </div>
@@ -163,24 +164,22 @@ const ogImage = heroPhoto
   )}
 
   {(prevProj || nextProj) && (
-    <nav class="proj-nav" aria-label="Dự án khác" style="padding: 0 var(--pad-x) 24px; max-width: 1280px; margin: 0 auto;">
+    <nav class="proj-nav" aria-label="Dự án khác" style="padding: 0 var(--pad-x) 24px;">
       {prevProj ? (
         <a class="proj-nav__item" href={`/studio/projects/${prevProj.id}/`}>
-          <span class="proj-nav__dir">← {rd.prevLabel ?? 'Dự án trước'}</span>
-          <span class="proj-nav__title">{prevProj.data.name}</span>
+          <span class="proj-nav__title"><span aria-hidden="true">← </span><span class="sr-only">Dự án trước: </span>{prevProj.data.name}</span>
         </a>
       ) : <span />}
       {nextProj ? (
         <a class="proj-nav__item proj-nav__item--next" href={`/studio/projects/${nextProj.id}/`}>
-          <span class="proj-nav__dir">{rd.nextLabel ?? 'Dự án sau'} →</span>
-          <span class="proj-nav__title">{nextProj.data.name}</span>
+          <span class="proj-nav__title"><span class="sr-only">Dự án sau: </span>{nextProj.data.name}<span aria-hidden="true"> →</span></span>
         </a>
       ) : <span />}
     </nav>
   )}
 
   <section style="padding: 0 var(--pad-x) var(--pad-section);">
-    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 14px; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả dự án</a>
+    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-size: 16px; font-weight: 600; color: var(--shop-ink); text-decoration: underline; text-underline-offset: 4px;">← Tất cả công trình</a>
   </section>
 
   <Footer />
@@ -211,21 +210,20 @@ const ogImage = heroPhoto
   .proj-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
+    gap: 12px;
   }
+  /* Ô nền thay viền 1px (13/12/2026). */
   .proj-nav__item {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
+    padding: 20px 22px;
+    background: var(--shop-bg-soft);
+    border-radius: var(--shop-radius);
     text-decoration: none;
-    transition: border-color 0.2s;
+    transition: background 0.2s;
   }
-  .proj-nav__item:hover { border-color: var(--ink); }
+  .proj-nav__item:hover { background: var(--shop-warm-soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .proj-nav__item--next { text-align: right; align-items: flex-end; }
   .proj-nav__dir {
     font-family: var(--font-mono);
@@ -261,7 +259,7 @@ const ogImage = heroPhoto
     .project-meta-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
     /* Thông tin công trình: hai cột cho gọn, chữ vào bài sớm hơn */
     .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-    .pm > div { margin: 0 !important; border-top-color: var(--line) !important; }
+    .pm > div { margin: 0 !important; }
     .related-grid { grid-template-columns: 1fr !important; }
   }
 </style>

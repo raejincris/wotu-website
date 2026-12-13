@@ -5,6 +5,8 @@ import Footer from '../../../components/shop/Footer.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Reveal from '../../../components/Reveal.astro';
 import servicesData from '../../../data/services.yml';
+import { DICH_VU_ANH } from '../../../lib/dich-vu-anh';
+import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
 
 const services = ((servicesData as any).services as any[]).sort((a, b) => a.order - b.order);
 ---
@@ -14,9 +16,9 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
   searchType="Dịch vụ"
 >
   <Nav />
-  <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dịch vụ' }]} />
+  <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dịch vụ' }]} />
 
-  <header style="padding: 40px var(--pad-x) 64px; max-width: 1280px; margin: 0 auto;">
+  <header style="padding: 40px var(--pad-x) 64px;">
     <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
       Thiết kế, xây dựng <em style="font-style: italic; color: var(--shop-accent-deep);">và nội thất</em>
     </h1>
@@ -25,7 +27,7 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
     </p>
   </header>
 
-  <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+  <section style="padding: 0 var(--pad-x) var(--pad-section);">
     {services.map((s, i) => (
       <Reveal
         variant="reveal"
@@ -33,14 +35,16 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
         as="a"
         href={`/studio/dich-vu/${s.slug}/`}
         class="svc-row"
-        style="display: grid; grid-template-columns: 120px 1fr auto; gap: 40px; padding: 48px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer;"
       >
-        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth);">{s.eyebrow}</div>
-        <div>
-          <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 52px); line-height: 1.05; color: var(--bark);">{s.title}</h2>
-          <p style="margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--earth); max-width: 56ch;">{s.lede}</p>
+        {DICH_VU_ANH[s.slug] && (
+          <img src={DICH_VU_ANH[s.slug].anh} srcset={uploadSrcset(DICH_VU_ANH[s.slug].anh)} style={uploadBg(DICH_VU_ANH[s.slug].anh) || undefined}
+            sizes="(max-width: 768px) 92vw, 360px" alt={DICH_VU_ANH[s.slug].alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        )}
+        <div class="shop-reveal-stagger">
+          <h2>{s.title}</h2>
+          <p>{s.lede}</p>
+          <span class="svc-xem">Xem dịch vụ →</span>
         </div>
-        <span style="font-family: var(--font-mono); font-size: 14px; color: var(--ink);">Xem →</span>
       </Reveal>
     ))}
   </section>
@@ -49,8 +53,12 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
 </BaseLayout>
 
 <style>
-  @media (max-width: 768px) {
-    .svc-row { grid-template-columns: 1fr !important; gap: 12px !important; }
-    .svc-row span { display: none; }
-  }
+  /* Mỗi dịch vụ một dòng: ảnh công trình thật trái, chữ phải; tách bằng khoảng trống, không kẻ đường (13/12/2026). */
+  section :global(.svc-row) { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px 48px; align-items: center; padding: 28px 0; color: var(--shop-ink); text-decoration: none; }
+  section :global(.svc-row img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
+  section :global(.svc-row h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; margin: 0; text-wrap: balance; }
+  section :global(.svc-row p) { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch; }
+  section :global(.svc-xem) { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 600; }
+  section :global(.svc-row:hover .svc-xem) { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 768px) { section :global(.svc-row) { grid-template-columns: 1fr; } }
 </style>

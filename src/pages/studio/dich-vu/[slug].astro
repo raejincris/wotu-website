@@ -4,6 +4,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/shop/Nav.astro';
 import Footer from '../../../components/shop/Footer.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { DICH_VU_ANH } from '../../../lib/dich-vu-anh';
+import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
 import ProjectItem from '../../../components/ProjectItem.astro';
 import CompareImages from '../../../components/CompareImages.astro';
 import servicesData from '../../../data/services.yml';
@@ -60,9 +62,9 @@ const serviceSchema = {
     <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
   </Fragment>
   <Nav />
-  <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dịch vụ', href: '/studio/dich-vu/' }, { name: s.navName }]} />
+  <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dịch vụ', href: '/studio/dich-vu/' }, { name: s.navName }]} />
 
-  <header style="padding: 40px var(--pad-x) 56px; max-width: 1280px; margin: 0 auto;">
+  <header style="padding: 40px var(--pad-x) 56px;">
     {/* Nhãn "Dịch vụ /04" bỏ 13/12/2026 (s.eyebrow vẫn trong services.yml). */}
     <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
       {s.title}
@@ -72,13 +74,20 @@ const serviceSchema = {
     </p>
   </header>
 
-  <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+  {DICH_VU_ANH[s.slug] && (
+    <div style="padding: 0 var(--pad-x) 72px;">
+      <img src={DICH_VU_ANH[s.slug].anh} srcset={uploadSrcset(DICH_VU_ANH[s.slug].anh)} style={`${uploadBg(DICH_VU_ANH[s.slug].anh)}width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--shop-radius-lg); display: block;`}
+        sizes="(max-width: 1280px) 92vw, 1224px" alt={DICH_VU_ANH[s.slug].alt} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+  )}
+
+  <section style="padding: 0 var(--pad-x) var(--pad-section);">
     <div class="svc-grid" style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: start;">
       <div class="svc-prose" style="font-family: var(--font-sans); font-size: 17px; line-height: 1.8; color: var(--ink); max-width: 60ch;">
         {s.intro.map((para: string) => <p style="margin-bottom: 1.4em;" set:html={para} />)}
       </div>
       <aside>
-        <h2 class="svc-label" style="letter-spacing: 0.16em; padding-top: 16px; margin-bottom: 20px;">{s.includesTitle}</h2>
+        <h2 class="svc-label">{s.includesTitle}</h2>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
           {s.includes.map((it: string) => (
             <li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--ink);">
@@ -118,7 +127,7 @@ const serviceSchema = {
       <table> thật (không div) để Google/AI trích được số liệu — xem
       WOTU SEO/ke-hoach-seo-aeo-geo-wotu.md giai đoạn 4 mục 2 & 6. */}
   {s.pricing?.length > 0 && (
-    <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+    <section style="padding: 0 var(--pad-x) var(--pad-section);">
       <h2 class="svc-label">{s.pricingTitle ?? 'Giá tham khảo'}</h2>
       <table class="svc-table svc-table--unit">
         <thead>
@@ -162,15 +171,14 @@ const serviceSchema = {
   ))}
 
   {/* Quy trình */}
-  <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+  <section style="padding: 0 var(--pad-x) var(--pad-section);">
     <h2 class="svc-label" style="margin-bottom: 40px;">Quy trình</h2>
     <div class="svc-steps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
       {s.process.map((step: any, i: number) => (
         <div>
-          <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); margin-bottom: 12px;">/{String(i + 1).padStart(2, '0')}</div>
           <h3 style="font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--bark); margin-bottom: 8px;">{step.t}</h3>
           {step.time && <div class="svc-time">{step.time}</div>}
-          <p style="font-size: 14px; line-height: 1.6; color: var(--earth);">{step.d}</p>
+          <p style="font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft);">{step.d}</p>
         </div>
       ))}
     </div>
@@ -178,7 +186,7 @@ const serviceSchema = {
 
   {/* Dự án liên quan */}
   {related.length > 0 && (
-    <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+    <section style="padding: 0 var(--pad-x) var(--pad-section);">
       <h2 class="svc-label" style={`margin-bottom: ${s.relatedIntro ? 24 : 48}px;`}>{s.relatedHeading}</h2>
       {s.relatedIntro && <p class="svc-lead" style="margin-bottom: 48px;">{s.relatedIntro}</p>}
       <div class="svc-projects" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
@@ -199,7 +207,7 @@ const serviceSchema = {
   </section>
 
   {/* CTA + dịch vụ khác */}
-  <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+  <section style="padding: 0 var(--pad-x) var(--pad-section);">
     <div style="background: var(--ink); border-radius: 6px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between;">
       <div>
         <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: var(--bone); max-width: 18ch;">Bắt đầu từ một cuộc trò chuyện.</h2>
@@ -220,16 +228,16 @@ const serviceSchema = {
 </BaseLayout>
 
 <style>
+  /* Tiêu đề khối: chữ serif cỡ lớn, không kẻ đường (trước là nhãn 14px gạch đầu, đọc như nhãn mẫu). */
   .svc-label {
-    font-family: var(--font-mono);
+    font-family: var(--shop-serif);
     font-weight: 400;
-    font-size: 14px;
-    color: var(--earth);
-    border-top: 1px solid var(--ink);
-    padding-top: 28px;
-    margin: 0 0 32px;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.1;
+    color: var(--shop-ink);
+    margin: 0 0 28px;
   }
-  .svc-sec { padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto; }
+  .svc-sec { padding: 0 var(--pad-x) var(--pad-section); }
   .svc-h2 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -237,8 +245,7 @@ const serviceSchema = {
     line-height: 1.08;
     color: var(--bark);
     text-wrap: balance;
-    border-top: 1px solid var(--ink);
-    padding-top: 28px;
+    padding-top: 56px;
     margin: 0 0 24px;
   }
   .svc-lead { font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 62ch; margin: 0 0 36px; }
@@ -269,11 +276,13 @@ const serviceSchema = {
 
   .svc-items { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 40px; margin-top: 36px; }
   .svc-items h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--bark); margin: 0 0 10px; }
-  .svc-items p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--earth); }
+  .svc-items p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--shop-ink-soft); }
 
   .svc-faq {
-    border-top: 1px solid var(--line);
-    padding: 20px 0;
+    background: var(--shop-bg-card);
+    border-radius: var(--shop-radius);
+    padding: 16px 20px;
+    margin-bottom: 8px;
   }
   .svc-faq summary {
     cursor: pointer;

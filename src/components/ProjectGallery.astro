@@ -23,7 +23,7 @@ const thumb = (s: string) => (isLocal(s) ? s : img(s, 1000, '4/3'));
 const full = (s: string) => (isLocal(s) ? s : img(s, 2000, '16/9'));
 ---
 {items.length > 0 && (
-  <section class="pg" aria-label={label} style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
+  <section class="pg" aria-label={label} style="padding: 0 var(--pad-x) var(--pad-section);">
     <div class="pg__label">{label}</div>
     <div class="pg__grid">
       {items.map((it, i) => (

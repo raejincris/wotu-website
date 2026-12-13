@@ -11,7 +11,8 @@ import { jsonLd } from '../lib/jsonld';
 interface Crumb { name: string; href?: string; }
 interface Props { items: Crumb[]; maxWidth?: string; }
 
-const { items, maxWidth = '1280px' } = Astro.props;
+// Mặc định không giới hạn: --pad-x đã tạo cột 1224px thẳng với menu (13/12/2026).
+const { items, maxWidth = 'none' } = Astro.props;
 const SITE_URL = 'https://www.wotu.vn';
 const currentURL = new URL(Astro.url.pathname, SITE_URL).href;
 
@@ -50,7 +51,8 @@ const schema = {
 
 <style>
   .breadcrumb {
-    padding: 116px var(--pad-x) 0;
+    /* 116px cũ chừa chỗ cho menu Studio nổi đè; menu chung nằm trong luồng trang. */
+    padding: 32px var(--pad-x) 0;
     margin: 0 auto;
   }
   .breadcrumb ol {

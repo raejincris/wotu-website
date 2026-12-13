@@ -3,6 +3,8 @@ import Reveal from './Reveal.astro';
 import Placeholder from './Placeholder.astro';
 
 interface Project {
+  excerpt?: string;
+  cost?: string;
   slug: string;
   name: string;
   id: string;
@@ -39,6 +41,8 @@ const titleSize = large ? 44 : 32;
       <h3 style={`font-family: var(--font-display); font-weight: 400; font-size: ${titleSize}px; line-height: 1.1; color: var(--shop-ink);`}>{p.name}</h3>
       <div style="font-size: 16px; color: var(--shop-ink-soft); margin-top: 6px;">{p.cat}</div>
     </div>
-    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth);">{p.loc}</div>
+    <div style="font-size: 16px; color: var(--shop-ink-soft); text-align: right;">{p.loc}</div>
   </div>
+  {/* Tóm tắt + chi phí (13/12/2026): khách đọc được căn này là gì trước khi bấm. Chỉ hiện ở trang danh sách (truyền excerpt). */}
+  {p.excerpt && <p style="margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">{p.excerpt}{p.cost && <> <strong style="color: var(--shop-ink); font-weight: 600;">Chi phí {p.cost}.</strong></>}</p>}
 </Reveal>

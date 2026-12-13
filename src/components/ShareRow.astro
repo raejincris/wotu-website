@@ -42,7 +42,7 @@ const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
     flex-wrap: wrap;
     align-items: center;
     gap: 16px;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 14px;
   }
   .share-row__label { color: var(--earth); }
@@ -53,20 +53,19 @@ const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
     min-height: 44px;
     padding: 10px 16px;
     font-family: inherit;
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--shop-ink, var(--ink));
+    /* Nút nền một bậc màu, chữ thường (13/12/2026): bỏ chữ in hoa giãn và viền 1px. */
+    background: var(--shop-bg-soft, var(--linen));
+    border: 0;
+    border-radius: 999px;
     cursor: pointer;
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s, background 0.2s;
   }
   .share-row__btn:hover {
-    border-color: var(--ink);
-    color: var(--bark);
+    background: var(--shop-warm-soft, var(--sand));
   }
   .share-row__btn:focus-visible {
     outline: 2px solid var(--accent);

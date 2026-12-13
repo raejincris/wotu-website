@@ -366,7 +366,7 @@ test.describe('9 · Studio content collections', () => {
 
   test('/studio/projects/nha-anh-phuc-phu-tai: back link về /studio/projects/', async ({ page }) => {
     await page.goto('/studio/projects/nha-anh-phuc-phu-tai');
-    const backLink = page.getByRole('link', { name: '← Tất cả dự án' });
+    const backLink = page.getByRole('link', { name: '← Tất cả công trình' }); // đổi chữ 13/12/2026
     await expect(backLink).toBeVisible();
   });
 
