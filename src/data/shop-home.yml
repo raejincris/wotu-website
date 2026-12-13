@@ -60,6 +60,18 @@ sections:
       - { t: "Duyệt bản vẽ", d: "Xem phối cảnh trước, sửa tới khi ưng rồi mới cắt ván." }
       - { t: "Đóng tại xưởng Hoa Lư", d: "Thường 20 đến 30 ngày. Bạn ghé xưởng xem lúc nào cũng được, thứ 2 đến thứ 7." }
       - { t: "Lắp và bàn giao", d: "Lắp, căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận." }
+  # Ảnh lấy từ Google Business của WOTU (mục "Của chủ sở hữu"), 13/12/2026. Chú thích chỉ nói điều thấy trong ảnh.
+  xuong:
+    heading: Người làm và <em>xưởng của WOTU</em>
+    desc: Ván cắt bằng máy CNC theo bản vẽ, dán nhãn từng tấm, dán kín cạnh bằng máy, rồi chính thợ WOTU mang tới lắp. Không đặt gia công bên ngoài.
+    cta: Xem xưởng
+    href: /studio/dich-vu/xuong-noi-that-quy-nhon/
+    items:
+      - { anh: /uploads/xuong/wotu-doi-ngu.webp, alt: "Đội ngũ WOTU chụp chung trước cửa hàng", cap: "Đội ngũ WOTU" }
+      - { anh: /uploads/xuong/wotu-may-cnc.webp, alt: "Máy CNC cắt ván tại xưởng WOTU", cap: "Máy CNC cắt ván theo bản vẽ" }
+      - { anh: /uploads/xuong/wotu-van-cat-dan-nhan.webp, alt: "Tấm ván đã cắt, dán nhãn mã từng chi tiết", cap: "Ván cắt xong dán nhãn từng tấm" }
+      - { anh: /uploads/xuong/wotu-may-dan-canh.webp, alt: "Máy dán cạnh Wood Mac tại xưởng WOTU", cap: "Máy dán cạnh, kín cả bốn cạnh" }
+      - { anh: /uploads/xuong/wotu-xuong-tho.webp, alt: "Thợ WOTU làm việc tại xưởng", cap: "Thợ WOTU tại xưởng" }
   whyUs:
     heading: Ba điều WOTU <em>giữ đúng</em>
     items:
@@ -79,6 +91,7 @@ layout:
   - { id: nhom, "on": true }
   - { id: rooms, "on": true }
   - { id: process, "on": true }
+  - { id: xuong, "on": true }
   - { id: whyUs, "on": true }
   - { id: cta, "on": true }
 blocks: []

@@ -21,10 +21,10 @@ const PAGES = {
     label: 'Trang chủ',
     file: 'src/data/shop-home.yml',
     preview: 'https://www.wotu.vn/',
-    defaults: ['projects', 'nhom', 'rooms', 'process', 'whyUs', 'cta'],
+    defaults: ['projects', 'nhom', 'rooms', 'process', 'xuong', 'whyUs', 'cta'],
     labels: {
       projects: 'Công trình', nhom: 'Nhóm sản phẩm', rooms: 'Chi phí theo phòng',
-      process: 'Quy trình', whyUs: 'Cam kết', cta: 'Form báo giá', reviews: 'Lời khách',
+      process: 'Quy trình', xuong: 'Người làm và xưởng', whyUs: 'Cam kết', cta: 'Form báo giá', reviews: 'Lời khách',
     },
   },
   studio: {

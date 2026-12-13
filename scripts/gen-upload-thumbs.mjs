@@ -24,7 +24,7 @@ const ROOT = resolve(__dirname, '..', 'public', 'uploads');
 
 // Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products/blog (line-art
 // ~20KB, không đáng).
-const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau'];
+const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau', 'xuong'];
 // 640 cho card lưới, 1024 cho ảnh đầu trang trên điện thoại (màn 2x đến 3x).
 const SIZES = [{ w: 640, q: 74 }, { w: 1024, q: 74 }];
 const IS_THUMB = /-(640|1024)\.webp$/;

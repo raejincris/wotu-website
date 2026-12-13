@@ -1009,3 +1009,18 @@ test.describe('27 · Trang ngắn trên điện thoại', () => {
     }
   });
 });
+
+// UI/UX đợt 4 (13/12/2026): khối "Người làm và xưởng" trên trang chủ, ảnh từ Google Business của WOTU.
+test.describe('28 · Trang chủ: người làm và xưởng', () => {
+  test('5 ảnh có thật, có alt và chú thích', async ({ page, request }) => {
+    await page.goto('/');
+    const imgs = page.locator('#xuong .xg-img img');
+    await expect(imgs).toHaveCount(5);
+    for (const src of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('src')!))) {
+      expect((await request.get(src)).status()).toBe(200);
+    }
+    for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''))) expect(alt.trim().length).toBeGreaterThan(5);
+    await expect(page.locator('#xuong .xg-cap')).toHaveCount(5);
+  });
+});
+

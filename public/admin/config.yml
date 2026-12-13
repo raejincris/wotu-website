@@ -575,6 +575,24 @@ collections:
               - { name: nhom, label: 'Nhóm sản phẩm', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
               - { name: rooms, label: 'Chi phí theo phòng', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
               - { name: process, label: 'Quy trình', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: steps, label: 'Các bước', widget: list, fields: [{ name: t, label: 'Tên bước', widget: string }, { name: d, label: 'Mô tả', widget: text }] }] }
+              - name: xuong
+                label: 'Người làm và xưởng'
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { name: heading, label: 'Tiêu đề', widget: string }
+                  - { name: desc, label: 'Mô tả', widget: text }
+                  - { name: cta, label: 'Chữ link', widget: string, required: false }
+                  - { name: href, label: 'Link', widget: string, required: false }
+                  - name: items
+                    label: 'Ảnh (ảnh đầu tiên hiện to)'
+                    widget: list
+                    summary: '{{fields.cap}}'
+                    fields:
+                      - { name: anh, label: 'Ảnh', widget: image }
+                      - { name: alt, label: 'Mô tả ảnh (alt)', widget: string }
+                      - { name: cap, label: 'Chú thích', widget: string }
               - { name: whyUs, label: 'Cam kết', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: items, label: 'Mục', widget: list, fields: [{ name: title, label: 'Tên', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: href, label: 'Link', widget: string }] }] }
               - { name: cta, label: 'Form báo giá', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: form, label: 'Form', widget: object, fields: [{ name: needLabel, label: 'Câu hỏi nhu cầu', widget: string }, { name: needs, label: 'Lựa chọn', widget: list }, { name: submit, label: 'Chữ trên nút', widget: string }, { name: note, label: 'Ghi chú', widget: string }] }] }
           - { name: layout, label: 'Thứ tự khối (sửa ở Admin, mục Bố cục trang)', widget: list, collapsed: true, fields: [{ name: id, label: 'Khối', widget: string }, { name: 'on', label: 'Hiện', widget: boolean }] }
