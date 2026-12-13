@@ -31,7 +31,7 @@ const key = site.forms.turnstileSiteKey;
     <label class="qf-field"><span>Tên của bạn <b aria-hidden="true">*</b></span>
       <input type="text" name="name" placeholder="Anh Minh, chị Lan" autocomplete="name" required minlength="2" maxlength="80" data-error-required="Vui lòng cho biết tên để tiện xưng hô." /></label>
     <label class="qf-field"><span>Số điện thoại <b aria-hidden="true">*</b></span>
-      <input type="tel" name="phone" placeholder="09xx xxx xxx" autocomplete="tel" inputmode="tel" required pattern="[0-9 +.]{9,15}" /></label>
+      <input type="tel" name="phone" placeholder="09xx xxx xxx" autocomplete="tel" inputmode="tel" required pattern="([+]?84|0)([ .]*[0-9]){9} *" data-error-pattern="Số điện thoại cần đủ 10 số, bắt đầu bằng 0." /></label>
   </div>
   {needs.length > 0 && (
     <fieldset class="qf-needs">

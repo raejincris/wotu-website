@@ -86,6 +86,11 @@ export function warmTurnstile(box: HTMLElement | null): void {
         sitekey,
         action: ACTION,
         appearance: 'interaction-only',
+        // BẮT BUỘC false: mặc định Turnstile chèn <input name="cf-turnstile-response"> vào form,
+        // FormData gom luôn vào bản gửi web3forms. Trường có giá trị thì web3forms trả 400 cho CẢ thư
+        // (để trống thì thư vẫn tới, đo 13/12/2026), tức là khách xác minh xong mới là người bị mất
+        // email. Có từ 14/11/2026. App lấy token qua callback, không cần trường này.
+        'response-field': false,
         'refresh-expired': 'auto',
         language: 'vi',
         callback: (t: string) => flush(st, t),
@@ -105,8 +110,11 @@ export function attachTurnstile(form: HTMLFormElement | null): void {
   form.addEventListener('focusin', () => warmTurnstile(box), { once: true });
 }
 
-/** Lấy token cho 1 lần gửi. Không có site key → '' ngay. Quá `timeoutMs` → ''. */
-export function takeTurnstileToken(form: HTMLFormElement | null, timeoutMs = 6000): Promise<string> {
+/**
+ * Lấy token cho 1 lần gửi. Không có site key → '' ngay. Quá `timeoutMs` → ''.
+ * 30 giây để khách kịp tích ô khi Cloudflare bắt xác minh. Email đi song song, không chờ hàm này.
+ */
+export function takeTurnstileToken(form: HTMLFormElement | null, timeoutMs = 30_000): Promise<string> {
   const box = boxOf(form);
   if (!box?.dataset.sitekey) return Promise.resolve('');
   warmTurnstile(box);

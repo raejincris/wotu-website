@@ -36,7 +36,7 @@ const options = [...positions.map((p) => p.title), positionOther];
       {intro && <p class="apply-intro">{intro}</p>}
     </div>
 
-    <form id="wotu-apply-form" class="apply-form" data-success-message={successMessage}>
+    <form data-apply-form id="wotu-apply-form" class="apply-form" data-success-message={successMessage}>
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="subject" value="[WOTU] Ứng tuyển" />
       <input type="hidden" name="from_name" value="WOTU Careers" />
@@ -55,7 +55,7 @@ const options = [...positions.map((p) => p.title), positionOther];
         </div>
         <div class="apply-field">
           <label for="apply-phone">Số điện thoại <span class="req">*</span></label>
-          <input id="apply-phone" name="phone" type="tel" required pattern="[0-9 ]{9,12}" placeholder="09xx xxx xxx" autocomplete="tel" />
+          <input id="apply-phone" name="phone" type="tel" required pattern="([+]?84|0)([ .]*[0-9]){9} *" data-error-pattern="Số điện thoại cần đủ 10 số, bắt đầu bằng 0." placeholder="09xx xxx xxx" autocomplete="tel" />
         </div>
       </div>
 

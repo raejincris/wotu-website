@@ -1,7 +1,9 @@
 ---
 /**
  * Thanh liên hệ cố định dưới màn hình điện thoại: Gọi · Zalo · Báo giá.
- * Dùng ở CẢ 2 layout (Shop + Studio). Ẩn khi đang nhập form để bàn phím không bị che.
+ * Dùng ở CẢ 2 layout (Shop + Studio). Ẩn hẳn khi có form trên màn hình.
+ * KHÔNG ẩn/hiện theo :focus: chạm nút Gửi làm ô nhập mất focus, thanh hiện lại đúng dưới
+ * ngón tay và nuốt mất lượt chạm (lỗi thật 13/12/2026, tests/lead-delivery.spec.ts bắt được).
  */
 import site from '../data/site.yml';
 const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
@@ -21,7 +23,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
     .cbar .cbar-main { background: #28221E; color: #FBF7F0; }
     .cbar a:focus-visible { outline: 2px solid #94543D; outline-offset: 2px; }
     :global(body) { padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
-    :global(html:has(form input:focus)) .cbar, :global(html:has(form textarea:focus)) .cbar { display: none; }
+    .cbar[data-off] { visibility: hidden; }
   }
   @media print { .cbar { display: none; } }
 </style>
@@ -31,4 +33,15 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
   const q = document.querySelector<HTMLAnchorElement>('[data-cbar-quote]');
   const here = document.getElementById('bao-gia') ?? document.getElementById('contact');
   if (q && here) q.href = `#${here.id}`;
+
+  const bar = document.querySelector<HTMLElement>('.cbar');
+  const forms = document.querySelectorAll('form[data-quote-form], #wotu-contact-form, form[data-apply-form]');
+  if (bar && forms.length && 'IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      bar.toggleAttribute('data-off', seen.size > 0);
+    });
+    forms.forEach((f) => io.observe(f));
+  }
 </script>

@@ -53,7 +53,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
         </label>
         <label class="cart-field">
           <span>Số điện thoại</span>
-          <input type="tel" name="phone" required pattern="[0-9 ]{9,12}" placeholder="0933 774 708" />
+          <input type="tel" name="phone" required pattern="([+]?84|0)([ .]*[0-9]){9} *" data-error-pattern="Số điện thoại cần đủ 10 số, bắt đầu bằng 0." placeholder="0933 774 708" />
         </label>
         <label class="cart-field">
           <span>Ghi chú (tuỳ chọn)</span>
