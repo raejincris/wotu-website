@@ -23,7 +23,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   .blk-stats { max-width: var(--shop-maxw); display: flex; flex-direction: column; gap: 28px; }
   .blk-stats h2 {
     font-family: var(--shop-serif); font-weight: 400; text-align: center;
-    font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.01em;
+    font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.01em;
     color: var(--shop-ink); margin: 0;
   }
   .blk-stats :global(h2 em) { font-style: italic; color: var(--shop-accent); }
@@ -45,7 +45,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   /* 3 con số vẫn đứng 1 hàng trên điện thoại (trước đây xếp dọc, gần 1 màn). */
   @media (max-width: 720px) {
     .blk-stats-grid[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .blk-stats-grid[data-n="3"] .blk-stat-label { font-size: 13px; letter-spacing: 0; line-height: 1.4; }
+    .blk-stats-grid[data-n="3"] .blk-stat-label { font-size: 14px; letter-spacing: 0; line-height: 1.4; }
   }
   @media (max-width: 420px) {
     .blk-stats-grid:not([data-n="3"]) { grid-template-columns: 1fr; }

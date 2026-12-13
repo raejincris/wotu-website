@@ -8,10 +8,19 @@ import Nav from '../../components/shop/Nav.astro';
 import Footer from '../../components/shop/Footer.astro';
 import PhongCost from '../../components/shop/PhongCost.astro';
 import QuoteForm from '../../components/shop/QuoteForm.astro';
-import { phongData, nhomList, tenCau } from '../../lib/danh-muc';
+import { phongData, nhomList, tenCau, getMau } from '../../lib/danh-muc';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 const tong = phongData.ds.reduce((s, p) => s + p.mau, 0);
 const ten = (s: string) => nhomList.find((n) => n.slug === s)!;
+// Mỗi phòng thêm 2 mẫu thật của nhóm liên quan (13/12/2026): trang trước chỉ có 3 ảnh.
+const mauAll = await getMau();
+// Nhóm "Ốp tường và vách" có cả mẫu đầu giường: phòng không phải phòng ngủ thì bỏ mẫu có chữ "giường".
+const hop = (p: (typeof phongData.ds)[number], m: (typeof mauAll)[number]) =>
+  p.nhom.includes(m.data.nhom) && m.data.anh !== p.anh && (p.slug === 'phong-ngu' || !/giường/i.test(m.data.ten));
+const mauCua = (p: (typeof phongData.ds)[number]) =>
+  p.nhom.flatMap((s) => mauAll.filter((m) => m.data.nhom === s && hop(p, m)).slice(0, 1))
+    .concat(mauAll.filter((m) => hop(p, m)))
+    .filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i).slice(0, 2);
 ---
 <ShopLayout title="Làm nội thất một phòng hết bao nhiêu tiền? | WOTU Quy Nhơn" description={`Chi phí làm phòng ngủ, bếp, phòng khách tại Quy Nhơn, tính từ ${tong} phòng WOTU đã báo giá năm 2026: phòng ngủ 13 đến 34 triệu, bếp 12 đến 40 triệu.`} ogImage={new URL(phongData.ds[0].anh, Astro.site).href} searchType="Chi phí">
   <Nav active="Chi phí theo phòng" />
@@ -23,15 +32,26 @@ const ten = (s: string) => nhomList.find((n) => n.slug === s)!;
   <div class="container chart"><PhongCost /><p class="note">Chưa gồm VAT, thiết bị điện máy và phần xây dựng. Cập nhật {phongData.capNhat}.</p></div>
 
   {phongData.ds.map((p, i) => (
-    <section class:list={['phong', { alt: i % 2 === 0 }]} id={p.slug}><div class="container phong-in">
-      <img src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" />
-      <div>
-        <h2>{p.ten}: {p.tu} đến {p.den} triệu</h2>
+    <section class:list={['phong', { alt: i % 2 === 0 }]} id={p.slug}><div class="container phong-in shop-reveal-stagger">
+      {/* Tiêu đề đứng trước ảnh trong DOM: điện thoại đọc tiêu đề → ảnh → nội dung; máy tính xếp bằng grid-area. */}
+      <h2>{p.ten}: {p.tu} đến {p.den} triệu</h2>
+      <img class="phong-anh" src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" />
+      <div class="phong-body">
         <h3>Thường gồm</h3>
         <ul>{p.thuongCo.map((x) => <li>{x}</li>)}</ul>
         <h3>Chi phí tăng khi có</h3>
         <p>{p.lamTang}</p>
         <p class="links">{p.nhom.map((s) => <a href={`/san-pham/${s}/`}>Mẫu {tenCau(ten(s).ten)}</a>)}</p>
+        {mauCua(p).length > 0 && (
+          <ul class="mau-mini" aria-label={`Mẫu đã làm cho ${tenCau(p.ten)}`}>
+            {mauCua(p).map((m) => (
+              <li><a href={`/san-pham/${m.data.nhom}/#mau-${m.id}`}>
+                <img src={m.data.anh} srcset={uploadSrcset(m.data.anh)} style={uploadBg(m.data.anh) || undefined} sizes="200px" alt={m.data.alt} loading="lazy" decoding="async" />
+                <span>{m.data.ten}</span>
+              </a></li>
+            ))}
+          </ul>
+        )}
       </div>
     </div></section>
   ))}
@@ -47,17 +67,20 @@ const ten = (s: string) => nhomList.find((n) => n.slug === s)!;
   .crumb { padding-block: 22px 6px; font-size: 14px; color: var(--shop-ink-soft); } .crumb a { color: inherit; }
   .top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px 64px; align-items: end; padding-block: 28px 56px; }
   h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; letter-spacing: -.02em; margin: 0; } h1 em { color: var(--shop-accent-deep); }
-  .top p { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 50ch; }
-  .chart { padding-block: 0 88px; } .note { font-size: 14px; color: var(--shop-ink-soft); margin: 14px 0 0; }
+  .top p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 50ch; }
+  .chart { padding-block: 0 88px; } .note { font-size: 16px; color: var(--shop-ink-soft); margin: 14px 0 0; }
   :global(.shop) .phong, :global(.shop) .bg { padding-block: 80px; } .phong.alt { background: var(--shop-bg-soft); }
-  .phong-in { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; }
-  .phong img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
-  .phong:not(.alt) img { order: 2; }
-  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 0 0 20px; text-wrap: balance; }
-  h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; } .phong ul { margin: 0; padding-left: 20px; } .phong li, .phong p { font-size: 16px; line-height: 1.7; margin: 0; }
+  .phong-in { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "anh h" "anh body"; gap: 0 64px; align-items: start; }
+  .phong:not(.alt) .phong-in { grid-template-areas: "h anh" "body anh"; }
+  .phong-in > h2 { grid-area: h; align-self: end; } .phong-body { grid-area: body; } .phong-anh { grid-area: anh; align-self: center; }
+  .phong-anh { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
+  .mau-mini { list-style: none; padding: 0 !important; margin: 24px 0 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mau-mini a { display: flex; flex-direction: column; gap: 8px; color: var(--shop-ink); text-decoration: none; font-size: 16px; }
+  .mau-mini img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius); display: block; }
+  .mau-mini a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; margin: 0 0 20px; text-wrap: balance; }
+  h3 { font-size: 16px; font-weight: 600; margin: 20px 0 6px; } .phong ul { margin: 0; padding-left: 20px; } .phong li, .phong p { font-size: 16px; line-height: 1.7; margin: 0; }
   .phong .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 0 24px; } .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); text-underline-offset: 4px; }
-  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; } .bg p { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
-  .bg :global(.qf) { border: 1px solid var(--shop-line); } :global(.shop) .bg { border-top: 1px solid var(--shop-line); }
-  .phong:nth-of-type(3) + .bg { border-top: 0; }
-  @media (max-width: 800px) { .top, .phong-in, .bg-in { grid-template-columns: 1fr; } .phong:not(.alt) img { order: 0; } :global(.shop) .phong, :global(.shop) .bg { padding-block: 56px; } .chart { padding-block: 0 56px; } .top { padding-block: 16px 32px; } }
+  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; } .bg p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
+  @media (max-width: 800px) { .top, .bg-in { grid-template-columns: 1fr; } .phong-in, .phong:not(.alt) .phong-in { grid-template-columns: 1fr; grid-template-areas: "h" "anh" "body"; row-gap: 20px; } :global(.shop) .phong, :global(.shop) .bg { padding-block: 56px; } .chart { padding-block: 0 56px; } .top { padding-block: 16px 32px; } }
 </style>

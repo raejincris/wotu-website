@@ -9,6 +9,8 @@ blocks:
     type: richText
     eyebrow: "Báo giá"
     heading: "Báo giá nội thất <em>không vòng vo</em>"
+    image: "/uploads/projects/can-ho-flc-quy-nhon-phong-khach-sofa.webp"
+    imageAlt: "Phòng khách căn hộ FLC Sea Tower Quy Nhơn, WOTU thiết kế và thi công, chi phí khoảng 285 triệu"
     body: "<p>Ở WOTU có hai cách xem giá. <strong>Theo từng món</strong>: giá khởi điểm của tủ áo, tủ bếp, giường, kệ TV ghi công khai bên dưới. <strong>Theo phòng hoặc cả căn</strong>: WOTU đo tận nơi và gửi báo giá từng hạng mục trong <strong>24 giờ</strong>, miễn phí, không ràng buộc. Muốn biết trước nhà mình nằm ở khoảng nào, xem <a href='/studio/dich-vu/thi-cong-noi-that/'>khoảng giá thi công theo từng loại việc</a>.</p><p>Trang này gom cả hai, kèm giải thích báo giá của WOTU gồm những gì, để bạn so sánh được với bất kỳ đơn vị nào khác ở Quy Nhơn.</p>"
     align: left
 
@@ -19,21 +21,33 @@ blocks:
     body: "<table style='width:100%; border-collapse:collapse; font-size:15px;'><thead><tr><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Hạng mục</th><th style='text-align:left; padding:10px 12px; border-bottom:2px solid currentColor;'>Tính theo</th><th style='text-align:right; padding:10px 12px; border-bottom:2px solid currentColor;'>Giá</th></tr></thead><tbody><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-quan-ao/'>Tủ quần áo</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>m²</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.950.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-bep/'>Tủ bếp trên</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 2.350.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-bep/'>Tủ bếp dưới</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 2.600.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/giuong/'>Giường 1m6</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>cái</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 4.500.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/ke-tv/'>Kệ TV</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.650.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/op-tuong-vach/'>Ốp tường phẳng</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>m²</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 750.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/ban-trang-diem/'>Bàn trang điểm</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>mét dài</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 1.950.000đ</strong></td></tr><tr><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'><a href='/san-pham/tu-lavabo/'>Tủ lavabo</a></td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08);'>bộ</td><td style='padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.08); text-align:right;'><strong>từ 4.500.000đ</strong></td></tr></tbody></table><p style='margin-top:14px;'>Giá chưa gồm VAT, giá cuối theo số đo thật. Muốn ước tổng một phòng, xem <a href='/combo/'>chi phí theo phòng</a>. Tham khảo mức cả căn: <a href='/studio/projects/can-ho-flc-quy-nhon/'>căn hộ tại FLC Sea Tower</a>, full nội thất Indochine, thi công 1 tháng, khoảng <strong>285 triệu</strong>.</p>"
     align: left
 
+  # Ảnh và chi phí lấy từ trang dự án (cost đã công bố). Thêm 13/12/2026: trang báo giá trước không có ảnh nào.
+  - id: da-lam
+    type: gallery
+    heading: "Ba căn đã làm, <em>chi phí thật</em>"
+    columns: 3
+    items:
+      - image: "/uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp"
+        alt: "Phòng khách nhà phố anh Phúc ở Phú Tài, Quy Nhơn, làm cả nhà trong 1 tháng"
+        caption: "Nhà anh Phúc, Phú Tài: khoảng 380 triệu"
+      - image: "/uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp"
+        alt: "Phòng khách Indochine căn hộ FLC Sea Tower Quy Nhơn"
+        caption: "Căn hộ FLC Sea Tower: khoảng 285 triệu"
+      - image: "/uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp"
+        alt: "Căn hộ studio TMS Quy Nhơn, góc bàn ăn và khu ngủ chung một không gian"
+        caption: "Căn studio TMS: 80 đến 100 triệu"
+
   - id: quy-trinh
     type: features
     heading: "Đo xong, <em>24 giờ có báo giá</em>"
     items:
-      - icon: "📞"
-        heading: "1. Bạn liên hệ"
+      - heading: "Bạn liên hệ"
         text: "Gọi 0933 774 708 hoặc để lại số ở form cuối trang. WOTU gọi lại trong 15 phút, hỏi nhanh về căn nhà và nhu cầu của bạn."
-      - icon: "📏"
-        heading: "2. Đo đạc miễn phí"
+      - heading: "Đo đạc miễn phí"
         text: "Hẹn lịch đến tận nơi đo đạc hiện trạng. Trong Quy Nhơn và lân cận, không tính phí, không bắt buộc phải ký gì."
-      - icon: "📄"
-        heading: "3. Báo giá trong 24h"
+      - heading: "Báo giá trong 24 giờ"
         text: "Báo giá chi tiết theo từng hạng mục: món gì, vật liệu gì, bao nhiêu tiền, nhận rồi so sánh thoải mái, không ràng buộc."
-      - icon: "🖥️"
-        heading: "4. Thiết kế và dựng 3D"
+      - heading: "Thiết kế và dựng 3D"
         text: "Thấy giá hợp thì WOTU dựng 3D đúng căn của bạn để duyệt trước khi đóng. Phí từ 150.000 đến 350.000đ/m², hoàn lại một nửa hoặc toàn bộ khi giao thi công."
 
   - id: minh-bach

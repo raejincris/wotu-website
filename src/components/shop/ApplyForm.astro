@@ -107,7 +107,7 @@ const options = [...positions.map((p) => p.title), positionOther];
   }
   .apply-head :global(h2 em) { font-style: italic; color: var(--shop-accent-deep); }
   .apply-head .eyebrow { justify-content: center; }
-  .apply-intro { margin: 14px auto 0; max-width: 56ch; color: var(--shop-ink-soft); font-size: 15px; line-height: 1.6; }
+  .apply-intro { margin: 14px auto 0; max-width: 56ch; color: var(--shop-ink-soft); font-size: 16px; line-height: 1.6; }
 
   .apply-form {
     background: var(--shop-bg-card); border: 1px solid var(--shop-line);
@@ -117,7 +117,7 @@ const options = [...positions.map((p) => p.title), positionOther];
   .apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .apply-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .apply-field label {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--shop-ink);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: var(--shop-ink);
   }
   .apply-field .req { color: var(--shop-accent-deep); }
   .apply-field .opt { color: var(--shop-ink-soft); font-weight: 400; letter-spacing: 0; }
@@ -126,7 +126,7 @@ const options = [...positions.map((p) => p.title), positionOther];
   .apply-field textarea {
     width: 100%; background: var(--shop-bg); color: var(--shop-ink);
     border: 1px solid var(--shop-line); border-radius: var(--shop-radius-sm);
-    padding: 12px 14px; font: 400 15px/1.4 var(--shop-sans);
+    padding: 12px 14px; font: 400 16px/1.4 var(--shop-sans);
     outline: none; transition: border-color .2s ease;
   }
   .apply-field textarea { resize: vertical; }
@@ -138,7 +138,7 @@ const options = [...positions.map((p) => p.title), positionOther];
   #wotu-apply-submit[disabled] { opacity: .55; cursor: default; }
 
   .apply-feedback { min-height: 1em; margin: 0; font-size: 14px; color: var(--shop-ink-soft); }
-  .apply-fallback { margin: 0; font-size: 13px; color: var(--shop-ink-soft); }
+  .apply-fallback { margin: 0; font-size: 14px; color: var(--shop-ink-soft); }
   .apply-fallback a { color: var(--shop-accent-deep); border-bottom: 1px solid currentColor; }
 
   @media (max-width: 620px) {

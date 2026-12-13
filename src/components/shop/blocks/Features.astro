@@ -9,7 +9,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
 <div class="container blk-features">
   {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {items.length > 0 && (
-    <div class="blk-features-grid" style={`--n:${Math.min(items.length, 4)}`}>
+    <div class="blk-features-grid shop-reveal-stagger" style={`--n:${Math.min(items.length, 4)}`}>
       {items.map((it: any) => (
         <div class="blk-feature">
           {it.image?.trim() ? (
@@ -30,7 +30,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   .blk-features { max-width: var(--shop-maxw); display: flex; flex-direction: column; gap: 32px; }
   .blk-features h2 {
     font-family: var(--shop-serif); font-weight: 400; text-align: center;
-    font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.01em;
+    font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.01em;
     color: var(--shop-ink); margin: 0;
   }
   .blk-features :global(h2 em) { font-style: italic; color: var(--shop-accent); }
@@ -47,17 +47,17 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   .blk-feature-img { position: relative; flex: none; margin: 0 -24px 8px; aspect-ratio: 4 / 3; background: var(--shop-bg-soft); }
   .blk-feature-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .blk-feature h3 {
-    font-family: var(--shop-serif); font-weight: 500; font-size: 22px; line-height: 1.2;
+    font-family: var(--shop-serif); font-weight: 500; font-size: 24px; line-height: 1.2;
     color: var(--shop-ink); margin: 0;
   }
-  .blk-feature p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--shop-ink-soft); }
+  .blk-feature p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--shop-ink-soft); }
   @media (max-width: 860px) { .blk-features-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) {
     .blk-features-grid { grid-template-columns: 1fr; gap: 16px; }
     /* Thẻ có ảnh: ảnh nhỏ bên trái, chữ bên phải, đỡ 4 ảnh to xếp chồng. */
     .blk-feature:has(.blk-feature-img) { display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; padding: 0 16px 0 0; align-items: start; }
     .blk-feature:has(.blk-feature-img) .blk-feature-img { grid-row: 1 / span 2; margin: 0; aspect-ratio: auto; height: 100%; min-height: 140px; }
-    .blk-feature:has(.blk-feature-img) h3 { font-size: 20px; margin-top: 16px; }
+    .blk-feature:has(.blk-feature-img) h3 { font-size: 18px; margin-top: 16px; }
     .blk-feature:has(.blk-feature-img) p { font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
   }
 </style>

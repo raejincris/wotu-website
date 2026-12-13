@@ -98,7 +98,7 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 
 .shop .serif { font-family: var(--shop-serif); font-weight: 400; letter-spacing: -0.01em; }
 .shop .eyebrow {
-  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--shop-ink-soft); font-weight: 600;
   display: inline-flex; align-items: center; gap: 10px;
 }
@@ -124,7 +124,7 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 }
 .shop-brand {
   display: flex; align-items: center; gap: 12px;
-  font-family: var(--shop-serif); font-size: 26px; letter-spacing: 0.02em;
+  font-family: var(--shop-serif); font-size: 24px; letter-spacing: 0.02em;
   color: var(--shop-ink);
 }
 .shop-brand-mark {
@@ -142,7 +142,7 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 }
 .shop-brand b { font-weight: 400; }
 .shop-brand span {
-  color: var(--shop-ink-soft); font-size: 13px; font-family: var(--shop-sans);
+  color: var(--shop-ink-soft); font-size: 14px; font-family: var(--shop-sans);
   letter-spacing: 0.22em; text-transform: uppercase; margin-top: 6px; display: block;
 }
 .shop-nav-links { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
@@ -171,7 +171,7 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-nav-more summary::-webkit-details-marker { display: none; }
 .shop-nav-more summary:hover { color: var(--shop-accent); }
 .shop-nav-more.is-current summary { color: var(--shop-accent-deep); }
-.shop-nav-more .chev { font-size: 13px; transition: transform .2s ease; }
+.shop-nav-more .chev { font-size: 14px; transition: transform .2s ease; }
 .shop-nav-more[open] .chev { transform: rotate(180deg); }
 /* Bóng chỉ khi menu mở (lớp nổi thật); lúc đóng không có bóng nằm sẵn trong trang. */
 .shop-nav-more[open] .shop-nav-more-menu { box-shadow: 0 18px 40px -18px rgba(20, 16, 12, .25); }
@@ -251,16 +251,16 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-search-result:focus-visible { background: var(--shop-warm-soft); outline: none; }
 .shop-search-result b { font: 600 14px/1.3 var(--shop-sans); color: var(--shop-ink); }
 .shop-search-result span {
-  font-size: 13px; color: var(--shop-ink-soft); line-height: 1.45;
+  font-size: 14px; color: var(--shop-ink-soft); line-height: 1.45;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .shop-search-result mark { background: var(--shop-warm-soft); color: var(--shop-accent-deep); padding: 0 1px; border-radius: 2px; }
-.shop-search-state { margin: 0; padding: 18px 16px; font-size: 13px; color: var(--shop-ink-soft); text-align: center; }
+.shop-search-state { margin: 0; padding: 18px 16px; font-size: 14px; color: var(--shop-ink-soft); text-align: center; }
 .shop-search-state a { color: var(--shop-accent-deep); border-bottom: 1px solid currentColor; }
 
 /* Blend groups + product rows + chips (empty-state) trong panel Nav search. */
 .shop-search-gh {
-  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--shop-ink-soft); font-weight: 700; margin: 0; padding: 10px 16px 4px;
 }
 .shop-search-result.ssp { flex-direction: row; align-items: center; gap: 12px; }
@@ -277,17 +277,17 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 }
 .ssp-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ssp-txt b { font: 600 14px/1.3 var(--shop-sans); color: var(--shop-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ssp-txt span { font-size: 13px; color: var(--shop-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ssp-price { font-weight: 700; font-size: 13px; color: var(--shop-accent-deep); white-space: nowrap; flex-shrink: 0; }
+.ssp-txt span { font-size: 14px; color: var(--shop-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ssp-price { font-weight: 700; font-size: 14px; color: var(--shop-accent-deep); white-space: nowrap; flex-shrink: 0; }
 .shop-search-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 16px 12px; }
 .shop-search-chip {
   padding: 6px 12px; border: 1px solid var(--shop-line); border-radius: 999px;
-  font-size: 13px; color: var(--shop-ink); background: var(--shop-bg-card); cursor: pointer;
+  font-size: 14px; color: var(--shop-ink); background: var(--shop-bg-card); cursor: pointer;
   transition: border-color .16s ease, color .16s ease;
 }
 .shop-search-chip:hover { border-color: var(--shop-accent); color: var(--shop-accent-deep); }
 .shop-search-all {
-  display: block; padding: 12px 16px; font-size: 13px; font-weight: 600;
+  display: block; padding: 12px 16px; font-size: 14px; font-weight: 600;
   color: var(--shop-accent-deep); border-top: 1px solid var(--shop-line);
 }
 .shop-search-all:hover { background: var(--shop-warm-soft); }
@@ -336,14 +336,14 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-drawer-nav { display: flex; flex-direction: column; padding-top: 14px; }
 .shop-drawer-nav a {
   display: flex; align-items: center; min-height: 52px;
-  font-family: var(--shop-serif); font-size: 28px; color: var(--shop-bg);
+  font-family: var(--shop-serif); font-size: 24px; color: var(--shop-bg);
   border-bottom: 1px solid color-mix(in oklab, var(--shop-bg) 10%, transparent);
 }
 .shop-drawer-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 
 html.wotu-shop-drawer-open { overflow: hidden; }
 .shop-badge-dot {
-  background: var(--shop-accent-deep); color: white; font-size: 13px; font-weight: 700;
+  background: var(--shop-accent-deep); color: white; font-size: 14px; font-weight: 700;
   border-radius: 999px; min-width: 18px; height: 18px; padding: 0 5px;
   display: inline-flex; align-items: center; justify-content: center;
   position: absolute; top: -2px; right: -2px;
@@ -402,7 +402,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop-marquee-track {
   display: flex; gap: 56px; white-space: nowrap;
   animation: shopMarq 35s linear infinite;
-  font-family: var(--shop-serif); font-size: 22px; color: var(--shop-ink);
+  font-family: var(--shop-serif); font-size: 24px; color: var(--shop-ink);
 }
 .shop-marquee-track > span {
   display: inline-flex; align-items: center; gap: 56px;
@@ -419,7 +419,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop-marquee:hover .shop-marquee-track { animation-play-state: paused; }
 /* Biến thể "cam kết" — nền accent nhạt, đặt giữa trang */
 .shop-marquee.alt { background: var(--shop-warm-soft); border-color: transparent; }
-.shop-marquee.alt .shop-marquee-track { animation-duration: 42s; font-size: 20px; }
+.shop-marquee.alt .shop-marquee-track { animation-duration: 42s; font-size: 18px; }
 @media (prefers-reduced-motion: reduce) {
   .shop-marquee-track { animation: none !important; }
 }
@@ -441,7 +441,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   margin: 14px 0 0; max-width: 760px;
 }
 .shop .section-head h2 em { font-style: italic; color: var(--shop-accent); }
-.shop .section-head .right { color: var(--shop-ink-soft); max-width: 360px; font-size: 15px; }
+.shop .section-head .right { color: var(--shop-ink-soft); max-width: 360px; font-size: 16px; }
 
 /* ============================================================
    PLACEHOLDER (warm-stripe — replaces image-slot)
@@ -453,7 +453,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
       transparent 2px 10px),
     linear-gradient(135deg, var(--shop-warm-soft), var(--shop-bg-soft));
   display: grid; place-items: center; color: var(--shop-ink-soft);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px;
   letter-spacing: .08em; text-align: center;
   position: absolute; inset: 0;
 }
@@ -502,7 +502,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 }
 .shop-foot-col ul {
   list-style: none; padding: 0; margin: 0;
-  display: flex; flex-direction: column; gap: 10px; font-size: 14px;
+  display: flex; flex-direction: column; gap: 10px; font-size: 16px;
 }
 /* Vùng chạm ~45px cho link chữ đứng riêng: padding + margin âm, bố cục không xê dịch. */
 .shop-foot-col li a,
@@ -515,7 +515,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop-foot-about p { font-size: 14px; max-width: 320px; line-height: 1.55; }
 .shop-foot-bottom {
   margin-top: 50px; padding-top: 24px;
-  display: flex; justify-content: space-between; font-size: 13px;
+  display: flex; justify-content: space-between; font-size: 14px;
   color: color-mix(in oklab, var(--shop-bg) 55%, transparent);
 }
 
@@ -539,9 +539,11 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 
 /* Skip link for shop pages (a11y) */
 .shop .skip-to-main {
+  /* Trang soạn trong Admin nạp cả global.css của Studio (phông mono): ép phông phần chính. */
+  font-family: var(--shop-sans); transform: none;
   position: absolute; left: -9999px; top: 0;
   background: var(--shop-ink); color: var(--shop-bg);
-  padding: 10px 16px; font-size: 13px; z-index: 100;
+  padding: 10px 16px; font-size: 14px; z-index: 100;
 }
 .shop .skip-to-main:focus { left: 0; }
 
@@ -707,13 +709,13 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .ts-filters { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 22px; }
 .shop .ts-fgroup { display: flex; flex-direction: column; gap: 10px; }
 .shop .ts-flabel {
-  font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
   color: var(--shop-ink-soft); font-weight: 700; margin: 0;
 }
 .shop .ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .shop .ts-chip {
   min-height: 44px; padding: 7px 14px; border: 1px solid var(--shop-line); border-radius: 999px;
-  font-size: 13px; font-weight: 500; color: var(--shop-ink);
+  font-size: 14px; font-weight: 500; color: var(--shop-ink);
   background: var(--shop-bg-card); cursor: pointer;
   transition: background .16s ease, color .16s ease, border-color .16s ease;
 }
@@ -724,22 +726,22 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .ts-stock { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; cursor: pointer; }
 .shop .ts-stock input { width: 17px; height: 17px; accent-color: var(--shop-accent-deep); }
 .shop .ts-clear {
-  align-self: flex-start; font-size: 13px; color: var(--shop-accent-deep);
+  align-self: flex-start; font-size: 14px; color: var(--shop-accent-deep);
   text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0; cursor: pointer; background: none;
 }
 
 .shop .ts-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .shop .ts-count { font-size: 14px; color: var(--shop-ink-soft); margin: 0; flex: 1; min-width: 140px; }
-.shop .ts-sort { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--shop-ink-soft); }
+.shop .ts-sort { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--shop-ink-soft); }
 .shop .ts-sort select {
-  font: 500 13px/1 var(--shop-sans); padding: 8px 10px; border: 1px solid var(--shop-line);
+  font: 500 14px/1 var(--shop-sans); padding: 8px 10px; border: 1px solid var(--shop-line);
   border-radius: 8px; background: var(--shop-bg-card); color: var(--shop-ink); cursor: pointer;
 }
 .shop .ts-filter-toggle {
   display: none; align-items: center; gap: 7px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--shop-line);
-  border-radius: 999px; font: 600 13px/1 var(--shop-sans); color: var(--shop-ink); background: var(--shop-bg-card); cursor: pointer;
+  border-radius: 999px; font: 600 14px/1 var(--shop-sans); color: var(--shop-ink); background: var(--shop-bg-card); cursor: pointer;
 }
-.shop .ts-chip-n { font-size: 13px; opacity: .72; margin-left: 5px; }
+.shop .ts-chip-n { font-size: 14px; opacity: .72; margin-left: 5px; }
 .shop .ts-chip[aria-pressed="true"] .ts-chip-n { opacity: .85; }
 .shop .ts-chip[data-empty] { opacity: .4; }
 .shop .ts-card-title mark { background: var(--shop-warm-soft); color: var(--shop-accent-deep); padding: 0 1px; border-radius: 2px; }
@@ -749,15 +751,15 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .ts-section { padding: 0; margin-bottom: 48px; }
 .shop .ts-section:last-of-type { margin-bottom: 0; }
 .shop .ts-shead {
-  font-family: var(--shop-serif); font-weight: 400; font-size: 26px;
+  font-family: var(--shop-serif); font-weight: 400; font-size: 24px;
   margin: 0 0 20px; display: flex; align-items: baseline; gap: 10px;
 }
 .shop .ts-badge {
-  font-family: var(--shop-sans); font-size: 13px; font-weight: 600;
+  font-family: var(--shop-sans); font-size: 14px; font-weight: 600;
   color: var(--shop-ink-soft); background: var(--shop-warm-soft);
   padding: 2px 9px; border-radius: 999px;
 }
-.shop .ts-empty { color: var(--shop-ink-soft); font-size: 15px; padding: 8px 0; }
+.shop .ts-empty { color: var(--shop-ink-soft); font-size: 16px; padding: 8px 0; }
 .shop .ts-link { color: var(--shop-accent-deep); border-bottom: 1px solid currentColor; cursor: pointer; background: none; font-size: inherit; }
 
 .shop .ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
@@ -771,18 +773,18 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .ts-card:hover .ts-card-media .shop-illo { transform: scale(1.05); }
 .shop .ts-card-type {
   position: absolute; top: 10px; left: 10px; z-index: 3;
-  font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  font-size: 14px; font-weight: 700; letter-spacing: .04em;
   background: var(--shop-ink); color: var(--shop-bg); padding: 4px 9px; border-radius: 999px;
 }
 .shop .ts-card-body { padding: 12px 2px 0; }
-.shop .ts-card-cat { font-size: 13px; color: var(--shop-ink-soft); margin: 0 0 3px; }
+.shop .ts-card-cat { font-size: 14px; color: var(--shop-ink-soft); margin: 0 0 3px; }
 .shop .ts-card-title {
-  font-family: var(--shop-serif); font-weight: 400; font-size: 19px; line-height: 1.15;
+  font-family: var(--shop-serif); font-weight: 400; font-size: 18px; line-height: 1.15;
   margin: 0 0 8px; color: var(--shop-ink);
 }
 .shop .ts-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.shop .ts-card-price { font-weight: 700; font-size: 15px; color: var(--shop-accent-deep); }
-.shop .ts-card-rating { font-size: 13px; color: var(--shop-ink-soft); white-space: nowrap; }
+.shop .ts-card-price { font-weight: 700; font-size: 16px; color: var(--shop-accent-deep); }
+.shop .ts-card-rating { font-size: 14px; color: var(--shop-ink-soft); white-space: nowrap; }
 
 .shop .ts-content-list { display: flex; flex-direction: column; gap: 4px; }
 .shop .ts-content-item {
@@ -795,17 +797,17 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 }
 .shop .ts-content-txt { min-width: 0; }
 .shop .ts-content-type {
-  font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
   color: var(--shop-accent-deep); font-weight: 700;
   /* Chuỗi meta lạ (URL dài) không được phép đẩy trang tràn ngang. */
   display: block; overflow-wrap: anywhere;
 }
 .shop .ts-content-txt h3 {
-  font-family: var(--shop-serif); font-weight: 400; font-size: 20px; line-height: 1.2;
+  font-family: var(--shop-serif); font-weight: 400; font-size: 18px; line-height: 1.2;
   margin: 3px 0 4px; color: var(--shop-ink);
 }
 .shop .ts-content-txt p {
-  font-size: 13px; color: var(--shop-ink-soft); line-height: 1.5; margin: 0;
+  font-size: 14px; color: var(--shop-ink-soft); line-height: 1.5; margin: 0;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .shop .ts-content-txt mark { background: var(--shop-warm-soft); color: var(--shop-accent-deep); padding: 0 2px; border-radius: 2px; }
@@ -823,7 +825,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   .shop .ts-filters.is-open { transform: translateX(0); }
   .shop .ts-filters-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-family: var(--shop-serif); font-size: 22px; margin-bottom: 8px;
+    font-family: var(--shop-serif); font-size: 24px; margin-bottom: 8px;
   }
   .shop .ts-filter-close { font-size: 30px; line-height: 1; color: var(--shop-ink); background: none; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0; margin-right: -12px; }
 }

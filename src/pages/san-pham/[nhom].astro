@@ -122,12 +122,12 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
   .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; padding-block: 28px 48px; }
   h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
   h1 :global(em) { color: var(--shop-accent-deep); }
-  .lede { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0 0 16px; max-width: 56ch; }
+  .lede { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0 0 16px; max-width: 56ch; }
   .price { margin: 0; font-size: 16px; } .price strong { font-weight: 600; margin-right: 12px; } .price a { color: var(--shop-ink); text-underline-offset: 3px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
   .grid.is-folded > :global(:nth-child(n + 7)) { display: none; }
   .more-wrap { margin: 40px 0 0; text-align: center; }
-  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 0 0 24px; text-wrap: balance; }
+  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; margin: 0 0 24px; text-wrap: balance; }
   :global(.shop) .gia, :global(.shop) .mau-sec, :global(.shop) .hoi, :global(.shop) .bg { padding-block: 80px; }
   :global(.shop) .gia { padding-block: 48px 80px; }
   .mau-sec { background: var(--shop-bg); }
@@ -137,14 +137,14 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
   tr { border-bottom: 1px solid var(--shop-line); }
   th { text-align: left; font-weight: 400; font-size: 16px; padding: 14px 12px 14px 0; line-height: 1.4; }
   td { text-align: right; font-weight: 600; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } td small { font-weight: 400; color: var(--shop-ink-soft); font-size: 14px; }
-  .note { font-size: 14px; line-height: 1.55; color: var(--shop-ink-soft); margin: 14px 0 0; max-width: 60ch; }
+  .note { font-size: 16px; line-height: 1.55; color: var(--shop-ink-soft); margin: 14px 0 0; max-width: 60ch; }
   .hoi { background: var(--shop-bg-soft); }
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 48px; }
-  dt { font-weight: 600; font-size: 17px; line-height: 1.4; margin-bottom: 8px; } dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); }
+  dt { font-weight: 600; font-size: 18px; line-height: 1.4; margin-bottom: 8px; } dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); }
   .more { margin: 36px 0 0; } .more a { color: var(--shop-ink); text-underline-offset: 3px; }
   .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px 64px; align-items: start; }
-  .bg-in > div p { font-size: 17px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 46ch; }
-  .others { padding-block: 0 80px; } .others h2 { font-size: 26px; margin-bottom: 12px; }
+  .bg-in > div p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 46ch; }
+  .others { padding-block: 0 80px; } .others h2 { font-size: 24px; margin-bottom: 12px; }
   .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
   .others a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); text-underline-offset: 4px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -160,13 +160,13 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
     .grid :global(.mau h3) { font-size: 18px; margin-top: 10px; }
     .grid :global(.mau-desc) { display: none; }
-    .grid :global(.mau dl) { font-size: 13px; }
+    .grid :global(.mau dl) { font-size: 14px; }
     .grid :global(.mau dl div) { grid-template-columns: 1fr; gap: 0; }
     .grid :global(.mau dt) { display: none; }
-    .grid :global(.mau-foot) { font-size: 13px; padding-top: 8px; gap: 0; }
-    .grid :global(.mau-foot button) { width: 100%; padding: 10px 8px; font-size: 13px; }
+    .grid :global(.mau-foot) { font-size: 14px; padding-top: 8px; gap: 0; }
+    .grid :global(.mau-foot button) { width: 100%; padding: 10px 8px; font-size: 14px; }
     .grid :global(.mau-img) { border-radius: var(--shop-radius); }
-    th { font-size: 15px; }
+    th { font-size: 16px; }
   }
 </style>
 

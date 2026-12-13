@@ -1,5 +1,5 @@
 ---
-import { uploadBg } from '../../../lib/upload-srcset';
+import { uploadBg, uploadSrcset } from '../../../lib/upload-srcset';
 /** Khối bộ sưu tập ảnh: tiêu đề (tuỳ chọn) + lưới ảnh (2/3/4 cột). */
 interface Props { block: any; }
 const { block } = Astro.props;
@@ -10,12 +10,11 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
 <div class="container blk-gallery">
   {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {items.length > 0 && (
-    // Điện thoại: dải vuốt ngang, nên phải nhận focus để cuộn bằng phím mũi tên (axe scrollable-region-focusable).
-    <div class="blk-gallery-grid" data-cols={cols} tabindex="0" role="region"
-      aria-label={block.heading ? `Ảnh: ${String(block.heading).replace(/<[^>]+>/g, '')}` : 'Ảnh công trình'}>
+    <div class="blk-gallery-grid shop-reveal-stagger" data-cols={cols}>
       {items.map((it: any) => (
         <figure>
-          <img src={it.image} alt={it.alt || ''} loading="lazy" style={uploadBg(it.image) || undefined} />
+          <img src={it.image} srcset={uploadSrcset(it.image)} sizes="(max-width: 520px) 82vw, (max-width: 860px) 46vw, 400px"
+            alt={it.alt || ''} loading="lazy" decoding="async" style={uploadBg(it.image) || undefined} />
           {it.caption && <figcaption>{it.caption}</figcaption>}
         </figure>
       ))}
@@ -27,7 +26,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   .blk-gallery { max-width: var(--shop-maxw); display: flex; flex-direction: column; gap: 28px; }
   .blk-gallery h2 {
     font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.01em;
+    font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.01em;
     color: var(--shop-ink); margin: 0; text-align: center;
   }
   .blk-gallery :global(h2 em) { font-style: italic; color: var(--shop-accent); }
@@ -35,27 +34,25 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   .blk-gallery-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
   .blk-gallery-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr); }
   .blk-gallery-grid[data-cols="4"] { grid-template-columns: repeat(4, 1fr); }
-  .blk-gallery figure {
-    margin: 0; border-radius: var(--shop-radius-lg, 18px); overflow: hidden;
-    background: var(--shop-warm-soft); aspect-ratio: 4 / 3;
-    display: flex; flex-direction: column;
+  /* Tỉ lệ 4:3 đặt ở ảnh, chú thích nằm dưới ảnh (trước đây cả khung bị ép 4:3, chú thích
+     2 dòng tràn khỏi khung và bị cắt). */
+  .blk-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .blk-gallery figure img {
+    width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block;
+    border-radius: var(--shop-radius-lg, 18px); background: var(--shop-warm-soft);
   }
-  .blk-gallery figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .blk-gallery figcaption {
-    font-size: 13px; color: var(--shop-ink-soft); padding: 8px 10px; background: var(--shop-bg-card);
-  }
+  .blk-gallery figcaption { font-size: 16px; line-height: 1.4; color: var(--shop-ink-soft); }
   @media (max-width: 860px) {
     .blk-gallery-grid[data-cols="3"], .blk-gallery-grid[data-cols="4"] { grid-template-columns: repeat(2, 1fr); }
   }
   /* Điện thoại: dải vuốt ngang thay vì ảnh to xếp chồng (3 ảnh từng chiếm hơn 1 màn).
      Ảnh sau ló mép phải để khách biết còn ảnh. */
+  /* Điện thoại: ảnh đầu trải ngang, các ảnh sau 2 cột. (Dải vuốt ngang thử 13/12/2026 bỏ: ảnh ló ở mép
+     phải làm chú thích chạm mép màn hình.) */
   @media (max-width: 520px) {
-    .blk-gallery-grid {
-      display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-      margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; scrollbar-width: none;
-    }
-    .blk-gallery-grid::-webkit-scrollbar { display: none; }
-    .blk-gallery-grid:focus-visible { outline: 2px solid var(--shop-accent-deep); outline-offset: 4px; }
-    .blk-gallery-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+    .blk-gallery-grid { grid-template-columns: 1fr 1fr !important; gap: 20px 12px; margin-bottom: 24px; }
+    .blk-gallery-grid > :first-child { grid-column: 1 / -1; }
+    .blk-gallery-grid > :not(:first-child) figcaption { font-size: 14px; }
   }
+
 </style>

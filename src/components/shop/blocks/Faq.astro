@@ -25,7 +25,7 @@ const jsonLd = items.length > 0
 <div class="container blk-faq">
   {block.heading && <h2 set:html={block.heading} />}
   {items.length > 0 && (
-    <div class="faq">
+    <div class="faq shop-reveal-stagger">
       {items.map((it: any) => (
         <details open={it.open || undefined}>
           <summary set:html={it.question} />
@@ -48,13 +48,13 @@ const jsonLd = items.length > 0
   .blk-faq { max-width: var(--shop-maxw); display: flex; flex-direction: column; gap: 32px; }
   .blk-faq h2 {
     font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.01em;
+    font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.01em;
     color: var(--shop-ink); margin: 0;
   }
   .blk-faq :global(h2 em) { font-style: italic; color: var(--shop-accent); }
   .faq { display: flex; flex-direction: column; gap: 10px; }
   .faq details { background: var(--shop-bg-card); border-radius: var(--shop-radius); padding: 0; }
-  .faq summary { padding: 22px 24px; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: var(--shop-serif); font-size: 20px; color: var(--shop-ink); align-items: center; list-style: none; line-height: 1.3; }
+  .faq summary { padding: 22px 24px; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: var(--shop-serif); font-size: 18px; color: var(--shop-ink); align-items: center; list-style: none; line-height: 1.3; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--shop-warm-soft); color: var(--shop-accent-deep); font-size: 18px; font-weight: 300; transition: transform .25s, background .2s; }
   .faq details[open] summary::after { content: "−"; background: var(--shop-ink); color: var(--shop-bg); }
@@ -64,7 +64,7 @@ const jsonLd = items.length > 0
   .faq .ans :global(a) { color: var(--shop-accent-deep); text-decoration: underline; }
   .faq-more {
     align-self: flex-start; min-height: 44px; padding: 0; background: none; cursor: pointer;
-    font: 600 15px/1 var(--shop-sans); color: var(--shop-accent-deep); text-decoration: underline; text-underline-offset: 4px;
+    font: 600 16px/1 var(--shop-sans); color: var(--shop-accent-deep); text-decoration: underline; text-underline-offset: 4px;
   }
   .faq.is-folded > :nth-child(n + 7) { display: none; }
   @media (min-width: 601px) { .faq-more { display: none; } .faq.is-folded > :nth-child(n + 7) { display: block; } }
