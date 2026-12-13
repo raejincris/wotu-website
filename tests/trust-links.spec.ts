@@ -9,7 +9,7 @@ const PAGES = [
   '/noi-that-quy-nhon/', '/bao-gia/', '/dieu-khoan/', '/studio/', '/studio/projects/',
   '/studio/projects/can-ho-flc-quy-nhon/', '/studio/projects/noi-that-trang-nau-quy-nhon/',
   '/studio/blog/', '/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/',
-  '/studio/dich-vu/', '/studio/dich-vu/tu-bep-quy-nhon/', '/studio/dich-vu/thi-cong-noi-that/',
+  '/studio/dich-vu/', '/studio/dich-vu/tu-bep-quy-nhon/', '/studio/dich-vu/thiet-ke-noi-that/', '/studio/dich-vu/thi-cong-noi-that/',
 ];
 
 test.describe('Link nội bộ có `/` cuối', () => {

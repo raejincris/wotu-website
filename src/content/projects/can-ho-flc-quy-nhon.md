@@ -39,7 +39,7 @@ gallery:
 
 Một căn hộ cho thuê ở FLC Sea Tower có một vấn đề rất cụ thể: nó phải cạnh tranh với hàng trăm căn khác cùng toà, cùng view, cùng mặt bằng. Gia chủ hiểu điều đó, và thay vì hỏi "làm sao cho rẻ", câu hỏi đặt ra cho WOTU là "làm sao để khách thuê nhớ căn này".
 
-Câu trả lời là Indochine. Không phải kiểu Đông Dương treo vài bức tranh cho có, mà làm tới nơi: mảng tường mộc lan xanh chạy suốt phòng khách, ôm trong khung gỗ đen uốn vòm; vách gương tròn ngăn hờ giữa bếp và phòng ăn; hệ tủ bar xanh ngọc đóng riêng theo thiết kế; đến phòng tắm cũng có gương uốn khung đen theo đúng ngôn ngữ chung. Toàn bộ concept được dựng 3D cho gia chủ duyệt trước khi tấm gỗ đầu tiên được cắt.
+Câu trả lời là Indochine. Không phải kiểu Đông Dương treo vài bức tranh cho có, mà làm tới nơi: mảng tường mộc lan xanh chạy suốt phòng khách, ôm trong khung gỗ đen uốn vòm; vách gương tròn ngăn hờ giữa bếp và phòng ăn; hệ tủ bar xanh ngọc đóng riêng theo thiết kế; đến phòng tắm cũng có gương uốn khung đen theo đúng ngôn ngữ chung. Toàn bộ concept được [thiết kế và dựng 3D](/studio/dich-vu/thiet-ke-noi-that/) cho gia chủ duyệt trước khi tấm gỗ đầu tiên được cắt.
 
 Món chúng tôi tâm đắc nhất, cũng là món gia chủ nhắc đến nhiều nhất, là bộ sofa và bàn ghế ăn. Cả hai đều đóng tại xưởng WOTU ở Hoa Lư: khung gỗ đen kết hợp nan đan, nệm bọc hoạ tiết thổ cẩm, không mua được ở bất cứ showroom nào. Đồ đóng riêng trong một căn cho thuê nghe có vẻ ngược đời, nhưng chính nó làm căn hộ này không thể nhầm với căn bên cạnh.
 

@@ -44,6 +44,7 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/nha-anh-phuc-phu-tai',
     '/studio/projects/noi-that-mau-be-quy-nhon',
     '/studio/projects/noi-that-trang-nau-quy-nhon',
+    '/studio/dich-vu/thiet-ke-noi-that/',
     '/studio/dich-vu/thi-cong-noi-that/',
     '/studio/blog/',
     '/studio/blog/vat-lieu-gia-dep-theo-thoi-gian',
@@ -330,6 +331,18 @@ test.describe('9 · Studio content collections', () => {
       expect(html).toContain(price);
     }
     // Cột đơn vị từng bị khuất trên điện thoại vì bảng phải cuộn ngang.
+    const hidden = await page.locator('.svc-table tbody td').evaluateAll((tds) => tds.filter((td) => td.getBoundingClientRect().right > innerWidth).length);
+    expect(hidden).toBe(0);
+  });
+
+  test('trang thiết kế: hai cặp bản 3D và ảnh thật, bảng phí không tràn trên điện thoại', async ({ page }) => {
+    await page.goto('/studio/dich-vu/thiet-ke-noi-that/');
+    await expect(page.locator('h1')).toHaveText('Thiết kế nội thất tại Quy Nhơn');
+    await expect(page.locator('.cmp__pair')).toHaveCount(2);
+    for (const img of await page.locator('.cmp__pair img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    }
     const hidden = await page.locator('.svc-table tbody td').evaluateAll((tds) => tds.filter((td) => td.getBoundingClientRect().right > innerWidth).length);
     expect(hidden).toBe(0);
   });

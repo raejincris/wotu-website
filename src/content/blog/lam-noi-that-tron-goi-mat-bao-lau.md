@@ -30,7 +30,7 @@ Con số dưới đây là thời gian thi công thật, không phải cam kết
 
 **Đo đạc và báo giá: 1 đến 3 ngày.** Kỹ thuật đến nhà đo hiện trạng, chụp ảnh, ghi vị trí ổ điện và cửa. WOTU gửi báo giá chi tiết từng hạng mục trong **24 giờ** sau khi có đủ thông tin. Bước này miễn phí trong nội thành Quy Nhơn.
 
-**Thiết kế và duyệt bản vẽ 3D: 1 đến 3 tuần.** Đây là đoạn co giãn nhiều nhất, và phần lớn nằm ở phía bạn. Một chủ nhà biết rõ mình muốn gì thì chốt sau hai vòng sửa. Một gia đình có ba người cùng góp ý và mỗi người thích một tông thì đoạn này kéo dài gấp đôi. Đổi ý trên màn hình vẫn rẻ hơn đổi ngoài đời rất nhiều, nên đừng ngại sửa, chỉ nên sửa sớm.
+**Thiết kế và duyệt bản vẽ 3D: 1 đến 3 tuần.** Đây là đoạn co giãn nhiều nhất, và phần lớn nằm ở phía bạn. Một chủ nhà biết rõ mình muốn gì thì chốt sau hai vòng sửa. Một gia đình có ba người cùng góp ý và mỗi người thích một tông thì đoạn này kéo dài gấp đôi. Đổi ý trên màn hình vẫn rẻ hơn đổi ngoài đời rất nhiều, nên đừng ngại sửa, chỉ nên sửa sớm. Từng bước và cách tính phí có ở trang [thiết kế nội thất Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
 **Sản xuất tại xưởng: 20 đến 30 ngày với đồ đóng riêng.** Ván được cắt CNC theo file bản vẽ tại xưởng Hoa Lư, rồi dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Đây là chỗ không nên ép tiến độ. Ở thành phố biển, hơi ẩm đi vào hệ tủ từ những cạnh cắt bị bỏ qua, và một tấm ván đã trương nở thì không co lại như cũ được nữa.
 

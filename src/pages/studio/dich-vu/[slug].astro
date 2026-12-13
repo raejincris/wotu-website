@@ -100,7 +100,7 @@ const serviceSchema = {
       {s.costs.intro && <p class="svc-lead" set:html={s.costs.intro} />}
       <table class="svc-table svc-table--basis">
         <thead>
-          <tr><th scope="col">Loại việc</th><th scope="col">Khoảng giá</th><th scope="col">Tính từ</th></tr>
+          <tr>{(s.costs.columns ?? ['Loại việc', 'Khoảng giá', 'Tính từ']).map((c: string) => <th scope="col">{c}</th>)}</tr>
         </thead>
         <tbody>
           {s.costs.rows.map((row: any) => (
@@ -142,9 +142,9 @@ const serviceSchema = {
     </section>
   )}
 
-  {/* Cặp ảnh cùng góc, lúc lắp và lúc bàn giao — optional `compare` */}
-  {s.compare?.items?.length > 0 && (
-    <CompareImages heading={s.compare.heading} pairs={[{ items: s.compare.items, note: s.compare.note }]} />
+  {/* Cặp ảnh cùng góc: lúc lắp / bàn giao, bản 3D / ảnh thật — optional `compare` */}
+  {s.compare?.pairs?.length > 0 && (
+    <CompareImages heading={s.compare.heading} pairs={s.compare.pairs} />
   )}
 
   {/* Khối nội dung — optional `sections`: tiêu đề + các ý ngắn, mỗi ý một H3 */}

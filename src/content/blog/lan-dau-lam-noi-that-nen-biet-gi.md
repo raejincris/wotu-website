@@ -17,7 +17,7 @@ Phần lớn khách của WOTU làm nội thất lần đầu trong đời. Khô
 
 **Ba: biết timeline thật để không bị hứa ẩu.** Đồ có sẵn giao trong 48 giờ ở Quy Nhơn. Hàng catalog 5 đến 10 ngày. Đóng riêng theo kích thước 20 đến 30 ngày. Ai hứa đóng riêng nguyên căn trong một tuần thì hoặc làm ẩu, hoặc sẽ trễ. Bạn chọn được nhận tin xấu lúc nào, trước hay sau khi ký.
 
-**Bốn: đòi xem 3D trước khi duyệt.** Bản vẽ 3D không phải để đẹp lòng. Nó là cách rẻ nhất để cãi nhau với chính mình trước khi tấm gỗ đầu tiên bị cắt. Đổi màu, đổi bố cục trên màn hình mất một buổi; đổi ngoài đời mất vài triệu. WOTU dựng 3D miễn phí khi tư vấn.
+**Bốn: đòi xem 3D trước khi duyệt.** Bản vẽ 3D không phải để đẹp lòng. Nó là cách rẻ nhất để cãi nhau với chính mình trước khi tấm gỗ đầu tiên bị cắt. Đổi màu, đổi bố cục trên màn hình mất một buổi; đổi ngoài đời mất vài triệu. WOTU dựng 3D miễn phí khi tư vấn. Xem vài bản 3D đặt cạnh ảnh chụp thật ở trang [thiết kế nội thất tại Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
 **Năm: ưu tiên thứ chạm vào mỗi ngày.** Ngân sách có hạn thì dồn cho giường, nệm, bàn làm việc, những thứ tiếp xúc tám tiếng mỗi ngày, trước đèn trang trí và vách ốp. Chúng tôi viết kỹ hơn trong bài [ngân sách thật cho một lần làm nhà](/studio/blog/ngan-sach-that-cho-mot-lan-lam-nha/).
 

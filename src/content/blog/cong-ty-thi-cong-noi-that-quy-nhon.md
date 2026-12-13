@@ -30,7 +30,7 @@ Hợp khi: bạn đã có bản vẽ hoặc ý tưởng rõ ràng, chỉ cần n
 
 Đây là kiểu ít gặp nhất ở Quy Nhơn, và cũng là kiểu WOTU thuộc về. Một đơn vị làm cả ba việc: khảo sát và thiết kế không gian, sản xuất đồ gỗ tại xưởng riêng theo đúng kích thước thiết kế, rồi tự thi công lắp đặt tại nhà. Không phải ba bên tách rời rồi bạn đứng giữa điều phối.
 
-Cái được là tính đồng bộ: người vẽ bản thiết kế cũng là người biết xưởng làm được gì, nên bản vẽ không hứa hẹn thứ xưởng không đóng nổi. Và khi có sai lệch giữa bản vẽ với thực tế công trình, sửa được ngay trong nội bộ thay vì hai bên đổ lỗi cho nhau. Cái đánh đổi là bạn giao phần lớn quyết định cho một đơn vị, nên **việc chọn đúng người quan trọng hơn chọn đúng giá**, và cần kiểm tra kỹ hơn trước khi đặt cọc.
+Cái được là tính đồng bộ: người vẽ bản thiết kế cũng là người biết xưởng làm được gì, nên [bản vẽ thiết kế](/studio/dich-vu/thiet-ke-noi-that/) không hứa hẹn thứ xưởng không đóng nổi. Và khi có sai lệch giữa bản vẽ với thực tế công trình, sửa được ngay trong nội bộ thay vì hai bên đổ lỗi cho nhau. Cái đánh đổi là bạn giao phần lớn quyết định cho một đơn vị, nên **việc chọn đúng người quan trọng hơn chọn đúng giá**, và cần kiểm tra kỹ hơn trước khi đặt cọc.
 
 Hợp khi: nhà mới, chưa có bản vẽ, muốn một đầu mối chịu trách nhiệm từ đầu đến cuối, hoặc không có thời gian điều phối nhiều bên riêng lẻ. Cách WOTU làm, kèm khoảng giá thật của từng loại việc, có ở trang [thi công nội thất tại Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).
 

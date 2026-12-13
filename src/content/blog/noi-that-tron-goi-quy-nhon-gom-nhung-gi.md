@@ -16,7 +16,7 @@ Vấn đề của hai chữ "trọn gói" là mỗi nơi hiểu một kiểu. C�
 
 ### Bốn phần của một gói trọn thật
 
-**Thiết kế và 3D.** Kiến trúc sư đến đo hiện trạng, không đo qua ảnh. Dựng 3D để bạn thấy trước không gian rồi mới chốt. Đây là bước rẻ nhất để đổi ý, vì sửa trên màn hình mất một buổi còn sửa ngoài đời mất vài triệu.
+**Thiết kế và 3D.** Kiến trúc sư đến đo hiện trạng, không đo qua ảnh. Dựng 3D để bạn thấy trước không gian rồi mới chốt. Đây là bước rẻ nhất để đổi ý, vì sửa trên màn hình mất một buổi còn sửa ngoài đời mất vài triệu. Một bộ hồ sơ dùng được gồm những gì, xem trang [thiết kế nội thất Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
 **Sản xuất tại xưởng.** Hệ tủ đóng theo đúng kích thước căn nhà chứ không phải kích thước trung bình. Hỏi rõ ván loại gì, có phải ván chống ẩm không, có hoá đơn không, và cạnh ván dán kín đủ bốn cạnh chưa. Ở Quy Nhơn gần biển, hơi ẩm đi vào hệ tủ từ cạnh cắt và lỗ khoan, không phải từ bề mặt.
 

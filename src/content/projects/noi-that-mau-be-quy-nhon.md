@@ -57,6 +57,6 @@ Phòng này sáng và đơn giản: tủ áo trắng viền vân gỗ, giường
 
 ### Nếu bạn cũng đang làm phòng ngủ
 
-Hãy đo và chốt vị trí ổ điện, máy lạnh và rèm trước khi vẽ tủ. Với tủ kịch trần và vách ốp liền, đổi một ổ điện sau khi đã cắt ván là phải làm lại cả tấm.
+Hãy đo và chốt vị trí ổ điện, máy lạnh và rèm trước khi vẽ tủ. Với tủ kịch trần và vách ốp liền, đổi một ổ điện sau khi đã cắt ván là phải làm lại cả tấm. Những việc nên quyết sớm, chúng tôi gom ở trang [thiết kế nội thất Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
 Tủ áo đóng riêng tại WOTU từ 1.950.000đ/m², xem cách tính trong bài [tủ quần áo ở Quy Nhơn giá bao nhiêu](/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/). Cần làm cả phòng hoặc cả căn, xem [dịch vụ thi công nội thất](/studio/dich-vu/thi-cong-noi-that/) hoặc gọi **0933 774 708**. Bạn cũng có thể xem thêm công trình tại [nội thất Quy Nhơn](/noi-that-quy-nhon/).

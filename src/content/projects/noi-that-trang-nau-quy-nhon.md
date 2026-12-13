@@ -89,6 +89,6 @@ Hệ tủ dùng ván MDF phủ melamine. Muốn so với nhà mình, xem khoản
 
 ### Từ bản vẽ đến ngày lắp xong
 
-Nhận việc cuối tháng 9/2026, bản 3D xong cuối tháng 10. Ngày 29/10 ván lên máy cắt CNC, đầu tháng 11 bắt đầu lắp, ngày 11/11 mọi món đã vào chỗ. Sản xuất và lắp đặt gói trong khoảng **hai tuần**; phần lớn thời gian trước đó là chốt bản vẽ.
+Nhận việc cuối tháng 9/2026, bản 3D xong cuối tháng 10. Ngày 29/10 ván lên máy cắt CNC, đầu tháng 11 bắt đầu lắp, ngày 11/11 mọi món đã vào chỗ. Sản xuất và lắp đặt gói trong khoảng **hai tuần**; phần lớn thời gian trước đó là chốt bản vẽ. Các bước vẽ và cách tính phí có ở trang [thiết kế nội thất tại Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
 Nhà anh chị cũng muốn thay đồ mà giữ nguyên nền và cầu thang? Gửi vài tấm ảnh phòng qua **0933 774 708**, chúng tôi nói cho anh chị biết nên làm gì trước và khoảng chi phí.

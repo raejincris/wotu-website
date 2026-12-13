@@ -627,6 +627,7 @@ collections:
                 fields:
                   - { name: heading, label: 'Tiêu đề', widget: string }
                   - { name: intro, label: 'Đoạn dẫn', widget: text, required: false }
+                  - { name: columns, label: 'Tên 3 cột', widget: list, required: false, field: { name: col, widget: string }, hint: 'Để trống là: Loại việc, Khoảng giá, Tính từ.' }
                   - name: rows
                     label: 'Các dòng'
                     widget: list
@@ -648,22 +649,27 @@ collections:
                   - { name: unit, label: 'Đơn vị', widget: string, hint: 'VD: mét dài' }
               - { name: pricingNote, label: 'Bảng đơn giá: ghi chú', widget: text, required: false }
               - name: compare
-                label: 'Cặp ảnh lúc lắp và lúc bàn giao'
+                label: 'Cặp ảnh cùng góc (lúc lắp và bàn giao, hoặc bản 3D và ảnh thật)'
                 widget: object
                 required: false
                 collapsed: true
                 fields:
                   - { name: heading, label: 'Tiêu đề', widget: string }
-                  - name: items
-                    label: 'Hai ảnh (cùng góc chụp, tỉ lệ 8:9)'
+                  - name: pairs
+                    label: 'Các cặp'
                     widget: list
-                    min: 2
-                    max: 2
                     fields:
-                      - { name: src, label: 'Ảnh', widget: image }
-                      - { name: label, label: 'Nhãn dưới ảnh', widget: string }
-                      - { name: alt, label: 'Mô tả ảnh (alt text, SEO)', widget: string }
-                  - { name: note, label: 'Ghi chú dưới ảnh', widget: text, required: false }
+                      - name: items
+                        label: 'Hai ảnh (cùng góc chụp)'
+                        widget: list
+                        min: 2
+                        max: 2
+                        fields:
+                          - { name: src, label: 'Ảnh', widget: image }
+                          - { name: label, label: 'Nhãn dưới ảnh', widget: string }
+                          - { name: alt, label: 'Mô tả ảnh (alt text, SEO)', widget: string }
+                      - { name: note, label: 'Ghi chú dưới cặp ảnh', widget: text, required: false }
+                      - { name: ratio, label: 'Tỉ lệ ảnh', widget: string, required: false, hint: 'Để trống là 8/9. VD: 4/5, 4/3. Hai ảnh nên cắt cùng tỉ lệ.' }
               - name: sections
                 label: 'Khối nội dung thêm'
                 widget: list

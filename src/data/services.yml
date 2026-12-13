@@ -1,44 +1,112 @@
 # 5 trang dịch vụ Studio (local SEO landing), /studio/dich-vu/[slug]. Render qua [slug].astro.
-# Khối tuỳ chọn: costs, pricing, compare, sections, relatedIntro, process[].time. Thêm khối
+# Khối tuỳ chọn: costs (có thể đổi tên cột bằng costs.columns), pricing, compare, sections,
+# relatedIntro, process[].time. Thêm khối
 # mới phải khai luôn trong public/admin/config.yml, nếu không CMS có thể làm mất khi lưu.
 # Mỗi dịch vụ là dịch vụ THẬT của WOTU (xem .claude/rules/company-info.md).
 
 services:
+  # ─────────────────────────────────────────────────────────────────────────
+  # Trang chính cho từ khoá "thiết kế nội thất quy nhơn" (WOTU SEO, mục A4).
+  # Phí 4,7 triệu: báo giá thiết kế đã chốt ngày 19/09/2026 trên WOTU APP, hoàn lại khi
+  # khách giao thi công (báo giá 07/12/2026). Không ghi tên khách. Muốn thêm mức phí
+  # theo m²: hỏi anh Cris, KHÔNG tự ước lượng.
+  # ─────────────────────────────────────────────────────────────────────────
   - slug: thiet-ke-noi-that
     order: 1
     eyebrow: "Dịch vụ /01"
     navName: "Thiết kế"
-    title: "Thiết kế kiến trúc & nội thất"
-    titleEm: "nội thất"
-    metaTitle: "Thiết kế nội thất Quy Nhơn, kiến trúc & nội thất | WOTU"
-    metaDescription: "WOTU thiết kế kiến trúc và nội thất tại Quy Nhơn, Gia Lai (Bình Định cũ) và toàn quốc, từ concept, quy hoạch không gian đến bản vẽ kỹ thuật và 3D. Đặt ánh sáng tự nhiên lên trước."
-    lede: "Chúng tôi vẽ ánh sáng trước khi vẽ đồ đạc. Một bản thiết kế tốt không bắt đầu từ catalogue nội thất. Nó bắt đầu từ hướng nắng, độ sâu hiên và nhịp sống thật của gia đình bạn."
+    title: "Thiết kế nội thất tại Quy Nhơn"
+    titleEm: "tại Quy Nhơn"
+    metaTitle: "Thiết kế nội thất Quy Nhơn: bản 3D cạnh ảnh thật | WOTU"
+    metaDescription: "WOTU thiết kế nội thất tại Quy Nhơn: đo tận nhà, dựng 3D, ra bản vẽ để xưởng đóng đúng như hình. Xem bản 3D cạnh ảnh thật và cách tính phí thiết kế."
+    lede: "WOTU thiết kế nội thất tại Quy Nhơn cho căn hộ, nhà phố và cửa hàng: đo tận nơi, chia mặt bằng, dựng 3D rồi ra bản vẽ cho xưởng đóng. Phần thiết kế thường mất 1 đến 3 tuần. Giao WOTU thi công luôn thì phí thiết kế được hoàn lại."
     intro:
-      - "Tại WOTU, thiết kế là giai đoạn quyết định 80% chất lượng của ngôi nhà. Chúng tôi quy hoạch không gian dựa trên ba thứ: ánh sáng tự nhiên, công năng thực tế và thói quen sinh hoạt của người ở, không phải xu hướng trên Pinterest."
-      - "Mỗi hồ sơ thiết kế đều có bản vẽ kỹ thuật đủ để thi công chính xác và bản 3D để bạn nhìn thấy không gian trước khi đặt viên gạch đầu tiên. Studio đặt tại Quy Nhơn, nhận dự án tại Gia Lai (Bình Định cũ) và các tỉnh lân cận."
-    includesTitle: "Bao gồm trong dịch vụ thiết kế"
+      - "Bản 3D đẹp thì nhiều nơi vẽ được. Khó hơn là vẽ ra thứ đóng được, vừa với bức tường nhà bạn và nằm trong số tiền bạn có. Ở WOTU, người vẽ và xưởng đóng đồ ở cùng một địa chỉ trên đường Hoa Lư. Chi tiết nào xưởng thấy khó làm hoặc tốn kém thì được sửa ngay trên màn hình, trước khi cắt tấm ván đầu tiên."
+      - "Buổi đầu chúng tôi hỏi nhiều hơn là vẽ: nhà có mấy người, ai dậy sớm, đồ đạc đang thiếu chỗ cất ở đâu, cửa sổ nào hắt nắng chiều. Câu trả lời quyết định tủ cao tới đâu và giường quay hướng nào, trước cả chuyện chọn màu."
+      - "Bạn muốn một nơi lo từ bản vẽ tới ngày dọn vào thì xem thêm trang <a href='/studio/dich-vu/thi-cong-noi-that/'>thi công nội thất tại Quy Nhơn</a>, có khoảng giá từ công trình đã bàn giao."
+    includesTitle: "Phần việc WOTU làm"
     includes:
-      - "Khảo sát hiện trạng & tư vấn ý tưởng (concept design)"
-      - "Quy hoạch mặt bằng công năng theo ánh sáng và lối đi"
-      - "Bản vẽ kỹ thuật thi công (kiến trúc, điện nước, chi tiết nội thất)"
-      - "Phối cảnh 3D từng không gian để duyệt trước"
-      - "Hồ sơ vật liệu & bảng màu hoàn thiện"
-      - "Thiết kế đồ gỗ đặt riêng theo kích thước thật"
+      - "Đo hiện trạng tận nhà, không đo qua ảnh"
+      - "Mặt bằng bố trí 2D"
+      - "Phối cảnh 3D để duyệt trước khi đóng"
+      - "Bản vẽ kỹ thuật cho từng món đồ"
+      - "Bảng vật liệu, màu và phụ kiện"
+      - "Báo giá tách từng hạng mục theo bản vẽ"
+      - "Nhà xây mới: nhận thiết kế cả phần kiến trúc"
+    costs:
+      heading: "Chi phí thiết kế nội thất ở Quy Nhơn"
+      intro: "Phí thiết kế tuỳ vào việc bạn cần một bản vẽ để WOTU đóng đồ, hay cần trọn hồ sơ để tự mang đi làm."
+      columns: ["Trường hợp", "Phí thiết kế", "Nói thêm"]
+      rows:
+        - { item: "Đo nhà, tư vấn và báo giá", price: "miễn phí", basis: "Tại Quy Nhơn và lân cận, không ràng buộc" }
+        - { item: "Thiết kế rồi giao WOTU thi công", price: "hoàn lại 100%", basis: "Trừ thẳng vào báo giá khi chốt thi công" }
+        - { item: "Chỉ lấy thiết kế, mặt bằng 2D và phối cảnh 3D", price: "khoảng 4,7 triệu", basis: "Một shop thời trang ở Sông Cầu, tháng 9/2026. Sau đó chủ shop giao WOTU thi công nên khoản này được hoàn lại" }
+      note: "Hai báo giá thiết kế chỉ so được với nhau khi cùng phạm vi. Trước khi so số tiền, hỏi rõ ba điều: vẽ 3D mấy phòng, được sửa mấy lần, và có bản vẽ kỹ thuật để thợ làm theo hay chỉ có hình 3D. Gửi diện tích và vài tấm ảnh hiện trạng qua <a href='tel:0933774708'>0933 774 708</a>, chúng tôi báo phí trước khi vẽ."
+    compare:
+      heading: "Bản 3D đặt cạnh ảnh thật"
+      pairs:
+        - ratio: "4/5"
+          items:
+            - { src: "/uploads/projects/noi-that-trang-nau-quy-nhon-3d-tu-ao.webp", label: "Bản 3D", alt: "Thiết kế nội thất phòng ngủ ở Quy Nhơn trên bản 3D: tủ áo trắng kịch trần, kệ bo góc màu nâu và bàn làm việc" }
+            - { src: "/uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp", label: "Ảnh thật", alt: "Cùng góc phòng ngủ sau khi lắp: tủ áo, kệ bo góc có đèn và bàn làm việc liền tủ" }
+          note: "Phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, tháng 11/2026. So được từng chi tiết: kệ bo góc, khe nâu giữa hai tầng cánh, dải đèn dọc mép vách."
+        - ratio: "4/3"
+          items:
+            - { src: "/uploads/projects/noi-that-trang-nau-quy-nhon-3d-tu-cau-thang.webp", label: "Bản 3D đầu tiên", alt: "Bản 3D tủ gầm cầu thang: cánh kính chạy suốt theo độ dốc, ngăn kéo trắng bên dưới" }
+            - { src: "/uploads/projects/noi-that-trang-nau-quy-nhon-tu-cau-thang.webp", label: "Ảnh thật", alt: "Tủ gầm cầu thang khi làm xong: giữ một ô kính, phần còn lại là cánh trắng kín" }
+          note: "Cũng có chỗ làm khác bản đầu. Tủ gầm cầu thang ban đầu vẽ kính cả dãy, lúc làm giữ lại một ô kính, còn lại là cánh kín. Đổi trước khi cắt ván thì chỉ tốn thời gian vẽ lại."
+    sections:
+      - heading: "Một bộ hồ sơ thiết kế dùng được gồm những gì"
+        intro: "Hình 3D là phần dễ nhìn nhất, nhưng thợ không đóng tủ theo hình. Nhận hồ sơ từ bất kỳ đơn vị nào, bạn nên tìm đủ bốn phần này."
+        items:
+          - h: "Mặt bằng bố trí"
+            body: "Cho biết món nào đặt ở đâu và lối đi còn rộng bao nhiêu. Sai ở bước này thì 3D đẹp mấy cũng phải vẽ lại, nên chốt mặt bằng trước rồi mới dựng hình."
+          - h: "Phối cảnh 3D"
+            body: "Để cả nhà cùng nhìn một thứ. Câu “tủ màu nâu” mỗi người hiểu một kiểu, còn trên hình thì ai cũng thấy nâu đậm hay nhạt."
+          - h: "Bản vẽ kỹ thuật"
+            body: "Ghi kích thước, hướng mở cánh, vị trí ổ điện và đèn. Đây là bản <a href='/studio/dich-vu/xuong-noi-that-quy-nhon/'>xưởng WOTU</a> dùng để cắt ván trên máy CNC."
+          - h: "Bảng vật liệu"
+            body: "Loại ván, lớp phủ, mã màu, phụ kiện. Có bảng này bạn mới so được giá giữa hai nơi, vì cùng một hình 3D có thể làm bằng hai loại ván chênh nhau nhiều tiền."
+      - heading: "Bốn việc nên quyết trên bản vẽ"
+        intro: "Để tới lúc lắp mới nghĩ thì thường đã muộn. Cả bốn ví dụ đều từ công trình WOTU đã làm ở Quy Nhơn."
+        items:
+          - h: "Ổ điện nằm sau tủ"
+            body: "Ở <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>công trình trắng nâu</a>, đúng chỗ đặt tủ giày lại có bảng điện. Bản vẽ chừa một hộc hở có đèn ngay vị trí đó, nên không phải đục tường dời điện."
+          - h: "Khúc tối giữa nhà ống"
+            body: "Nhà phố sâu và hẹp chỉ sáng hai đầu. <a href='/studio/projects/nha-anh-phuc-phu-tai/'>Nhà anh Phúc, Phú Tài</a> đặt mảng trần gương đúng đoạn tối nhất để phản chiếu ánh sáng từ hai đầu nhà."
+          - h: "Góc hay va phải"
+            body: "Ở <a href='/studio/projects/noi-that-mau-be-quy-nhon/'>Nội thất màu be</a>, góc bàn trang điểm phía lối đi và góc tủ phòng trẻ đều bo tròn. Chi tiết nhỏ, nhưng phải có trong bản vẽ thì xưởng mới làm."
+          - h: "Nhà để ở hay cho thuê"
+            body: "Nhà ở ưu tiên chỗ cất đồ, nhà cho thuê ưu tiên tấm ảnh đầu tiên khách nhìn thấy. <a href='/studio/projects/can-ho-flc-quy-nhon/'>Căn hộ FLC Sea Tower</a> chọn hẳn phong cách Indochine để khác với những căn cùng toà."
+      - heading: "Khi nào cần thiết kế, khi nào không"
+        items:
+          - h: "Làm cả căn hoặc nhiều phòng"
+            body: "Nên thiết kế trước. Các phòng dùng chung tông màu và vật liệu, và bạn biết tổng tiền trước khi đóng món đầu tiên."
+          - h: "Chỉ thiếu một hai món"
+            body: "Không cần hồ sơ đầy đủ. Chọn trong <a href='/san-pham/'>các mẫu WOTU đã đóng</a>, chỉnh lại số đo và màu cho hợp phòng là đủ."
+          - h: "Đã có bản vẽ"
+            body: "Mang bản vẽ tới, kỹ thuật xem chỗ nào còn thiếu chi tiết rồi báo giá <a href='/studio/dich-vu/thi-cong-noi-that/'>phần thi công</a> theo đúng bản vẽ đó."
     process:
-      - { t: "Gặp & lắng nghe", d: "Hiểu nhu cầu, ngân sách và cách bạn thật sự sống trong nhà." }
-      - { t: "Concept & mặt bằng", d: "Đề xuất ý tưởng, quy hoạch không gian, chốt phương án." }
-      - { t: "3D & vật liệu", d: "Dựng phối cảnh, chọn vật liệu, duyệt từng chi tiết." }
-      - { t: "Hồ sơ kỹ thuật", d: "Bàn giao bản vẽ đủ để thi công không sai lệch." }
+      - { t: "Đo nhà, nói chuyện", time: "1 đến 3 ngày", d: "Kỹ thuật đến đo tường thật, ghi vị trí ổ điện, cửa và đường nước. Bạn nói nhu cầu và khoảng ngân sách." }
+      - { t: "Chốt mặt bằng", d: "Xem bố trí từng phòng, lối đi, chỗ cất đồ. Mong muốn vượt ngân sách thì chúng tôi nói ngay ở bước này." }
+      - { t: "Dựng 3D, sửa đến khi ưng", time: "1 đến 3 tuần", d: "Chọn màu, vật liệu, đèn trên hình. Nhà có một người quyết định cuối cùng thì bước này nhanh hơn hẳn." }
+      - { t: "Ra bản vẽ kỹ thuật", d: "Xưởng nhận bản vẽ để cắt ván. Nếu chỉ lấy thiết kế, bạn nhận hồ sơ để giao đội thợ của mình." }
     faq:
       - q: "Chi phí thiết kế nội thất ở Quy Nhơn tính thế nào?"
-        a: "Phí thiết kế tính theo m² sàn và mức độ chi tiết của hồ sơ. WOTU báo giá minh bạch sau buổi khảo sát đầu tiên, và phí thiết kế được khấu trừ một phần nếu bạn thi công trọn gói cùng chúng tôi."
-      - q: "Thời gian hoàn thành hồ sơ thiết kế mất bao lâu?"
-        a: "Một căn hộ thường mất 2 đến 4 tuần cho concept và 3D, thêm 1 đến 2 tuần cho hồ sơ kỹ thuật. Nhà phố hoặc biệt thự có thể lâu hơn tùy quy mô."
+        a: "Phí tính theo diện tích, số phòng cần dựng 3D và mức chi tiết của bản vẽ, WOTU báo trước khi vẽ. Ví dụ, mặt bằng 2D và phối cảnh 3D cho một shop thời trang ở Sông Cầu hồi tháng 9/2026 khoảng 4,7 triệu. Nếu giao WOTU thi công, phí thiết kế được hoàn lại 100%."
+      - q: "Thiết kế nội thất mất bao lâu?"
+        a: "Thường 1 đến 3 tuần, tính cả các vòng sửa 3D. Có nhà lâu hơn: công trình Nội thất trắng nâu nhận việc cuối tháng 9/2026, cuối tháng 10 mới chốt xong bản 3D. Sau khi duyệt bản vẽ, đóng đồ tại xưởng mất thêm 20 đến 30 ngày."
+      - q: "Làm xong có giống bản 3D không?"
+        a: "Kiểu dáng, kích thước và cách bố trí bám theo bản vẽ đã duyệt. Màu và ánh sáng ngoài đời có thể lệch nhẹ so với hình trên màn hình, nên bạn hãy xem mẫu ván thật tại xưởng trước khi chốt màu."
+      - q: "Tôi chỉ lấy thiết kế, không thi công có được không?"
+        a: "Được. Bạn nhận hồ sơ để tự làm hoặc thuê đội khác. Phí thiết kế được báo trước khi vẽ."
+      - q: "Cần chuẩn bị gì trước buổi gặp đầu tiên?"
+        a: "Mặt bằng căn nhà nếu có, vài tấm ảnh hiện trạng, vài tấm hình phòng bạn thích và một khoảng ngân sách. Không có mặt bằng cũng được, WOTU đến đo."
+      - q: "Đang xây nhà thì nên gọi thiết kế nội thất lúc nào?"
+        a: "Trước khi thợ đi dây điện và ống nước. Biết trước tủ, giường, bếp nằm đâu thì ổ điện và đèn đặt đúng chỗ ngay từ đầu, khỏi phải đục tường lại."
       - q: "WOTU có nhận thiết kế ngoài Quy Nhơn không?"
-        a: "Có. Studio đặt tại Quy Nhơn (Gia Lai) nhưng nhận dự án ở Bình Định cũ, Gia Lai và các tỉnh lân cận. Phần lớn trao đổi có thể làm online, chỉ cần một vài buổi khảo sát tại công trình."
-      - q: "Tôi chỉ cần thiết kế, không thi công có được không?"
-        a: "Hoàn toàn được. Bạn nhận trọn bộ hồ sơ kỹ thuật và 3D để tự thi công hoặc thuê đội khác. Tuy vậy thiết kế và thi công cùng một nơi giúp tránh sai lệch giữa bản vẽ và thực tế."
-    relatedHeading: "Một vài không gian chúng tôi đã thiết kế"
+        a: "Có. WOTU đã làm ở An Nhơn và Sông Cầu. Phần trao đổi và sửa 3D làm qua Zalo được, riêng bước đo thì cần đến tận nơi."
+    relatedHeading: "Công trình WOTU đã thiết kế và thi công"
 
   # ─────────────────────────────────────────────────────────────────────────
   # Trang chính cho từ khoá "thi công nội thất quy nhơn" (WOTU SEO, mục A4).
@@ -59,7 +127,7 @@ services:
     intro:
       - "Thi công là lúc bản vẽ gặp bức tường thật. Tường hiếm khi vuông, trần hiếm khi phẳng, và một cánh tủ lệch vài milimet thì ngày nào bạn cũng nhìn thấy. Vì vậy WOTU giữ cả hai đầu trong tay mình: đóng đồ tại xưởng, rồi tự đến lắp. Sai ở đâu sửa ở đó, không có bên thứ ba để đổ lỗi."
       - "Bạn có thể giao cả căn, một phòng, hoặc chỉ một hệ tủ. Đã có bản vẽ từ kiến trúc sư khác cũng được: đội kỹ thuật đọc hồ sơ, chỉ ra chỗ còn thiếu chi tiết rồi mới báo giá."
-      - "Cần một đơn vị lo từ bản vẽ đến bàn giao thì đọc trước <a href='/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/'>nội thất trọn gói Quy Nhơn gồm những gì</a>, để biết mình đang trả tiền cho phần nào."
+      - "Chưa có bản vẽ thì bắt đầu từ trang <a href='/studio/dich-vu/thiet-ke-noi-that/'>thiết kế nội thất tại Quy Nhơn</a>. Cần một đơn vị lo từ bản vẽ đến bàn giao thì đọc trước <a href='/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/'>nội thất trọn gói Quy Nhơn gồm những gì</a>, để biết mình đang trả tiền cho phần nào."
     includesTitle: "Phần việc WOTU làm"
     includes:
       - "Tủ áo, tủ bếp, kệ, giường, bàn đóng theo số đo thật"
@@ -93,10 +161,11 @@ services:
     pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách, thay đổi theo loại ván, lớp phủ và ngũ kim. Xem cách tính cụ thể ở bài <a href='/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/'>tủ quần áo ở Quy Nhơn giá bao nhiêu</a> và trang <a href='/studio/dich-vu/tu-bep-quy-nhon/'>đóng tủ bếp Quy Nhơn</a>."
     compare:
       heading: "Cùng một góc phòng, lúc lắp và lúc bàn giao"
-      items:
-        - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-dang-lap.webp", label: "Đang lắp", alt: "Thi công nội thất phòng ngủ ở Quy Nhơn: thùng tủ và khung giường đã ráp, đèn trong hộc tủ đang bật thử, chưa lắp cánh" }
-        - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-ban-giao.webp", label: "Bàn giao", alt: "Cùng phòng ngủ đó khi bàn giao: tủ áo trắng kịch trần đã lắp cánh, hộc đèn vàng ở đầu giường, giường gỗ màu nâu" }
-      note: "Một phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
+      pairs:
+        - items:
+            - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-dang-lap.webp", label: "Đang lắp", alt: "Thi công nội thất phòng ngủ ở Quy Nhơn: thùng tủ và khung giường đã ráp, đèn trong hộc tủ đang bật thử, chưa lắp cánh" }
+            - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-ban-giao.webp", label: "Bàn giao", alt: "Cùng phòng ngủ đó khi bàn giao: tủ áo trắng kịch trần đã lắp cánh, hộc đèn vàng ở đầu giường, giường gỗ màu nâu" }
+          note: "Một phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
     sections:
       - heading: "Những loại nhà WOTU nhận thi công"
         items:
