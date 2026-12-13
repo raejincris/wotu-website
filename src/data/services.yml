@@ -7,7 +7,7 @@
 services:
   # ─────────────────────────────────────────────────────────────────────────
   # Trang chính cho từ khoá "thiết kế nội thất quy nhơn" (WOTU SEO, mục A4).
-  # Anh Cris chốt 13/12/2026: phí 130.000đ/m² sàn; giao WOTU thi công trên 100 triệu hoàn
+  # Anh Cris chốt 13/12/2026: phí 150.000 đến 350.000đ/m² sàn; giao WOTU thi công trên 100 triệu hoàn
   # 100% phí, dưới 100 triệu hoàn 50%. Đổi mức thì sửa cả bao-gia.yml (câu hỏi đầu).
   # ─────────────────────────────────────────────────────────────────────────
   - slug: thiet-ke-noi-that
@@ -17,8 +17,8 @@ services:
     title: "Thiết kế nội thất tại Quy Nhơn"
     titleEm: "tại Quy Nhơn"
     metaTitle: "Thiết kế nội thất Quy Nhơn: bản 3D cạnh ảnh thật | WOTU"
-    metaDescription: "WOTU thiết kế nội thất tại Quy Nhơn: đo tận nhà, dựng 3D, ra bản vẽ cho xưởng đóng. Phí 130.000đ/m², hoàn lại khi thi công. Xem bản 3D cạnh ảnh thật."
-    lede: "WOTU thiết kế nội thất tại Quy Nhơn cho căn hộ, nhà phố và cửa hàng: đo tận nơi, chia mặt bằng, dựng 3D rồi ra bản vẽ cho xưởng đóng. Phí thiết kế 130.000đ/m², được hoàn lại một nửa hoặc toàn bộ khi giao WOTU thi công. Thường mất 1 đến 3 tuần."
+    metaDescription: "WOTU thiết kế nội thất tại Quy Nhơn: đo tận nhà, dựng 3D, ra bản vẽ cho xưởng. Phí 150.000 đến 350.000đ/m², hoàn lại khi thi công. Xem 3D cạnh ảnh thật."
+    lede: "WOTU thiết kế nội thất tại Quy Nhơn cho căn hộ, nhà phố và cửa hàng: đo tận nơi, chia mặt bằng, dựng 3D rồi ra bản vẽ cho xưởng đóng. Phí thiết kế từ 150.000 đến 350.000đ/m², được hoàn lại một nửa hoặc toàn bộ khi giao WOTU thi công. Thường mất 1 đến 3 tuần."
     intro:
       - "Bản 3D đẹp thì nhiều nơi vẽ được. Khó hơn là vẽ ra thứ đóng được, vừa với bức tường nhà bạn và nằm trong số tiền bạn có. Ở WOTU, người vẽ và xưởng đóng đồ ở cùng một địa chỉ trên đường Hoa Lư. Chi tiết nào xưởng thấy khó làm hoặc tốn kém thì được sửa ngay trên màn hình, trước khi cắt tấm ván đầu tiên."
       - "Buổi đầu chúng tôi hỏi nhiều hơn là vẽ: nhà có mấy người, ai dậy sớm, đồ đạc đang thiếu chỗ cất ở đâu, cửa sổ nào hắt nắng chiều. Câu trả lời quyết định tủ cao tới đâu và giường quay hướng nào, trước cả chuyện chọn màu."
@@ -34,14 +34,14 @@ services:
       - "Nhà xây mới: nhận thiết kế cả phần kiến trúc"
     costs:
       heading: "Chi phí thiết kế nội thất ở Quy Nhơn"
-      intro: "Phí thiết kế tính theo diện tích sàn. Nếu sau đó bạn giao WOTU thi công, khoản này được trừ lại vào báo giá."
+      intro: "Phí thiết kế tính theo diện tích sàn và mức chi tiết của hồ sơ, báo trước khi vẽ. Nếu sau đó bạn giao WOTU thi công, khoản này được trừ lại vào báo giá."
       columns: ["Trường hợp", "Phí thiết kế", "Nói thêm"]
       rows:
         - { item: "Đo nhà, tư vấn và báo giá", price: "miễn phí", basis: "Trong nội thành Quy Nhơn, không ràng buộc" }
-        - { item: "Thiết kế nội thất", price: "130.000đ/m²", basis: "Tính theo diện tích sàn, gồm mặt bằng 2D và phối cảnh 3D" }
+        - { item: "Thiết kế nội thất", price: "150.000 đến 350.000đ/m²", basis: "Theo diện tích sàn, tuỳ mức chi tiết của hồ sơ. Gồm mặt bằng 2D và phối cảnh 3D" }
         - { item: "Giao WOTU thi công trên 100 triệu", price: "hoàn 100% phí", basis: "Trừ thẳng vào báo giá khi chốt thi công" }
         - { item: "Giao WOTU thi công dưới 100 triệu", price: "hoàn 50% phí", basis: "Trừ thẳng vào báo giá khi chốt thi công" }
-      note: "Ví dụ căn hộ 70m² thì phí thiết kế là 9,1 triệu. Thi công 150 triệu: hoàn đủ 9,1 triệu. Thi công 80 triệu: hoàn 4,55 triệu. Khi so với nơi khác, hỏi rõ ba điều: vẽ 3D mấy phòng, được sửa mấy lần, và có bản vẽ kỹ thuật để thợ làm theo hay chỉ có hình 3D. Muốn biết phí cho nhà mình, gửi diện tích qua <a href='tel:0933774708'>0933 774 708</a>."
+      note: "Ví dụ căn hộ 70m² thì phí thiết kế từ 10,5 đến 24,5 triệu. Sau đó thi công 150 triệu thì được hoàn đủ, thi công 80 triệu thì được hoàn một nửa. Khi so với nơi khác, hỏi rõ ba điều: vẽ 3D mấy phòng, được sửa mấy lần, và có bản vẽ kỹ thuật để thợ làm theo hay chỉ có hình 3D. Muốn biết phí cho nhà mình, gửi diện tích qua <a href='tel:0933774708'>0933 774 708</a>."
     compare:
       heading: "Bản 3D đặt cạnh ảnh thật"
       pairs:
@@ -93,13 +93,13 @@ services:
       - { t: "Ra bản vẽ kỹ thuật", d: "Xưởng nhận bản vẽ để cắt ván. Nếu chỉ lấy thiết kế, bạn nhận hồ sơ để giao đội thợ của mình." }
     faq:
       - q: "Chi phí thiết kế nội thất ở Quy Nhơn tính thế nào?"
-        a: "WOTU tính 130.000đ/m² sàn, gồm mặt bằng 2D và phối cảnh 3D. Căn hộ 70m² là 9,1 triệu. Nếu giao WOTU thi công trên 100 triệu, phí thiết kế được hoàn lại 100%; dưới 100 triệu thì hoàn 50%. Đo nhà, tư vấn và báo giá trong nội thành Quy Nhơn miễn phí."
+        a: "WOTU tính từ 150.000 đến 350.000đ/m² sàn tuỳ mức chi tiết của hồ sơ, gồm mặt bằng 2D và phối cảnh 3D. Căn hộ 70m² khoảng 10,5 đến 24,5 triệu. Nếu giao WOTU thi công trên 100 triệu, phí thiết kế được hoàn lại 100%; dưới 100 triệu thì hoàn 50%. Đo nhà, tư vấn và báo giá trong nội thành Quy Nhơn miễn phí."
       - q: "Thiết kế nội thất mất bao lâu?"
         a: "Thường 1 đến 3 tuần, tính cả các vòng sửa 3D. Có nhà lâu hơn: công trình Nội thất trắng nâu nhận việc cuối tháng 9/2026, cuối tháng 10 mới chốt xong bản 3D. Sau khi duyệt bản vẽ, đóng đồ tại xưởng mất thêm 20 đến 30 ngày."
       - q: "Làm xong có giống bản 3D không?"
         a: "Kiểu dáng, kích thước và cách bố trí bám theo bản vẽ đã duyệt. Màu và ánh sáng ngoài đời có thể lệch nhẹ so với hình trên màn hình, nên bạn hãy xem mẫu ván thật tại xưởng trước khi chốt màu."
       - q: "Tôi chỉ lấy thiết kế, không thi công có được không?"
-        a: "Được. Bạn trả phí thiết kế 130.000đ/m² rồi nhận hồ sơ để tự làm hoặc thuê đội khác."
+        a: "Được. Bạn trả phí thiết kế từ 150.000 đến 350.000đ/m² rồi nhận hồ sơ để tự làm hoặc thuê đội khác."
       - q: "Cần chuẩn bị gì trước buổi gặp đầu tiên?"
         a: "Mặt bằng căn nhà nếu có, vài tấm ảnh hiện trạng, vài tấm hình phòng bạn thích và một khoảng ngân sách. Không có mặt bằng cũng được, WOTU đến đo."
       - q: "Đang xây nhà thì nên gọi thiết kế nội thất lúc nào?"
