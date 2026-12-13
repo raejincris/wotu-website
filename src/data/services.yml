@@ -276,10 +276,9 @@ services:
       - { item: "Mặt đá bếp", price: "từ 2.150.000đ", unit: "mét dài" }
       - { item: "Kính ốp tường bếp", price: "từ 800.000đ", unit: "mét dài" }
       - { item: "Hệ đèn LED hắt sáng", price: "từ 200.000đ", unit: "mét dài" }
-    # ⚠️ TẠM: câu "bếp chữ L 4 mét thường 20–35 triệu" là ƯỚC TÍNH của Claude
-    # (4m × giá sàn tủ trên + tủ dưới ≈ 19,8tr, nới lên theo vật liệu), KHÔNG có
-    # trong DB và anh Cris chưa xác nhận (31/07). Có số thật thì thay vào.
-    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. Một căn bếp chữ L dài 4 mét thường rơi vào khoảng 20 đến 35 triệu cho phần tủ. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
+    # Câu ước tính "bếp chữ L 4 mét 20 đến 35 triệu" đã gỡ 13/12/2026 (anh Cris bảo
+    # gỡ, số không có nguồn). Đừng thêm lại con số trọn bếp nếu anh chưa cho số thật.
+    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
     includesTitle: "Bao gồm khi đóng tủ bếp"
     includes:
       - "Đo đạc tại nhà, xử lý tường lệch và góc chết"
@@ -296,7 +295,7 @@ services:
       - { t: "Lắp & nghiệm thu", d: "Lắp tại nhà, căn chỉnh cánh, dọn sạch rồi bàn giao." }
     faq:
       - q: "Đóng tủ bếp ở Quy Nhơn giá bao nhiêu một mét dài?"
-        a: "Tủ bếp trên bắt đầu từ 2.350.000đ mỗi mét dài, tủ bếp dưới từ 2.600.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.150.000đ mỗi mét dài. Một căn bếp chữ L dài khoảng 4 mét thường rơi vào 20 đến 35 triệu cho phần tủ, tùy loại ván, lớp phủ và ngũ kim."
+        a: "Tủ bếp trên bắt đầu từ 2.350.000đ mỗi mét dài, tủ bếp dưới từ 2.600.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.150.000đ mỗi mét dài. Giá cuối tùy loại ván, lớp phủ và ngũ kim."
       - q: "Vì sao tủ bếp có loại 2,3 triệu, có loại hơn 6 triệu một mét?"
         a: "Chênh lệch nằm ở ba thứ: lớp phủ bề mặt (melamine ở mức phổ thông, laminate và acrylic ở mức cao hơn), ngũ kim (ray trượt và bản lề giảm chấn nhập khẩu đắt hơn hàng phổ thông đáng kể), và độ phức tạp của hệ tủ. WOTU báo giá tách riêng từng phần để bạn thấy rõ tiền đi vào đâu."
       - q: "Tủ bếp có bị hỏng vì độ ẩm ở Quy Nhơn không?"
