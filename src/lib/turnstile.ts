@@ -9,8 +9,8 @@
  * - `appearance: 'interaction-only'`: khách bình thường không thấy gì; chỉ khi Cloudflare nghi
  *   ngờ mới hiện ô tích trong `[data-turnstile]` của form.
  * - Token dùng 1 lần → lấy xong thì `reset` để lần gửi sau có token mới.
- * - Hết giờ / lỗi / bị chặn → trả '' . App sẽ từ chối bản lead đó, nhưng email web3forms vẫn
- *   đi bình thường — không bao giờ làm hỏng form vì Turnstile.
+ * - Hết giờ / lỗi / bị chặn / khách rời trang → trả '' . App vẫn nhận, gắn nhãn "Chưa xác minh"
+ *   (app 9.39.2) — không bao giờ làm hỏng form vì Turnstile.
  * - Site key rỗng (`site.forms.turnstileSiteKey`) → tắt hẳn, không nạp gì.
  */
 
@@ -138,11 +138,14 @@ export function takeTurnstileToken(form: HTMLFormElement | null, timeoutMs = 30_
       resolve(consume(t));
     };
     st.waiters.push(fn);
-    setTimeout(() => {
+    const giveUp = () => {
       if (done) return;
       done = true;
       st.waiters = st.waiters.filter((w) => w !== fn);
       resolve('');
-    }, timeoutMs);
+    };
+    setTimeout(giveUp, timeoutMs);
+    // Khách gửi xong đóng trang ngay: gửi luôn không kèm mã, đừng để mất.
+    window.addEventListener('pagehide', giveUp, { once: true });
   });
 }

@@ -86,3 +86,21 @@ test('điện thoại: thanh liên hệ ẩn khi form trên màn hình, kể c�
     await expect(bar).toBeHidden();
   }
 });
+
+test('khách chưa tích ô xác minh mà đóng trang ngay: app vẫn nhận được, không kèm mã', async ({ page }) => {
+  const { mail, app } = await setup(page);
+  // Turnstile chờ khách tích ô, không bao giờ trả mã.
+  await page.route('https://challenges.cloudflare.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.turnstile = { render: () => 'w1', reset() {}, remove() {} };` }));
+  await page.goto('/');
+  const form = page.locator('#contact form');
+  await form.locator('[name="name"]').fill('Thử tự động');
+  await form.locator('[name="phone"]').fill('0900000000');
+  await form.locator('.qf-chip').first().click();
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('[data-quote-status]')).toHaveAttribute('data-state', 'ok');
+  expect(mail).toHaveLength(1);
+  expect(app).toHaveLength(0);
+  await page.goto('/san-pham/');
+  await expect.poll(() => app.length).toBe(1);
+  expect(app[0]).toMatchObject({ phone: '0900000000', ts: '' });
+});
