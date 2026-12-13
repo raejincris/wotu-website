@@ -28,7 +28,7 @@ const cats = [...new Set(projects.map((p) => p.cat))];
   <Nav variant="inner" homeRoute="/studio/" />
 
   <header style="padding: 160px var(--pad-x) 80px;">
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
+    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
       /Tuyển tập · 2022 → 2026
     </div>
     <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 14ch;">
@@ -53,7 +53,7 @@ const cats = [...new Set(projects.map((p) => p.cat))];
         </div>
       ))}
     </div>
-    <p id="proj-empty" hidden style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
+    <p id="proj-empty" hidden style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
       Chưa có dự án trong hạng mục này.
     </p>
   </section>
@@ -89,8 +89,9 @@ const cats = [...new Set(projects.map((p) => p.cat))];
     gap: 10px;
   }
   .pf-chip {
+    min-height: 44px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--earth);
@@ -98,7 +99,6 @@ const cats = [...new Set(projects.map((p) => p.cat))];
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 9px 16px;
-    min-height: 38px;
     cursor: pointer;
     transition: all 0.2s;
   }

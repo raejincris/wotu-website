@@ -1,4 +1,5 @@
 ---
+import { uploadBg } from '../../../lib/upload-srcset';
 /** Khối ảnh + văn bản: ảnh một bên (trái/phải) + eyebrow/tiêu đề/nội dung/nút. */
 interface Props { block: any; }
 const { block } = Astro.props;
@@ -9,7 +10,7 @@ const href = block.btnHref || '';
 <div class="container blk-imgtext" data-side={side}>
   <div class="blk-imgtext-media">
     {block.image
-      ? <img src={block.image} alt={block.imageAlt || ''} loading="lazy" data-cms-img={`blk.${id}.image`} />
+      ? <img src={block.image} alt={block.imageAlt || ''} loading="lazy" style={uploadBg(block.image) || undefined} data-cms-img={`blk.${id}.image`} />
       : <div class="blk-imgtext-ph" data-cms-img={`blk.${id}.image`}><span>Ảnh minh hoạ</span></div>}
   </div>
   <div class="blk-imgtext-text">
@@ -41,7 +42,7 @@ const href = block.btnHref || '';
   }
   .blk-imgtext-text { display: flex; flex-direction: column; gap: 16px; }
   .blk-imgtext .eyebrow {
-    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
     color: var(--shop-ink-soft); font-weight: 600;
   }
   .blk-imgtext h2 {

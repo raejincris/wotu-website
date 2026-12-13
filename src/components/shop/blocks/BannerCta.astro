@@ -26,7 +26,8 @@ const href = block.btnHref || '#';
     flex-wrap: wrap; padding: 48px 56px; border-radius: var(--shop-radius-xl);
     max-width: var(--shop-maxw); margin-inline: auto;
   }
-  .blk-banner[data-tone="accent"] { background: var(--shop-accent); color: #fff; }
+  /* accent-deep: chữ trắng 16px trên accent sáng chỉ đạt 3,5:1, dưới chuẩn AA 4,5:1. */
+  .blk-banner[data-tone="accent"] { background: var(--shop-accent-deep); color: #fff; }
   .blk-banner[data-tone="dark"]   { background: var(--shop-ink); color: var(--shop-bg); }
   .blk-banner[data-tone="soft"]   { background: var(--shop-warm-soft); color: var(--shop-ink); }
   .blk-banner h2 {
@@ -34,7 +35,7 @@ const href = block.btnHref || '#';
     font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; margin: 0 0 8px;
   }
   .blk-banner :global(h2 em) { font-style: italic; }
-  .blk-banner p { margin: 0; font-size: 16px; opacity: .9; max-width: 52ch; }
+  .blk-banner p { margin: 0; font-size: 16px; max-width: 52ch; }
   .blk-banner-btn {
     display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
     background: var(--shop-bg-card); color: var(--shop-ink);

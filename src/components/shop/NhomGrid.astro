@@ -1,7 +1,7 @@
 ---
 /** Lưới nhóm sản phẩm (trang chủ + /san-pham/). Nhóm đầu to gấp đôi. */
 import { nhomList, giaTu } from '../../lib/danh-muc';
-import { uploadSrcset } from '../../lib/upload-srcset';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 interface Props { eager?: boolean; }
 const { eager = false } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { eager = false } = Astro.props;
   {nhomList.map((n, i) => (
     <li>
       <a href={`/san-pham/${n.slug}/`}>
-        <span class="ng-img"><img src={n.anh} srcset={uploadSrcset(n.anh)} sizes={i === 0 || i === 5 ? '(max-width: 700px) 92vw, 620px' : '(max-width: 700px) 46vw, 300px'} alt={n.alt} loading={eager && i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
+        <span class="ng-img"><img src={n.anh} srcset={uploadSrcset(n.anh)} style={uploadBg(n.anh) || undefined} sizes={i === 0 || i === 5 ? '(max-width: 700px) 92vw, 620px' : '(max-width: 700px) 46vw, 300px'} alt={n.alt} loading={eager && i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
         <span class="ng-ten">{n.tenNgan ?? n.ten}</span>
         <span class="ng-gia">{giaTu(n)}</span>
       </a>

@@ -22,7 +22,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
   <Nav variant="inner" homeRoute="/studio/" />
 
   <header style="padding: 160px var(--pad-x) 56px;">
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
+    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
       /Nhật ký · ghi chép studio
     </div>
     <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 16ch;">
@@ -50,7 +50,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
         data-category={post.data.category}
         style="display: grid; grid-template-columns: 160px 1.5fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer;"
       >
-        <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.7;">
+        <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.7;">
           {fmt.format(post.data.date)}
           <div style="color: var(--earth); margin-top: 6px;">{post.data.category} · {readingTime(post.body)} phút đọc</div>
         </div>
@@ -62,7 +62,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
         </p>
       </Reveal>
     ))}
-    <p id="blog-empty" hidden style="padding: 48px 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
+    <p id="blog-empty" hidden style="padding: 48px 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
       Chưa có bài viết trong chủ đề này.
     </p>
   </section>
@@ -100,8 +100,9 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
     margin: 0 0 8px;
   }
   .bf-chip {
+    min-height: 44px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--earth);
@@ -109,7 +110,6 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 9px 16px;
-    min-height: 38px;
     cursor: pointer;
     transition: all 0.2s;
   }

@@ -1,7 +1,7 @@
 ---
 /** Thẻ một mẫu thật: ảnh + tên + kích thước + công trình. Bấm ảnh mở lightbox. */
 import type { CollectionEntry } from 'astro:content';
-import { uploadSrcset } from '../../lib/upload-srcset';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 interface Props { mau: CollectionEntry<'mau'>; eager?: boolean; pick?: boolean; congTrinhLink?: boolean; }
 const { mau, eager = false, pick = false, congTrinhLink = true } = Astro.props;
@@ -9,7 +9,7 @@ const m = mau.data;
 ---
 <article class="mau" id={`mau-${mau.id}`}>
   <div class="mau-img">
-    <img src={m.anh} srcset={uploadSrcset(m.anh)} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 400px"
+    <img src={m.anh} srcset={uploadSrcset(m.anh)} style={uploadBg(m.anh) || undefined} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 400px"
       alt={m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" data-lightbox data-caption={`${m.ten} · ${m.congTrinhTen}`} />
   </div>
   <h3>{m.ten}</h3>

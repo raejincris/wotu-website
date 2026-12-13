@@ -4,7 +4,7 @@
  * Dùng ở trang dịch vụ (services.yml `compare`) và trang dự án (frontmatter `compare`).
  * Hai ảnh trong một cặp nên cùng tỉ lệ; `ratio` giữ chỗ để trang không nhảy khi ảnh tải xong.
  */
-import { uploadSrcset } from '../lib/upload-srcset';
+import { uploadSrcset, uploadBg } from '../lib/upload-srcset';
 
 interface Item { src: string; label: string; alt: string; }
 interface Pair { items: Item[]; note?: string; ratio?: string; }
@@ -23,7 +23,7 @@ const { heading, pairs } = Astro.props;
               srcset={uploadSrcset(it.src)}
               sizes="(max-width: 960px) 50vw, 470px"
               alt={it.alt}
-              style={`aspect-ratio: ${pair.ratio ?? '8/9'};`}
+              style={`${uploadBg(it.src)}aspect-ratio: ${pair.ratio ?? '8/9'};`}
               loading="lazy"
               decoding="async"
             />
@@ -54,7 +54,7 @@ const { heading, pairs } = Astro.props;
   .cmp figure { margin: 0; }
   .cmp img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; }
   .cmp figcaption {
-    margin-top: 12px; font-family: var(--font-mono); font-size: 12px;
+    margin-top: 12px; font-family: var(--font-mono); font-size: 13px;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth);
   }
   .cmp__note { margin: 18px 0 0; font-size: 15px; line-height: 1.7; color: var(--earth); max-width: 66ch; }

@@ -1,4 +1,5 @@
 ---
+import { uploadBg } from '../../../lib/upload-srcset';
 /** Khối bộ sưu tập ảnh: tiêu đề (tuỳ chọn) + lưới ảnh (2/3/4 cột). */
 interface Props { block: any; }
 const { block } = Astro.props;
@@ -12,7 +13,7 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
     <div class="blk-gallery-grid" data-cols={cols}>
       {items.map((it: any) => (
         <figure>
-          <img src={it.image} alt={it.alt || ''} loading="lazy" />
+          <img src={it.image} alt={it.alt || ''} loading="lazy" style={uploadBg(it.image) || undefined} />
           {it.caption && <figcaption>{it.caption}</figcaption>}
         </figure>
       ))}

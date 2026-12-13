@@ -18,10 +18,10 @@ interface ServiceItem {
 <section id="services" style="padding: var(--pad-section) var(--pad-x); background: var(--linen);">
   <Reveal variant="reveal" delay={0} style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 80px; padding-bottom: 24px; border-bottom: 1px solid var(--ink);">
     <div>
-      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">{s.number} · <span data-cms="services.label">{s.label}</span></div>
+      <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">{s.number} · <span data-cms="services.label">{s.label}</span></div>
       <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 6vw, 96px); line-height: 1.0; color: var(--bark);" data-cms="services.heading" set:html={s.heading.replace(/<em>/g, '<em style="font-style: italic; color: var(--earth);">')}></h2>
     </div>
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--earth);" data-cms="services.meta">{s.meta}</div>
+    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--earth);" data-cms="services.meta">{s.meta}</div>
   </Reveal>
 
   <div style="display: flex; flex-direction: column;">
@@ -35,7 +35,7 @@ interface ServiceItem {
           <p style="font-size: 16px; line-height: 1.7; color: var(--ink); margin-bottom: 24px;">{item.desc}</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             {item.tags.map((t) => (
-              <span style="padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth);">{t}</span>
+              <span style="padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--earth);">{t}</span>
             ))}
           </div>
         </div>

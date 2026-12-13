@@ -9,10 +9,8 @@ columns:
         href: "/studio/#about"
       - label: "Quy trình"
         href: "/studio/#process"
-      - label: "Báo chí"
-        href: "#"
       - label: "Tuyển dụng"
-        href: "#"
+        href: "/tuyen-dung/"
   - title: "Dịch vụ"
     links:
       - label: "Thiết kế nội thất"

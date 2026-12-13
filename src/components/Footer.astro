@@ -26,12 +26,12 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     </div>
     {cols.map((c) => (
       <div>
-        <div style="font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px;">{c.title}</div>
+        <div style="font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px;">{c.title}</div>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           {c.links.map((x) => (
             <a
               href={x.href}
-              style="font-size: 14px; color: var(--bone);"
+              style="font-size: 14px; color: var(--bone); padding-block: 12px; margin-block: -12px;"
               target={isExternal(x.href) ? '_blank' : undefined}
               rel={isExternal(x.href) ? 'noopener noreferrer' : undefined}
             >{x.label}</a>

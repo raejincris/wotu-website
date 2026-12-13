@@ -176,7 +176,7 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
   background: var(--ink);
   color: var(--bone);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;

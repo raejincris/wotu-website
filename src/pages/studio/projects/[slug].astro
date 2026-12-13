@@ -72,16 +72,15 @@ const ogImage = heroPhoto
 
   <header style="padding: 40px var(--pad-x) 64px;"
     data-pagefind-meta="type:Dự án" data-pagefind-filter="type:Dự án">
-    <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
+    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
       DỰ ÁN {p.id} · {p.cat}
     </div>
     <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 16ch;">
       {p.name}
     </h1>
-    <div style="margin-top: 32px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase;">
+    <div style="margin-top: 32px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase;">
       {p.loc}
     </div>
-    <ShareRow url={canonical} title={p.name} style="margin-top: 28px;" />
   </header>
 
   <Reveal variant="reveal-img" delay={150} style="padding: 0 var(--pad-x);">
@@ -97,24 +96,24 @@ const ogImage = heroPhoto
 
   <article class="project-body" style="padding: var(--pad-section) var(--pad-x);">
     <div class="project-meta-grid" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--gap); align-items: start; max-width: 1280px; margin: 0 auto;">
-      <aside class="pm" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.8;">
+      <aside class="pm" style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.8;">
         <div style="border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: 24px;">
-          <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">Hạng mục</div>
+          <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Hạng mục</div>
           <div style="color: var(--ink);">{p.cat}</div>
         </div>
         <div style="border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 24px;">
-          <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">Địa điểm</div>
+          <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Địa điểm</div>
           <div style="color: var(--ink);">{p.loc}</div>
         </div>
         {p.year && (
           <div style="border-top: 1px solid var(--line); padding-top: 16px;">
-            <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">Hoàn thành</div>
+            <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Hoàn thành</div>
             <div style="color: var(--ink);">{p.year}</div>
           </div>
         )}
         {[['Thời gian thi công', p.duration], ['Chi phí', p.cost]].filter(([, v]) => v).map(([k, v]) => (
           <div style="border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px;">
-            <div style="color: var(--earth); font-size: 9px; margin-bottom: 4px;">{k}</div>
+            <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">{k}</div>
             <div style="color: var(--ink);">{v}</div>
           </div>
         ))}
@@ -129,9 +128,14 @@ const ogImage = heroPhoto
 
   <ProjectGallery items={p.gallery} projectName={p.name} />
 
+  {/* Chia sẻ đặt sau ảnh: khách xem nhà trước, chia sẻ khi đã xem xong. */}
+  <div style="padding: 0 var(--pad-x) 56px; max-width: 1280px; margin: 0 auto;">
+    <ShareRow url={canonical} title={p.name} />
+  </div>
+
   {related.length > 0 && (
     <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-      <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase;">
+      <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase;">
         Dự án liên quan
       </div>
       <div class="related-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
@@ -158,7 +162,7 @@ const ogImage = heroPhoto
   )}
 
   <section style="padding: 0 var(--pad-x) var(--pad-section);">
-    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả dự án</a>
+    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả dự án</a>
   </section>
 
   <Footer />
@@ -186,7 +190,7 @@ const ogImage = heroPhoto
   .proj-nav__item--next { text-align: right; align-items: flex-end; }
   .proj-nav__dir {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--earth);

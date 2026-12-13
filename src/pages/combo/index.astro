@@ -9,7 +9,7 @@ import Footer from '../../components/shop/Footer.astro';
 import PhongCost from '../../components/shop/PhongCost.astro';
 import QuoteForm from '../../components/shop/QuoteForm.astro';
 import { phongData, nhomList, tenCau } from '../../lib/danh-muc';
-import { uploadSrcset } from '../../lib/upload-srcset';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 const tong = phongData.ds.reduce((s, p) => s + p.mau, 0);
 const ten = (s: string) => nhomList.find((n) => n.slug === s)!;
 ---
@@ -24,7 +24,7 @@ const ten = (s: string) => nhomList.find((n) => n.slug === s)!;
 
   {phongData.ds.map((p, i) => (
     <section class:list={['phong', { alt: i % 2 === 0 }]} id={p.slug}><div class="container phong-in">
-      <img src={p.anh} srcset={uploadSrcset(p.anh)} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" />
+      <img src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" />
       <div>
         <h2>{p.ten}: {p.tu} đến {p.den} triệu</h2>
         <h3>Thường gồm</h3>

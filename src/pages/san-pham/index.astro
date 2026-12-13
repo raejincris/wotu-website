@@ -9,7 +9,7 @@ import MauCard from '../../components/shop/MauCard.astro';
 import QuoteForm from '../../components/shop/QuoteForm.astro';
 import { jsonLd } from '../../lib/jsonld';
 import { getMau, nhomList, khacList, vnd, luuYGia } from '../../lib/danh-muc';
-import { uploadSrcset } from '../../lib/upload-srcset';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 const mau = await getMau();
 // Mỗi nhóm góp 1 mẫu đầu, để phần này cho thấy độ đa dạng chứ không phải 6 tủ áo.
@@ -41,7 +41,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
     <ul>
       {khacList.map((k) => (
         <li>
-          {k.anh && <img src={k.anh} srcset={uploadSrcset(k.anh)} sizes="96px" alt={k.alt} loading="lazy" decoding="async" />}
+          {k.anh && <img src={k.anh} srcset={uploadSrcset(k.anh)} style={uploadBg(k.anh) || undefined} sizes="96px" alt={k.alt} loading="lazy" decoding="async" />}
           <span>{k.ten}</span><b>{k.tu ? `từ ${vnd(k.tu)}/${k.donVi}` : k.ghiChu}</b>
         </li>
       ))}

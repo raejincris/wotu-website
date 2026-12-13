@@ -34,3 +34,17 @@ export function uploadSrcset(src?: string): string | undefined {
   cache.set(src, out);
   return out;
 }
+
+import MAU_ANH from '../data/mau-anh.json';
+
+/** Màu trung bình của ảnh /uploads/ (sinh bởi `npm run thumbs`), làm nền khi ảnh chưa tải xong. */
+export function uploadColor(src?: string): string | undefined {
+  if (!src) return undefined;
+  return (MAU_ANH as Record<string, string>)[src.replace(/-(640|1024)\.webp$/, '.webp')];
+}
+
+/** `background-color:#xxxxxx` cho thuộc tính style, hoặc chuỗi rỗng khi chưa có màu. */
+export function uploadBg(src?: string): string {
+  const c = uploadColor(src);
+  return c ? `background-color:${c};` : '';
+}

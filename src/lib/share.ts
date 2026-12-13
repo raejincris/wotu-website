@@ -13,7 +13,7 @@ export function studioToast(message: string): void {
     host.style.cssText =
       'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);' +
       'z-index:1200;background:var(--bark,#2a2118);color:var(--bone,#f4efe6);' +
-      'font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:0.06em;' +
+      'font-family:var(--font-mono,monospace);font-size:13px;letter-spacing:0.06em;' +
       'padding:12px 18px;border-radius:2px;opacity:0;transition:opacity .25s,transform .25s;' +
       'pointer-events:none;max-width:88vw;text-align:center;';
     document.body.appendChild(host);

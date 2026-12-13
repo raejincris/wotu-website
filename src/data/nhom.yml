@@ -72,12 +72,12 @@ nhom:
 
   - slug: op-tuong-vach
     ten: "Ốp tường và vách trang trí"
-    tenNgan: "Ốp tường, vách"
+    tenNgan: "Ốp tường và vách"
     anh: /uploads/projects/can-ho-studio-tms-quy-nhon-vach-lam-go-den-hat.webp
     alt: "Vách lam gỗ có đèn hắt trong căn hộ TMS Quy Nhơn"
     phong: phong-khach
     moTa: "Ốp phẳng, lam sóng, lam gỗ, khung vòm. Giấu dây và che tường xấu."
-    h1: "Ốp tường, vách <em>trang trí</em>"
+    h1: "Ốp tường và vách <em>trang trí</em>"
     metaTitle: "Mẫu ốp tường, vách lam gỗ tại Quy Nhơn từ 750.000đ/m² | WOTU"
     metaDesc: "Mẫu ốp tường phòng khách, đầu giường, vách lam gỗ và khung vòm WOTU đã thi công ở Quy Nhơn. Giá từ 750.000đ/m², ước tính theo diện tích."
     gioiThieu: "Một mảng ốp đúng chỗ thay được tranh, đèn và cả lớp sơn mới. Vách cũng là nơi giấu dây tivi, ổ điện và đèn hắt, nên nên chốt trước khi đi điện."
@@ -145,7 +145,7 @@ nhom:
 
   - slug: tu-cau-thang
     ten: "Tủ gầm cầu thang"
-    tenNgan: "Tủ cầu thang"
+    tenNgan: "Tủ gầm cầu thang"
     anh: /uploads/mau/tu-gam-cau-thang-canh-vat.webp
     alt: "Tủ gầm cầu thang vân gỗ sáng, cánh cắt vát theo bậc thang tại Quy Nhơn"
     phong: phong-khach
@@ -204,6 +204,6 @@ phong:
       mau: 30
       anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
       alt: "Phòng khách nhà phố Phú Tài với vách ốp trắng và sofa da đen"
-      thuongCo: ["Kệ TV", "Tủ giày", "Mảng ốp sau tivi hoặc sau sofa", "Tủ cầu thang với nhà phố"]
+      thuongCo: ["Kệ TV", "Tủ giày", "Mảng ốp sau tivi hoặc sau sofa", "Tủ gầm cầu thang với nhà phố"]
       lamTang: "Ốp tường cả mảng lớn, trần trang trí, sofa và bàn trà."
       nhom: ["ke-tv", "op-tuong-vach"]
