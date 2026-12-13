@@ -9,6 +9,7 @@ import Nav from '../components/shop/Nav.astro';
 import Footer from '../components/shop/Footer.astro';
 import NhomGrid from '../components/shop/NhomGrid.astro';
 import PhongCost from '../components/shop/PhongCost.astro';
+import AnhBam from '../components/shop/AnhBam.astro';
 import QuoteForm from '../components/shop/QuoteForm.astro';
 import ReviewSummary from '../components/shop/ReviewSummary.astro';
 import BlockRenderer from '../components/shop/blocks/BlockRenderer.astro';
@@ -19,7 +20,7 @@ import { uploadSrcset, uploadBg } from '../lib/upload-srcset';
 
 const { hero, sections: S, reviews, reviewsSummary } = shopHome as any;
 const blocks = ((shopHome as any).blocks ?? []) as any[];
-const L = resolveLayout((shopHome as any).layout, ['projects', 'nhom', 'rooms', 'process', 'xuong', 'whyUs', 'cta']);
+const L = resolveLayout((shopHome as any).layout, ['projects', 'anhBam', 'nhom', 'rooms', 'process', 'xuong', 'whyUs', 'cta']);
 const st = (id: string) => `order:${L.order(id)};${L.on(id) ? '' : 'display:none;'}`;
 const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
 const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
@@ -62,6 +63,10 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="anh-bam" data-cms-section="anhBam" style={st('anhBam')}>
+    <div class="container"><AnhBam /></div>
   </section>
 
   <section class="nhom" id="san-pham" data-cms-section="nhom" style={st('nhom')}>

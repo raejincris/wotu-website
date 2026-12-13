@@ -1,0 +1,29 @@
+# Khối "Ảnh bấm được" trên trang chủ. Sửa trong /admin/ → "Ảnh bấm được" (bấm lên ảnh để đặt chấm).
+# x, y: vị trí chấm, tính bằng % bề ngang và bề cao của ảnh.
+# nhom + loai: món này thuộc nhóm nào trong nhom.yml và dòng giá thứ mấy (0 là dòng đầu). GIÁ TỰ LẤY TỪ nhom.yml, không ghi giá ở đây.
+# ten: để trống thì lấy tên dòng giá. moTa: một câu, chỉ nói điều thấy trong ảnh.
+heading: "Bấm vào <em>từng món</em> trong phòng"
+desc: "Ba căn phòng WOTU đã bàn giao ở Quy Nhơn. Chọn phòng, rồi chạm vào chấm tròn để biết món đó làm bằng gì và giá từ bao nhiêu."
+phong:
+  - ten: "Phòng ngủ"
+    anh: /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
+    alt: "Phòng ngủ tông be nâu với tủ áo kịch trần và giường bọc nệm"
+    cham:
+      - { x: 40, y: 38, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, cánh mở và cánh kính, chia ngăn theo đồ của từng người." }
+      - { x: 72, y: 26, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía sau." }
+      - { x: 76, y: 58, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần ô, đo theo bề ngang giường." }
+      - { x: 93, y: 84, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng màu với giường." }
+  - ten: "Bếp"
+    anh: /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
+    alt: "Bếp trắng chữ L và bàn ăn sáu ghế trong nhà phố Phú Tài"
+    cham:
+      - { x: 32, y: 20, nhom: tu-bep, loai: 0, ten: "", moTa: "Kịch trần, cánh trắng. Tính theo mét dài sát tường." }
+      - { x: 38, y: 63, nhom: tu-bep, loai: 1, ten: "", moTa: "Thiết bị và giá kéo báo thành dòng riêng để anh chị tự chọn." }
+      - { x: 28, y: 54, nhom: tu-bep, loai: 2, ten: "", moTa: "Đá, kính ốp và đèn tính riêng từng dòng trong báo giá." }
+  - ten: "Phòng khách"
+    anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
+    alt: "Phòng khách nhà phố Phú Tài với vách ốp trắng và sofa da đen"
+    cham:
+      - { x: 12, y: 30, nhom: op-tuong-vach, loai: 1, ten: "", moTa: "Mảng lam sóng sau sofa, tính theo mét vuông mặt tường." }
+      - { x: 30, y: 22, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường phẳng", moTa: "Ốp cả mảng tường." }
+      - { x: 72, y: 60, nhom: ke-tv, loai: 0, ten: "Kệ TV", moTa: "Kệ dài chạy dọc tường dưới tivi." }

@@ -1,0 +1,97 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+// Khối "Ảnh bấm được" trên trang chủ + trình đặt chấm trong Admin (/admin/#anh-bam).
+
+test.describe('Ảnh bấm được — trang chủ', () => {
+  test('chấm đổi thẻ thông tin, nút phòng đổi ảnh, giá lấy từ nhom.yml', async ({ page }) => {
+    await page.goto('/');
+    const ab = page.locator('[data-ab]');
+    await ab.scrollIntoViewIfNeeded();
+    const room = ab.locator('[data-ab-room="0"]');
+    await expect(room).toBeVisible();
+    await expect(room.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 1.950.000đ/m²');
+
+    await room.locator('[data-ab-dot="3"]').click();
+    await expect(room.locator('.ab-card:not([hidden]) h3')).toHaveText('Tab đầu giường');
+    await expect(room.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 1.300.000đ/cái');
+    await expect(room.locator('.ab-card:not([hidden]) a')).toHaveAttribute('href', '/san-pham/giuong/');
+
+    await ab.locator('[data-ab-tab="1"]').click();
+    await expect(room).toBeHidden();
+    const bep = ab.locator('[data-ab-room="1"]');
+    await expect(bep.locator('.ab-card:not([hidden]) h3')).toHaveText('Tủ bếp trên');
+    await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.350.000đ/mét dài');
+  });
+
+  test('chấm đủ lớn để chạm và không làm tràn ngang', async ({ page }) => {
+    await page.goto('/');
+    const dot = page.locator('[data-ab-room="0"] [data-ab-dot="0"]');
+    await dot.scrollIntoViewIfNeeded();
+    const b = await dot.boundingBox();
+    expect(b!.width).toBeGreaterThanOrEqual(44);
+    expect(b!.height).toBeGreaterThanOrEqual(44);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe('Ảnh bấm được — Admin', () => {
+  const KEY = 'wotu-admin-drafts-v1';
+  const files = {
+    'src/data/anh-bam.yml': readFileSync('src/data/anh-bam.yml', 'utf8'),
+    'src/data/nhom.yml': readFileSync('src/data/nhom.yml', 'utf8'),
+  };
+
+  async function boot(page: import('@playwright/test').Page) {
+    await page.addInitScript(({ f }) => {
+      sessionStorage.setItem('wotu_admin_session', JSON.stringify({ token: 'tok', login: 'tester', avatar_url: '', expires_at: Date.now() + 3600e3 }));
+      const realFetch = window.fetch;
+      window.fetch = (async (url: RequestInfo | URL, init?: RequestInit) => {
+        const u = String(url);
+        if (!u.includes('api.github.com')) return realFetch(url, init);
+        const m = u.match(/contents\/([^?]+)/);
+        if (m) {
+          const text = (f as Record<string, string>)[decodeURIComponent(m[1])];
+          if (text === undefined) return new Response('{}', { status: 404 });
+          return new Response(JSON.stringify({ sha: 'SHA1', content: btoa(unescape(encodeURIComponent(text))) }), { status: 200 });
+        }
+        return new Response('[]', { status: 200 });
+      }) as typeof fetch;
+    }, { f: files });
+    await page.goto('/admin/#anh-bam');
+    await expect(page.locator('#editor-anh-bam-body .ab-room')).toHaveCount(3);
+  }
+
+  const draft = (page: import('@playwright/test').Page) =>
+    page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}')['src/data/anh-bam.yml']?.content as string | undefined, KEY);
+
+  test('bấm lên ảnh thêm chấm, chọn nhóm, lưu thành nháp đúng', async ({ page }) => {
+    await boot(page);
+    const room = page.locator('#editor-anh-bam-body .ab-room').nth(1);
+    const img = room.locator('.ab-stage img');
+    await img.scrollIntoViewIfNeeded();
+    await expect(room.locator('.ab-dot')).toHaveCount(3);
+    const b = (await img.boundingBox())!;
+    await page.mouse.click(b.x + b.width * 0.8, b.y + b.height * 0.5);
+    await expect(room.locator('.ab-dot')).toHaveCount(4);
+    await expect(room.locator('.ab-dot.on')).toHaveText('4');
+
+    await room.locator('[data-d="nhom"]').selectOption('ke-tv');
+    await page.locator('#editor-anh-bam-body .ab-room').nth(1).locator('[data-d="moTa"]').fill('Kệ thử');
+    await page.locator('#save-anh-bam').click();
+    await expect.poll(() => draft(page)).toContain('Kệ thử');
+    const y = (await draft(page))!;
+    expect(y).toContain('nhom: ke-tv');
+    expect(y).toMatch(/x: (79|80)/);
+    expect(y).not.toMatch(/gia:|tu: \d/); // không ghi giá vào file này
+  });
+
+  test('thiếu mô tả ảnh thì không cho lưu', async ({ page }) => {
+    await boot(page);
+    await page.locator('#ab-alt-0').fill('');
+    await page.locator('#save-anh-bam').click();
+    await expect(page.locator('body')).toContainText('chưa có mô tả ảnh');
+    expect(await draft(page)).toBeUndefined();
+  });
+});

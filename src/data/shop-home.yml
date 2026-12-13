@@ -89,6 +89,7 @@ sections:
       note: WOTU chỉ dùng thông tin này để gọi lại cho bạn.
 layout:
   - { id: projects, "on": true }
+  - { id: anhBam, "on": true }
   - { id: nhom, "on": true }
   - { id: rooms, "on": true }
   - { id: process, "on": true }

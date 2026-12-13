@@ -170,6 +170,7 @@ const FILE_LABEL = {
   'src/data/theme.yml': 'Giao diện',
   'src/data/services.yml': 'Dịch vụ',
   'src/data/tuyen-dung.yml': 'Trang tuyển dụng',
+  'src/data/anh-bam.yml': 'Ảnh bấm được',
 };
 const fileLabel = (p) => (FILE_LABEL[p] ? `${FILE_LABEL[p]} (${p})` : p);
 
@@ -310,7 +311,7 @@ const PANELS = [
   'panel-site', 'panel-home-hero',
   'panel-footer',
   'panel-studio-home', 'panel-services', 'panel-privacy', 'panel-theme',
-  'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung',
+  'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung', 'panel-anh-bam',
 ];
 
 const HASH_MAP = {
@@ -327,6 +328,7 @@ const HASH_MAP = {
   'blocks':      'panel-blocks',
   'pages':       'panel-pages',
   'tuyen-dung':  'panel-tuyen-dung',
+  'anh-bam':     'panel-anh-bam',
 };
 
 const PANEL_META = {
@@ -342,6 +344,7 @@ const PANEL_META = {
   'panel-blocks':    { title: 'Khối nội dung',            preview: 'https://www.wotu.vn/' },
   'panel-pages':     { title: 'Trang tuỳ chỉnh',          preview: null },
   'panel-tuyen-dung': { title: 'Trang tuyển dụng',        preview: 'https://www.wotu.vn/tuyen-dung/' },
+  'panel-anh-bam':   { title: 'Ảnh bấm được',            preview: 'https://www.wotu.vn/' },
 };
 
 const EDITOR_MAP = {
@@ -356,6 +359,7 @@ const EDITOR_MAP = {
   'blocks':     '/admin/editors/blocks.js',
   'pages':      '/admin/editors/pages.js',
   'tuyen-dung': '/admin/editors/tuyen-dung.js',
+  'anh-bam':    '/admin/editors/anh-bam.js',
 };
 
 const FILE_STATUS_CONFIG = [
@@ -367,6 +371,7 @@ const FILE_STATUS_CONFIG = [
   { name: 'Thông tin liên hệ', path: 'src/data/site.yml',           hash: 'site' },
   { name: 'Footer & Menu',     path: 'src/data/footer.yml',          hash: 'footer' },
   { name: 'Trang tuyển dụng',  path: 'src/data/tuyen-dung.yml',      hash: 'tuyen-dung' },
+  { name: 'Ảnh bấm được',      path: 'src/data/anh-bam.yml',         hash: 'anh-bam' },
   { name: 'Chính sách bảo mật', path: 'src/data/bao-mat.yml',        hash: 'privacy' },
   // Giao diện
   { name: 'Giao diện (Theme)', path: 'src/data/theme.yml',           hash: 'theme' },
