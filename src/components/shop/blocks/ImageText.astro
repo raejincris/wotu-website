@@ -63,6 +63,10 @@ const href = block.btnHref || '';
   .blk-imgtext-btn .arr { transition: transform .2s; }
   .blk-imgtext-btn:hover .arr { transform: translateX(4px); }
 
+  @media (max-width: 600px) {
+    .blk-imgtext .blk-body { font-size: 16px; line-height: 1.65; }
+    .blk-imgtext-media { aspect-ratio: 3 / 2 !important; }
+  }
   @media (max-width: 860px) {
     .blk-imgtext { grid-template-columns: 1fr; gap: 28px; }
     .blk-imgtext[data-side="right"] .blk-imgtext-media { order: 0; }

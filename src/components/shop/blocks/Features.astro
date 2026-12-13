@@ -1,5 +1,6 @@
 ---
 /** Khối điểm nổi bật: tiêu đề (tuỳ chọn) + lưới các mục (icon + tiêu đề + mô tả). */
+import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
 interface Props { block: any; }
 const { block } = Astro.props;
 const id = block.id;
@@ -11,7 +12,12 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
     <div class="blk-features-grid" style={`--n:${Math.min(items.length, 4)}`}>
       {items.map((it: any) => (
         <div class="blk-feature">
-          {it.icon && <div class="blk-feature-icon">{it.icon}</div>}
+          {it.image?.trim() ? (
+            <div class="blk-feature-img">
+              <img src={it.image} srcset={uploadSrcset(it.image)} sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 300px"
+                style={uploadBg(it.image) || undefined} alt={it.imageAlt?.trim() || ''} loading="lazy" decoding="async" />
+            </div>
+          ) : it.icon && <div class="blk-feature-icon">{it.icon}</div>}
           {it.heading && <h3>{it.heading}</h3>}
           {it.text && <p>{it.text}</p>}
         </div>
@@ -35,11 +41,23 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
     display: flex; flex-direction: column; gap: 10px;
   }
   .blk-feature-icon { font-size: 30px; line-height: 1; }
+  /* Có ảnh thật thì ảnh tràn mép trên thẻ, thay icon. */
+  .blk-feature:has(.blk-feature-img) { padding-top: 0; overflow: hidden; }
+  /* Ảnh nằm tuyệt đối trong khung: cỡ thật của ảnh không được đẩy khung (4 thẻ phải cao bằng nhau). */
+  .blk-feature-img { position: relative; flex: none; margin: 0 -24px 8px; aspect-ratio: 4 / 3; background: var(--shop-bg-soft); }
+  .blk-feature-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .blk-feature h3 {
     font-family: var(--shop-serif); font-weight: 500; font-size: 22px; line-height: 1.2;
     color: var(--shop-ink); margin: 0;
   }
   .blk-feature p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--shop-ink-soft); }
   @media (max-width: 860px) { .blk-features-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .blk-features-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .blk-features-grid { grid-template-columns: 1fr; gap: 16px; }
+    /* Thẻ có ảnh: ảnh nhỏ bên trái, chữ bên phải, đỡ 4 ảnh to xếp chồng. */
+    .blk-feature:has(.blk-feature-img) { display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; padding: 0 16px 0 0; align-items: start; }
+    .blk-feature:has(.blk-feature-img) .blk-feature-img { grid-row: 1 / span 2; margin: 0; aspect-ratio: auto; height: 100%; min-height: 140px; }
+    .blk-feature:has(.blk-feature-img) h3 { font-size: 20px; margin-top: 16px; }
+    .blk-feature:has(.blk-feature-img) p { font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
+  }
 </style>

@@ -10,7 +10,9 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
 <div class="container blk-gallery">
   {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {items.length > 0 && (
-    <div class="blk-gallery-grid" data-cols={cols}>
+    // Điện thoại: dải vuốt ngang, nên phải nhận focus để cuộn bằng phím mũi tên (axe scrollable-region-focusable).
+    <div class="blk-gallery-grid" data-cols={cols} tabindex="0" role="region"
+      aria-label={block.heading ? `Ảnh: ${String(block.heading).replace(/<[^>]+>/g, '')}` : 'Ảnh công trình'}>
       {items.map((it: any) => (
         <figure>
           <img src={it.image} alt={it.alt || ''} loading="lazy" style={uploadBg(it.image) || undefined} />
@@ -45,7 +47,15 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
   @media (max-width: 860px) {
     .blk-gallery-grid[data-cols="3"], .blk-gallery-grid[data-cols="4"] { grid-template-columns: repeat(2, 1fr); }
   }
+  /* Điện thoại: dải vuốt ngang thay vì ảnh to xếp chồng (3 ảnh từng chiếm hơn 1 màn).
+     Ảnh sau ló mép phải để khách biết còn ảnh. */
   @media (max-width: 520px) {
-    .blk-gallery-grid { grid-template-columns: 1fr !important; }
+    .blk-gallery-grid {
+      display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; scrollbar-width: none;
+    }
+    .blk-gallery-grid::-webkit-scrollbar { display: none; }
+    .blk-gallery-grid:focus-visible { outline: 2px solid var(--shop-accent-deep); outline-offset: 4px; }
+    .blk-gallery-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
   }
 </style>

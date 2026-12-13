@@ -52,6 +52,7 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
         <section class="ts-section" id="ts-products-sec">
           <h2 class="ts-shead">Mẫu sản phẩm <span id="ts-pcount" class="ts-badge"></span></h2>
           <div class="ts-grid" id="ts-products"></div>
+          <button type="button" class="shop-btn shop-btn-outline ts-more" id="ts-more" hidden></button>
           <p class="ts-empty" id="ts-products-empty" hidden>Không có sản phẩm khớp bộ lọc. <button type="button" id="ts-clear2" class="ts-link">Xoá bộ lọc</button></p>
         </section>
 
@@ -149,9 +150,15 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
       });
     };
 
+    // Hiện 12 mẫu đầu, còn lại bấm "Xem thêm" ("tu" khớp gần hết danh mục: 30 màn cuộn trên điện thoại).
+    const LIMIT = 12;
+    let showAll = false;
+    const moreBtn = document.getElementById('ts-more') as HTMLButtonElement;
     const renderProducts = () => {
       const list = filterProducts(INDEX, state);
-      pWrap.innerHTML = list.map((e) => cardHtml(e, state.q ?? '')).join('');
+      pWrap.innerHTML = (showAll ? list : list.slice(0, LIMIT)).map((e) => cardHtml(e, state.q ?? '')).join('');
+      moreBtn.hidden = showAll || list.length <= LIMIT;
+      moreBtn.textContent = `Xem thêm ${list.length - LIMIT} mẫu`;
       pCount.textContent = String(list.length);
       pEmpty.hidden = list.length > 0;
       updateFacets();
@@ -232,19 +239,29 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
     document.getElementById('ts-filter-close')?.addEventListener('click', closeFilters);
 
     // ---- Wire events ----
-    input.addEventListener('input', () => { state.q = input.value; debouncedRender(); scheduleLog(); });
+    input.addEventListener('input', () => { state.q = input.value; showAll = false; debouncedRender(); scheduleLog(); });
+    moreBtn.addEventListener('click', () => {
+      showAll = true;
+      renderProducts();
+      (pWrap.children[LIMIT] as HTMLElement | undefined)?.focus(); // thẻ là <a>, đưa focus vào mẫu đầu tiên vừa hiện
+    });
     document.querySelectorAll<HTMLElement>('.ts-chips').forEach((grp) => {
       grp.addEventListener('click', (ev) => {
         const btn = (ev.target as HTMLElement).closest('.ts-chip') as HTMLButtonElement | null;
         if (!btn) return;
         const val = btn.dataset.val ?? '';
         state.cat = val;
+        showAll = false;
         syncChips();
         render();
       });
     });
+    // Trước 13/12/2026 nút này chỉ đặt lại state mà không vẽ lại danh sách.
     const clearAll = () => {
       state.cat = '';
+      showAll = false;
+      syncChips();
+      render();
     };
     document.getElementById('ts-clear')?.addEventListener('click', clearAll);
     document.getElementById('ts-clear2')?.addEventListener('click', clearAll);

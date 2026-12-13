@@ -947,3 +947,53 @@ test.describe('26b · Admin — dialog cảnh báo khi Đăng', () => {
     await expect(page.locator('dialog.conflict-dialog')).toHaveCount(0);
   });
 });
+
+// UI/UX đợt 3 (13/12/2026): trang ngắn lại trên điện thoại. Chặn các hành vi dễ hỏng ngầm.
+test.describe('27 · Trang ngắn trên điện thoại', () => {
+  const isMobile = (name: string) => name === 'mobile';
+
+  test('tìm kiếm: hiện 12 mẫu, "Xem thêm" mở hết', async ({ page }) => {
+    await page.goto('/tim-kiem/?q=tu');
+    const cards = page.locator('#ts-products > .ts-card');
+    await expect(cards).toHaveCount(12);
+    const more = page.locator('#ts-more');
+    await expect(more).toBeVisible();
+    await more.click();
+    expect(await cards.count()).toBeGreaterThan(12);
+    await expect(more).toBeHidden();
+  });
+
+  test('trang trụ cột: mục lục neo trỏ đúng khối có thật', async ({ page }) => {
+    await page.goto('/noi-that-quy-nhon/');
+    const hrefs = await page.locator('[data-anchor-nav] a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).hash));
+    expect(hrefs.length).toBeGreaterThan(4);
+    for (const h of hrefs) await expect(page.locator(h)).toHaveCount(1);
+  });
+
+  test('chân trang: điện thoại gập 2 cột dài, máy tính luôn mở', async ({ page }, info) => {
+    await page.goto('/');
+    const folds = page.locator('[data-foot-fold]');
+    await expect(folds).toHaveCount(2);
+    for (const d of await folds.all()) {
+      expect(await d.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(!isMobile(info.project.name));
+    }
+    if (isMobile(info.project.name)) {
+      await folds.first().locator('summary').click();
+      expect(await folds.first().evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);
+    }
+  });
+
+  test('trang trụ cột: chữ gập trên điện thoại vẫn đủ trong HTML', async ({ page, request }, info) => {
+    const html = await (await request.get('/noi-that-quy-nhon/')).text();
+    expect(html).toContain('Bảo hành 2 năm khung gỗ'); // câu cuối khối quy trình, nằm trong phần bị gập
+    await page.goto('/noi-that-quy-nhon/');
+    const btn = page.locator('[data-fold-btn]').first();
+    if (isMobile(info.project.name)) {
+      await expect(btn).toBeVisible();
+      await btn.click();
+      await expect(btn).toBeHidden();
+    } else {
+      await expect(btn).toBeHidden();
+    }
+  });
+});

@@ -123,3 +123,34 @@ test('menu bám theo khi cuộn, kể cả trang page-builder', async ({ page })
     expect(await page.evaluate(() => { scrollTo(200, scrollY); return scrollX; }), path).toBe(0);
   }
 });
+
+// UI/UX đợt 3 (13/12/2026): giá trước mẫu, thanh neo, gập sau 6 mẫu.
+test.describe('Trang nhóm: giá trước, mẫu gập', () => {
+  test('giá đứng trước mẫu, thanh neo có đủ mục', async ({ page }) => {
+    await page.goto('/san-pham/tu-quan-ao/');
+    const gia = await page.locator('#gia').boundingBox();
+    const mau = await page.locator('#mau').boundingBox();
+    expect(gia!.y).toBeLessThan(mau!.y);
+    const hrefs = await page.locator('[data-anchor-nav] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs).toEqual(expect.arrayContaining(['#gia', '#mau', '#hoi', '#bao-gia']));
+  });
+
+  test('hiện 6 mẫu, "Xem thêm" mở hết', async ({ page }) => {
+    await page.goto('/san-pham/tu-quan-ao/');
+    const cards = page.locator('[data-more-grid] > .mau');
+    const total = await cards.count();
+    expect(total).toBeGreaterThan(6);
+    await expect(cards.nth(5)).toBeVisible();
+    await expect(cards.nth(6)).toBeHidden();
+    await page.locator('[data-more]').click();
+    await expect(cards.nth(total - 1)).toBeVisible();
+    await expect(page.locator('[data-more]')).toBeHidden();
+  });
+
+  test('link thẳng tới mẫu đang gập (từ trang tìm kiếm) tự mở', async ({ page }) => {
+    await page.goto('/san-pham/tu-quan-ao/');
+    const lastId = await page.locator('[data-more-grid] > .mau').last().getAttribute('id');
+    await page.goto(`/san-pham/tu-quan-ao/#${lastId}`);
+    await expect(page.locator(`#${lastId}`)).toBeInViewport();
+  });
+});

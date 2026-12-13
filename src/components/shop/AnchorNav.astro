@@ -1,0 +1,69 @@
+---
+/**
+ * Thanh neo dính ngay dưới menu (.shop-nav cao 65px): nhảy nhanh tới các phần của trang dài.
+ * Trên điện thoại cuộn ngang được. Mục đang xem được tô (aria-current) bằng IntersectionObserver.
+ * Dùng ở trang nhóm sản phẩm và trang soạn trong Admin có `toc: true`.
+ */
+interface Item { href: string; label: string; }
+interface Props { items: Item[]; label?: string; style?: string; }
+const { items, label = 'Trong trang này', style } = Astro.props;
+---
+{items.length > 1 && (
+  <nav class="anchor-nav" aria-label={label} style={style} data-anchor-nav data-pagefind-ignore>
+    <ul class="container">
+      {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+    </ul>
+  </nav>
+)}
+
+<style>
+  /* Heading đích không bị menu + thanh neo che khi nhảy tới. */
+  :global(html) { scroll-padding-top: 124px; }
+  .anchor-nav {
+    position: sticky; top: 65px; z-index: 40;
+    background: color-mix(in oklab, var(--shop-bg) 94%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-block: 1px solid var(--shop-line);
+  }
+  ul {
+    list-style: none; margin: 0 auto; display: flex; gap: 4px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  ul::-webkit-scrollbar { display: none; }
+  a {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px;
+    font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--shop-ink-soft);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  li:first-child a { padding-left: 0; }
+  a:hover { color: var(--shop-ink); }
+  a[aria-current='true'] { color: var(--shop-accent-deep); border-bottom-color: currentColor; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-anchor-nav]').forEach((nav) => {
+    const ul = nav.querySelector('ul')!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+    if (!targets.length) return;
+    // Mục đang xem = phần cuối cùng có mép trên đã qua mép dưới 2 thanh dính (124px).
+    // Không dùng IntersectionObserver: khi nhảy tới #mau, khối giá liền trước vẫn chạm dải quan sát.
+    let cur = '';
+    const mark = () => {
+      // Bỏ qua mục bị CSS ẩn ở cỡ màn này (vd "Ước tính" đứng cạnh bảng giá trên máy tính).
+      const t = [...targets].reverse().find((x) => links.find((a) => a.hash.slice(1) === x.id)?.offsetParent && x.getBoundingClientRect().top <= 130);
+      const id = t?.id ?? '';
+      if (id === cur) return;
+      cur = id;
+      links.forEach((a) => {
+        if (id && a.hash.slice(1) === id) {
+          a.setAttribute('aria-current', 'true');
+          ul.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        } else a.removeAttribute('aria-current');
+      });
+    };
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); }, { passive: true });
+    mark();
+  });
+</script>

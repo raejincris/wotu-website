@@ -22,15 +22,17 @@ const extraPages = navPages('shop');
           </p>
         )}
       </div>
-      <div class="shop-foot-col">
-        <h5>Sản phẩm</h5>
+      {/* Điện thoại: 2 cột dài gập lại, bấm tiêu đề mới mở (script dưới). Máy tính và
+          không JS: luôn mở. Cột Liên hệ ngắn, khách hay cần nên không gập. */}
+      <details class="shop-foot-col" open data-foot-fold>
+        <summary><h5>Sản phẩm</h5></summary>
         <ul>
           {nhomList.map((n) => <li><a href={`/san-pham/${n.slug}/`}>{n.tenNgan ?? n.ten}</a></li>)}
           <li><a href="/combo/">Chi phí theo phòng</a></li>
         </ul>
-      </div>
-      <div class="shop-foot-col">
-        <h5>Hỗ trợ</h5>
+      </details>
+      <details class="shop-foot-col" open data-foot-fold>
+        <summary><h5>Hỗ trợ</h5></summary>
         <ul>
           <li><a href="/bao-hanh-doi-tra/">Chính sách bảo hành</a></li>
           <li><a href="/giao-hang-lap-dat/">Giao hàng &amp; lắp đặt</a></li>
@@ -41,7 +43,7 @@ const extraPages = navPages('shop');
           <li><a href="/studio/">Studio thiết kế ↗</a></li>
           {extraPages.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
         </ul>
-      </div>
+      </details>
       <div class="shop-foot-col">
         <h5>Liên hệ</h5>
         <ul>
@@ -77,9 +79,33 @@ const extraPages = navPages('shop');
       <span>Studio + Xưởng tại Quy Nhơn, Gia Lai</span>
     </div>
   </div>
+  {/* Chạy ngay lúc dựng trang (không đợi module): gập trước khi vẽ, chân trang không bị xô (CLS). */}
+  <script is:inline>(function(){var mq=matchMedia('(max-width: 680px)'),f=document.querySelectorAll('[data-foot-fold]');function sync(){f.forEach(function(d){d.open=!mq.matches;});}sync();mq.addEventListener('change',sync);f.forEach(function(d){var s=d.querySelector('summary');s&&s.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});});})();</script>
 </footer>
 
+
+
 <style>
+  .shop-foot-col summary { list-style: none; cursor: default; }
+  .shop-foot-col summary::-webkit-details-marker { display: none; }
+  @media (max-width: 680px) {
+    .shop-footer { padding: 44px 0 24px; }
+    .shop-foot-legal { margin-top: 28px; padding-top: 20px; }
+    .shop-foot-bottom { flex-direction: column; gap: 4px; }
+    .shop-foot-grid { gap: 0 !important; }
+    .shop-foot-about { padding-bottom: 28px; }
+    .shop-foot-col { border-top: 1px solid color-mix(in oklab, var(--shop-bg) 14%, transparent); }
+    .shop-foot-col summary {
+      cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .shop-foot-col summary h5 { margin: 0 !important; }
+    .shop-foot-col summary::after { content: "+"; font-size: 22px; font-weight: 300; line-height: 1; color: color-mix(in oklab, var(--shop-bg) 75%, transparent); }
+    .shop-foot-col[open] summary::after { content: "−"; }
+    .shop-foot-col ul { padding-bottom: 20px !important; }
+    div.shop-foot-col { padding-top: 18px; }
+    div.shop-foot-col ul { padding-bottom: 0 !important; }
+    div.shop-foot-col h5 { margin-bottom: 14px !important; }
+  }
   /* Khối pháp nhân (NĐ 52/2013 Điều 29). Đặt trên dải copyright, cùng tông fine-print. */
   .shop-foot-legal {
     margin-top: 44px;

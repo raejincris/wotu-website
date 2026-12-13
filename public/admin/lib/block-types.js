@@ -13,6 +13,11 @@ export const BLOCK_TYPES = {
       { key: 'eyebrow', label: 'Eyebrow (dòng nhỏ)', type: 'text' },
       { key: 'heading', label: 'Tiêu đề', type: 'text', hint: 'Cho phép &lt;em&gt; in nghiêng' },
       { key: 'body', label: 'Nội dung', type: 'area', hint: 'Cho phép &lt;em&gt;, &lt;a&gt;, &lt;br/&gt;' },
+      { key: 'image', label: 'Ảnh (tuỳ chọn)', type: 'image' },
+      { key: 'imageAlt', label: 'Mô tả ảnh (alt)', type: 'text', hint: 'Tả đúng ảnh: phòng nào, công trình nào' },
+      { key: 'fold', label: 'Gập bớt trên điện thoại?', type: 'select', options: [
+        { value: false, label: 'Không' }, { value: true, label: 'Có, hiện nút "Đọc tiếp"' },
+      ] },
       { key: 'align', label: 'Căn lề', type: 'select', options: [
         { value: 'left', label: 'Trái' }, { value: 'center', label: 'Giữa' },
       ] },
@@ -106,6 +111,8 @@ export const BLOCK_TYPES = {
       { key: 'items', label: 'Các điểm nổi bật', type: 'list', itemLabel: 'Thêm điểm',
         itemFields: [
           { key: 'icon', label: 'Icon (emoji)', type: 'text', hint: 'VD: 🛋️ 🚚 🛡️' },
+          { key: 'image', label: 'Ảnh (có ảnh thì thay icon)', type: 'image' },
+          { key: 'imageAlt', label: 'Mô tả ảnh (alt)', type: 'text' },
           { key: 'heading', label: 'Tiêu đề', type: 'text' },
           { key: 'text', label: 'Mô tả', type: 'area' },
         ] },
@@ -128,6 +135,9 @@ export const BLOCK_TYPES = {
             { value: false, label: 'Không' }, { value: true, label: 'Có' },
           ] },
         ] },
+      { key: 'fold', label: 'Gập bớt trên điện thoại?', type: 'select', options: [
+        { value: false, label: 'Không' }, { value: true, label: 'Có, hiện 6 câu đầu' },
+      ] },
     ],
     defaults: { heading: '', items: [
       { question: 'Câu hỏi mẫu?', answer: '<p>Câu trả lời mẫu.</p>', open: false },

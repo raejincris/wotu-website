@@ -3,6 +3,9 @@
  * FAQPage nếu có ít nhất 1 mục — giúp Google hiển thị rich snippet. */
 interface Props { block: any; }
 const { block } = Astro.props;
+// `fold: true`: điện thoại chỉ hiện 6 câu đầu + nút "Xem thêm N câu hỏi" (câu ẩn vẫn trong HTML và JSON-LD).
+const fold = block.fold === true || block.fold === 'true';
+const SHOW = 6;
 const items = (Array.isArray(block.items) ? block.items : []).filter(
   (it: any) => it && it.question && it.answer,
 );
@@ -31,6 +34,12 @@ const jsonLd = items.length > 0
       ))}
     </div>
   )}
+  {fold && items.length > SHOW + 2 && (
+    <>
+      <button type="button" class="faq-more" data-faq-more hidden>Xem thêm {items.length - SHOW} câu hỏi</button>
+      <script is:inline>(function(){var b=document.currentScript.previousElementSibling,f=b.previousElementSibling;if(matchMedia('(max-width: 600px)').matches){f.classList.add('is-folded');b.hidden=false;b.onclick=function(){f.classList.remove('is-folded');b.hidden=true;var n=f.children[6];n&&n.querySelector('summary').focus();};}})();</script>
+    </>
+  )}
 </div>
 
 {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
@@ -53,4 +62,17 @@ const jsonLd = items.length > 0
   .faq .ans :global(p) { margin: 0 0 8px; }
   .faq .ans :global(ul), .faq .ans :global(ol) { padding-left: 20px; margin: 0 0 8px; }
   .faq .ans :global(a) { color: var(--shop-accent-deep); text-decoration: underline; }
+  .faq-more {
+    align-self: flex-start; min-height: 44px; padding: 0; background: none; cursor: pointer;
+    font: 600 15px/1 var(--shop-sans); color: var(--shop-accent-deep); text-decoration: underline; text-underline-offset: 4px;
+  }
+  .faq.is-folded > :nth-child(n + 7) { display: none; }
+  @media (min-width: 601px) { .faq-more { display: none; } .faq.is-folded > :nth-child(n + 7) { display: block; } }
+  @media (max-width: 600px) {
+    .blk-faq { gap: 24px; }
+    .faq { gap: 8px; }
+    .faq summary { padding: 14px 16px; font-size: 18px; min-height: 56px; }
+    .faq summary::after { width: 28px; height: 28px; }
+    .faq .ans { padding: 0 16px 18px; }
+  }
 </style>

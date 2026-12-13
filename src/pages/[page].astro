@@ -12,6 +12,7 @@ import ShopFooter from '../components/shop/Footer.astro';
 import StudioNav from '../components/Nav.astro';
 import StudioFooter from '../components/Footer.astro';
 import BlockRenderer from '../components/shop/blocks/BlockRenderer.astro';
+import AnchorNav from '../components/shop/AnchorNav.astro';
 import { resolveLayout } from '../lib/section-layout';
 
 export function getStaticPaths() {
@@ -29,6 +30,13 @@ const secStyle = (id: string) => `order:${L.order(id)};${L.on(id) ? '' : 'displa
 const isStudio = data.template === 'studio';
 const title = data.title ? `${data.title} · WOTU` : undefined;
 const description = data.description || undefined;
+// Mục lục neo (trang shop có `toc: true`): các khối đang bật có `tocLabel`, theo thứ tự hiển thị.
+// Đặt ngay sau khối hiển thị đầu tiên (cùng giá trị CSS order, đứng sau trong DOM).
+const visible = blocks.filter((b: any) => L.on(b.id)).sort((a: any, b: any) => L.order(a.id) - L.order(b.id));
+const firstId = visible[0]?.id;
+const toc = data.toc && !isStudio
+  ? visible.filter((b: any) => typeof b.tocLabel === 'string' && b.tocLabel.trim()).map((b: any) => ({ href: `#${b.id}`, label: b.tocLabel.trim() }))
+  : [];
 ---
 {isStudio ? (
   <BaseLayout title={title} description={description}>
@@ -47,9 +55,12 @@ const description = data.description || undefined;
     <ShopNav />
     <div class="cms-sections" style="display:flex; flex-direction:column;">
       {blocks.map((b: any) => (
-        <section class="shop-reveal blk-section" data-cms-section={b.id} style={secStyle(b.id)}>
-          <BlockRenderer block={b} />
-        </section>
+        <>
+          <section class="shop-reveal blk-section" id={b.id} data-cms-section={b.id} style={secStyle(b.id)}>
+            <BlockRenderer block={b} />
+          </section>
+          {b.id === firstId && toc.length > 1 && <AnchorNav items={toc} label="Mục lục trang" style={`order:${L.order(b.id)}`} />}
+        </>
       ))}
     </div>
     <ShopFooter />

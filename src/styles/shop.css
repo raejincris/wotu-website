@@ -374,6 +374,8 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
   cursor: pointer;
 }
+/* display:inline-flex ở trên đè thuộc tính hidden: nút "Xem thêm" ẩn bằng JS phải ẩn được. */
+.shop .shop-btn[hidden] { display: none; }
 .shop .shop-btn-primary { background: var(--shop-ink); color: var(--shop-bg); }
 .shop .shop-btn-primary:hover {
   background: var(--shop-accent);
@@ -426,6 +428,9 @@ html.wotu-shop-drawer-open { overflow: hidden; }
    SECTION HEADERS
    ============================================================ */
 .shop section { padding: var(--shop-section-py) 0; }
+/* Điện thoại: 100px trên + 100px dưới mỗi khối là gần 4 màn khoảng trắng ở trang
+   13 khối (/noi-that-quy-nhon/). 48px vẫn tách khối rõ. body.shop thắng [data-shop-density]. */
+@media (max-width: 680px) { body.shop { --shop-section-py: 48px; } }
 .shop .section-head {
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: 32px; margin-bottom: 50px;
@@ -698,7 +703,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 /* `min-width: 0`: grid item mặc định min-width:auto → track 1fr phình theo min-content
    của lưới kết quả (auto-fill) và đẩy trang tràn ngang ở ≤1440px. */
 .shop .ts-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 44px; align-items: start; }
-.shop .ts-results { min-width: 0; }
+.shop .ts-results { min-width: 0; min-height: 70vh; } /* giữ chỗ cho kết quả vẽ bằng JS: chân trang nằm dưới màn đầu, không bị đẩy (CLS 0,25 trên máy chậm) */
 
 .shop .ts-filters { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 22px; }
 .shop .ts-fgroup { display: flex; flex-direction: column; gap: 10px; }
@@ -757,6 +762,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .ts-link { color: var(--shop-accent-deep); border-bottom: 1px solid currentColor; cursor: pointer; background: none; font-size: inherit; }
 
 .shop .ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
+.shop .ts-more { margin-top: 24px; }
 .shop .ts-card { display: flex; flex-direction: column; }
 .shop .ts-card-media {
   position: relative; aspect-ratio: 4 / 3; overflow: hidden;
@@ -825,4 +831,12 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 @media (min-width: 861px) { .shop .ts-filter-overlay { display: none; } }
 @media (max-width: 560px) {
   .shop .ts-content-thumb { width: 68px; height: 56px; }
+  /* Kết quả sản phẩm thành danh sách gọn: ảnh vuông bên trái, tên + giá bên phải.
+     Trước đây mỗi thẻ là ảnh 4:3 rộng cả màn, "tu" ra 30 màn cuộn. */
+  .shop .ts-grid { grid-template-columns: 1fr; gap: 0; }
+  .shop .ts-card { flex-direction: row; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--shop-line); }
+  .shop .ts-card-media { width: 84px; aspect-ratio: 1; flex: none; border-radius: 10px; }
+  .shop .ts-card-body { padding: 0; min-width: 0; }
+  .shop .ts-card-title { font-size: 18px; margin-bottom: 4px; }
+  .shop .ts-content-item { padding: 12px 0; }
 }
