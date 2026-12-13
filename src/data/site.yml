@@ -42,7 +42,7 @@ forms:
 analytics:
   cfBeaconToken: 54a42c6c23c340f0a1b571408d637133
   # PostHog (chế độ không cookie) — mã dự án phc_… (công khai). Rỗng = tắt. Xem src/components/PostHog.astro.
-  posthogKey: ""
+  posthogKey: "phc_AbbNP6pKYAaWqvfBEaemxSoqgv3QFcav2ckjeoDJ6RdZ"
   # Vùng lúc tạo tài khoản PostHog: us | eu
   posthogRegion: us
 # Nhãn UI cho phần đọc bài (blog + dự án), đưa ra YAML để editor sửa được.
