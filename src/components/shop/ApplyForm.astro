@@ -150,6 +150,7 @@ const options = [...positions.map((p) => p.title), positionOther];
 <script>
   import { viValidate } from '../../lib/form-vi';
   import { toast } from '../../lib/shop-store';
+  import { phLog } from '../../lib/ph-log';
 
   const form = document.getElementById('wotu-apply-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('wotu-apply-submit') as HTMLButtonElement | null;
@@ -180,6 +181,8 @@ const options = [...positions.map((p) => p.title), positionOther];
 
         if (response.ok && json.success) {
           form.reset();
+          (window as any).posthog?.capture('job_application_submitted', { page_path: location.pathname });
+          phLog('info', 'job application accepted');
           feedback.style.color = 'var(--shop-accent-2-deep)';
           feedback.textContent =
             form.dataset.successMessage ?? 'Cảm ơn bạn đã ứng tuyển · WOTU sẽ liên hệ lại sớm.';
@@ -189,6 +192,7 @@ const options = [...positions.map((p) => p.title), positionOther];
           throw new Error(json.message || 'Server error');
         }
       } catch (err) {
+        phLog('error', 'job application submit failed');
         feedback.style.color = '#94543D';
         feedback.textContent = 'Có lỗi xảy ra. Vui lòng thử lại hoặc gửi CV qua email.';
         submitBtn.disabled = false;

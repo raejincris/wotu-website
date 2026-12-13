@@ -74,6 +74,7 @@ export function initShareRows(): void {
         nativeBtn.addEventListener('click', async () => {
           try {
             await navigator.share({ title, url });
+            (window as any).posthog?.capture('article_link_copied', { method: 'native_share', page_path: location.pathname });
           } catch {
             /* user huỷ — bỏ qua */
           }
@@ -86,6 +87,7 @@ export function initShareRows(): void {
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         const ok = await copyLink(url);
+        if (ok) (window as any).posthog?.capture('article_link_copied', { method: 'copy', page_path: location.pathname });
         studioToast(ok ? 'Đã sao chép liên kết' : 'Không sao chép được, hãy thử lại');
       });
     }

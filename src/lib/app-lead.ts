@@ -14,6 +14,7 @@
 import { takeTurnstileToken } from './turnstile';
 import { trackContact } from './contact-track';
 import { readLanding } from './landing';
+import { phLog } from './ph-log';
 
 export type AppLeadKind = 'lien_he' | 'tu_van_combo' | 'gio_hang';
 
@@ -29,7 +30,11 @@ export async function sendLeadToApp(
     const phone = get('phone');
     if (!phone) return;
     const hp = get('botcheck');
-    if (!hp) trackContact('form');
+    if (!hp) {
+      trackContact('form');
+      (window as any).posthog?.capture('lead_submitted', { lead_kind: kind, page_path: location.pathname });
+      phLog('info', 'lead forwarded to app', { lead_kind: kind });
+    }
     // Bot dính bẫy thì khỏi tốn công giải Turnstile — app tự bỏ qua theo `hp`.
     const ts = hp ? '' : await takeTurnstileToken(form ?? null);
     const need = get('nhu_cau');
@@ -53,8 +58,9 @@ export async function sendLeadToApp(
       keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
       body,
-    }).catch(() => {});
+    }).catch(() => phLog('warn', 'lead forward to app failed', { lead_kind: kind }));
   } catch {
+    phLog('error', 'lead forward threw before sending', { lead_kind: kind });
     // Không bao giờ làm hỏng form vì đường phụ này.
   }
 }

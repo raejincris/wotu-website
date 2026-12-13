@@ -14,6 +14,7 @@ const sent = new Set<ContactEvent>();
 export function trackContact(e: ContactEvent): void {
   if (sent.has(e) || location.search.includes('cms=1')) return;
   sent.add(e);
+  if (e !== 'form') (window as any).posthog?.capture('contact_link_clicked', { method: e, page_path: location.pathname });
   try {
     // Chuỗi thuần = text/plain → không preflight, vẫn gửi được khi trang đang chuyển sang Zalo/điện thoại.
     navigator.sendBeacon(ENDPOINT, JSON.stringify({ e, p: location.pathname }));

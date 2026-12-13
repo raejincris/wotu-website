@@ -36,6 +36,7 @@ const {
 
 <script>
   import { viValidate } from '../lib/form-vi';
+  import { phLog } from '../lib/ph-log';
 
   document.querySelectorAll<HTMLFormElement>('.nl-form').forEach((form) => {
     viValidate(form);
@@ -56,10 +57,13 @@ const {
         const json = await res.json();
         if (res.ok && json.success) {
           form.reset();
+          (window as any).posthog?.capture('newsletter_subscribed', { variant: form.closest('.nl')?.classList.contains('nl-shop') ? 'shop' : 'studio', page_path: location.pathname });
+          phLog('info', 'newsletter subscription accepted', { variant: form.closest('.nl')?.classList.contains('nl-shop') ? 'shop' : 'studio' });
           if (fb) fb.textContent = form.dataset.success ?? 'Cảm ơn bạn đã đăng ký!';
           if (btn) btn.textContent = 'Đã đăng ký ✓';
         } else { throw new Error(json.message || 'error'); }
       } catch {
+        phLog('error', 'newsletter subscription failed');
         if (fb) { fb.textContent = 'Có lỗi xảy ra, vui lòng thử lại.'; fb.classList.add('err'); }
         if (btn) { btn.disabled = false; btn.textContent = 'Đăng ký'; }
       }
