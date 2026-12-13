@@ -4,6 +4,7 @@ import '../styles/global.css';
 // chân trang, form, thang chữ. global.css vẫn giữ cho các component Studio cũ.
 import '../styles/shop.css';
 import site from '../data/site.yml';
+import PostHog from '../components/PostHog.astro';
 import theme from '../data/theme.yml';
 import ContactBar from '../components/ContactBar.astro';
 import RevealOnScroll from '../components/shop/RevealOnScroll.astro';
@@ -64,7 +65,7 @@ const studioThemeCss = `html[data-theme]{--earth:${studioEarth};--accent:${studi
     <script is:inline>document.documentElement.classList.add('js-reveal')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://unpkg.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://avatars.githubusercontent.com; connect-src 'self' https://api.web3forms.com https://app.wotu.vn https://api.github.com https://github.com https://unpkg.com https://cloudflareinsights.com https://wotu-search-log.raejin-cris.workers.dev; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://github.com https://api.web3forms.com;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://unpkg.com https://static.cloudflareinsights.com https://challenges.cloudflare.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://avatars.githubusercontent.com; connect-src 'self' https://api.web3forms.com https://app.wotu.vn https://api.github.com https://github.com https://unpkg.com https://cloudflareinsights.com https://wotu-search-log.raejin-cris.workers.dev https://us.i.posthog.com https://eu.i.posthog.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://github.com https://api.web3forms.com;" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -152,5 +153,6 @@ const studioThemeCss = `html[data-theme]{--earth:${studioEarth};--accent:${studi
         }
       `} />
     )}
+    <PostHog />
   </body>
 </html>

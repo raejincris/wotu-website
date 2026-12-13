@@ -3,7 +3,7 @@
 # body cho phép HTML (p, ul, li, strong, code, a, em).
 # Token động (thay từ site.yml lúc build): {{email}} {{hotline}} {{hotlineTel}}
 #   {{addressLine1}} {{addressCity}}. Đừng sửa tên token.
-updated: "03/05/2026"
+updated: "13/12/2026"
 sections:
   - heading: "Nguyên tắc"
     body: |
@@ -20,6 +20,7 @@ sections:
         <li><strong>Mô tả dự án</strong>: để chúng tôi hiểu nhu cầu trước khi gặp mặt.</li>
       </ul>
       <p>Khi bạn duyệt website, hệ thống tự động ghi nhận một số thông tin kỹ thuật ẩn danh: trình duyệt, hệ điều hành, quốc gia (chỉ cấp quốc gia, không định vị chính xác), trang đã xem. Dữ liệu này <strong>không gắn với danh tính cá nhân</strong>, không sử dụng cookie tracking, và được cung cấp bởi Cloudflare Web Analytics.</p>
+      <p>Để biết khách tìm thấy điều mình cần hay không, chúng tôi dùng thêm <strong>PostHog</strong> ở <strong>chế độ không cookie</strong>: ghi nhận trang đã xem, nút đã bấm và thứ tự các trang trong một lượt truy cập. PostHog không đặt cookie, không lưu gì trên trình duyệt của bạn, không ghi lại nội dung bạn gõ vào form và không quay lại màn hình. Lượt truy cập được nhận diện bằng một mã băm ẩn danh do PostHog tính trên máy chủ của họ, <strong>không gắn với tên, email hay số điện thoại</strong>.</p>
       <p>Chúng tôi cũng đếm số lượt bấm nút gọi, nút Zalo và gửi form theo từng trang. Phần đếm này chỉ gồm loại nút, trang và thời điểm, <strong>không kèm số điện thoại, địa chỉ IP hay cookie</strong>.</p>
 
   - heading: "2. Mục đích sử dụng"
@@ -37,6 +38,7 @@ sections:
       <ul>
         <li><strong>Web3Forms</strong> (web3forms.com), chuyển nội dung form từ website đến hộp thư email của studio. Dữ liệu lưu tạm trên server Web3Forms ≤ 7 ngày.</li>
         <li><strong>Cloudflare</strong> (cloudflare.com), hosting, CDN, và Web Analytics ẩn danh.</li>
+        <li><strong>PostHog</strong> (posthog.com), phân tích hành vi duyệt web ẩn danh ở chế độ không cookie. Máy chủ của PostHog đặt ở nước ngoài.</li>
         <li><strong>GitHub</strong> (github.com), lưu trữ source code website (không chứa dữ liệu khách hàng).</li>
       </ul>
       <p>Tất cả các bên trên đều có chính sách bảo mật riêng và tuân thủ tiêu chuẩn quốc tế.</p>
