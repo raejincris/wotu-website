@@ -252,42 +252,5 @@ export function parsePriceString(s: string): number {
   return Number(s.replace(/[^\d]/g, '')) || 0;
 }
 
-/** Mini toast — non-blocking notification at top of viewport. */
-export function toast(msg: string, opts: { type?: 'success' | 'info' | 'error' } = {}): void {
-  if (typeof document === 'undefined') return;
-  const root =
-    document.getElementById('wotu-toast-root') ||
-    (() => {
-      const d = document.createElement('div');
-      d.id = 'wotu-toast-root';
-      d.style.cssText =
-        'position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;';
-      document.body.appendChild(d);
-      return d;
-    })();
-  const el = document.createElement('div');
-  const bg =
-    opts.type === 'error'
-      ? '#94543D'
-      : opts.type === 'info'
-        ? '#2A2520'
-        : '#4E6F5D';
-  el.style.cssText = `
-    background:${bg};color:#FBF7F0;padding:12px 22px;border-radius:999px;
-    font:600 14px/1 'Inter',system-ui,sans-serif;
-    box-shadow:0 14px 30px -10px rgba(0,0,0,.25);
-    opacity:0;transform:translateY(-12px);
-    transition:opacity .25s ease,transform .25s ease;pointer-events:auto;
-  `;
-  el.textContent = msg;
-  root.appendChild(el);
-  requestAnimationFrame(() => {
-    el.style.opacity = '1';
-    el.style.transform = 'none';
-  });
-  setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(-12px)';
-    setTimeout(() => el.remove(), 250);
-  }, 2400);
-}
+/** Thông báo nổi: dùng chung module src/lib/toast.ts (một kiểu cho cả site). */
+export { toast } from './toast';

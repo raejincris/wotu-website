@@ -213,13 +213,13 @@ const serviceSchema = {
         <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: var(--bone); max-width: 18ch;">Bắt đầu từ một cuộc trò chuyện.</h2>
         <p style="margin-top: 12px; font-size: 15px; color: var(--sand); max-width: 44ch;">Gọi <a href="tel:0933774708" style="color: var(--bone); border-bottom: 1px solid var(--bone);">0933 774 708</a> hoặc để lại thông tin, chúng tôi sẽ khảo sát và tư vấn miễn phí.</p>
       </div>
-      <a href="/studio/#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 16px 32px; background: var(--bone); color: var(--ink); font-family: var(--font-mono); font-size: 14px; border-radius: 4px;">Đặt tư vấn →</a>
+      <a href="/studio/#contact" class="shop-btn shop-btn-light">Đặt tư vấn <span class="arr" aria-hidden="true">→</span></a>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px;">
-      <span style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); align-self: center;">Dịch vụ khác:</span>
+      <span style="font-size: 16px; color: var(--earth); align-self: center;">Dịch vụ khác:</span>
       {others.map((o) => (
-        <a href={`/studio/dich-vu/${o.slug}/`} style="font-family: var(--font-mono); font-size: 14px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; display: inline-flex; align-items: center; min-height: 44px;">{o.navName} →</a>
+        <a href={`/studio/dich-vu/${o.slug}/`} style="font-size: 16px; color: var(--ink); background: var(--linen); border-radius: 999px; padding: 12px 18px; display: inline-flex; align-items: center; min-height: 44px;">{o.navName} →</a>
       ))}
     </div>
   </section>

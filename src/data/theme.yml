@@ -9,10 +9,8 @@ studio:
   accent: "#AC7344"
 
 shop:
-  # Bảng màu nền có sẵn: warm (mặc định) | sunny | sage | rose
-  palette: "warm"
   # Mật độ khoảng cách: cozy (chật) | comfy (vừa) | airy (thoáng)
   density: "comfy"
-  # Ghi đè màu nhấn shop (để trống = dùng theo palette). VD: #C97B5E
+  # Ghi đè màu nhấn shop (để trống = dùng màu mặc định). VD: #C97B5E
   accent: ""
   accentDeep: ""

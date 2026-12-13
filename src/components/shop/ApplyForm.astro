@@ -31,7 +31,6 @@ const options = [...positions.map((p) => p.title), positionOther];
 <section id={id} class="apply shop-reveal">
   <div class="container apply-inner">
     <div class="apply-head">
-      <span class="eyebrow">Ứng tuyển</span>
       <h2 set:html={heading} />
       {intro && <p class="apply-intro">{intro}</p>}
     </div>
@@ -106,11 +105,10 @@ const options = [...positions.map((p) => p.title), positionOther];
     color: var(--shop-ink);
   }
   .apply-head :global(h2 em) { font-style: italic; color: var(--shop-accent-deep); }
-  .apply-head .eyebrow { justify-content: center; }
   .apply-intro { margin: 14px auto 0; max-width: 56ch; color: var(--shop-ink-soft); font-size: 16px; line-height: 1.6; }
 
   .apply-form {
-    background: var(--shop-bg-card); border: 1px solid var(--shop-line);
+    background: var(--shop-bg-soft);
     border-radius: var(--shop-radius-lg); padding: 32px;
     display: flex; flex-direction: column; gap: 20px;
   }
@@ -189,7 +187,7 @@ const options = [...positions.map((p) => p.title), positionOther];
           throw new Error(json.message || 'Server error');
         }
       } catch (err) {
-        feedback.style.color = '#94543D';
+        feedback.style.color = 'var(--shop-accent-deep)';
         feedback.textContent = 'Có lỗi xảy ra. Vui lòng thử lại hoặc gửi CV qua email.';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Gửi hồ sơ';

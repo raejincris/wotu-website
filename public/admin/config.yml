@@ -758,10 +758,9 @@ collections:
               - { name: earth, label: 'Màu nhấn editorial (--earth)', widget: color, hint: 'Nên đủ đậm để đọc rõ trên nền kem' }
               - { name: accent, label: 'Màu accent ấm (--accent)', widget: color }
           - name: shop
-            label: 'Shop — bảng màu & mật độ'
+            label: 'Shop — mật độ & màu nhấn'
             widget: object
             fields:
-              - { name: palette, label: 'Bảng màu nền', widget: select, options: ['warm', 'sunny', 'sage', 'rose'], default: 'warm' }
               - { name: density, label: 'Mật độ', widget: select, options: ['cozy', 'comfy', 'airy'], default: 'comfy' }
-              - { name: accent, label: 'Ghi đè màu nhấn shop (để trống = theo bảng màu)', widget: string, required: false }
+              - { name: accent, label: 'Ghi đè màu nhấn shop (để trống = màu mặc định)', widget: string, required: false }
               - { name: accentDeep, label: 'Màu nhấn đậm (hover)', widget: string, required: false }

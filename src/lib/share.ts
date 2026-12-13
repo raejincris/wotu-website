@@ -1,34 +1,10 @@
 // Chia sẻ bài viết — Web Share API với fallback copy-link + toast nhẹ.
-// Dùng bởi ShareRow.astro (Studio). Không phụ thuộc shop-store (khác phần).
+// Dùng bởi ShareRow.astro và Contact.astro. Thông báo dùng chung src/lib/toast.ts.
+import { toast } from './toast';
 
-/** Toast tối giản cho Studio, auto-fade. An toàn gọi nhiều lần. */
+/** Giữ tên cũ cho chỗ đang gọi; nay dùng thông báo chung của cả site. */
 export function studioToast(message: string): void {
-  if (typeof document === 'undefined') return;
-  let host = document.getElementById('studio-toast');
-  if (!host) {
-    host = document.createElement('div');
-    host.id = 'studio-toast';
-    host.setAttribute('role', 'status');
-    host.setAttribute('aria-live', 'polite');
-    host.style.cssText =
-      'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);' +
-      'z-index:1200;background:var(--bark,#2a2118);color:var(--bone,#f4efe6);' +
-      'font-family:var(--font-mono,monospace);font-size:13px;letter-spacing:0.06em;' +
-      'padding:12px 18px;border-radius:2px;opacity:0;transition:opacity .25s,transform .25s;' +
-      'pointer-events:none;max-width:88vw;text-align:center;';
-    document.body.appendChild(host);
-  }
-  const el = host;
-  el.textContent = message;
-  // force reflow để transition chạy lại khi gọi liên tiếp
-  void el.offsetWidth;
-  el.style.opacity = '1';
-  el.style.transform = 'translateX(-50%) translateY(0)';
-  window.clearTimeout((el as any).__t);
-  (el as any).__t = window.setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateX(-50%) translateY(8px)';
-  }, 2200);
+  toast(message);
 }
 
 /** Sao chép URL vào clipboard. Trả về true nếu thành công. */
@@ -86,7 +62,7 @@ export function initShareRows(): void {
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         const ok = await copyLink(url);
-        studioToast(ok ? 'Đã sao chép liên kết' : 'Không sao chép được, hãy thử lại');
+        toast(ok ? 'Đã sao chép liên kết' : 'Không sao chép được, hãy thử lại', { type: ok ? 'success' : 'error' });
       });
     }
   });

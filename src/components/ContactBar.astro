@@ -18,10 +18,10 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 <style>
   .cbar { display: none; }
   @media (max-width: 768px) {
-    .cbar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FBF7F0; box-shadow: 0 -8px 24px -12px rgba(40, 34, 30, .28); } /* thanh nổi thật: bóng thay đường kẻ */
-    .cbar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid #28221E; color: #28221E; font: 600 16px/1 'Inter', 'Inter Fallback', sans-serif; text-decoration: none; }
-    .cbar .cbar-main { background: #28221E; color: #FBF7F0; }
-    .cbar a:focus-visible { outline: 2px solid #94543D; outline-offset: 2px; }
+    .cbar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--shop-bg); box-shadow: var(--shop-shadow-edge); } /* thanh nổi thật: bóng thay đường kẻ */
+    .cbar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid var(--shop-ink); color: var(--shop-ink); font: 600 16px/1 var(--shop-sans); text-decoration: none; }
+    .cbar .cbar-main { background: var(--shop-ink); color: var(--shop-bg); }
+    .cbar a:focus-visible { outline: 2px solid var(--shop-accent-deep); outline-offset: 2px; }
     :global(body) { padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
     .cbar[data-off] { visibility: hidden; }
   }

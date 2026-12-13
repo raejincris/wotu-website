@@ -1,6 +1,7 @@
 /**
  * editors/theme.js — Tuỳ biến giao diện (src/data/theme.yml)
- * Studio: màu --earth + --accent. Shop: palette + density + (tuỳ chọn) accent.
+ * Studio: màu --earth + --accent. Shop: density + (tuỳ chọn) accent.
+ * Bảng màu chỉ còn một (3 bảng dự phòng gỡ 13/12/2026).
  * Có cảnh báo tương phản WCAG AA + xem trước swatch. Token gốc vẫn ở CSS;
  * file này chỉ override (default = giao diện hiện tại).
  */
@@ -18,12 +19,6 @@ const BONE = '#F5F0E8';       // nền studio để kiểm tương phản --eart
 const SHOP_BG = '#FBF7F0';    // nền shop
 const WHITE = '#FFFFFF';
 
-const PALETTES = [
-  { value: 'warm', label: 'Ấm (mặc định) — kem + đất nung' },
-  { value: 'sunny', label: 'Nắng — vàng ấm' },
-  { value: 'sage', label: 'Xanh rêu' },
-  { value: 'rose', label: 'Hồng đất' },
-];
 const DENSITIES = [
   { value: 'cozy', label: 'Chật (cozy)' },
   { value: 'comfy', label: 'Vừa (comfy)' },
@@ -101,13 +96,12 @@ export async function init({ token, showToast, setLoading }) {
     </div>
 
     <div class="form-card">
-      <p class="form-card-title">Shop — bảng màu &amp; mật độ</p>
-      ${selectRow('sh_palette', 'Bảng màu nền', sh.palette || 'warm', PALETTES)}
+      <p class="form-card-title">Shop — mật độ &amp; màu nhấn</p>
       ${selectRow('sh_density', 'Mật độ khoảng cách', sh.density || 'comfy', DENSITIES)}
       <div class="form-row">
         <label class="form-label" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
           <input type="checkbox" id="sh_accent_on" ${hasShopAccent ? 'checked' : ''} />
-          Ghi đè màu nhấn shop (thay vì theo bảng màu)
+          Ghi đè màu nhấn shop (thay vì màu mặc định)
         </label>
       </div>
       <div id="sh_accent_wrap" style="${hasShopAccent ? '' : 'display:none;'}">
@@ -177,12 +171,12 @@ export async function init({ token, showToast, setLoading }) {
       obj.studio = { ...(obj.studio || {}), earth: g('st_earth'), accent: g('st_accent') };
       obj.shop = {
         ...(obj.shop || {}),
-        palette: g('sh_palette'),
         density: g('sh_density'),
         accent: accentOn.checked ? g('sh_accent') : '',
         accentDeep: accentOn.checked ? g('sh_accentDeep') : '',
       };
 
+      delete obj.shop.palette;
       const newYaml = yaml().dump(obj, { lineWidth: -1, noRefs: true, quotingType: '"' });
       const msg = footer.querySelector('#commit-msg-theme').value.trim() || defaultMsg;
       const { commitUrl } = await putFile(token, FILE, newYaml, freshSha, msg);

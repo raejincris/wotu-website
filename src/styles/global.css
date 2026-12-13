@@ -105,9 +105,9 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
 /* === Reveal animations === */
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 1100ms cubic-bezier(0.22,0.61,0.36,1),
-              transform 1100ms cubic-bezier(0.22,0.61,0.36,1);
+  transform: translateY(24px);
+  transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1),
+              transform 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -115,14 +115,14 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
 
 .reveal-fade {
   opacity: 0;
-  transition: opacity 1400ms cubic-bezier(0.22,0.61,0.36,1);
+  transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .reveal-fade.is-visible { opacity: 1; }
 
 .reveal-mask {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 1300ms cubic-bezier(0.65,0.05,0.36,1);
+  transition: clip-path 900ms cubic-bezier(0.65,0.05,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .reveal-mask.is-visible { clip-path: inset(0 0 0 0); }
@@ -130,8 +130,8 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
 .reveal-rise {
   opacity: 0;
   transform: translateY(60px);
-  transition: opacity 1200ms cubic-bezier(0.22,0.61,0.36,1),
-              transform 1200ms cubic-bezier(0.22,0.61,0.36,1);
+  transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1),
+              transform 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .reveal-rise.is-visible { opacity: 1; transform: none; }
@@ -142,7 +142,7 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
 }
 .reveal-img > * {
   transform: scale(1.12);
-  transition: transform 1500ms cubic-bezier(0.22,0.61,0.36,1);
+  transition: transform 1000ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .reveal-img::after {
@@ -150,7 +150,7 @@ body::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
   position: absolute; inset: 0;
   background: var(--bone);
   transform-origin: right;
-  transition: transform 1100ms cubic-bezier(0.65,0.05,0.36,1);
+  transition: transform 800ms cubic-bezier(0.65,0.05,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
   z-index: 2;
 }

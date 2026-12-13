@@ -4,11 +4,12 @@
 /* ============================================================
    WOTU Shop — tokens, base, shared components
    Source of truth cho aesthetic retail (khác editorial studio).
-   Palette default: warm (cream + terracotta + sage)
+   Một bảng màu duy nhất: kem + đất nung + xanh rêu (anh Cris chốt 13/12/2026,
+   3 bảng màu dự phòng sunny/sage/rose đã gỡ).
    ============================================================ */
 
 :root {
-  /* Palette A — Cream + Terracotta + Sage (default) */
+  /* Kem + đất nung + xanh rêu */
   --shop-bg: #FBF7F0;
   --shop-bg-soft: #F4ECDD;
   --shop-bg-card: #FFFFFF;
@@ -25,6 +26,15 @@
   --shop-accent-2-soft: #DCE5DC;
   --shop-warm-soft: #F2E5D0;
   --shop-yellow: #E9C46A;
+  /* Nền khối liên hệ cuối trang chủ + trang Về WOTU (chữ kem trên nền này). */
+  --shop-forest: #3E5A4B;
+
+  /* Bóng chỉ cho lớp nổi thật (thang 3 bậc, không viết tay ở component):
+     float = menu, ô tìm kiếm, nút nổi, thông báo · edge = thanh/bảng dính mép màn hình
+     · modal = ảnh trong khung xem ảnh. */
+  --shop-shadow-float: 0 18px 40px -18px rgba(20, 16, 12, .28);
+  --shop-shadow-edge: 0 0 32px -8px rgba(20, 16, 12, .32);
+  --shop-shadow-modal: 0 30px 80px -20px rgba(0, 0, 0, .5);
 
   /* Match studio fonts (Cormorant Garamond + Inter) — đồng bộ identity hai phần. */
   --shop-serif: "Cormorant Garamond", "Cormorant Fallback", "Iowan Old Style", Georgia, serif;
@@ -42,27 +52,6 @@
 [data-shop-density="cozy"]   { --shop-section-py: 70px; }
 [data-shop-density="airy"]   { --shop-section-py: 130px; }
 
-[data-shop-palette="sunny"] {
-  --shop-bg: #FFFCF5; --shop-bg-soft: #FFF4DC;
-  --shop-ink: #1F2A2E; --shop-ink-soft: #5B6A6F; --shop-line: #ECE3CC;
-  --shop-accent: #F5C57B; --shop-accent-deep: #8F6429;
-  --shop-accent-2: #7FA8B5; --shop-accent-2-deep: #4A7280; --shop-accent-2-soft: #DCE9ED;
-  --shop-warm-soft: #FCEFCF;
-}
-[data-shop-palette="sage"] {
-  --shop-bg: #F6F8F3; --shop-bg-soft: #E7EFDF;
-  --shop-ink: #23332B; --shop-ink-soft: #5C6C61; --shop-line: #DDE6D6;
-  --shop-accent: #6B8E7A; --shop-accent-deep: #4E6F5D;
-  --shop-accent-2: #D88660; --shop-accent-2-deep: #A85B38; --shop-accent-2-soft: #F4DDC9;
-  --shop-warm-soft: #EAF1E2;
-}
-[data-shop-palette="rose"] {
-  --shop-bg: #FDF5F1; --shop-bg-soft: #F8E3D9;
-  --shop-ink: #2E1F1A; --shop-ink-soft: #74574E; --shop-line: #EFD9CB;
-  --shop-accent: #D88660; --shop-accent-deep: #99502E;
-  --shop-accent-2: #6E7F5C; --shop-accent-2-deep: #55663F; --shop-accent-2-soft: #E1E6CF;
-  --shop-warm-soft: #F8E0D0;
-}
 
 /* ============================================================
    BASE
@@ -174,12 +163,12 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-nav-more .chev { font-size: 14px; transition: transform .2s ease; }
 .shop-nav-more[open] .chev { transform: rotate(180deg); }
 /* Bóng chỉ khi menu mở (lớp nổi thật); lúc đóng không có bóng nằm sẵn trong trang. */
-.shop-nav-more[open] .shop-nav-more-menu { box-shadow: 0 18px 40px -18px rgba(20, 16, 12, .25); }
+.shop-nav-more[open] .shop-nav-more-menu { box-shadow: var(--shop-shadow-float); }
 .shop-nav-more-menu {
   /* Neo mép phải (dropdown là link phải-cùng, sau "Tư vấn") → không tràn viewport. */
   position: absolute; top: calc(100% + 10px); right: 0;
   min-width: 220px; z-index: 60;
-  background: var(--shop-bg-card); border: 1px solid var(--shop-line);
+  background: var(--shop-bg-card);
   border-radius: 14px; padding: 8px;
   display: flex; flex-direction: column;
 }
@@ -236,8 +225,8 @@ body.shop::-webkit-scrollbar-thumb:hover { background: var(--shop-accent-deep); 
 .shop-search-panel {
   position: absolute; top: calc(100% + 12px); right: 0; z-index: 60;
   width: min(380px, 86vw);
-  background: var(--shop-bg-card); border: 1px solid var(--shop-line);
-  border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(20, 16, 12, .28);
+  background: var(--shop-bg-card);
+  border-radius: 14px; box-shadow: var(--shop-shadow-float);
   overflow: hidden; animation: shopMenuIn .18s ease;
 }
 .shop-search-results { max-height: min(60vh, 440px); overflow-y: auto; }
@@ -384,6 +373,9 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 }
 .shop .shop-btn-outline { border: 1px solid var(--shop-ink); color: var(--shop-ink); background: transparent; }
 .shop .shop-btn-outline:hover { background: var(--shop-ink); color: var(--shop-bg); }
+/* Nút sáng đặt trên khối nền tối (mực / xanh rêu). */
+.shop .shop-btn-light { background: var(--shop-bg); color: var(--shop-ink); }
+.shop .shop-btn-light:hover { background: var(--shop-warm-soft); transform: translateY(-2px); }
 .shop .shop-btn-ghost { color: var(--shop-ink); padding: 12px 0; }
 .shop .shop-btn-ghost:hover { color: var(--shop-accent); }
 .shop .shop-btn .arr { transition: transform .2s ease; display: inline-block; }
@@ -607,30 +599,30 @@ html.wotu-shop-drawer-open { overflow: hidden; }
    (thay --bone của studio). Stagger qua inline style="--rev-delay: Nms".
    ============================================================ */
 .shop .reveal {
-  opacity: 0; transform: translateY(32px);
-  transition: opacity 1100ms cubic-bezier(0.22,0.61,0.36,1),
-              transform 1100ms cubic-bezier(0.22,0.61,0.36,1);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1),
+              transform 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms); will-change: opacity, transform;
 }
 .shop .reveal.is-visible { opacity: 1; transform: none; }
 
 .shop .reveal-fade {
-  opacity: 0; transition: opacity 1400ms cubic-bezier(0.22,0.61,0.36,1);
+  opacity: 0; transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .shop .reveal-fade.is-visible { opacity: 1; }
 
 .shop .reveal-mask {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 1300ms cubic-bezier(0.65,0.05,0.36,1);
+  transition: clip-path 900ms cubic-bezier(0.65,0.05,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .shop .reveal-mask.is-visible { clip-path: inset(0 0 0 0); }
 
 .shop .reveal-rise {
   opacity: 0; transform: translateY(60px);
-  transition: opacity 1200ms cubic-bezier(0.22,0.61,0.36,1),
-              transform 1200ms cubic-bezier(0.22,0.61,0.36,1);
+  transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1),
+              transform 800ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .shop .reveal-rise.is-visible { opacity: 1; transform: none; }
@@ -642,7 +634,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .reveal-img .shop-ph,
 .shop .reveal-img .card-illo {
   transform: scale(1.12);
-  transition: transform 1500ms cubic-bezier(0.22,0.61,0.36,1);
+  transition: transform 1000ms cubic-bezier(0.22,0.61,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .shop .reveal-img.is-visible .shop-illo,
@@ -651,7 +643,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 .shop .reveal-img::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: var(--shop-bg); transform-origin: right; z-index: 3;
-  transition: transform 1100ms cubic-bezier(0.65,0.05,0.36,1);
+  transition: transform 800ms cubic-bezier(0.65,0.05,0.36,1);
   transition-delay: var(--rev-delay, 0ms);
 }
 .shop .reveal-img.is-visible::after { transform: scaleX(0); }
@@ -820,7 +812,7 @@ html.wotu-shop-drawer-open { overflow: hidden; }
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 150; width: min(320px, 84vw);
     background: var(--shop-bg); padding: 18px 20px 32px; overflow-y: auto;
     transform: translateX(-100%); transition: transform .28s cubic-bezier(.22,.61,.36,1);
-    box-shadow: 0 0 40px -10px rgba(20,16,12,.4);
+    box-shadow: var(--shop-shadow-edge);
   }
   .shop .ts-filters.is-open { transform: translateX(0); }
   .shop .ts-filters-head {
@@ -841,3 +833,23 @@ html.wotu-shop-drawer-open { overflow: hidden; }
   .shop .ts-card-title { font-size: 18px; margin-bottom: 4px; }
   .shop .ts-content-item { padding: 12px 0; }
 }
+
+/* ============================================================
+   THÔNG BÁO NỔI — một kiểu cho cả site (src/lib/toast.ts).
+   ============================================================ */
+.wotu-toast-root {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+  width: max-content; max-width: calc(100vw - 32px);
+}
+.wotu-toast {
+  background: var(--shop-ink); color: var(--shop-bg);
+  padding: 12px 22px; border-radius: 999px; box-shadow: var(--shop-shadow-float);
+  font: 600 14px/1.35 var(--shop-sans); text-align: center;
+  opacity: 0; transform: translateY(-12px);
+  transition: opacity .25s ease, transform .25s ease; pointer-events: auto;
+}
+.wotu-toast.is-in { opacity: 1; transform: none; }
+.wotu-toast[data-type="success"] { background: var(--shop-accent-2-deep); }
+.wotu-toast[data-type="error"] { background: var(--shop-accent-deep); }
+@media (prefers-reduced-motion: reduce) { .wotu-toast { transform: none; transition: opacity .2s linear; } }
