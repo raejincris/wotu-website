@@ -12,6 +12,7 @@ import ArticleProgress from '../../../components/ArticleProgress.astro';
 import ShareRow from '../../../components/ShareRow.astro';
 import ProjectGallery from '../../../components/ProjectGallery.astro';
 import CompareImages from '../../../components/CompareImages.astro';
+import QuoteForm from '../../../components/shop/QuoteForm.astro';
 import { img } from '../../../lib/unsplash';
 import site from '../../../data/site.yml';
 
@@ -36,6 +37,13 @@ const prevProj = pIdx > 0 ? order[pIdx - 1] : null;
 const nextProj = pIdx >= 0 && pIdx < order.length - 1 ? order[pIdx + 1] : null;
 const rd = (site as any).reading ?? {};
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Khối hỏi giá cuối bài (UI/UX đợt 4): form điền sẵn tên công trình + chi phí của căn này.
+// Chỉ nêu số có trong `cost`/`duration` (anh Cris đã cho công bố), không tự suy.
+const tomTat = p.cost
+  ? (p.duration ? `${p.name} làm trong ${p.duration}, chi phí ${p.cost}.` : `${p.name}: chi phí ${p.cost}.`)
+  : '';
+const hoiGiaTopic = `Giống công trình: ${p.name}${p.cost ? ` (${p.cost})` : ''}`;
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 const related = [
   ...others.filter((x) => x.data.cat === p.cat),
   ...others.filter((x) => x.data.cat !== p.cat),
@@ -133,6 +141,18 @@ const ogImage = heroPhoto
     <ShareRow url={canonical} title={p.name} />
   </div>
 
+  <section class="ask" id="hoi-gia" aria-labelledby="hoi-gia-h">
+    <div class="ask-in">
+      <div>
+        <h2 id="hoi-gia-h">Nhà bạn giống căn này?</h2>
+        {tomTat && <p class="ask-sum">{tomTat}</p>}
+        <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích, hiện trạng và ngân sách nhà bạn, rồi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
+        <a class="ask-zalo" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh mặt bằng qua Zalo</a>
+      </div>
+      <QuoteForm subject={`[WOTU] Hỏi giá giống ${p.name}`} topic={hoiGiaTopic} />
+    </div>
+  </section>
+
   {related.length > 0 && (
     <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
       <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase;">
@@ -169,6 +189,27 @@ const ogImage = heroPhoto
 </BaseLayout>
 
 <style>
+  /* QuoteForm viết theo token --shop-*; Studio không có nên ánh xạ sang token Studio ngay tại đây. */
+  .ask {
+    --shop-bg: var(--bone); --shop-bg-card: #FFFFFF; --shop-bg-soft: var(--linen);
+    --shop-ink: var(--ink); --shop-ink-soft: var(--earth);
+    --shop-accent-deep: var(--accent-deep); --shop-accent-2-deep: #4E6F5D; --shop-sans: var(--font-sans);
+    padding: 0 var(--pad-x) var(--pad-section); scroll-margin-top: 90px;
+  }
+  .ask-in {
+    max-width: 1280px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); background: var(--linen);
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px clamp(32px, 5vw, 72px); align-items: start;
+  }
+  .ask h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; color: var(--bark); margin-bottom: 20px; }
+  .ask p { font-family: var(--font-sans); font-size: 17px; line-height: 1.65; color: var(--earth); max-width: 46ch; margin-bottom: 14px; }
+  .ask .ask-sum { color: var(--ink); font-weight: 600; }
+  .ask-zalo {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;
+    font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--ink);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .ask-zalo:hover { color: var(--accent-deep); }
+  @media (max-width: 860px) { .ask-in { grid-template-columns: 1fr; } }
   .proj-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -795,6 +795,18 @@ test.describe('22 · Studio reading & gallery', () => {
 // Chạy thẳng module admin trong trang (same-origin, CSP 'self' cho phép),
 // window.fetch stub nên không đụng GitHub API thật.
 // ---------------------------------------------------------------------------
+// UI/UX đợt 4 (13/12/2026): mỗi trang dự án kết thúc bằng form hỏi giá điền sẵn tên + chi phí căn đó.
+test.describe('22b · Trang dự án: hỏi giá cuối bài', () => {
+  test('form điền sẵn tên công trình và chi phí, gửi về web3forms', async ({ page }) => {
+    await page.goto('/studio/projects/can-ho-flc-quy-nhon/');
+    const form = page.locator('#hoi-gia form[data-quote-form]');
+    await expect(form).toHaveCount(1);
+    await expect(form.locator('[data-quote-topic]')).toHaveValue('Giống công trình: Căn hộ FLC Sea Tower (khoảng 285 triệu)');
+    await expect(form.locator('input[name="subject"]')).toHaveValue('[WOTU] Hỏi giá giống Căn hộ FLC Sea Tower');
+    await expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
+  });
+});
+
 test.describe('26 · Admin — chốt chặn nháp cũ đè bản mới', () => {
   const KEY = 'wotu-admin-drafts-v1';
 
