@@ -23,10 +23,10 @@ const others = all.filter((x) => x.slug !== s.slug);
 
 // 3 dự án làm portfolio chứng minh năng lực (sắp theo order).
 const projectEntries = await getVisibleProjects();
-const related = projectEntries
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3)
-  .map((x) => ({
+const related = (s.relatedSlugs?.length > 0
+    ? s.relatedSlugs.map((id: string) => projectEntries.find((x) => x.id === id)).filter(Boolean)
+    : projectEntries.sort((a, b) => a.data.order - b.data.order).slice(0, 3))
+  .map((x: any) => ({
     slug: x.id, name: x.data.name, id: x.data.id, loc: x.data.loc,
     cat: x.data.cat, tone: x.data.tone, ratio: x.data.ratio,
     photo: x.data.photo, photoAlt: x.data.photoAlt,

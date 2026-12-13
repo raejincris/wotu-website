@@ -45,6 +45,7 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/noi-that-mau-be-quy-nhon',
     '/studio/projects/noi-that-trang-nau-quy-nhon',
     '/studio/dich-vu/thiet-ke-noi-that/',
+    '/studio/dich-vu/noi-that-chung-cu-quy-nhon/',
     '/studio/dich-vu/thi-cong-noi-that/',
     '/studio/blog/',
     '/studio/blog/vat-lieu-gia-dep-theo-thoi-gian',
@@ -331,6 +332,18 @@ test.describe('9 · Studio content collections', () => {
       expect(html).toContain(price);
     }
     // Cột đơn vị từng bị khuất trên điện thoại vì bảng phải cuộn ngang.
+    const hidden = await page.locator('.svc-table tbody td').evaluateAll((tds) => tds.filter((td) => td.getBoundingClientRect().right > innerWidth).length);
+    expect(hidden).toBe(0);
+  });
+
+  test('trang chung cư: chi phí khớp trang dự án, cuối trang hiện đúng hai căn hộ', async ({ page }) => {
+    await page.goto('/studio/dich-vu/noi-that-chung-cu-quy-nhon/');
+    await expect(page.locator('h1')).toHaveText('Nội thất chung cư tại Quy Nhơn');
+    const published = { 'can-ho-studio-tms-quy-nhon': '80 đến 100 triệu', 'can-ho-flc-quy-nhon': '285 triệu' };
+    for (const [slug, price] of Object.entries(published)) {
+      await expect(page.locator('.svc-table--basis tr', { has: page.locator(`a[href="/studio/projects/${slug}/"]`) })).toContainText(price);
+      await expect(page.locator(`.svc-projects a[href*="${slug}"]`).first()).toBeAttached();
+    }
     const hidden = await page.locator('.svc-table tbody td').evaluateAll((tds) => tds.filter((td) => td.getBoundingClientRect().right > innerWidth).length);
     expect(hidden).toBe(0);
   });

@@ -700,6 +700,7 @@ collections:
                   - { name: a, label: 'Trả lời', widget: text }
               - { name: relatedHeading, label: 'Tiêu đề khối dự án liên quan', widget: string }
               - { name: relatedIntro, label: 'Đoạn dẫn khối dự án liên quan', widget: text, required: false }
+              - { name: relatedSlugs, label: 'Chọn dự án hiện cuối trang', widget: list, required: false, field: { name: slug, widget: string }, hint: 'Đường dẫn dự án, VD: can-ho-flc-quy-nhon. Để trống là 3 dự án đầu.' }
 
   # ============================================================
   # 11. CHUNG — Chính sách bảo mật (/bao-mat)

@@ -11,7 +11,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/studio/dich-vu/thiet-ke-noi-that/', '/studio/dich-vu/thi-cong-noi-that/', '/studio/projects/noi-that-trang-nau-quy-nhon/', '/san-pham/', '/san-pham/tu-quan-ao/', '/san-pham/tu-bep/', '/combo/', '/tim-kiem/', '/noi-that-quy-nhon/', '/studio/', '/tuyen-dung/'];
+const ROUTES = ['/', '/studio/dich-vu/thiet-ke-noi-that/', '/studio/dich-vu/noi-that-chung-cu-quy-nhon/', '/studio/dich-vu/thi-cong-noi-that/', '/studio/projects/noi-that-trang-nau-quy-nhon/', '/san-pham/', '/san-pham/tu-quan-ao/', '/san-pham/tu-bep/', '/combo/', '/tim-kiem/', '/noi-that-quy-nhon/', '/studio/', '/tuyen-dung/'];
 const BLOCKING = new Set(['serious', 'critical']);
 const MONITOR_ONLY = new Set<string>(); // rỗng — color-contrast đã bật chặn (12/06)
 

@@ -1,6 +1,6 @@
-# 5 trang dịch vụ Studio (local SEO landing), /studio/dich-vu/[slug]. Render qua [slug].astro.
+# 6 trang dịch vụ Studio (local SEO landing), /studio/dich-vu/[slug]. Render qua [slug].astro.
 # Khối tuỳ chọn: costs (có thể đổi tên cột bằng costs.columns), pricing, compare, sections,
-# relatedIntro, process[].time. Thêm khối
+# relatedIntro, relatedSlugs (chọn dự án hiện cuối trang), process[].time. Thêm khối
 # mới phải khai luôn trong public/admin/config.yml, nếu không CMS có thể làm mất khi lưu.
 # Mỗi dịch vụ là dịch vụ THẬT của WOTU (xem .claude/rules/company-info.md).
 
@@ -170,7 +170,7 @@ services:
       - heading: "Những loại nhà WOTU nhận thi công"
         items:
           - h: "Căn hộ chung cư"
-            body: "Chung cư hay vướng trần thấp và hộp kỹ thuật, nên đo kỹ quan trọng hơn nhà phố. WOTU đã làm ở FLC Sea Tower, TMS, Ecolife và Lamer 2. Muốn tính thử cho căn của mình, xem <a href='/studio/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu/'>nội thất chung cư Quy Nhơn giá bao nhiêu</a>."
+            body: "Chung cư hay vướng trần thấp và hộp kỹ thuật, nên đo kỹ quan trọng hơn nhà phố. WOTU đã làm ở FLC Sea Tower, TMS, Ecolife và Lamer 2. Từng căn hết bao nhiêu, tiền nằm ở phòng nào, xem trang <a href='/studio/dich-vu/noi-that-chung-cu-quy-nhon/'>nội thất chung cư Quy Nhơn</a>."
           - h: "Nhà phố"
             body: "Nhà ống sâu và hẹp, sáng hai đầu, tối khúc giữa. Ở <a href='/studio/projects/nha-anh-phuc-phu-tai/'>nhà anh Phúc, Phú Tài</a>, khúc tối đó được mở ra bằng mảng trần gương và vách ốp chạy liền từ phòng khách tới bếp."
           - h: "Căn hộ cho thuê"
@@ -353,3 +353,83 @@ services:
       - q: "Vật liệu dùng ở xưởng là loại gì?"
         a: "Hệ tủ đóng theo nhà dùng ván công nghiệp chống ẩm, phủ melamine, laminate hoặc acrylic tuỳ vị trí và ngân sách, ván có hoá đơn 100%. Chúng tôi ghi rõ loại ván và lớp phủ của từng hạng mục trong báo giá, không dùng tên chung chung như gỗ tự nhiên."
     relatedHeading: "Sản phẩm từ xưởng WOTU"
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Trang chính cho từ khoá "nội thất chung cư quy nhơn" (WOTU SEO, mục A4).
+  # `costs`: báo giá đã chốt của các căn đã bàn giao, đọc từ WOTU APP ngày 13/12/2026
+  # (chưa gồm VAT). Không ghi tên khách, không ghi mã căn. KHÔNG tự ước lượng.
+  # Dòng TMS và FLC phải khớp với trang dự án.
+  # ─────────────────────────────────────────────────────────────────────────
+  - slug: noi-that-chung-cu-quy-nhon
+    order: 6
+    eyebrow: "Dịch vụ /06"
+    navName: "Chung cư"
+    title: "Nội thất chung cư tại Quy Nhơn"
+    titleEm: "tại Quy Nhơn"
+    metaTitle: "Nội thất chung cư Quy Nhơn: chi phí 6 căn thật | WOTU"
+    metaDescription: "WOTU làm nội thất chung cư Quy Nhơn tại Lamer 2, Ecolife, FLC, TMS. Xem 6 căn đã làm hết bao nhiêu, tiền nằm ở phòng nào, và mất bao lâu."
+    lede: "WOTU đóng nội thất chung cư tại Quy Nhơn theo số đo từng căn, đã làm ở Lamer 2, Ecolife, FLC Sea Tower và TMS. Căn làm gần đủ đồ thường hết 73 đến 115 triệu, căn thiết kế riêng cao cấp khoảng 285 triệu. Hai căn gần nhất mất khoảng 7 tuần từ lúc nhận việc tới lúc bàn giao."
+    intro:
+      - "Hai căn cùng một khu vẫn có thể chênh nhau vài chục triệu. Lý do hiếm khi nằm ở tay nghề, mà ở chỗ bạn làm những phòng nào và có kèm thiết bị bếp hay không. Vì vậy trang này không đưa một con số mỗi mét vuông. Chúng tôi ghi lại tiền của từng căn nằm ở đâu, để bạn so với căn của mình."
+      - "Chưa có bản vẽ thì xem trước cách làm và mức phí ở trang <a href='/studio/dich-vu/thiet-ke-noi-that/'>thiết kế nội thất</a>. Muốn tự cộng theo từng phòng thì đọc bài <a href='/studio/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu/'>nội thất chung cư giá bao nhiêu là đủ</a>. Làm căn để cho thuê thì có bài riêng về <a href='/studio/blog/noi-that-can-ho-cho-thue-quy-nhon-chi-phi/'>chi phí nội thất căn hộ cho thuê</a>."
+    includesTitle: "Phần việc WOTU làm"
+    includes:
+      - "Đo tận căn, kể cả dầm và hộp kỹ thuật"
+      - "Tủ bếp, đá bếp, khung tủ lạnh"
+      - "Tủ giày, kệ tivi, tủ trang trí, ốp vách"
+      - "Tủ áo, giường, bàn học, bàn trang điểm"
+      - "Đèn trong tủ, rèm, tủ lavabo"
+      - "Giao, lắp và dọn sạch trước khi bàn giao"
+      - "Bảo hành 2 năm khung gỗ và kết cấu"
+    costs:
+      heading: "Sáu căn hộ thật, tiền nằm ở đâu"
+      intro: "Đây là số tiền của các căn WOTU đã bàn giao, làm tròn. Bốn căn ở Nhơn Phú, Ecolife và Lamer 2 chưa gồm VAT."
+      columns: ["Căn hộ", "Chi phí", "Tiền nằm ở đâu"]
+      rows:
+        - { item: "Nhơn Phú, chỉ làm bếp và rèm", price: "khoảng 18 triệu", basis: "Tủ bếp dưới, mặt đá và bồn rửa gần 13 triệu, rèm hơn 5 triệu" }
+        - { item: "Ecolife, trọng tâm là phòng khách", price: "khoảng 73 triệu", basis: "Phòng khách 52 triệu, bếp 12 triệu, tủ áo và bàn học 8 triệu" }
+        - { item: "Lamer 2, làm hai phòng ngủ và phòng khách", price: "khoảng 80 triệu", basis: "Hai phòng ngủ 48 triệu, phòng khách 24 triệu, khung tủ lạnh và tủ cao ở bếp gần 7 triệu" }
+        - { item: "Studio TMS 35 đến 40m², đủ nội thất", price: "80 đến 100 triệu", basis: "Cả căn, xem <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>công trình căn studio TMS</a>" }
+        - { item: "Lamer 2, trọng tâm là bếp", price: "khoảng 115 triệu", basis: "Tủ bếp, đá và thiết bị bếp 73 triệu, phòng khách 20 triệu, còn lại là tủ áo, tủ lavabo và lưới bảo vệ" }
+        - { item: "FLC Sea Tower, hai phòng ngủ, thiết kế riêng", price: "khoảng 285 triệu", basis: "Cả căn phong cách Indochine, xem <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a>" }
+      note: "Nhìn hai căn Lamer 2 sẽ thấy rõ: căn 80 triệu gần như không làm bếp, căn 115 triệu thì riêng bếp và thiết bị đã 73 triệu. Trước khi hỏi giá cả căn, hãy xem chủ đầu tư bàn giao sẵn những gì ở bếp. Gửi mặt bằng hoặc vài tấm ảnh qua <a href='tel:0933774708'>0933 774 708</a> để biết căn của bạn gần với trường hợp nào."
+    sections:
+      - heading: "Chung cư khác nhà phố ở đâu khi làm nội thất"
+        items:
+          - h: "Dầm và hộp kỹ thuật"
+            body: "Trần căn hộ thường thấp hơn nhà phố, lại có dầm ngang và hộp che ống. Tủ kịch trần phải đo ở nhiều điểm rồi khoét theo dầm, nếu không sẽ hở một khe dài ngay tầm mắt."
+          - h: "Phòng nhỏ, đồ phải kiêm việc"
+            body: "Ở một căn Lamer 2, bàn học liền với tủ và giường có ngăn kéo. Ở <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>căn studio TMS</a>, tủ áo chạy liền một mạch với tủ bếp để không mất thêm bức tường nào."
+          - h: "Nội quy toà nhà"
+            body: "Nhiều toà giới hạn giờ khoan cắt, bắt đăng ký thang hàng và đặt cọc khi thi công. Hỏi ban quản lý trước khi chốt ngày lắp, vì việc này ảnh hưởng thẳng tới tiến độ."
+          - h: "Hơi muối trên tầng cao"
+            body: "Căn hướng biển hứng gió muối quanh năm. Dùng ván chống ẩm dán kín bốn cạnh và bản lề inox. Đọc thêm bài <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
+      - heading: "Làm phòng nào trước nếu tiền chưa đủ"
+        intro: "Không nhất thiết phải làm cả căn một lượt. Thứ tự dưới đây giúp bạn dọn vào ở sớm mà sau này không phải tháo ra làm lại."
+        items:
+          - h: "Đợt đầu: bếp và chỗ ngủ"
+            body: "Tủ bếp, tủ áo, giường là ba thứ thiếu thì chưa ở được. Đá bếp và đường điện nước nên làm luôn trong đợt này, vì thay sau phải tháo tủ."
+          - h: "Đợt hai: tủ giày, kệ tivi"
+            body: "Dọn vào ở vài tuần bạn sẽ biết đồ đạc bừa ra ở đâu, lúc đó đóng tủ mới đúng chỗ. Xem trước <a href='/san-pham/'>các mẫu WOTU đã đóng</a> để hình dung."
+          - h: "Để sau cùng: ốp vách, trang trí"
+            body: "Căn Ecolife trong bảng dành hơn 20 triệu cho phần ốp tường. Phần này đẹp nhưng không gấp, và làm sau vẫn được nếu đã chừa sẵn dây điện cho đèn."
+    process:
+      - { t: "Đo căn hộ", time: "1 đến 3 ngày", d: "Đo tường, dầm, hộp kỹ thuật, vị trí ổ điện và đường nước. Báo giá từng hạng mục trong 24 giờ sau khi đủ số đo." }
+      - { t: "Duyệt bản vẽ", time: "1 đến 3 tuần", d: "Xem phòng trên bản 3D, chọn màu và vật liệu. Chốt xong mới cắt ván." }
+      - { t: "Đóng tại xưởng", time: "20 đến 30 ngày", d: "Cắt ván, dán cạnh, ráp thử. Trong lúc đó bạn đăng ký lịch thi công và thang hàng với ban quản lý." }
+      - { t: "Lắp và bàn giao", d: "Lắp trong giờ toà nhà cho phép, dọn sạch, kiểm từng món cùng bạn rồi ký biên bản nghiệm thu." }
+    faq:
+      - q: "Làm nội thất chung cư ở Quy Nhơn hết bao nhiêu tiền?"
+        a: "Theo các căn WOTU đã bàn giao, căn làm gần đủ đồ thường hết 73 đến 115 triệu, căn studio đủ nội thất 80 đến 100 triệu, căn hai phòng ngủ thiết kế riêng tại FLC Sea Tower khoảng 285 triệu. Chỉ làm bếp và rèm thì khoảng 18 triệu."
+      - q: "Làm nội thất căn hộ mất bao lâu?"
+        a: "Hai căn gần đây ở Lamer 2 và Ecolife đều mất khoảng 7 tuần từ lúc nhận việc tới lúc bàn giao. Riêng phần đóng đồ tại xưởng mất 20 đến 30 ngày. Căn studio TMS thi công trong 3 tuần."
+      - q: "WOTU đã làm ở những chung cư nào tại Quy Nhơn?"
+        a: "Lamer 2, Ecolife, FLC Sea Tower, TMS và một căn ở Nhơn Phú. Bạn ở toà khác thì WOTU đến đo tận căn, miễn phí trong nội thành Quy Nhơn."
+      - q: "Nhận bàn giao thô hay đã có sẵn bếp thì khác gì?"
+        a: "Khác nhiều nhất ở tiền. Trong hai căn Lamer 2 WOTU đã làm, căn phải làm trọn bếp và mua thiết bị hết khoảng 115 triệu, căn chỉ thêm khung tủ lạnh và tủ cao ở bếp hết khoảng 80 triệu dù làm nhiều phòng ngủ hơn."
+      - q: "Có cần xin phép ban quản lý toà nhà không?"
+        a: "Nhiều toà yêu cầu đăng ký trước khi thi công, quy định giờ làm và thang hàng. Mỗi nơi một khác, nên bạn hỏi ban quản lý trước khi chốt ngày lắp."
+      - q: "Nội thất chung cư được bảo hành thế nào?"
+        a: "Khung gỗ và kết cấu bảo hành 2 năm, vải và đệm 1 năm, ghi trong hợp đồng và tính từ ngày ký biên bản nghiệm thu."
+    relatedHeading: "Hai căn hộ có ảnh hoàn thiện"
+    relatedSlugs: ["can-ho-flc-quy-nhon", "can-ho-studio-tms-quy-nhon"]
