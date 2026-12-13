@@ -42,4 +42,4 @@ Trọn gói đáng chọn khi nhà bạn có kích thước khó, khi bạn mu�
 
 Ngược lại, nếu nhà mới xây và ngân sách còn hạn chế, làm từng đợt lại hợp lý hơn. Lấp phần cất đồ trước, phần trang trí để sau. Hoặc bắt đầu bằng một phòng, xem trước [từng phòng hết khoảng bao nhiêu](/combo/), rồi bổ sung dần.
 
-Nhà anh chị đang ở Quy Nhơn và cần một đơn vị chịu trách nhiệm từ bản vẽ đến bàn giao? [WOTU Studio](/studio/) đo đạc, dựng 3D và gửi báo giá chi tiết từng hạng mục trong 24 giờ, miễn phí và không ràng buộc. Gọi 0933 774 708, hoặc xem trước cách WOTU tính giá tại [trang báo giá](/bao-gia/) và [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).
+Nhà anh chị đang ở Quy Nhơn và cần một đơn vị chịu trách nhiệm từ bản vẽ đến bàn giao? [WOTU Studio](/studio/) đo đạc và gửi báo giá chi tiết từng hạng mục trong 24 giờ, miễn phí và không ràng buộc. Gọi 0933 774 708, hoặc xem trước cách WOTU tính giá tại [trang báo giá](/bao-gia/) và [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).

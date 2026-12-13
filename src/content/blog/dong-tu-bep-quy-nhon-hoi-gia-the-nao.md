@@ -15,7 +15,7 @@ Bốn thứ quyết định phần lớn con số cuối cùng. **Thùng tủ**:
 
 Vì thế WOTU công bố **mức sàn** chứ không công bố một con số duy nhất theo mét: tủ bếp trên từ **2.350.000đ/mét dài**, tủ bếp dưới từ **2.600.000đ/mét dài**, mặt đá tính riêng từ **2.150.000đ/mét dài**. Bảng đầy đủ ở trang [đóng tủ bếp Quy Nhơn](/studio/dich-vu/tu-bep-quy-nhon/). Đó là mức khởi điểm lấy từ báo giá thật đã gửi khách, để bạn có mốc mà so, chứ không phải con số đẹp rồi cộng phụ phí sau.
 
-Con số cuối thì phải đo mới có. Quy trình qua [WOTU Studio](/studio/): kiến trúc sư đến đo đạc tận nơi, dựng 3D cho bạn xem trước, và gửi **báo giá chi tiết từng hạng mục trong 24 giờ**, miễn phí, không ràng buộc. Bạn cầm bảng đó đi so sánh ở đâu cũng được; báo giá minh bạch không sợ bị so.
+Con số cuối thì phải đo mới có. Quy trình qua [WOTU Studio](/studio/): kiến trúc sư đến đo đạc tận nơi và gửi **báo giá chi tiết từng hạng mục trong 24 giờ**, miễn phí, không ràng buộc. Bạn cầm bảng đó đi so sánh ở đâu cũng được; báo giá minh bạch không sợ bị so.
 
 Còn nếu muốn ước lượng khung ngân sách trước khi gọi ai, có hai mốc thật để bám: những căn bếp WOTU đã báo giá năm 2026 thường nằm trong khoảng **12 đến 40 triệu**, ở giữa là **28 triệu**, chưa gồm VAT. Muốn sát hơn thì nhập chiều dài bếp vào [ô ước tính ở trang tủ bếp](/san-pham/tu-bep/). Đo xong mới có con số cuối.
 

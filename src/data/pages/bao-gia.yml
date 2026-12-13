@@ -9,7 +9,7 @@ blocks:
     type: richText
     eyebrow: "Báo giá"
     heading: "Báo giá nội thất <em>không vòng vo</em>"
-    body: "<p>Ở WOTU có hai cách xem giá. <strong>Theo từng món</strong>: giá khởi điểm của tủ áo, tủ bếp, giường, kệ TV ghi công khai bên dưới. <strong>Theo phòng hoặc cả căn</strong>: WOTU đo tận nơi, vẽ và gửi báo giá từng hạng mục trong <strong>24 giờ</strong>, miễn phí, không ràng buộc. Muốn biết trước nhà mình nằm ở khoảng nào, xem <a href='/studio/dich-vu/thi-cong-noi-that/'>khoảng giá thi công theo từng loại việc</a>.</p><p>Trang này gom cả hai, kèm giải thích báo giá của WOTU gồm những gì, để bạn so sánh được với bất kỳ đơn vị nào khác ở Quy Nhơn.</p>"
+    body: "<p>Ở WOTU có hai cách xem giá. <strong>Theo từng món</strong>: giá khởi điểm của tủ áo, tủ bếp, giường, kệ TV ghi công khai bên dưới. <strong>Theo phòng hoặc cả căn</strong>: WOTU đo tận nơi và gửi báo giá từng hạng mục trong <strong>24 giờ</strong>, miễn phí, không ràng buộc. Muốn biết trước nhà mình nằm ở khoảng nào, xem <a href='/studio/dich-vu/thi-cong-noi-that/'>khoảng giá thi công theo từng loại việc</a>.</p><p>Trang này gom cả hai, kèm giải thích báo giá của WOTU gồm những gì, để bạn so sánh được với bất kỳ đơn vị nào khác ở Quy Nhơn.</p>"
     align: left
 
   - id: bang-gia
@@ -21,7 +21,7 @@ blocks:
 
   - id: quy-trinh
     type: features
-    heading: "Báo giá thiết kế riêng: <em>4 bước, 24 giờ</em>"
+    heading: "Đo xong, <em>24 giờ có báo giá</em>"
     items:
       - icon: "📞"
         heading: "1. Bạn liên hệ"
@@ -29,12 +29,12 @@ blocks:
       - icon: "📏"
         heading: "2. Đo đạc miễn phí"
         text: "Hẹn lịch đến tận nơi đo đạc hiện trạng. Trong Quy Nhơn và lân cận, không tính phí, không bắt buộc phải ký gì."
-      - icon: "🖥️"
-        heading: "3. Dựng 3D cho xem trước"
-        text: "Concept dựng 3D theo đúng căn của bạn, thấy trước không gian rồi mới bàn tiền, đổi phương án trên màn hình rẻ hơn đổi ngoài đời."
       - icon: "📄"
-        heading: "4. Báo giá trong 24h"
+        heading: "3. Báo giá trong 24h"
         text: "Báo giá chi tiết theo từng hạng mục: món gì, vật liệu gì, bao nhiêu tiền, nhận rồi so sánh thoải mái, không ràng buộc."
+      - icon: "🖥️"
+        heading: "4. Thiết kế và dựng 3D"
+        text: "Thấy giá hợp thì WOTU dựng 3D đúng căn của bạn để duyệt trước khi đóng. Phí 130.000đ/m², hoàn lại một nửa hoặc toàn bộ khi giao thi công."
 
   - id: minh-bach
     type: richText
@@ -48,7 +48,7 @@ blocks:
     heading: "Hỏi nhanh về <em>báo giá</em>"
     items:
       - question: "Báo giá có mất phí không?"
-        answer: "<p>Không. Tư vấn, đo đạc tại Quy Nhơn và lân cận, dựng 3D và báo giá chi tiết đều <strong>miễn phí, không ràng buộc</strong>. Bạn nhận báo giá rồi so sánh với đơn vị khác thoải mái.</p>"
+        answer: "<p>Không. Tư vấn, đo đạc tại Quy Nhơn và lân cận, báo giá chi tiết đều <strong>miễn phí, không ràng buộc</strong>. Riêng <a href='/studio/dich-vu/thiet-ke-noi-that/'>thiết kế và dựng 3D</a> tính <strong>130.000đ/m²</strong>, hoàn lại 100% nếu giao WOTU thi công trên 100 triệu, 50% nếu dưới 100 triệu. Bạn nhận báo giá rồi so sánh với đơn vị khác thoải mái.</p>"
         open: true
       - question: "Bao lâu thì nhận được báo giá?"
         answer: "<p><strong>Trong 24 giờ</strong> kể từ khi có đủ thông tin (diện tích, hạng mục, mặt bằng). Muốn ước lượng ngay thì nhập kích thước ở <a href='/san-pham/tu-quan-ao/'>trang tủ áo</a> hoặc <a href='/san-pham/tu-bep/'>trang tủ bếp</a>.</p>"
