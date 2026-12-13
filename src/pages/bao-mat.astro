@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Nav from '../components/shop/Nav.astro';
+import Footer from '../components/shop/Footer.astro';
 import site from '../data/site.yml';
 import baoMat from '../data/bao-mat.yml';
 
@@ -22,11 +22,11 @@ const fill = (html: string) =>
   title="Chính sách bảo mật · WOTU"
   description="Cách WOTU thu thập, sử dụng và bảo vệ dữ liệu cá nhân của khách hàng."
 >
-  <Nav variant="inner" />
+  <Nav />
 
   <article class="legal" style="padding: 140px var(--pad-x) var(--pad-section);">
     <header style="max-width: 64ch; margin: 0 auto 64px;">
-      <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
+      <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); margin-bottom: 16px;">
         Cập nhật {updated}
       </div>
       <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1.0; color: var(--bark);">

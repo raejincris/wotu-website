@@ -1,81 +1,185 @@
 ---
+/**
+ * /studio/ = trang "Về WOTU" (UI/UX đợt 2, 13/12/2026). Dựng lại theo kiểu phần chính: cùng menu,
+ * chân trang, thang chữ, form báo giá chung. Nội dung vẫn ở src/data/home.yml (giữ khoá cũ để Admin
+ * "Trang chủ Studio", "Bố cục trang", "Khối nội dung" sửa được); khoá eyebrow/number/label/meta/marquee
+ * còn trong YAML nhưng không hiện.
+ */
 import { getVisibleProjects } from '../../lib/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/Nav.astro';
-import Hero from '../../components/Hero.astro';
-import Marquee from '../../components/Marquee.astro';
-import Philosophy from '../../components/Philosophy.astro';
-import Services from '../../components/Services.astro';
-import ProjectsGrid from '../../components/ProjectsGrid.astro';
-import Process from '../../components/Process.astro';
-import About from '../../components/About.astro';
-import Quote from '../../components/Quote.astro';
-import Contact from '../../components/Contact.astro';
-import Footer from '../../components/Footer.astro';
-import TweaksPanel from '../../components/TweaksPanel.astro';
+import Nav from '../../components/shop/Nav.astro';
+import Footer from '../../components/shop/Footer.astro';
+import QuoteForm from '../../components/shop/QuoteForm.astro';
 import BlockRenderer from '../../components/shop/blocks/BlockRenderer.astro';
 import home from '../../data/home.yml';
+import site from '../../data/site.yml';
 import { resolveLayout } from '../../lib/section-layout';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
-const L = resolveLayout((home as any).layout, [
-  'philosophy', 'services', 'projects', 'process', 'about', 'quote', 'contact',
-]);
-const blocks = ((home as any).blocks ?? []) as any[];
+const H = home as any;
+const L = resolveLayout(H.layout, ['philosophy', 'services', 'projects', 'process', 'about', 'quote', 'contact']);
+const st = (id: string) => `order:${L.order(id)};${L.on(id) ? '' : 'display:none;'}`;
+const blocks = (H.blocks ?? []) as any[];
 
-const all = await getVisibleProjects();
-const projects = all
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4)
-  .map((p) => ({
-    slug: p.id,
-    name: p.data.name,
-    id: p.data.id,
-    loc: p.data.loc,
-    cat: p.data.cat,
-    tone: p.data.tone,
-    ratio: p.data.ratio,
-    photo: p.data.photo,
-    photoAlt: p.data.photoAlt,
-  }));
+const projects = (await getVisibleProjects()).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+// Ba việc WOTU làm → trang dịch vụ tương ứng (theo thứ tự trong home.yml).
+const svcHref = ['/studio/dich-vu/thiet-ke-noi-that/', '/studio/dich-vu/xay-dung/', '/studio/dich-vu/thi-cong-noi-that/'];
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
+const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
 ---
-<BaseLayout searchType="Studio">
-  <Nav variant="home" />
-  <Hero />
-  <Marquee />
-  <div class="cms-sections" style="display:flex; flex-direction:column;">
-    {L.on('philosophy') && <div data-cms-section="philosophy" style={`order:${L.order('philosophy')}`}><Philosophy /></div>}
-    {L.on('services')   && <div data-cms-section="services"   style={`order:${L.order('services')}`}><Services /></div>}
-    {L.on('projects')   && <div data-cms-section="projects"   style={`order:${L.order('projects')}`}><ProjectsGrid projects={projects} /></div>}
-    {L.on('process')    && <div data-cms-section="process"    style={`order:${L.order('process')}`}><Process /></div>}
-    {L.on('about')      && <div data-cms-section="about"      style={`order:${L.order('about')}`}><About /></div>}
-    {L.on('quote')      && <div data-cms-section="quote"      style={`order:${L.order('quote')}`}><Quote /></div>}
-    {L.on('contact')    && <div data-cms-section="contact"    style={`order:${L.order('contact')}`}><Contact /></div>}
+<BaseLayout title="Về WOTU · Thiết kế và thi công nội thất tại Quy Nhơn" description="WOTU thiết kế, xây dựng và đóng nội thất tại xưởng riêng ở Quy Nhơn từ 2022. Cách làm, công trình đã bàn giao, quy trình và đội ngũ." searchType="Về WOTU" ogImage={new URL(H.hero.heroImage, Astro.site).href}>
+  <Nav />
 
-    {/* Khối nội dung động (thêm qua admin "Khối nội dung" → trang Studio) */}
-    {blocks.map((b) => (
-      L.on(b.id) && (
-        <section class="studio-block" data-reveal data-cms-section={b.id} style={`order:${L.order(b.id)}`}>
-          <BlockRenderer block={b} />
-        </section>
-      )
-    ))}
+  <header class="vw-hero">
+    <div class="container vw-hero-in">
+      <div>
+        <h1 data-cms="hero.title" set:html={H.hero.title} />
+        <p class="vw-lead" data-cms="hero.intro">{H.hero.intro}</p>
+        <p class="vw-act">
+          <a class="shop-btn shop-btn-primary" href="#contact">Nhận báo giá</a>
+          <a class="shop-btn shop-btn-outline" href="/studio/projects/" data-cms="hero.cta">{H.hero.cta}</a>
+        </p>
+      </div>
+      <img src={H.hero.heroImage} srcset={uploadSrcset(H.hero.heroImage)} style={uploadBg(H.hero.heroImage) || undefined}
+        sizes="(max-width: 900px) 92vw, 640px" alt={H.hero.heroAlt} data-cms-img="hero.heroImage" loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+  </header>
+
+  <div class="cms-sections" style="display:flex; flex-direction:column;">
+
+    <section class="vw-cach" data-cms-section="philosophy" style={st('philosophy')}>
+      <div class="container vw-two shop-reveal-stagger">
+        <h2 data-cms="philosophy.heading" set:html={H.philosophy.heading} />
+        <div class="vw-text">{H.philosophy.paragraphs.map((p: string) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+
+    <section class="vw-svc" data-cms-section="services" style={st('services')}>
+      <div class="container">
+        <h2 data-cms="services.heading" set:html={H.services.heading} />
+        <ul class="vw-svc-list shop-reveal-stagger">
+          {H.services.items.map((s: any, i: number) => (
+            <li>
+              <img src={s.photoId} srcset={uploadSrcset(s.photoId)} style={uploadBg(s.photoId) || undefined} sizes="(max-width: 900px) 92vw, 380px" alt={s.photoAlt} loading="lazy" decoding="async" />
+              <h3>{s.title} <em>{s.em}</em></h3>
+              <p>{s.desc}</p>
+              <p class="vw-tags">{s.tags.join(' · ')}</p>
+              {svcHref[i] && <a class="vw-more" href={svcHref[i]}>Xem dịch vụ {s.title.toLowerCase()}</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="vw-pj" data-cms-section="projects" style={st('projects')}>
+      <div class="container">
+        <div class="vw-head"><h2 data-cms="projects.heading" set:html={H.projects.heading} /><a href="/studio/projects/">{H.projects.ctaLabel}</a></div>
+        <div class="vw-pj-grid shop-reveal-stagger">
+          {projects.map((p) => {
+            const img = p.data.photo ?? p.data.photoDetail;
+            return (
+              <a href={`/studio/projects/${p.id}/`}>
+                {img?.startsWith('/') && <span class="vw-pj-img"><img src={img} srcset={uploadSrcset(img)} style={uploadBg(img) || undefined} sizes="(max-width: 700px) 92vw, 600px" alt={p.data.photoAlt ?? p.data.name} loading="lazy" decoding="async" /></span>}
+                <span class="vw-pj-ten">{p.data.name}</span>
+                <span class="vw-pj-info">{p.data.loc}{p.data.cost && <b>{p.data.cost}</b>}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="vw-proc" data-cms-section="process" style={st('process')}>
+      <div class="container vw-two">
+        <div>
+          <h2 data-cms="process.heading" set:html={H.process.heading} />
+          <p class="vw-lead" data-cms="process.intro">{H.process.intro}</p>
+        </div>
+        <ol class="shop-reveal-stagger">{H.process.steps.map((x: any) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="vw-about" data-cms-section="about" style={st('about')}>
+      <div class="container vw-two">
+        <div>
+          <h2 data-cms="about.heading" set:html={H.about.heading} />
+          <p class="vw-lead" data-cms="about.body">{H.about.body}</p>
+          <dl class="vw-stats shop-reveal-stagger">{H.about.stats.map((s: any) => <div><dd>{s.n}</dd><dt>{s.l}</dt></div>)}</dl>
+        </div>
+        <img src="/uploads/xuong/wotu-xuong-tho.webp" srcset={uploadSrcset('/uploads/xuong/wotu-xuong-tho.webp')} style={uploadBg('/uploads/xuong/wotu-xuong-tho.webp') || undefined}
+          sizes="(max-width: 900px) 92vw, 560px" alt="Thợ WOTU làm việc tại xưởng" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="vw-contact" id="contact" data-cms-section="contact" style={st('contact')}>
+      <div class="container vw-two">
+        <div>
+          <h2 data-cms="contact.heading" set:html={H.contact.heading} />
+          <p class="vw-lead">Để lại số, WOTU gọi lại trong giờ làm việc để hỏi nhu cầu và hẹn ngày đo.</p>
+          <p class="vw-links"><a href={`tel:${tel}`}>{site.hotline}</a><a href={zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></p>
+        </div>
+        <QuoteForm subject="[WOTU] Yêu cầu báo giá từ trang Về WOTU" needs={['Cả căn nhà', 'Một vài phòng', 'Đóng lẻ vài món', 'Cần tư vấn thêm']} needLabel="Bạn định làm" />
+      </div>
+    </section>
+
+    {blocks.map((b) => <section class="blk-section" data-cms-section={b.id} style={st(b.id)}><BlockRenderer block={b} /></section>)}
   </div>
   <Footer />
-  <TweaksPanel />
 </BaseLayout>
 
-<script>
-  // Studio motion (parallax hero/projects + magnetic submit) — lazy, không chặn critical path.
-  {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cms = window.location.search.includes('cms=1');
-    if (!reduce && !cms) {
-      const load = () => import('../../lib/studio-motion');
-      if ('requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(load, { timeout: 2000 });
-      } else {
-        setTimeout(load, 200);
-      }
-    }
+<style>
+  .vw-hero { padding-block: 48px 72px; }
+  .vw-hero-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px 64px; align-items: center; }
+  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  h1 :global(em), h2 :global(em), h3 em { color: var(--shop-accent-deep); }
+  .vw-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
+  .vw-lead { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 24px 0 0; max-width: 48ch; }
+  .vw-act { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
+  h2 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+  h3 { font-family: var(--shop-serif); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0; }
+  .vw-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 5vw, 80px); align-items: start; }
+  .vw-text p { font-size: 18px; line-height: 1.65; margin: 0 0 16px; max-width: 60ch; }
+
+  :global(.shop) .vw-svc { background: var(--shop-bg-soft); }
+  .vw-svc h2 { margin-bottom: 40px; }
+  .vw-svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+  .vw-svc-list img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; margin-bottom: 18px; }
+  .vw-svc-list p { font-size: 16px; line-height: 1.6; margin: 10px 0 0; }
+  .vw-tags { color: var(--shop-ink-soft); }
+  .vw-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--shop-ink); font-weight: 600; text-underline-offset: 4px; }
+
+  .vw-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 36px; }
+  .vw-head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); font-weight: 600; text-underline-offset: 4px; }
+  .vw-pj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+  .vw-pj-grid a { display: flex; flex-direction: column; color: var(--shop-ink); text-decoration: none; }
+  .vw-pj-img { display: block; position: relative; aspect-ratio: 3 / 2; border-radius: var(--shop-radius-lg); overflow: hidden; background: var(--shop-bg-soft); }
+  .vw-pj-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+  .vw-pj-grid a:hover .vw-pj-img img { transform: scale(1.03); }
+  .vw-pj-ten { font-family: var(--shop-serif); font-size: 24px; margin-top: 14px; }
+  .vw-pj-info { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; color: var(--shop-ink-soft); margin-top: 4px; }
+  .vw-pj-info b { color: var(--shop-ink); font-weight: 600; white-space: nowrap; }
+
+  .vw-proc ol { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+  .vw-proc li { counter-increment: b; display: grid; grid-template-columns: 56px 1fr; gap: 4px 0; padding: 18px 0; }
+  .vw-proc li::before { content: counter(b); grid-row: 1 / span 2; font-family: var(--shop-serif); font-size: 32px; line-height: 1; color: var(--shop-accent-deep); }
+  .vw-proc li p { font-size: 16px; line-height: 1.6; margin: 6px 0 0; color: var(--shop-ink-soft); }
+
+  :global(.shop) .vw-about { background: var(--shop-bg-soft); }
+  .vw-about img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
+  .vw-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 36px 0 0; }
+  .vw-stats dd { margin: 0; font-family: var(--shop-serif); font-size: 44px; line-height: 1; font-variant-numeric: lining-nums; }
+  .vw-stats dt { font-size: 16px; color: var(--shop-ink-soft); margin-top: 6px; }
+
+  :global(.shop) .vw-contact { background: #3E5A4B; color: var(--shop-bg); }
+  .vw-contact h2 :global(em) { color: var(--shop-warm-soft); }
+  .vw-contact .vw-lead { color: color-mix(in oklab, var(--shop-bg) 88%, transparent); }
+  .vw-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 20px 0 0; }
+  .vw-links a { color: var(--shop-bg); font-weight: 600; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 5px; }
+
+  @media (max-width: 900px) {
+    .vw-hero { padding-block: 24px 48px; }
+    .vw-hero-in, .vw-two { grid-template-columns: 1fr; }
+    .vw-svc-list, .vw-pj-grid { grid-template-columns: 1fr; gap: 36px; }
   }
-</script>
+  @media (max-width: 480px) { .vw-act .shop-btn { flex: 1 1 100%; justify-content: center; } }
+</style>

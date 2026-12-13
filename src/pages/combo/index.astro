@@ -23,7 +23,7 @@ const mauCua = (p: (typeof phongData.ds)[number]) =>
     .filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i).slice(0, 2);
 ---
 <ShopLayout title="Làm nội thất một phòng hết bao nhiêu tiền? | WOTU Quy Nhơn" description={`Chi phí làm phòng ngủ, bếp, phòng khách tại Quy Nhơn, tính từ ${tong} phòng WOTU đã báo giá năm 2026: phòng ngủ 13 đến 34 triệu, bếp 12 đến 40 triệu.`} ogImage={new URL(phongData.ds[0].anh, Astro.site).href} searchType="Chi phí">
-  <Nav active="Chi phí theo phòng" />
+  <Nav active="Chi phí" />
   <nav class="container crumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a> / <span aria-current="page">Chi phí theo phòng</span></nav>
   <header class="container top">
     <h1>Làm một phòng<br /><em>hết bao nhiêu?</em></h1>

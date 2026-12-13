@@ -21,7 +21,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
 <section id="contact" style="padding: var(--pad-section) var(--pad-x); background: var(--cocoa); color: var(--bone);">
   <div class="grid-2col" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gap); align-items: start;">
     <Reveal variant="reveal" delay={0}>
-      <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--clay); text-transform: uppercase; margin-bottom: 24px;">{c.number} · {c.label}</div>
+      <div style="font-family: var(--font-mono); font-size: 14px; color: var(--clay); margin-bottom: 24px;">{c.number} · {c.label}</div>
       <SplitWords
         tag="h2"
         base={100}
@@ -29,7 +29,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
         text={c.heading}
         style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 8vw, 140px); line-height: 1.0; color: var(--bone);"
       />
-      <div class="contact-info" style="margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 480px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--clay); text-transform: uppercase;">
+      <div class="contact-info" style="margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 480px; font-family: var(--font-mono); font-size: 14px; color: var(--clay);">
         <div>
           <div style="color: var(--taupe); margin-bottom: 8px;">Studio</div>
           <a class="contact-maplink" href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">
@@ -77,7 +77,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
           const fieldId = `wotu-contact-${f.name}`;
           return (
             <div style="display: flex; flex-direction: column; gap: 8px;">
-              <label for={fieldId} style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay);">
+              <label for={fieldId} style="font-family: var(--font-mono); font-size: 14px; color: var(--clay);">
                 {f.label}
                 {f.name !== 'phone' && <span style="color: var(--accent); margin-left: 4px;">*</span>}
               </label>
@@ -105,7 +105,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
 
         {turnstileKey && <div class="lead-turnstile" data-turnstile data-sitekey={turnstileKey}></div>}
 
-        <div id="wotu-contact-feedback" role="status" aria-live="polite" style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; color: var(--clay); min-height: 1em;"></div>
+        <div id="wotu-contact-feedback" role="status" aria-live="polite" style="font-family: var(--font-mono); font-size: 14px; color: var(--clay); min-height: 1em;"></div>
       </form>
     </Reveal>
   </div>
@@ -285,9 +285,7 @@ const turnstileKey = site.forms?.turnstileSiteKey ?? '';
     padding: 20px 24px;
     background: linear-gradient(90deg, rgba(20,16,12,0.55), rgba(20,16,12,0.15));
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
   }
   .contact-map__pin { font-size: 20px; color: var(--accent); line-height: 1; }
   .contact-map__text { color: var(--bone); }

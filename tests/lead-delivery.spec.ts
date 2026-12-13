@@ -42,14 +42,13 @@ for (const path of QUOTE_PAGES) {
   });
 }
 
-test('/studio/: form liên hệ tới được cả email lẫn app khi Turnstile đang bật', async ({ page }) => {
+test('/studio/: form báo giá chung tới được cả email lẫn app khi Turnstile đang bật', async ({ page }) => {
   const { mail, app } = await setup(page);
   await page.goto('/studio/');
-  const form = page.locator('#wotu-contact-form');
+  const form = page.locator('#contact form[data-quote-form]');
   await form.locator('[name="name"]').fill('Thử tự động');
-  await form.locator('[name="email"]').fill('thu@example.com');
   await form.locator('[name="phone"]').fill('0900000000');
-  await form.locator('[name="message"]').fill('Thử');
+  await form.locator('.qf-chip').first().click();
   await form.locator('button[type="submit"]').click();
   await expect.poll(() => mail.length).toBe(1);
   expect(mail[0]).not.toHaveProperty('cf-turnstile-response');
@@ -75,7 +74,7 @@ test('số điện thoại: khớp quy tắc của app (đủ 10 số, nhận +8
 
 test('điện thoại: thanh liên hệ ẩn khi form trên màn hình, kể cả lúc rời ô nhập', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
-  for (const [path, sel] of [['/san-pham/ke-tv/', 'form[data-quote-form]'], ['/studio/', '#wotu-contact-form'], ['/tuyen-dung/', 'form[data-apply-form]']] as const) {
+  for (const [path, sel] of [['/san-pham/ke-tv/', 'form[data-quote-form]'], ['/studio/', '#contact form[data-quote-form]'], ['/tuyen-dung/', 'form[data-apply-form]']] as const) {
     await page.goto(path);
     const bar = page.locator('.cbar');
     await expect(bar).toBeVisible();

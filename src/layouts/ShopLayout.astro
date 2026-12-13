@@ -3,6 +3,7 @@ import '../styles/shop.css';
 import site from '../data/site.yml';
 import theme from '../data/theme.yml';
 import ContactBar from '../components/ContactBar.astro';
+import RevealOnScroll from '../components/shop/RevealOnScroll.astro';
 import StructuredData from '../components/StructuredData.astro';
 
 interface Props {
@@ -117,43 +118,7 @@ const shopAccentCss = [
     {/* Giỏ hàng (CartDrawer) tắt 13/12/2026: mọi món đều đóng theo số đo. Component giữ lại để bật khi có hàng bán sẵn. */}
     <ContactBar />
 
-    <script is:inline>
-      // Reveal-on-scroll cho shop. Reveal ngay element đang trong viewport
-      // (covers prerendered / no-IO browser); IO progressively reveal phần còn lại.
-      (function () {
-        // Reveal cả hệ cũ (.shop-reveal*) lẫn hệ studio port sang (.reveal* qua
-        // [data-reveal]) — chung 1 trigger .is-visible.
-        var els = document.querySelectorAll('.shop-reveal, .shop-reveal-stagger, [data-reveal]');
-        if (!els.length) return;
-
-        function revealVisible() {
-          var vh = window.innerHeight;
-          els.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add('is-visible');
-          });
-        }
-        revealVisible();
-
-        if ('IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
-            });
-          }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-          els.forEach(function (el) { io.observe(el); });
-        } else {
-          window.addEventListener('scroll', revealVisible, { passive: true });
-        }
-        // Trước 13/12/2026 có "lưới an toàn" bật hết sau 1,5s: khối dưới màn hình hiện sẵn trước khi
-        // khách cuộn tới, gần như không thấy hiệu ứng. Nay chỉ hiện khi cuộn tới; tắt JS thì CSS không ẩn
-        // (cờ js-reveal ở <head>), trình duyệt không có IntersectionObserver thì nhánh scroll ở trên lo.
-        window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('is-visible'); }); });
-      })();
-    </script>
+    <RevealOnScroll />
 
     <script is:inline>
       // Fade-in ảnh card khi tải xong (skeleton nhẹ). CHỈ fade ảnh CHƯA load →

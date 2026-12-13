@@ -2,8 +2,8 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
+import Nav from '../../../components/shop/Nav.astro';
+import Footer from '../../../components/shop/Footer.astro';
 import Placeholder from '../../../components/Placeholder.astro';
 import Reveal from '../../../components/Reveal.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
@@ -74,21 +74,19 @@ const ogImage = heroPhoto
 // meta `image` Pagefind tự lấy từ ảnh đầu trang.
 ---
 <BaseLayout title={p.metaTitle ?? `${p.name} · WOTU`} description={p.excerpt} ogImage={ogImage} schemaType="project">
-  <Nav variant="inner" homeRoute="/studio/" />
+  <Nav />
   <ArticleProgress />
   <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects/' }, { name: p.name }]} />
 
   <header style="padding: 40px var(--pad-x) 64px;"
     data-pagefind-meta="type:Dự án" data-pagefind-filter="type:Dự án">
-    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
-      DỰ ÁN {p.id} · {p.cat}
-    </div>
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 16ch;">
+    {/* Bỏ nhãn "DỰ ÁN 016 · hạng mục" (13/12/2026): số thứ tự không có nghĩa với khách, hạng mục đã ở cột thông tin. */}
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); max-width: 18ch; text-wrap: balance;">
       {p.name}
     </h1>
-    <div style="margin-top: 32px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase;">
-      {p.loc}
-    </div>
+    <p style="margin-top: 20px; font-size: 18px; line-height: 1.5; color: var(--shop-ink-soft);">
+      {p.loc}{p.cost && <> · {p.cost}</>}
+    </p>
   </header>
 
   <Reveal variant="reveal-img" delay={150} style="padding: 0 var(--pad-x);">
@@ -104,7 +102,7 @@ const ogImage = heroPhoto
 
   <article class="project-body" style="padding: var(--pad-section) var(--pad-x);">
     <div class="project-meta-grid" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--gap); align-items: start; max-width: 1280px; margin: 0 auto;">
-      <aside class="pm" style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.8;">
+      <aside class="pm" style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); line-height: 1.8;">
         <div style="border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: 24px;">
           <div style="color: var(--earth); font-size: 13px; margin-bottom: 4px;">Hạng mục</div>
           <div style="color: var(--ink);">{p.cat}</div>
@@ -155,7 +153,7 @@ const ogImage = heroPhoto
 
   {related.length > 0 && (
     <section style="padding: 0 var(--pad-x) var(--pad-section); max-width: 1280px; margin: 0 auto;">
-      <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase;">
+      <div style="border-top: 1px solid var(--ink); padding-top: 28px; margin-bottom: 48px; font-family: var(--font-mono); font-size: 14px; color: var(--earth);">
         Dự án liên quan
       </div>
       <div class="related-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
@@ -182,7 +180,7 @@ const ogImage = heroPhoto
   )}
 
   <section style="padding: 0 var(--pad-x) var(--pad-section);">
-    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả dự án</a>
+    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-family: var(--font-mono); font-size: 14px; color: var(--ink); border-bottom: 1px solid var(--ink);">← Tất cả dự án</a>
   </section>
 
   <Footer />
@@ -231,9 +229,7 @@ const ogImage = heroPhoto
   .proj-nav__item--next { text-align: right; align-items: flex-end; }
   .proj-nav__dir {
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--earth);
   }
   .proj-nav__title {

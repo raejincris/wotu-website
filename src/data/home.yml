@@ -13,13 +13,15 @@ layout:
 # type: richText|bannerCta|quote|imageText|gallery|stats|features|spacer. Vị trí/bật-tắt ở `layout`.
 blocks: []
 
+# Trang /studio/ = "Về WOTU" (UI/UX đợt 2, 13/12/2026): chữ nói thẳng, không tiếng Anh, không nhãn số.
+# Các khoá cũ (eyebrow, number, label, meta, marquee) giữ cho Admin nhưng không hiện nữa.
 hero:
-  eyebrow: Studio · Thiết kế & Thi công nội thất Quy Nhơn
-  title: Một <em>khoảng</em> lặng,<br/>giữa đời <em>vội</em>.
-  intro: WOTU thiết kế và thi công những không gian sống nơi ánh sáng, vật liệu và sự tĩnh lặng có chỗ riêng, để trở về thật sự là trở về.
-  cta: Khám phá studio
-  heroImage: /uploads/projects/can-ho-studio-tms-quy-nhon-dau-giuong-guong-tron.webp
-  heroAlt: Phòng ngủ ốp vân gỗ với bàn trang điểm treo và gương tròn, căn hộ TMS Quy Nhơn
+  eyebrow: Về WOTU
+  title: Người làm nội thất <em>ở Quy Nhơn</em>
+  intro: WOTU thiết kế, xây dựng và đóng nội thất tại xưởng riêng cho nhà phố, căn hộ ở Quy Nhơn từ 2022. Một đội theo từ bản vẽ tới ngày bàn giao.
+  cta: Xem công trình
+  heroImage: /uploads/xuong/wotu-doi-ngu.webp
+  heroAlt: Đội ngũ WOTU chụp chung trước cửa hàng
 marquee:
   items:
     - Thiết kế kiến trúc
@@ -31,30 +33,30 @@ marquee:
 philosophy:
   number: /01
   label: Triết lý
-  heading: Chúng tôi không thiết kế để được <em>nhìn ngắm</em>, mà thiết kế để được <em class="accent">sống trong</em>.
+  heading: Thiết kế để <em>ở</em>, không chỉ để ngắm
   paragraphs:
-    - Mỗi dự án bắt đầu bằng việc lắng nghe không gian, gia chủ, ánh sáng buổi sớm và tiếng ồn bên ngoài cửa sổ. Từ đó, hình hài của ngôi nhà mới hiện ra một cách tự nhiên, không cần phải gắng sức.
-    - Vật liệu được lựa chọn vì nó già đẹp theo thời gian. Chi tiết được giữ lại vì nó cần thiết. Khoảng trống được dành chỗ vì đó là nơi ánh sáng đi qua và để lại một câu chuyện.
+    - Mỗi căn bắt đầu bằng việc nghe. Nhà có mấy người, ai dậy sớm, đồ gì cần cất, ngân sách bao nhiêu. Chưa hiểu thì chưa vẽ.
+    - Vật liệu chọn theo khí hậu biển Quy Nhơn, chi tiết nào không cần thì bỏ, để tiền dồn vào những chỗ dùng hằng ngày.
 services:
   number: /02
   label: Dịch vụ
-  heading: Ba <em>chương</em>.
-  meta: 03 services · 2026
+  heading: Ba việc <em>WOTU làm</em>
+  meta: ''
   items:
     - num: /01
       title: Thiết kế
-      em: kiến trúc & nội thất
+      em: kiến trúc và nội thất
       desc: Từ ý niệm đến bản vẽ kỹ thuật. Quy hoạch không gian dựa trên ánh sáng tự nhiên, công năng thực tế và nhịp sống của gia chủ.
       tags:
-        - Concept
+        - Ý tưởng
         - Bản vẽ kỹ thuật
-        - 3D Visual
+        - Phối cảnh 3D
         - Vật liệu
       photoId: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
       photoAlt: Phòng khách Indochine WOTU thiết kế tại FLC Sea Tower
     - num: /02
       title: Xây dựng
-      em: '& cải tạo'
+      em: và cải tạo
       desc: Đội thi công tại chỗ, quản lý chất lượng vật liệu và tiến độ minh bạch theo tuần. Bảo hành kết cấu theo cam kết riêng trong hợp đồng.
       tags:
         - Phần thô
@@ -66,50 +68,50 @@ services:
     - num: /03
       title: Thi công
       em: nội thất hoàn thiện
-      desc: Đồ gỗ đặt riêng tại xưởng nội bộ, ánh sáng, vải vóc và stylings. Chìa khoá trao tay. Bạn chỉ cần mở cửa và bước vào.
+      desc: Đồ gỗ đóng tại xưởng riêng, đèn, vải bọc và bày trí. Bàn giao xong là dọn vào ở.
       tags:
         - Đồ gỗ riêng
         - Ánh sáng
-        - Stylings
-        - Vải vóc
+        - Bày trí
+        - Vải bọc
       photoId: /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
       photoAlt: Bếp trắng chữ L và bàn ăn sáu ghế WOTU thi công tại Phú Tài
 projects:
   number: /03
-  label: Selected works
-  heading: Những <em>nơi</em> chốn.
-  ctaLabel: Toàn bộ dự án →
+  label: Công trình
+  heading: Công trình <em>đã bàn giao</em>
+  ctaLabel: Xem tất cả công trình
 process:
   number: /04
   label: Quy trình
-  heading: Năm <em>chương</em>,<br/>một câu chuyện.
+  heading: Từ lần gặp đầu <em>tới ngày dọn vào</em>
   intro: Trung bình một dự án nhà ở tại WOTU kéo dài 6 đến 9 tháng. Chúng tôi không vội, vì những thứ bền lâu thì cần thời gian.
   steps:
     - n: '01'
       t: Lắng nghe
-      d: Gặp gỡ, đọc hiện trạng, hiểu nhịp sống và ngân sách. Không vẽ trước khi hiểu.
+      d: Gặp, xem hiện trạng, hỏi nhịp sống và ngân sách. Chưa hiểu thì chưa vẽ.
     - n: '02'
       t: Định hình
-      d: Concept design, layout, mood vật liệu. 3 phương án để cùng chọn lựa.
+      d: Bố trí mặt bằng, chọn tông và vật liệu. Ba phương án để cùng chọn.
     - n: '03'
       t: Bản vẽ
-      d: Bản vẽ kỹ thuật, chi tiết hoàn thiện. Bóc tách khối lượng và bảng giá minh bạch.
+      d: Bản vẽ kỹ thuật, chi tiết hoàn thiện. Bóc khối lượng, báo giá từng dòng.
     - n: '04'
       t: Thi công
-      d: Phần thô, M&E, hoàn thiện. Báo cáo tiến độ ảnh và video hằng tuần.
+      d: Phần thô, điện nước, hoàn thiện. Gửi ảnh và video tiến độ hằng tuần.
     - n: '05'
-      t: Trao chìa khoá
-      d: Stylings, đồ gỗ riêng, ánh sáng. Bạn mở cửa, bước vào, và ở.
+      t: Bàn giao
+      d: Lắp đồ gỗ, đèn, bày trí. Kiểm tra cùng chủ nhà rồi mới ký nhận.
 about:
   number: /05
-  label: Studio
-  heading: Một studio<br/>nhỏ, <em>kỹ tính</em>.
-  body: WOTU là studio thiết kế và thi công nội thất, đặt cơ sở tại Quy Nhơn từ 2022. Chúng tôi nhận có giới hạn, để mỗi dự án đều được dõi theo bằng đôi mắt của chính những người đã vẽ ra chúng.
+  label: Về đội
+  heading: Một đội nhỏ, <em>làm kỹ</em>
+  body: WOTU là công ty thiết kế và thi công nội thất ở Quy Nhơn, làm từ 2022. Nhận số công trình vừa sức, để người vẽ cũng là người theo tới ngày bàn giao.
   ctaLabel: Về chúng tôi
   stats:
     - n: 500+
       l: Tổ ấm đã hoàn thiện
-    - n: '07'
+    - n: '7'
       l: Tỉnh thành đã đồng hành
     - n: '2022'
       l: Năm WOTU bắt đầu tại Quy Nhơn
@@ -124,7 +126,7 @@ quote:
 contact:
   number: /07
   label: Bắt đầu
-  heading: Kể cho<br/>chúng tôi về<br/><em>không gian</em><br/>của bạn.
+  heading: Kể WOTU nghe <em>về căn nhà của bạn</em>
   successMessage: Cảm ơn bạn, chúng tôi sẽ liên hệ trong 24h.
   submitLabel: Gửi yêu cầu
   fields:

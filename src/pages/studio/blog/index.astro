@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
+import Nav from '../../../components/shop/Nav.astro';
+import Footer from '../../../components/shop/Footer.astro';
 import Reveal from '../../../components/Reveal.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 
@@ -19,15 +19,13 @@ const readingTime = (body?: string) =>
 const categories = [...new Set(posts.map((p) => p.data.category))];
 ---
 <BaseLayout title="Nhật ký · WOTU" description="Ghi chép về vật liệu, ánh sáng và những thứ không gấp.">
-  <Nav variant="inner" homeRoute="/studio/" />
+  <Nav />
 
-  <header style="padding: 160px var(--pad-x) 56px;">
-    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
-      /Nhật ký · ghi chép studio
-    </div>
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 16ch;">
-      Những thứ <em style="font-style: italic; color: var(--earth);">không vội</em>.
+  <header style="padding: 48px var(--pad-x) 40px;">
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
+      Nhật ký <em style="font-style: italic; color: var(--shop-accent-deep);">làm nội thất</em>
     </h1>
+    <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">Ghi chép về giá, vật liệu và cách làm nội thất ở Quy Nhơn, viết từ các công trình WOTU đã làm.</p>
   </header>
 
   {categories.length > 1 && (
@@ -50,7 +48,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
         data-category={post.data.category}
         style="display: grid; grid-template-columns: 160px 1.5fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer;"
       >
-        <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--earth); text-transform: uppercase; line-height: 1.7;">
+        <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); line-height: 1.7;">
           {fmt.format(post.data.date)}
           <div style="color: var(--earth); margin-top: 6px;">{post.data.category} · {readingTime(post.body)} phút đọc</div>
         </div>
@@ -62,7 +60,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
         </p>
       </Reveal>
     ))}
-    <p id="blog-empty" hidden style="padding: 48px 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
+    <p id="blog-empty" hidden style="padding: 48px 0; font-family: var(--font-mono); font-size: 14px; color: var(--earth);">
       Chưa có bài viết trong chủ đề này.
     </p>
   </section>
@@ -102,9 +100,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
   .bf-chip {
     min-height: 44px;
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--earth);
     background: transparent;
     border: 1px solid var(--line);

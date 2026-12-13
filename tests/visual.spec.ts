@@ -95,19 +95,20 @@ test.describe('routes smoke', () => {
     await expect(page.locator('h1').first()).toContainText('chụp tại nhà khách');
   });
 
-  test('/studio/ loads — #services section exists', async ({ page }) => {
+  test('/studio/ loads — khối dịch vụ và form liên hệ tồn tại', async ({ page }) => {
     await page.goto('/studio/');
-    await expect(page.locator('#services')).toBeAttached();
+    await expect(page.locator('[data-cms-section="services"]')).toBeAttached();
+    await expect(page.locator('#contact')).toBeAttached();
   });
 
-  test('/studio/projects/ h1 chứa "chốn"', async ({ page }) => {
+  test('/studio/projects/ h1 chứa "đã bàn giao"', async ({ page }) => {
     await page.goto('/studio/projects/');
-    await expect(page.locator('h1').first()).toContainText('chốn');
+    await expect(page.locator('h1').first()).toContainText('đã bàn giao');
   });
 
-  test('/studio/blog/ h1 chứa "không vội"', async ({ page }) => {
+  test('/studio/blog/ h1 chứa "Nhật ký"', async ({ page }) => {
     await page.goto('/studio/blog/');
-    await expect(page.locator('h1').first()).toContainText('không vội');
+    await expect(page.locator('h1').first()).toContainText('Nhật ký');
   });
 
   test('/combo/ h1 đúng', async ({ page }) => {

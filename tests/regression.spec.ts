@@ -76,8 +76,9 @@ test.describe('2 · Shop homepage — smoke', () => {
 
   // Nav desktop: link chính top-level, link phụ gom vào dropdown "Thêm" (15/07 —
   // 9 link phẳng từng làm label bẻ 2 dòng đè logo).
-  const NAV_TOP = ['/studio/projects/', '/san-pham/', '/combo/', '/studio/dich-vu/', '/studio/'];
-  const NAV_MORE = ['/studio/blog/', '/bao-gia/', '/noi-that-quy-nhon/'];
+  // Một menu cho cả site (13/12/2026): Nhật ký lên menu chính, "Về WOTU" = /studio/.
+  const NAV_TOP = ['/studio/projects/', '/san-pham/', '/combo/', '/studio/dich-vu/', '/studio/blog/', '/studio/'];
+  const NAV_MORE = ['/bao-gia/', '/noi-that-quy-nhon/'];
 
   test('Nav: link chính visible; link phụ trong dropdown "Thêm" (desktop) / attached (mobile)', async ({ page }, testInfo) => {
     await page.goto('/');
@@ -253,34 +254,27 @@ test.describe('7 · /404 — custom not found page', () => {
 // ---------------------------------------------------------------------------
 // 8. STUDIO HOMEPAGE (/studio/) — đã move từ /
 // ---------------------------------------------------------------------------
-test.describe('8 · /studio/ — studio homepage', () => {
-  test('page load thành công và có sections cốt lõi', async ({ page }) => {
+test.describe('8 · /studio/ — trang Về WOTU', () => {
+  // Dựng lại 13/12/2026 (UI/UX đợt 2): cùng menu, chân trang, form báo giá với phần chính.
+  test('đủ khối, dùng menu + chân trang + form chung, không còn form bắt buộc email', async ({ page }) => {
     await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    // Studio page dùng BaseLayout với sections từ Hero, Services, etc.
-    await expect(page.locator('#services')).toBeAttached();
-    await expect(page.locator('#about')).toBeAttached();
-    await expect(page.locator('#contact')).toBeAttached();
-    await expect(page.locator('#process')).toBeAttached();
-  });
-
-  test('TweaksPanel tồn tại ở /studio/ (không có ở shop)', async ({ page }) => {
-    await page.goto('/studio/');
-    // TweaksPanel renders #wotu-tweaks panel
-    const tweaks = page.locator('#wotu-tweaks');
-    await expect(tweaks).toBeAttached();
-  });
-
-  test('section layout: sections bọc data-cms-section trong .cms-sections', async ({ page }) => {
-    await page.goto('/studio/');
-    await expect(page.locator('.cms-sections')).toBeAttached();
+    await expect(page.locator('h1')).toHaveCount(1);
     for (const id of ['philosophy', 'services', 'projects', 'process', 'about', 'contact']) {
       await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
     }
+    await expect(page.locator('.shop-nav')).toBeAttached();
+    await expect(page.locator('.shop-footer')).toBeAttached();
+    await expect(page.locator('#contact form[data-quote-form]')).toHaveCount(1);
+    await expect(page.locator('[name="email"]')).toHaveCount(0);
+    await expect(page.locator('#wotu-tweaks')).toHaveCount(0);
   });
 
-  test('anchor nav desktop: #services, #about, #contact tồn tại', async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop only');
+  test('ba dịch vụ dẫn sang trang dịch vụ, công trình dẫn sang trang dự án', async ({ page }) => {
+    await page.goto('/studio/');
+    for (const href of ['/studio/dich-vu/thiet-ke-noi-that/', '/studio/dich-vu/xay-dung/', '/studio/dich-vu/thi-cong-noi-that/']) {
+      await expect(page.locator(`[data-cms-section="services"] a[href="${href}"]`)).toHaveCount(1);
+    }
+    expect(await page.locator('[data-cms-section="projects"] a[href^="/studio/projects/"]').count()).toBeGreaterThanOrEqual(4);
   });
 });
 
@@ -288,9 +282,9 @@ test.describe('8 · /studio/ — studio homepage', () => {
 // 9. STUDIO CONTENT COLLECTIONS (/studio/projects/, /studio/blog/)
 // ---------------------------------------------------------------------------
 test.describe('9 · Studio content collections', () => {
-  test('/studio/projects/ hiển thị h1 chứa "chốn"', async ({ page }) => {
+  test('/studio/projects/ hiển thị h1 chứa "đã bàn giao"', async ({ page }) => {
     await page.goto('/studio/projects/');
-    await expect(page.locator('h1').first()).toContainText('chốn');
+    await expect(page.locator('h1').first()).toContainText('đã bàn giao');
   });
 
   test('/studio/projects/ có link đến 4 dự án', async ({ page }) => {
@@ -376,9 +370,9 @@ test.describe('9 · Studio content collections', () => {
     await expect(backLink).toBeVisible();
   });
 
-  test('/studio/blog/ hiển thị h1 chứa "không vội"', async ({ page }) => {
+  test('/studio/blog/ hiển thị h1 chứa "Nhật ký"', async ({ page }) => {
     await page.goto('/studio/blog/');
-    await expect(page.locator('h1').first()).toContainText('không vội');
+    await expect(page.locator('h1').first()).toContainText('Nhật ký');
   });
 
   test('/studio/blog/ hiển thị 2 blog titles', async ({ page }) => {
@@ -406,162 +400,51 @@ test.describe('9 · Studio content collections', () => {
 // ---------------------------------------------------------------------------
 // 10. STUDIO — ANCHOR NAVIGATION (desktop only, /studio/)
 // ---------------------------------------------------------------------------
-test.describe('10 · Studio anchor navigation', () => {
-  test.beforeEach(async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop only');
-  });
-
-  const anchors = [
-    { href: '#services', id: 'services' },
-    { href: '#about', id: 'about' },
-    { href: '#contact', id: 'contact' },
-  ];
-
-  for (const { href, id } of anchors) {
-    test(`section #${id} tồn tại trong /studio/`, async ({ page }) => {
-      await page.goto('/studio/');
-      await page.waitForLoadState('domcontentloaded');
-      const section = page.locator(`#${id}`);
-      await expect(section).toBeAttached();
-      await page.evaluate((h) => {
-        const link = document.querySelector<HTMLAnchorElement>(`.wotu-nav-links a[href="${h}"]`);
-        link?.click();
-      }, href);
-      await expect(section).toBeAttached();
+test.describe('10 · Studio dùng menu chung', () => {
+  for (const path of ['/studio/', '/studio/projects/', '/studio/blog/', '/studio/dich-vu/']) {
+    test(`${path}: menu phần chính, "Về WOTU" chỉ tô ở /studio/`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.shop-nav')).toHaveCount(1);
+      await expect(page.locator('.wotu-nav')).toHaveCount(0);
+      const ve = page.locator('.shop-nav-links a[href="/studio/"]');
+      if (path === '/studio/') await expect(ve).toHaveAttribute('aria-current', 'page');
+      else await expect(ve).not.toHaveAttribute('aria-current', 'page');
     });
   }
 });
 
 // ---------------------------------------------------------------------------
-// 11. STUDIO — MOBILE HAMBURGER MENU (mobile only, /studio/)
+// 11. STUDIO — menu điện thoại (dùng drawer của phần chính)
 // ---------------------------------------------------------------------------
-test.describe('11 · Studio mobile hamburger menu', () => {
-  test.beforeEach(async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'mobile', 'mobile only');
-  });
-
-  test('hamburger visible, desktop nav hidden trên /studio/', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('.wotu-nav-toggle')).toBeVisible();
-    await expect(page.locator('.wotu-nav-links')).toBeHidden();
-  });
-
-  test('click hamburger → drawer mở', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    const toggle = page.locator('.wotu-nav-toggle');
-    const drawer = page.locator('#wotu-mobile-drawer');
-    await expect(drawer).toHaveAttribute('hidden', '');
+test.describe('11 · Studio mobile menu', () => {
+  test('hamburger mở/đóng drawer chung trên /studio/projects/', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'desktop', 'hamburger chỉ hiện ≤1100px');
+    await page.goto('/studio/projects/');
+    const toggle = page.locator('.shop-nav-toggle');
+    const drawer = page.locator('#wotu-shop-drawer');
+    await expect(toggle).toBeVisible();
     await toggle.click();
-    await expect(drawer).not.toHaveAttribute('hidden');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  });
-
-  test('nút đóng drawer hoạt động', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.locator('.wotu-nav-toggle').click();
-    await expect(page.locator('#wotu-mobile-drawer')).not.toHaveAttribute('hidden');
-    await page.locator('.wotu-mobile-drawer__close').click();
-    await expect(page.locator('#wotu-mobile-drawer')).toHaveAttribute('hidden', '');
-  });
-
-  test('Escape key đóng drawer', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.locator('.wotu-nav-toggle').click();
-    const drawer = page.locator('#wotu-mobile-drawer');
-    await expect(drawer).not.toHaveAttribute('hidden');
+    await expect(drawer).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(drawer).toHaveAttribute('hidden', '');
-    await expect(page.locator('.wotu-nav-toggle')).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  test('body scroll lock khi drawer mở (html.wotu-drawer-open)', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.locator('.wotu-nav-toggle').click();
-    await expect(page.locator('html')).toHaveClass(/wotu-drawer-open/);
-  });
-
-  test('click drawer link → drawer đóng', async ({ page }) => {
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.locator('.wotu-nav-toggle').click();
-    const drawer = page.locator('#wotu-mobile-drawer');
-    await expect(drawer).not.toHaveAttribute('hidden');
-    await page.locator('.wotu-mobile-drawer__nav a').first().click();
-    await expect(drawer).toHaveAttribute('hidden', '');
+    await expect(drawer).toBeHidden();
   });
 });
 
 // ---------------------------------------------------------------------------
-// 12. STUDIO — CONTACT FORM (/studio/)
+// 12. /studio/ — form báo giá chung (thay form Studio cũ bắt buộc email)
 // ---------------------------------------------------------------------------
-test.describe('12 · Studio contact form', () => {
-  test('form có đủ 4 fields: name, email, phone, message', async ({ page }) => {
+test.describe('12 · /studio/ form báo giá', () => {
+  test('tên + số điện thoại bắt buộc, không có ô email, có honeypot và subject riêng', async ({ page }) => {
     await page.goto('/studio/');
-    const form = page.locator('#wotu-contact-form');
-    await expect(form).toBeVisible();
-    await expect(form.locator('[name="name"]')).toBeAttached();
-    await expect(form.locator('[name="email"]')).toBeAttached();
-    await expect(form.locator('[name="phone"]')).toBeAttached();
-    await expect(form.locator('[name="message"]')).toBeAttached();
-  });
-
-  test('honeypot botcheck tồn tại và có tabindex=-1', async ({ page }) => {
-    await page.goto('/studio/');
-    const honeypot = page.locator('[name="botcheck"]');
-    await expect(honeypot).toBeAttached();
-    await expect(honeypot).toHaveAttribute('tabindex', '-1');
-  });
-
-  test('hidden fields đúng: access_key, subject, from_name, redirect=false', async ({ page }) => {
-    await page.goto('/studio/');
-    const form = page.locator('#wotu-contact-form');
-    await expect(form.locator('[name="access_key"]')).toHaveAttribute('type', 'hidden');
-    await expect(form.locator('[name="subject"]')).toHaveAttribute('type', 'hidden');
-    const redirect = form.locator('[name="redirect"]');
-    await expect(redirect).toHaveAttribute('type', 'hidden');
-    await expect(redirect).toHaveAttribute('value', 'false');
-  });
-
-  test('submit với mock fetch → success message "Cảm ơn"', async ({ page }) => {
-    await page.route('https://api.web3forms.com/submit', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ success: true, message: 'OK' }),
-      });
-    });
-    await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-    await page.locator('#contact').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    await page.locator('#wotu-contact-form [name="name"]').fill('Nguyễn Văn A');
-    await page.locator('#wotu-contact-form [name="email"]').fill('test@example.com');
-    await page.locator('#wotu-contact-form [name="message"]').fill('Muốn tư vấn nội thất.');
-    const submitBtn = page.locator('#wotu-contact-submit');
-    await submitBtn.scrollIntoViewIfNeeded();
-    await submitBtn.click({ force: true });
-    const feedback = page.locator('#wotu-contact-feedback');
-    await expect(feedback).toContainText('Cảm ơn', { timeout: 5000 });
-    await expect(submitBtn).toContainText('Đã gửi');
-  });
-
-  test('name và email có required; phone không có', async ({ page }) => {
-    await page.goto('/studio/');
-    await expect(page.locator('#wotu-contact-form [name="name"]')).toHaveAttribute('required', '');
-    await expect(page.locator('#wotu-contact-form [name="email"]')).toHaveAttribute('required', '');
-    const phoneRequired = await page.locator('#wotu-contact-form [name="phone"]').getAttribute('required');
-    expect(phoneRequired).toBeNull();
+    const form = page.locator('#contact form[data-quote-form]');
+    await expect(form.locator('[name="name"]')).toHaveAttribute('required', '');
+    await expect(form.locator('[name="phone"]')).toHaveAttribute('required', '');
+    await expect(form.locator('[name="email"]')).toHaveCount(0);
+    await expect(form.locator('[name="botcheck"]')).toHaveAttribute('tabindex', '-1');
+    await expect(form.locator('[name="subject"]')).toHaveValue('[WOTU] Yêu cầu báo giá từ trang Về WOTU');
   });
 });
 
-// ---------------------------------------------------------------------------
-// 12b. TRANG TUYỂN DỤNG — form ứng tuyển
-// ---------------------------------------------------------------------------
 test.describe('12b · /tuyen-dung/ — form ứng tuyển', () => {
   test('hidden fields: subject = "[WOTU] Ứng tuyển", redirect=false', async ({ page }) => {
     await page.goto('/tuyen-dung/');
@@ -711,7 +594,7 @@ test.describe('14 · Security — CSP meta tag', () => {
 test.describe('15 · Reveal animations & accessibility', () => {
   test('prefers-reduced-motion: [data-reveal] get .is-visible immediately (studio)', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/studio/');
+    await page.goto('/studio/projects/');
     await page.waitForLoadState('domcontentloaded');
     await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
     const reveals = await page.locator('[data-reveal]').all();
@@ -777,12 +660,10 @@ test.describe('22 · Studio reading & gallery', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Contact: nút sao chép hotline/email hiển thị trên /studio/', async ({ page }) => {
+  test('Về WOTU: số hotline và Zalo bấm được ngay ở khối liên hệ', async ({ page }) => {
     await page.goto('/studio/');
-    await page.waitForLoadState('domcontentloaded');
-
-    const copyBtns = page.locator('.contact-copy');
-    expect(await copyBtns.count()).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('#contact a[href^="tel:"]')).toHaveCount(1);
+    await expect(page.locator('#contact a[href*="zalo.me"]')).toHaveCount(1);
   });
 });
 

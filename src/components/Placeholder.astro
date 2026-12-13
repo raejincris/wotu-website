@@ -52,7 +52,8 @@ const wrapStyle = [
   'position: relative',
   'overflow: hidden',
   // Keep stripe gradient as background — visible while the real image loads.
-  `background: repeating-linear-gradient(135deg, ${t.a} 0 18px, ${t.b} 18px 36px)`,
+  // Nền một màu (13/12/2026): sọc chéo đọc như ô trống của bản mẫu.
+  `background: ${t.a}`,
   style,
 ].filter(Boolean).join('; ');
 ---
@@ -82,7 +83,7 @@ const wrapStyle = [
   ) : (
     <>
       <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(245,240,232,0.25) 0%, rgba(26,20,16,0.25) 100%);"></div>
-      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--bone); text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,0.3); text-align: center; padding: 8px;">
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; color: var(--bone); text-shadow: 0 1px 2px rgba(0,0,0,0.3); text-align: center; padding: 8px;">
         {label}
       </div>
     </>

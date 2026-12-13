@@ -14,24 +14,27 @@ const pathname = Astro.url.pathname;
 // Desktop: 3 link chính + dropdown "Thêm" + 2 link đuôi — 9 link phẳng làm nav
 // vỡ dòng đè logo (fix 15/07). Trang tuỳ chỉnh (admin, nav:true) vào dropdown
 // để menu không phình khi thêm trang mới.
+// Một menu cho cả site (UI/UX đợt 2, 13/12/2026): phần Studio dùng chung menu này.
 const primaryLinks: NavLink[] = [
   { label: 'Công trình', href: '/studio/projects/' },
   { label: 'Sản phẩm', href: '/san-pham/' },
-  { label: 'Chi phí theo phòng', href: '/combo/' },
+  { label: 'Chi phí', href: '/combo/' },
   { label: 'Dịch vụ', href: '/studio/dich-vu/' },
+  { label: 'Nhật ký', href: '/studio/blog/' },
 ];
 const moreLinks: NavLink[] = [
-  { label: 'Nhật ký', href: '/studio/blog/' },
   ...navPages('shop').map((p) => ({ label: p.title, href: `/${p.slug}/` })),
 ];
 const tailLinks: NavLink[] = [
-  { label: 'Studio ↗', href: '/studio/' },
+  { label: 'Về WOTU', href: '/studio/' },
 ];
 // Drawer mobile: đủ mọi link, phẳng, đúng thứ tự cũ.
 const allLinks: NavLink[] = [...primaryLinks, ...moreLinks, ...tailLinks];
 
 const isCurrent = (l: NavLink): boolean => {
   const isRoute = l.href.startsWith('/') && !l.href.includes('#');
+  // '/studio/' là trang Về WOTU: chỉ tô khi đúng trang đó, không tô ở mọi trang con /studio/*.
+  if (l.href === '/studio/') return pathname === '/studio/';
   return isRoute && (pathname === l.href || pathname.startsWith(l.href));
 };
 const moreIsCurrent = moreLinks.some(isCurrent);

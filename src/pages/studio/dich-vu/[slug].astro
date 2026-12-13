@@ -1,8 +1,8 @@
 ---
 import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
+import Nav from '../../../components/shop/Nav.astro';
+import Footer from '../../../components/shop/Footer.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import ProjectItem from '../../../components/ProjectItem.astro';
 import CompareImages from '../../../components/CompareImages.astro';
@@ -59,17 +59,15 @@ const serviceSchema = {
     <script type="application/ld+json" set:html={jsonLd(serviceSchema)} />
     <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
   </Fragment>
-  <Nav variant="inner" homeRoute="/studio/" />
+  <Nav />
   <Breadcrumb items={[{ name: 'Studio', href: '/studio/' }, { name: 'Dịch vụ', href: '/studio/dich-vu/' }, { name: s.navName }]} />
 
   <header style="padding: 40px var(--pad-x) 56px; max-width: 1280px; margin: 0 auto;">
-    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
-      {s.eyebrow} · Quy Nhơn
-    </div>
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 8vw, 120px); line-height: 1.02; color: var(--bark); max-width: 16ch;">
+    {/* Nhãn "Dịch vụ /04" bỏ 13/12/2026 (s.eyebrow vẫn trong services.yml). */}
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
       {s.title}
     </h1>
-    <p style="margin-top: 32px; font-size: 22px; line-height: 1.5; color: var(--earth); max-width: 60ch; font-weight: 300;">
+    <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">
       {s.lede}
     </p>
   </header>
@@ -169,7 +167,7 @@ const serviceSchema = {
     <div class="svc-steps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
       {s.process.map((step: any, i: number) => (
         <div>
-          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--earth); margin-bottom: 12px;">/{String(i + 1).padStart(2, '0')}</div>
+          <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); margin-bottom: 12px;">/{String(i + 1).padStart(2, '0')}</div>
           <h3 style="font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--bark); margin-bottom: 8px;">{step.t}</h3>
           {step.time && <div class="svc-time">{step.time}</div>}
           <p style="font-size: 14px; line-height: 1.6; color: var(--earth);">{step.d}</p>
@@ -207,13 +205,13 @@ const serviceSchema = {
         <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: var(--bone); max-width: 18ch;">Bắt đầu từ một cuộc trò chuyện.</h2>
         <p style="margin-top: 12px; font-size: 15px; color: var(--sand); max-width: 44ch;">Gọi <a href="tel:0933774708" style="color: var(--bone); border-bottom: 1px solid var(--bone);">0933 774 708</a> hoặc để lại thông tin, chúng tôi sẽ khảo sát và tư vấn miễn phí.</p>
       </div>
-      <a href="/studio/#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 16px 32px; background: var(--bone); color: var(--ink); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 4px;">Đặt tư vấn →</a>
+      <a href="/studio/#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 16px 32px; background: var(--bone); color: var(--ink); font-family: var(--font-mono); font-size: 14px; border-radius: 4px;">Đặt tư vấn →</a>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px;">
-      <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--earth); text-transform: uppercase; align-self: center;">Dịch vụ khác:</span>
+      <span style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); align-self: center;">Dịch vụ khác:</span>
       {others.map((o) => (
-        <a href={`/studio/dich-vu/${o.slug}/`} style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; display: inline-flex; align-items: center; min-height: 44px;">{o.navName} →</a>
+        <a href={`/studio/dich-vu/${o.slug}/`} style="font-family: var(--font-mono); font-size: 14px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; display: inline-flex; align-items: center; min-height: 44px;">{o.navName} →</a>
       ))}
     </div>
   </section>
@@ -225,10 +223,8 @@ const serviceSchema = {
   .svc-label {
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: 13px;
-    letter-spacing: 0.18em;
+    font-size: 14px;
     color: var(--earth);
-    text-transform: uppercase;
     border-top: 1px solid var(--ink);
     padding-top: 28px;
     margin: 0 0 32px;
@@ -247,7 +243,7 @@ const serviceSchema = {
   }
   .svc-lead { font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 62ch; margin: 0 0 36px; }
   .svc-note { margin: 22px 0 0; font-size: 15px; line-height: 1.7; color: var(--earth); max-width: 66ch; }
-  .svc-time { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; color: var(--accent-deep); margin-bottom: 10px; }
+  .svc-time { font-family: var(--font-mono); font-size: 14px; color: var(--accent-deep); margin-bottom: 10px; }
 
   /* Link trong đoạn văn (nội dung chèn bằng set:html nên phải :global) */
   .svc-prose :global(a),
@@ -264,8 +260,7 @@ const serviceSchema = {
   .svc-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
   .svc-table th, .svc-table td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
   .svc-table thead th {
-    font-family: var(--font-mono); font-weight: 400; font-size: 13px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--earth); border-bottom: 1px solid var(--ink);
+    font-family: var(--font-mono); font-weight: 400; font-size: 14px; color: var(--earth); border-bottom: 1px solid var(--ink);
   }
   .svc-table tbody th { font-weight: 400; color: var(--ink); width: 44%; }
   .svc-table .svc-table__price { color: var(--bark); font-weight: 600; white-space: nowrap; width: 24%; }

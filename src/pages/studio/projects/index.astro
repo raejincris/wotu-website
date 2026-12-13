@@ -1,8 +1,8 @@
 ---
 import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Nav from '../../../components/Nav.astro';
-import Footer from '../../../components/Footer.astro';
+import Nav from '../../../components/shop/Nav.astro';
+import Footer from '../../../components/shop/Footer.astro';
 import ProjectItem from '../../../components/ProjectItem.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 
@@ -25,15 +25,13 @@ const projects = all
 const cats = [...new Set(projects.map((p) => p.cat))];
 ---
 <BaseLayout title="Dự án · WOTU" description="Tuyển tập các công trình WOTU đã thực hiện từ 2022 đến nay.">
-  <Nav variant="inner" homeRoute="/studio/" />
+  <Nav />
 
-  <header style="padding: 160px var(--pad-x) 80px;">
-    <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--earth); text-transform: uppercase; margin-bottom: 16px;">
-      /Tuyển tập · 2022 → 2026
-    </div>
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.0; color: var(--bark); max-width: 14ch;">
-      Những <em style="font-style: italic; color: var(--earth);">nơi</em> chốn<br/>chúng tôi đã ghé qua.
+  <header style="padding: 48px var(--pad-x) 48px;">
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
+      Công trình <em style="font-style: italic; color: var(--shop-accent-deep);">đã bàn giao</em>
     </h1>
+    <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">Nhà phố, căn hộ WOTU đã thiết kế và thi công ở Quy Nhơn, kèm thời gian và chi phí từng căn.</p>
   </header>
 
   {cats.length > 1 && (
@@ -53,7 +51,7 @@ const cats = [...new Set(projects.map((p) => p.cat))];
         </div>
       ))}
     </div>
-    <p id="proj-empty" hidden style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--earth); text-transform: uppercase;">
+    <p id="proj-empty" hidden style="font-family: var(--font-mono); font-size: 14px; color: var(--earth);">
       Chưa có dự án trong hạng mục này.
     </p>
   </section>
@@ -91,9 +89,7 @@ const cats = [...new Set(projects.map((p) => p.cat))];
   .pf-chip {
     min-height: 44px;
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--earth);
     background: transparent;
     border: 1px solid var(--line);
