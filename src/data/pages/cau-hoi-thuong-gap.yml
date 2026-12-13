@@ -59,7 +59,7 @@ blocks:
       - question: "Tôi muốn đặt thêm ghế cùng bộ sau 1 năm, WOTU có làm được không?"
         answer: "<p>Có. Miễn là bộ gỗ đó vẫn trong danh mục sản xuất. Màu và vân gỗ tự nhiên có thể chênh nhẹ do lô gỗ khác nhau, chúng tôi sẽ thông báo trước khi bạn xác nhận.</p>"
       - question: "Liên hệ bảo hành bằng cách nào?"
-        answer: "<p>Gọi <strong>0933 774 708</strong>, email <strong>hello@wotu.vn</strong>, hoặc nhắn vào Facebook WOTU. Vui lòng cung cấp số hợp đồng hoặc ngày mua và mô tả vắn tắt vấn đề.</p>"
+        answer: "<p>Gọi <strong>0933 774 708</strong>, email <strong>wotu.decor@gmail.com</strong>, hoặc nhắn vào Facebook WOTU. Vui lòng cung cấp số hợp đồng hoặc ngày mua và mô tả vắn tắt vấn đề.</p>"
 
   - id: cta-faq
     type: bannerCta

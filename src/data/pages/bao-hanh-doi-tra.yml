@@ -48,7 +48,7 @@ blocks:
     type: richText
     eyebrow: "Đổi trả"
     heading: "Đổi trả <em>30 ngày</em>"
-    body: "<p>Nếu sản phẩm giao đến có <strong>lỗi sản xuất</strong> (vết nứt, lệch màu, thiếu phụ kiện, kích thước sai so với đơn hàng), bạn có quyền đổi hoặc hoàn tiền trong vòng <strong>30 ngày</strong> kể từ ngày giao.</p><p><strong>Quy trình:</strong> Chụp ảnh lỗi → gọi <strong>0933 774 708</strong> hoặc email <strong>hello@wotu.vn</strong> → đội kỹ thuật xác nhận trong 24h → lên lịch đổi/sửa trong 3 đến 7 ngày làm việc.</p><p><em>Lưu ý:</em> Đổi trả theo ý muốn (không lỗi sản xuất) phụ thuộc vào thoả thuận trong hợp đồng, vui lòng đọc kỹ trước khi ký.</p>"
+    body: "<p>Nếu sản phẩm giao đến có <strong>lỗi sản xuất</strong> (vết nứt, lệch màu, thiếu phụ kiện, kích thước sai so với đơn hàng), bạn có quyền đổi hoặc hoàn tiền trong vòng <strong>30 ngày</strong> kể từ ngày giao.</p><p><strong>Quy trình:</strong> Chụp ảnh lỗi → gọi <strong>0933 774 708</strong> hoặc email <strong>wotu.decor@gmail.com</strong> → đội kỹ thuật xác nhận trong 24h → lên lịch đổi/sửa trong 3 đến 7 ngày làm việc.</p><p><em>Lưu ý:</em> Đổi trả theo ý muốn (không lỗi sản xuất) phụ thuộc vào thoả thuận trong hợp đồng, vui lòng đọc kỹ trước khi ký.</p>"
     align: left
 
   - id: faq-bh
