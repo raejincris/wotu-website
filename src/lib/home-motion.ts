@@ -81,7 +81,8 @@ export function initHome() {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in');
     io.unobserve(e.target);
-  }), { threshold: 0.15 });
+  // threshold 0 + lề dưới âm: phần tử đang bị clip-path che kín có tỉ lệ giao = 0, ngưỡng > 0 sẽ không bao giờ kích.
+  }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   const seen = new Map<Element, number>();
   root.querySelectorAll<HTMLElement>('.hm-rv, .hm-im').forEach((el) => {
     const par = el.parentElement!;
@@ -91,11 +92,12 @@ export function initHome() {
     io.observe(el);
   });
 
-  if (reduced) return;
+  // Nền đổi màu theo khối. Chạy cả khi giảm chuyển động (đổi tức thì, không hiệu ứng): thiếu nó thì
+  // khối nền tối hiện chữ tối trên nền kem.
   const bgs = [...root.querySelectorAll<HTMLElement>('[data-bg]')];
   const bar = document.querySelector<HTMLElement>('.hm-prog i');
   let cur: HTMLElement | null = null;
-  onScroll(({ top, vh }) => {
+  const paint = (vh: number) => {
     const mid = vh * 0.55;
     let nb: HTMLElement | null = null;
     for (const el of bgs) { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) nb = el; }
@@ -105,6 +107,16 @@ export function initHome() {
       root.classList.toggle('hm-dark', nb.hasAttribute('data-dark'));
       document.documentElement.classList.toggle('hm-on-dark', nb.hasAttribute('data-dark'));
     }
+  };
+  if (reduced) {
+    let tick = false;
+    const run = () => { tick = false; paint(window.innerHeight); };
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+    return;
+  }
+  onScroll(({ top, vh }) => {
+    paint(vh);
     if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, -top / (root.offsetHeight - vh)))})`;
   });
 

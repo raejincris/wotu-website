@@ -170,58 +170,57 @@ test.describe('2 · Shop homepage — smoke', () => {
     await expect(panel).toBeHidden();
   });
 
-  test('section layout: các section bọc data-cms-section trong .cms-sections + có order', async ({ page }) => {
+  // Trang chủ thiết kế lại 12/2026: 10 khối cố định theo bản mẫu anh Cris duyệt 14/12. Bật tắt, đổi thứ tự
+  // khối bằng Admin → Bố cục trang KHÔNG còn áp cho trang chủ (2 test cũ về .cms-sections và ?cms=1 đã bỏ).
+  test('trang chủ mới: đủ 10 khối, đúng thứ tự, mỗi khối có màu nền', async ({ page }) => {
     await page.goto('/');
-    const wrap = page.locator('.cms-sections');
-    await expect(wrap).toBeAttached();
-    for (const id of ['projects', 'nhom', 'rooms', 'process', 'whyUs', 'cta']) {
-      await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
+    const order = await page.locator('.hm > section').evaluateAll((els) => els.map((e) => e.id || e.className.toString().split(' ').find((c) => ['hv', 'dc', 'sl', 'ss', 'bq'].includes(c))));
+    expect(order).toEqual(['hv', 'dc', 'sl', 'san-pham', 'xuong', 'ss', 'bq', 'tinh-chi-phi', 'cong-trinh', 'lien-he']);
+    expect(await page.locator('.hm > section:not([data-bg])').count()).toBe(0);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('trọn gói');
+  });
+
+  test('trang chủ mới: tắt JS vẫn đủ nội dung chính', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('#xuong li')).toHaveCount(5);
+    await expect(page.locator('#contact [name="phone"]')).toBeVisible();
+    await expect(page.locator('#cong-trinh a[href^="/studio/projects/"]')).toHaveCount(4);
+    await ctx.close();
+  });
+
+  test('trang chủ mới: giảm chuyển động thì không ghim, không tràn ngang', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('#xuong li').first()).toBeVisible();
+    const h = await page.locator('#xuong').evaluate((e) => e.getBoundingClientRect().height / innerHeight);
+    expect(h).toBeLessThan(8);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await ctx.close();
+  });
+
+  test('hero: 2 nút dẫn tới công cụ tính và công trình, neo có thật', async ({ page }) => {
+    await page.goto('/');
+    for (const id of ['tinh-chi-phi', 'cong-trinh']) {
+      await expect(page.locator(`.hv a[href="#${id}"]`)).toBeVisible();
+      await expect(page.locator(`#${id}`)).toBeAttached();
     }
-    // công trình là section đầu tiên (order 0 theo layout mặc định)
-    const order = await page.locator('[data-cms-section="projects"]').evaluate((el) => getComputedStyle(el).order);
-    expect(order).toBe('0');
   });
 
-  test('cms-preview: ?cms=1 patch text + toggle + reorder section', async ({ page }) => {
-    await page.goto('/?cms=1');
-    await expect(page.locator('html')).toHaveAttribute('data-cms-preview', '1');
-
-    // patch nội dung hero
-    await page.evaluate(() =>
-      window.postMessage({ type: 'patch', key: 'hero.title', value: 'WOTU TEST PATCH' }, location.origin));
-    await expect(page.locator('[data-cms="hero.title"]')).toContainText('WOTU TEST PATCH');
-
-    // patch tiêu đề section (combos)
-    await page.evaluate(() =>
-      window.postMessage({ type: 'patch', key: 'sections.projects.heading', value: 'TIÊU ĐỀ COMBO TEST' }, location.origin));
-    await expect(page.locator('[data-cms="sections.projects.heading"]')).toContainText('TIÊU ĐỀ COMBO TEST');
-
-    // tắt section combos → ẩn
-    await page.evaluate(() =>
-      window.postMessage({ type: 'section', id: 'projects', on: false }, location.origin));
-    await expect(page.locator('[data-cms-section="projects"]')).toBeHidden();
-
-    // sắp xếp lại: form lên đầu (order 0)
-    await page.evaluate(() =>
-      window.postMessage({ type: 'reorder', order: ['cta', 'projects'] }, location.origin));
-    await expect(page.locator('[data-cms-section="cta"]')).toHaveCSS('order', '0');
-
-    // đổi ảnh hero (data URL 1px)
-    const px = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-    await page.evaluate((src) =>
-      window.postMessage({ type: 'img', key: 'hero.photo', src }, location.origin), px);
-    await expect(page.locator('[data-cms-img="hero.photo"]')).toHaveAttribute('src', px);
-  });
-
-  test('hero CTA dẫn tới form #contact', async ({ page }) => {
+  test('#contact tồn tại và có form 3 bước', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero a[href="#contact"]')).toBeVisible();
+    await expect(page.locator('#contact form[data-fb]')).toBeAttached();
+    await expect(page.locator('#contact [data-fb-step]')).toHaveCount(3);
   });
 
-  test('#contact section tồn tại và có form', async ({ page }) => {
+  test('link nội bộ trên trang chủ đều có / cuối', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#contact')).toBeAttached();
-    await expect(page.locator('#contact form[data-quote-form]')).toBeAttached();
+    const bad = await page.locator('.hm a[href^="/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')!).filter((h) => !/\/(#.*)?$/.test(h) && !/\.[a-z0-9]+$/.test(h)));
+    expect(bad).toEqual([]);
   });
 });
 
@@ -893,17 +892,16 @@ test.describe('27 · Trang ngắn trên điện thoại', () => {
   });
 });
 
-// UI/UX đợt 4 (13/12/2026): khối "Người làm và xưởng" trên trang chủ, ảnh từ Google Business của WOTU.
-test.describe('28 · Trang chủ: người làm và xưởng', () => {
-  test('5 ảnh có thật, có alt và chú thích', async ({ page, request }) => {
+// Trang chủ 12/2026: khối "Người làm và xưởng" thay bằng câu chuyện 5 bước (ảnh xưởng + ảnh công trình thật).
+test.describe('28 · Trang chủ: câu chuyện 5 bước', () => {
+  test('5 bước, ảnh có thật và có alt', async ({ page, request }) => {
     await page.goto('/');
-    const imgs = page.locator('#xuong .xg-img img');
+    const imgs = page.locator('#xuong li img');
     await expect(imgs).toHaveCount(5);
     for (const src of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('src')!))) {
       expect((await request.get(src)).status()).toBe(200);
     }
     for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''))) expect(alt.trim().length).toBeGreaterThan(5);
-    await expect(page.locator('#xuong .xg-cap')).toHaveCount(5);
   });
 });
 

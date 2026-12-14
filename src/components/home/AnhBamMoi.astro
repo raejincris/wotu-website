@@ -1,0 +1,167 @@
+---
+/**
+ * Ảnh bấm được (trang chủ mới 12/2026): chọn phòng, chạm chấm tròn để xem món đó là gì, giá từ bao nhiêu.
+ * Cùng dữ liệu và cùng hook test với components/shop/AnhBam.astro (data-ab, data-ab-tab, data-ab-room,
+ * data-ab-dot, .ab-card, .ab-gia), mặc giao diện + chuyển động của bản mẫu.
+ * Dữ liệu: src/data/anh-bam.yml. Giá lấy từ nhom.yml qua nhom + loai, KHÔNG ghi giá ở anh-bam.yml.
+ * Chấm tính theo % của ẢNH nên ảnh giữ tỉ lệ gốc (không object-fit: cover lên khung cố định).
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import data from '../../data/anh-bam.yml';
+import { nhomList, vnd } from '../../lib/danh-muc';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
+
+/** Rộng × cao ảnh WebP đọc từ header, để khai width/height (giữ chỗ, không nhảy bố cục khi ảnh tải). */
+function webpSize(src: string): { w: number; h: number } | null {
+  try {
+    const file = join(process.cwd(), 'public', src);
+    if (!src.endsWith('.webp') || !existsSync(file)) return null;
+    const b = readFileSync(file);
+    if (b.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >>> 14) & 0x3fff) + 1 }; }
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  } catch { /* không đọc được thì bỏ qua */ }
+  return null;
+}
+
+const rooms = ((data as any).phong ?? []).map((p: any) => ({
+  ...p,
+  size: p.anh ? webpSize(p.anh) : null,
+  cham: (p.cham ?? []).flatMap((c: any) => {
+    const n = nhomList.find((x) => x.slug === c.nhom);
+    const g = n?.gia[c.loai ?? 0] ?? n?.gia[0];
+    if (!n || !g) return [];
+    return [{ x: c.x, y: c.y, ten: c.ten?.trim() ? c.ten : g.loai, moTa: c.moTa ?? '', gia: `Từ ${vnd(g.tu)}/${g.donVi}`, href: `/san-pham/${n.slug}/`, nhomTen: n.ten }];
+  }),
+})).filter((p: any) => p.anh && p.cham.length);
+---
+{rooms.length > 0 && (
+<section class="hm-sec" data-bg="#FBF7F0" id="san-pham" data-ab>
+  <div class="hm-wrap">
+    <div class="hm-head">
+      <h2 class="hm-rv" set:html={(data as any).heading} />
+      <p class="hm-lead hm-rv">{(data as any).desc}</p>
+    </div>
+    {rooms.length > 1 && (
+      <div class="ab-tabs hm-rv" role="tablist" aria-label="Chọn phòng">
+        {rooms.map((r: any, i: number) => <button type="button" class="hm-pill" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-ab-tab={i}>{r.ten}</button>)}
+      </div>
+    )}
+    <div class="ab-rooms hm-rv">
+      {rooms.map((r: any, i: number) => (
+        <div class="ab-room" data-ab-room={i} hidden={i !== 0}>
+          <div class="ab-stage" style={uploadBg(r.anh) || undefined}>
+            <img src={r.anh} srcset={uploadSrcset(r.anh)} sizes="(max-width: 820px) 92vw, 720px" width={r.size?.w} height={r.size?.h} alt={r.alt} loading="lazy" decoding="async" />
+            {r.cham.map((c: any, k: number) => (
+              <button type="button" class="ab-dot" aria-label={c.ten} aria-pressed={k === 0 ? 'true' : 'false'} data-ab-dot={k} style={`left:${c.x}%;top:${c.y}%`}></button>
+            ))}
+          </div>
+          <div class="ab-info hm-panel" aria-live="polite">
+            {r.cham.map((c: any, k: number) => (
+              <div class="ab-card" data-ab-card={k} hidden={k !== 0}>
+                <div>
+                  <p class="ab-count">Món {k + 1} trên {r.cham.length}</p>
+                  <h3>{c.ten}</h3>
+                  {c.moTa && <p class="ab-mota">{c.moTa}</p>}
+                </div>
+                <div>
+                  <p class="ab-lbl">Giá khởi điểm, chưa gồm VAT</p>
+                  <p class="ab-gia hm-num">{c.gia}</p>
+                  <a class="hm-btn hm-btn-3" href={c.href}>Xem mẫu {c.nhomTen.charAt(0).toLowerCase() + c.nhomTen.slice(1)}</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+)}
+
+<script>
+  import { ready } from '../../lib/home-motion';
+
+  ready(() => {
+    document.querySelectorAll<HTMLElement>('[data-ab]').forEach((ab) => {
+      const tabs = [...ab.querySelectorAll<HTMLElement>('[data-ab-tab]')];
+      const rooms = ab.querySelectorAll<HTMLElement>('[data-ab-room]');
+      const pick = (t: HTMLElement) => {
+        if (t.getAttribute('aria-selected') === 'true') return;
+        ab.classList.add('is-live'); // từ lần bấm đầu mới bật hiệu ứng vào (lúc tải trang không chạy)
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        rooms.forEach((r) => { r.hidden = r.dataset.abRoom !== t.dataset.abTab; });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => pick(t));
+        // Mũi tên trái/phải đi giữa các nút phòng (Tab vẫn tới được từng nút).
+        t.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          const n = tabs[(i + d + tabs.length) % tabs.length];
+          n.focus();
+          pick(n);
+        });
+      });
+      rooms.forEach((room) => {
+        const dots = room.querySelectorAll<HTMLElement>('[data-ab-dot]');
+        const cards = room.querySelectorAll<HTMLElement>('[data-ab-card]');
+        dots.forEach((d) => d.addEventListener('click', () => {
+          if (d.getAttribute('aria-pressed') === 'true') return;
+          ab.classList.add('is-live');
+          dots.forEach((x) => x.setAttribute('aria-pressed', String(x === d)));
+          cards.forEach((c) => { c.hidden = c.dataset.abCard !== d.dataset.abDot; });
+        }));
+      });
+    });
+  });
+</script>
+
+<style>
+  .ab-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+
+  .ab-room { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: stretch; }
+  .ab-room[hidden] { display: none; }
+
+  /* Khung ảnh: ảnh giữ tỉ lệ gốc, chấm đặt theo % của chính khung này. */
+  .ab-stage { position: relative; align-self: start; border-radius: 18px; overflow: hidden; background-color: var(--hm-soft); }
+  .ab-stage img { display: block; width: 100%; height: auto; }
+
+  .ab-dot { position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .ab-dot::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(42, 37, 32, .18); transition: transform var(--hm-t1) var(--hm-e), background-color var(--hm-t1); }
+  .ab-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid #fff; animation: ab-pulse 2.2s var(--hm-e) infinite; }
+  .ab-dot[aria-pressed="true"]::before { background: var(--hm-acc); transform: scale(1.35); }
+  .ab-dot:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  @keyframes ab-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+  .ab-info { display: flex; min-height: 300px; padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: #F4ECDD; }
+  .ab-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; width: 100%; }
+  .ab-card[hidden] { display: none; }
+  .ab-count, .ab-lbl { font-size: 14px; color: var(--hm-ink2); }
+  .ab-card h3 { font-size: clamp(26px, 2.8vw, 36px); margin-top: 8px; }
+  .ab-mota { margin-top: 14px; color: var(--hm-ink2); }
+  .ab-gia { margin-top: 4px; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.15; color: var(--hm-deep); }
+  .ab-card .hm-btn { margin-top: 20px; padding-block: 12px; line-height: 1.25; text-align: center; }
+
+  /* Chuyển động: chỉ chạy sau lần bấm đầu (.is-live). Phần tử vừa bỏ `hidden` thì animation tự chạy lại. */
+  .is-live .ab-room:not([hidden]) .ab-stage { animation: ab-wipe 1s var(--hm-e) both; }
+  .is-live .ab-room:not([hidden]) .ab-stage img { animation: ab-zoom 1.6s var(--hm-e) both; }
+  .is-live .ab-room:not([hidden]) .ab-dot { animation: ab-fade var(--hm-t2) var(--hm-e) .45s both; }
+  .is-live .ab-card:not([hidden]) > div { animation: ab-rise var(--hm-t2) var(--hm-e) both; }
+  .is-live .ab-card:not([hidden]) > div + div { animation-delay: .08s; }
+  @keyframes ab-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes ab-zoom { from { transform: scale(1.12); } to { transform: none; } }
+  @keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ab-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 820px) {
+    .ab-room { grid-template-columns: 1fr; }
+    .ab-info { min-height: 0; }
+    /* Điện thoại: thẻ thông tin cao bằng nhau giữa các món để phần dưới không giật khi đổi chấm. */
+    .ab-card { min-height: 300px; }
+  }
+</style>

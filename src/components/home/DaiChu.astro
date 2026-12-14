@@ -1,0 +1,37 @@
+---
+// Dải chữ lớn chạy ngang theo cuộn. Trang trí (aria-hidden): nội dung đã có ở các khối khác.
+// Lặp 8 lần: ở cỡ chữ nhỏ nhất (38px) một lượt dài ~900px → 8 lượt ~7.000px, đủ phủ mọi bề ngang + quãng trôi.
+import data from '../../data/trang-chu.yml';
+const items: string[] = data.marquee;
+const LAP = 8;
+const all = Array.from({ length: LAP }, () => items).flat();
+---
+<section class="dc" data-bg="#FBF7F0" aria-hidden="true">
+  <div class="dc-line" data-dai-chu>{all.map((t) => (<Fragment>{t}<em>·</em></Fragment>))}</div>
+</section>
+
+<style>
+  .dc { padding: clamp(36px, 6vw, 80px) 0; overflow: hidden; }
+  /* width: max-content + mặc định lệch trái 40px: mép trái luôn kín, kể cả khi không có JS. */
+  .dc-line { width: max-content; white-space: nowrap; font: 500 clamp(38px, 6vw, 92px)/1.1 var(--hm-font); letter-spacing: -.035em; transform: translate3d(-40px, 0, 0); will-change: transform; }
+  .dc-line em { display: inline-block; font-size: 1em; font-style: normal; margin-inline: .3em; }
+</style>
+
+<script>
+  import { onScroll, ready } from '../../lib/home-motion';
+
+  ready(() => {
+    const el = document.querySelector<HTMLElement>('[data-dai-chu]');
+    const sec = el?.parentElement;
+    if (!el || !sec) return;
+    onScroll(({ vh, vw, skew }) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      // Tính theo vị trí của CHÍNH dải chữ: vừa ló ở đáy màn = -40px, cuộn xuống thì trôi dần sang TRÁI.
+      // Kẹp để chữ không bao giờ hở mép phải dù màn rộng / cuộn tới đâu.
+      const max = Math.max(0, el.offsetWidth - vw - 80);
+      const x = Math.max(-max, Math.min(0, (r.top - vh) * 0.35)) - 40;
+      el.style.transform = `translate3d(${x}px, 0, 0) skewX(${-skew * 1.6}deg)`;
+    });
+  });
+</script>

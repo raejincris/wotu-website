@@ -40,7 +40,7 @@
 .hm p { margin: 0; }
 /* Chỗ nhấn trong tiêu đề: Cormorant nghiêng màu đất, to hơn chút vì serif trông nhỏ hơn. */
 .hm em { font-family: var(--hm-num); font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 1.14em; color: var(--hm-acc); }
-.hm .hm-num { font-family: var(--hm-num); font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.hm .hm-num { font-family: var(--hm-num); font-weight: 500; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
 .hm .hm-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--hm-pad); }
 .hm .hm-sec { padding-block: clamp(72px, 10vw, 150px); }
 .hm .hm-lead { font-size: clamp(16px, 1.4vw, 18px); color: var(--hm-ink2); max-width: 46ch; }

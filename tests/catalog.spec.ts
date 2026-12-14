@@ -64,11 +64,13 @@ test('form trang chủ: thiếu nhu cầu thì không gửi', async ({ page }) =
   let n = 0;
   await page.route('https://api.web3forms.com/**', (r) => { n++; return r.fulfill({ json: { success: true } }); });
   await page.goto('/');
-  const form = page.locator('#contact form[data-quote-form]');
-  await form.locator('[name="name"]').fill('Khách thử');
-  await form.locator('[name="phone"]').fill('0900 000 000');
-  await form.locator('button[type="submit"]').click();
+  // Form 3 bước (12/2026): chưa chọn nhu cầu thì không qua được bước 1, không có gì gửi đi.
+  const form = page.locator('#contact form[data-fb]');
+  await form.scrollIntoViewIfNeeded();
+  await form.locator('[data-fb-next]').click();
   await page.waitForTimeout(400);
+  await expect(form.locator('[data-fb-err]')).toContainText('chọn nhu cầu');
+  await expect(form.locator('[name="name"]')).toBeHidden();
   expect(n).toBe(0);
 });
 

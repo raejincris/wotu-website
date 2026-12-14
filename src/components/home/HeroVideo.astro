@@ -1,0 +1,161 @@
+---
+// Khối đầu trang chủ: video flycam phủ kín, H1 duy nhất của trang (phần tử LCP), 2 nút, 3 con số.
+// Chữ + ảnh poster có sẵn trong HTML. Mở màn chạy bằng CSS animation (không cần JS); trạng thái mặc định
+// của CSS là ĐÃ HIỆN, animation chỉ đi từ "ẩn" về mặc định, nên tắt animation (giảm chuyển động) vẫn thấy đủ.
+import data from '../../data/trang-chu.yml';
+const h = data.hero;
+
+// Tách tiêu đề theo TỪ (không tách chữ cái: vỡ dấu tiếng Việt). Từ nằm trong <em> giữ kiểu nhấn.
+type Tu = { t: string; em: boolean };
+const words: Tu[] = [];
+String(h.title).split(/(<em>.*?<\/em>)/g).forEach((part) => {
+  const em = part.startsWith('<em>');
+  const txt = em ? part.replace(/<\/?em>/g, '') : part;
+  txt.split(/\s+/).filter(Boolean).forEach((t) => words.push({ t, em }));
+});
+const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, mỗi từ trễ thêm
+---
+<section class="hv" data-hero data-bg="#1B1714" data-dark>
+  <div class="hv-pin">
+    <div class="hv-box" data-hero-box>
+      <img class="hv-media" src={h.poster} alt={h.posterAlt} width="854" height="640" loading="eager" fetchpriority="high" decoding="async" />
+      <video class="hv-media" data-hero-video src={h.video} poster={h.poster} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+      <div class="hv-shade"></div>
+    </div>
+    <div class="hv-cur" aria-hidden="true"></div>
+    <div class="hm-wrap hv-txt" data-hero-txt>
+      <h1 class="hv-h1">{words.map((w, i) => (
+        <Fragment><span class="hv-w">{w.em
+          ? <em class="hv-i" style={`animation-delay:${(T0 + i * STEP).toFixed(2)}s`}>{w.t}</em>
+          : <span class="hv-i" style={`animation-delay:${(T0 + i * STEP).toFixed(2)}s`}>{w.t}</span>}</span>{i < words.length - 1 ? ' ' : ''}</Fragment>
+      ))}</h1>
+      <div class="hv-row">
+        <div class="hv-left">
+          <p class="hv-sub">{h.sub}</p>
+          <div class="hv-btns">
+            <a class="hm-btn hm-btn-1" href={h.cta1.href} data-mag>{h.cta1.label}</a>
+            <a class="hm-btn hm-btn-2" href={h.cta2.href} data-mag>{h.cta2.label}</a>
+          </div>
+        </div>
+        <ul class="hv-stats">
+          {h.stats.map((s: any) => (
+            <li>
+              <div class="hv-so hm-num"><span data-count={s.so} data-from={s.tu ?? 0} style={`min-width:${String(s.so).length}ch`}>{s.so}</span>{s.hau ?? ''}</div>
+              <div class="hv-lb">{s.label}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Rule chung `.shop section { padding: 100px 0 }` phải tự reset. */
+  .hv { padding: 0; position: relative; }
+  .hv-pin { position: relative; height: var(--hm-vh); min-height: 520px; overflow: hidden; color: #fff; }
+  /* Chỉ khi có JS mới kéo cao + ghim (để có quãng cuộn cho video co lại). Không JS: một màn thường. */
+  :global(.hm-js) .hv { height: calc(var(--hm-vh) * 1.8); }
+  :global(.hm-js) .hv-pin { position: sticky; top: 0; }
+
+  .hv-box { position: absolute; inset: 0; overflow: hidden; background: #14110e; will-change: clip-path; }
+  .hv-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .78; display: block; }
+  /* Không JS thì video không tự phát được (và Chrome còn tự hiện thanh điều khiển): chỉ để ảnh poster. */
+  video.hv-media { display: none; will-change: transform; }
+  :global(.hm-js) video.hv-media { display: block; }
+  .hv-box.is-scaled img.hv-media { visibility: hidden; } /* video đã chạy: ảnh nền không cần vẽ nữa */
+  .hv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 14, .25), rgba(20, 17, 14, .05) 40%, rgba(20, 17, 14, .72)); }
+
+  /* Tấm màn kem trượt lên. Mặc định đã ở ngoài khung; animation đi từ "che kín" về đó. */
+  .hv-cur { position: absolute; inset: 0; z-index: 3; background: #FBF7F0; transform: translateY(-101%); pointer-events: none; animation: hv-cur .9s .05s var(--hm-e) both; }
+  @keyframes hv-cur { from { transform: none; } }
+
+  .hv-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 72px); z-index: 2; width: 100%; will-change: transform, opacity; }
+  .hv-h1 { font-size: clamp(34px, 5.12vw, 77px); max-width: 12ch; color: #fff; }
+  .hv-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .14em .06em .14em 0; margin: -.14em -.06em -.14em 0; }
+  .hv-i { display: inline-block; animation: hv-up .8s var(--hm-e) both; }
+  em.hv-i { color: #E9B79F; padding-right: .04em; }
+  @keyframes hv-up { from { transform: translateY(115%); } }
+
+  .hv-row { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end; justify-content: space-between; margin-top: clamp(20px, 3vw, 36px); animation: hv-fd .8s .7s var(--hm-e) both; }
+  @keyframes hv-fd { from { opacity: 0; transform: translateY(18px); } }
+  .hv-left { max-width: 440px; }
+  .hv-sub { font-size: clamp(15px, 1.4vw, 18px); color: rgba(255, 255, 255, .9); }
+  .hv-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .hv-stats { display: flex; gap: clamp(20px, 4vw, 56px); list-style: none; margin: 0; padding: 0; }
+  .hv-so { font-size: clamp(38px, 4.6vw, 64px); line-height: 1; white-space: nowrap; }
+  .hv-so span { display: inline-block; }
+  .hv-lb { font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, .85); margin-top: 6px; }
+
+  @media (max-width: 820px) {
+    /* chừa chỗ cho thanh Gọi / Zalo / Báo giá cố định dưới đáy điện thoại */
+    .hv-txt { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .hv-stats { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .hv-so { font-size: clamp(32px, 9.6vw, 40px); }
+  }
+  @media (max-width: 820px) and (max-height: 700px) {
+    .hv-h1 { font-size: 30px; }
+    .hv-btns { margin-top: 14px; }
+    .hv-row { gap: 14px 56px; margin-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.hm-js) .hv { height: auto; }
+    :global(.hm-js) .hv-pin { position: relative; }
+  }
+</style>
+
+<script>
+  import { onScroll, progress, reduced, ready } from '../../lib/home-motion';
+
+  ready(() => {
+    const wrap = document.querySelector<HTMLElement>('[data-hero]');
+    if (!wrap) return;
+    const box = wrap.querySelector<HTMLElement>('[data-hero-box]')!;
+    const txt = wrap.querySelector<HTMLElement>('[data-hero-txt]')!;
+    const video = wrap.querySelector<HTMLVideoElement>('[data-hero-video]');
+
+    // Video: mạng chậm / bật tiết kiệm dữ liệu / giảm chuyển động thì chỉ để poster.
+    const conn = (navigator as any).connection as { saveData?: boolean; effectiveType?: string } | undefined;
+    const slow = !!conn && (conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType ?? ''));
+    let canPlay = false;
+    if (video && !reduced && !slow) {
+      canPlay = true;
+      video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.addEventListener('playing', () => box.classList.add('is-scaled'), { once: true });
+      const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+      // Ra khỏi màn thì dừng cho đỡ tốn máy, quay lại thì phát tiếp.
+      new IntersectionObserver((es) => { if (es[0].isIntersecting) play(); else video.pause(); }).observe(wrap);
+    }
+
+    if (reduced) return;
+
+    // Số chạy đếm lên (HTML đã ghi sẵn số cuối).
+    wrap.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const to = +el.dataset.count!, from = +(el.dataset.from || 0);
+      let t0: number | null = null;
+      const tick = (t: number) => {
+        if (t0 === null) t0 = t;
+        let k = Math.min(1, (t - t0) / 1400);
+        k = 1 - Math.pow(1 - k, 4);
+        el.textContent = String(Math.round(from + (to - from) * k));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      setTimeout(() => { el.textContent = String(from); requestAnimationFrame(tick); }, 800);
+    });
+
+    // Cuộn: khung video co lại bo góc, video phóng nhẹ, khối chữ trôi lên và mờ dần.
+    let lastP = -1;
+    onScroll(({ vh }) => {
+      const p = progress(wrap, vh);
+      if (p === lastP) return;
+      lastP = p;
+      const e = p * p * (3 - 2 * p);
+      box.style.clipPath = e > 0.001 ? `inset(${e * 14}% ${e * 9}% ${e * 14}% ${e * 9}% round ${e * 40}px)` : '';
+      if (video && canPlay) video.style.transform = `scale(${1 + e * 0.35})`;
+      txt.style.transform = `translate3d(0, ${-p * vh * 0.45}px, 0)`;
+      txt.style.opacity = String(Math.max(0, 1 - p * 2.2));
+      txt.style.pointerEvents = p > 0.4 ? 'none' : '';
+    });
+  });
+</script>

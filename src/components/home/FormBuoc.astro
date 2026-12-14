@@ -1,0 +1,313 @@
+---
+/**
+ * Trang chủ mới, khối cuối: LIÊN HỆ, form báo giá 3 bước.
+ * Vẫn là MỘT <form> thật, gửi y như shop/QuoteForm.astro: web3forms (email, đường chính) + sendLeadToApp
+ * (app.wotu.vn, đường phụ; trong đó đã đếm lượt `form` và lấy mã Turnstile, thiếu mã vẫn gửi).
+ * JS chỉ chia hiển thị thành 3 bước. Tắt JS: 3 bước hiện liền nhau, form gửi thẳng (POST) như thường.
+ * Nhận `wotu:quote` (detail là chuỗi hoặc { topic }) từ khối Tính chi phí → điền vào trường `message`.
+ * Hai trường mới của bước 2: thư web3forms nhận dưới tên "Khu vực" và "Diện tích (m²)";
+ * bản gửi app ghép vào `note` (app-lead nối note vào message). Không sửa file lib.
+ */
+import site from '../../data/site.yml';
+import home from '../../data/trang-chu.yml';
+
+interface Props { subject?: string; }
+const { subject = '[WOTU] Yêu cầu báo giá từ trang chủ' } = Astro.props;
+const L = home.lienHe;
+const key = site.forms.turnstileSiteKey;
+const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
+const steps = ['Nhu cầu', 'Căn nhà', 'Liên hệ'];
+---
+<section id="lien-he" class="hm-sec fbs" data-bg="#3E5A4B" data-dark>
+  <div class="hm-wrap hm-g2 fb-g">
+    <div>
+      <h2 class="hm-rv" set:html={L.heading} />
+      <p class="hm-lead hm-rv fb-desc">{L.desc}</p>
+      <p class="hm-rv fb-tel"><a class="hm-num" href={`tel:${tel}`}>{site.hotline}</a></p>
+    </div>
+
+    <div class="hm-panel hm-rv fb-panel" id="contact">
+      <form class="fb" data-fb action="https://api.web3forms.com/submit" method="POST" data-hotline={site.hotline}>
+        <input type="hidden" name="access_key" value={site.forms.contactAccessKey} />
+        <input type="hidden" name="subject" value={subject} />
+        <input type="hidden" name="from_name" value="WOTU website" />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="fb-hp" />
+        <input type="hidden" name="message" value="" data-quote-topic />
+
+        <div class="fb-top" data-fb-top hidden aria-hidden="true">
+          <span data-fb-title>{steps[0]}</span><span data-fb-count>Bước 1 trên 3</span>
+        </div>
+        <div class="fb-bar" data-fb-bar hidden aria-hidden="true"><i></i></div>
+
+        <fieldset class="fb-step" data-fb-step="0">
+          <legend tabindex="-1"><span class="fb-k">Bước 1 trên 3: {steps[0]}</span><span class="fb-lb">Bạn định làm gì? <b aria-hidden="true">*</b></span></legend>
+          <div class="fb-needs">
+            {L.needs.map((n: string) => (
+              <label class="fb-need"><input type="radio" name="nhu_cau" value={n} required data-error-required="Vui lòng chọn nhu cầu của bạn." /><span class="hm-pill">{n}</span></label>
+            ))}
+          </div>
+          <p class="fb-topic" data-quote-topic-view hidden></p>
+        </fieldset>
+
+        <fieldset class="fb-step" data-fb-step="1">
+          <legend tabindex="-1"><span class="fb-k">Bước 2 trên 3: {steps[1]}</span></legend>
+          <div class="fb-fields">
+            <label class="fb-field"><span class="fb-lb">Nhà ở khu nào?</span>
+              <input class="fb-fld" type="text" name="Khu vực" maxlength="120" autocomplete="address-level2" placeholder="Ví dụ: Phú Tài, chung cư FLC" /></label>
+            <label class="fb-field"><span class="fb-lb">Diện tích khoảng (m²)</span>
+              <input class="fb-fld" type="text" name="Diện tích (m²)" inputmode="decimal" maxlength="7" pattern=" *[0-9]{1,4}([.,][0-9]{1,2})? *" placeholder="Ví dụ: 70" data-error-pattern="Diện tích chỉ cần ghi số, ví dụ 70." /></label>
+          </div>
+          <p class="fb-opt">Hai ô này không bắt buộc.</p>
+        </fieldset>
+
+        <fieldset class="fb-step" data-fb-step="2">
+          <legend tabindex="-1"><span class="fb-k">Bước 3 trên 3: {steps[2]}</span></legend>
+          <div class="fb-fields">
+            <label class="fb-field"><span class="fb-lb">Tên của bạn <b aria-hidden="true">*</b></span>
+              <input class="fb-fld" type="text" name="name" placeholder="Anh Minh, chị Lan" autocomplete="name" required minlength="2" maxlength="80" data-error-required="Vui lòng cho biết tên để tiện xưng hô." /></label>
+            <label class="fb-field"><span class="fb-lb">Số điện thoại <b aria-hidden="true">*</b></span>
+              <input class="fb-fld" type="tel" name="phone" placeholder="09xx xxx xxx" autocomplete="tel" inputmode="tel" required pattern="([+]?84|0)([ .]*[0-9]){9} *" data-error-pattern="Số điện thoại cần đủ 10 số, bắt đầu bằng 0." /></label>
+          </div>
+        </fieldset>
+
+        <p class="fb-err" data-fb-err role="alert"></p>
+        {key && <div class="lead-turnstile" data-turnstile data-sitekey={key}></div>}
+        <div class="fb-act" data-fb-act>
+          <button type="button" class="hm-pill fb-back" data-fb-back hidden>Quay lại</button>
+          <button type="submit" class="hm-btn hm-btn-1 fb-next" data-fb-next data-label={L.submit}>{L.submit}</button>
+        </div>
+        <p class="fb-note" data-fb-status role="status">{L.note}</p>
+
+        <div class="fb-done" data-fb-done hidden>
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#3E5A4B" stroke-width="3" aria-hidden="true"><circle cx="36" cy="36" r="33" /><path d="M22 37l10 10 19-21" /></svg>
+          <h3 tabindex="-1">Đã nhận thông tin</h3>
+          <p>Chúng tôi sẽ gọi lại cho bạn trong giờ làm việc, thứ 2 đến thứ 7.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fbs { position: relative; }
+  .fb-neo { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+  .fbs .fb-g { align-items: start; }
+  .fb-desc { margin-top: 20px; max-width: 42ch; }
+  .fb-tel { margin-top: 28px; }
+  .fb-tel a { display: inline-flex; align-items: center; min-height: 48px; font-size: clamp(34px, 3.8vw, 50px); line-height: 1; color: inherit; text-decoration: none; }
+  .fb-tel a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+  .fb-panel { background: #FBF7F0; border-radius: 22px; padding: clamp(24px, 3.4vw, 44px); min-width: 0; }
+  .fb { display: block; min-width: 0; }
+  .fb [hidden] { display: none !important; }
+  .fb-hp { position: absolute; left: -9999px; opacity: 0; }
+  .fb b { color: var(--hm-deep); font-weight: 600; }
+
+  .fb-top { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--hm-ink2); }
+  .fb-bar { height: 2px; margin-top: 12px; background: rgba(42, 37, 32, .12); overflow: hidden; }
+  .fb-bar i { display: block; height: 100%; background: var(--hm-acc); transform-origin: left; transform: scaleX(.3333); transition: transform var(--hm-t2) var(--hm-e); }
+
+  .fb-step { border: 0; margin: 28px 0 0; padding: 0; min-width: 0; }
+  .fb-step:first-of-type { margin-top: 0; }
+  .fb.is-steps .fb-step { margin-top: 28px; }
+  .fb-step legend { display: block; width: 100%; padding: 0; margin: 0; }
+  .fb-step legend:focus { outline: none; }
+  .fb-k { display: block; font-size: 14px; color: var(--hm-ink2); margin-bottom: 14px; }
+  /* Có JS: dòng "Bước k trên 3" đã hiện ở đầu ô, bản trong legend chỉ để trình đọc màn hình. */
+  .fb.is-steps .fb-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  .fb-lb { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .fb-needs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fb-need { position: relative; cursor: pointer; }
+  .fb-need input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .fb-need .hm-pill { display: inline-flex; align-items: center; }
+  .fb-need input:checked + .hm-pill { background: #2A2520; border-color: #2A2520; color: #FBF7F0; }
+  .fb-need input:focus-visible + .hm-pill { outline: 2px solid var(--hm-acc); outline-offset: 3px; }
+  .fb-topic { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--hm-deep); }
+  .fb-fields { display: grid; gap: 18px; }
+  .fb-field { display: block; min-width: 0; }
+  .fb-fld { display: block; width: 100%; min-width: 0; min-height: 56px; padding: 0 18px; border-radius: 14px; border: 1.5px solid rgba(42, 37, 32, .2); background: #fff; font: 500 17px/1.2 var(--hm-font); color: #2A2520; }
+  .fb-fld::placeholder { color: #6B625A; font-weight: 400; opacity: 1; }
+  .fb-fld:focus { outline: 2px solid var(--hm-acc); outline-offset: 2px; }
+  .fb-opt { margin-top: 12px; font-size: 14px; color: var(--hm-ink2); }
+
+  .fb-err { font-size: 14px; font-weight: 600; color: var(--hm-deep); }
+  .fb-err:not(:empty) { margin-top: 14px; }
+  .fb-act { display: flex; gap: 12px; margin-top: 28px; }
+  .fb-next { flex: 1; }
+  .fb-next:disabled { opacity: .7; cursor: wait; }
+  .fb-back { flex: none; }
+  .fb-note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--hm-ink2); }
+  .fb-note[data-state="err"] { color: var(--hm-deep); font-weight: 600; }
+
+  /* Chuyển bước: nội dung trượt nhẹ. */
+  .fb-step.fb-in { animation: fb-slide var(--hm-t2) var(--hm-e) both; }
+  .fb-step.fb-in[data-dir="back"] { animation-name: fb-slide-back; }
+  @keyframes fb-slide { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes fb-slide-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+  .fb-done { text-align: center; padding-block: 44px 28px; }
+  .fb-done svg { display: block; margin-inline: auto; }
+  .fb-done path { stroke-dasharray: 46; stroke-dashoffset: 46; transition: stroke-dashoffset .6s var(--hm-e) .15s; }
+  .fb-done.is-on path { stroke-dashoffset: 0; }
+  .fb-done h3 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 16px; }
+  .fb-done h3:focus { outline: none; }
+  .fb-done p { color: var(--hm-ink2); margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fb-done path { stroke-dashoffset: 0; }
+  }
+</style>
+
+<script>
+  import { viValidate } from '../../lib/form-vi';
+  import { sendLeadToApp } from '../../lib/app-lead';
+  import { attachTurnstile } from '../../lib/turnstile';
+  import { toast } from '../../lib/toast';
+  import { ready } from '../../lib/home-motion';
+
+  type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  const TITLES = ['Nhu cầu', 'Căn nhà', 'Liên hệ'];
+  const F_KHU = 'Khu vực', F_DT = 'Diện tích (m²)';
+
+  ready(() => {
+    const form = document.querySelector<HTMLFormElement>('form[data-fb]');
+    if (!form) return;
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-fb-step]')];
+    const top = $('[data-fb-top]'), bar = $('[data-fb-bar]'), barI = bar.querySelector<HTMLElement>('i')!;
+    const title = $('[data-fb-title]'), count = $('[data-fb-count]');
+    const back = $<HTMLButtonElement>('[data-fb-back]'), next = $<HTMLButtonElement>('[data-fb-next]');
+    const err = $('[data-fb-err]'), status = $('[data-fb-status]'), done = $('[data-fb-done]');
+    const topicInput = $<HTMLInputElement>('[data-quote-topic]'), topicView = $('[data-quote-topic-view]');
+    const submitLabel = next.dataset.label ?? 'Nhận báo giá';
+    const hotline = form.dataset.hotline ?? '0933 774 708';
+    const LAST = steps.length - 1;
+    let step = 0, sending = false, sent = false;
+
+    viValidate(form);
+    attachTurnstile(form);
+    // Tự kiểm từng bước: để trình duyệt kiểm thì ô bắt buộc của bước đang ẩn chặn luôn phím Enter.
+    form.noValidate = true;
+    form.classList.add('is-steps');
+    top.hidden = false;
+    bar.hidden = false;
+
+    const show = (to: number, opts: { focus?: boolean; dir?: 'next' | 'back' } = {}) => {
+      step = Math.max(0, Math.min(LAST, to));
+      steps.forEach((fs, i) => {
+        fs.hidden = i !== step;
+        fs.classList.remove('fb-in');
+      });
+      const cur = steps[step];
+      if (opts.dir) {
+        cur.dataset.dir = opts.dir;
+        void cur.offsetWidth; // chạy lại animation
+        cur.classList.add('fb-in');
+      }
+      title.textContent = TITLES[step];
+      count.textContent = `Bước ${step + 1} trên ${steps.length}`;
+      barI.style.transform = `scaleX(${(step + 1) / steps.length})`;
+      back.hidden = step === 0;
+      next.textContent = step === LAST ? submitLabel : 'Tiếp tục';
+      err.textContent = '';
+      if (opts.focus) cur.querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+    };
+
+    /** Kiểm các ô của một bước. Sai: hiện câu lỗi tiếng Việt (form-vi) rồi trả false. */
+    const check = (i: number): boolean => {
+      const fields = [...steps[i].querySelectorAll<Field>('input, textarea, select')];
+      fields.forEach((f) => f.setCustomValidity(''));
+      const bad = fields.find((f) => !f.checkValidity()); // checkValidity bắn `invalid` → form-vi đặt câu lỗi
+      if (!bad) return true;
+      if (i !== step) show(i, { dir: 'back' });
+      err.textContent = bad.validationMessage;
+      bad.focus();
+      return false;
+    };
+
+    back.addEventListener('click', () => show(step - 1, { focus: true, dir: 'back' }));
+    form.addEventListener('input', () => { err.textContent = ''; });
+    form.addEventListener('change', () => { err.textContent = ''; });
+
+    const setTopic = (t: string) => {
+      const v = t.trim();
+      if (!v || sent) return;
+      topicInput.value = v;
+      topicView.textContent = `Đã kèm: ${v}`;
+      topicView.hidden = false;
+      if (!sending) show(0);
+    };
+    const onQuote = (e: Event) => {
+      const d = (e as CustomEvent<string | { topic?: string }>).detail;
+      setTopic(typeof d === 'string' ? d : d?.topic ?? '');
+    };
+    // Khối Tính chi phí phát trên window; Estimator của trang nhóm phát trên document. Nghe cả hai.
+    window.addEventListener('wotu:quote', onQuote);
+    document.addEventListener('wotu:quote', onQuote);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending || sent) return;
+      if (step < LAST) {
+        if (check(step)) show(step + 1, { focus: true, dir: 'next' });
+        return;
+      }
+      for (let i = 0; i <= LAST; i++) if (!check(i)) return;
+
+      const data = new FormData(form);
+      if (String(data.get('botcheck') ?? '')) return;
+      const khu = String(data.get(F_KHU) ?? '').trim();
+      const dt = String(data.get(F_DT) ?? '').trim();
+      // Thư: ô bỏ trống thì khỏi gửi dòng trống.
+      if (khu) data.set(F_KHU, khu); else data.delete(F_KHU);
+      if (dt) data.set(F_DT, dt); else data.delete(F_DT);
+
+      sending = true;
+      next.disabled = true;
+      back.disabled = true;
+      next.textContent = 'Đang gửi…';
+      status.removeAttribute('data-state');
+
+      // App: app-lead chỉ đọc name/phone/email/nhu_cau/message/note/cart → ghép 2 ô mới vào `note`.
+      const appData = new FormData(form);
+      const note = [khu && `Khu vực: ${khu}`, dt && `Diện tích: ${dt} m²`].filter(Boolean).join('\n');
+      if (note) appData.set('note', note);
+      void sendLeadToApp('lien_he', appData, form);
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(data)),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error();
+        sent = true;
+        form.dataset.sent = '1';
+        steps.forEach((fs) => { fs.hidden = true; });
+        top.hidden = true;
+        bar.hidden = true;
+        $('[data-fb-act]').hidden = true;
+        status.hidden = true;
+        form.querySelector<HTMLElement>('[data-turnstile]')?.setAttribute('hidden', '');
+        done.hidden = false;
+        void done.offsetWidth;
+        done.classList.add('is-on');
+        done.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+        toast('WOTU đã nhận được thông tin của bạn.', { type: 'success' });
+      } catch {
+        const msg = `Chưa gửi được. Bạn thử lại, hoặc gọi ${hotline} giúp WOTU.`;
+        status.dataset.state = 'err';
+        status.textContent = msg;
+        toast(msg, { type: 'error' });
+        next.disabled = false;
+        back.disabled = false;
+        next.textContent = submitLabel;
+      } finally {
+        sending = false;
+      }
+    });
+
+    show(0);
+  });
+</script>

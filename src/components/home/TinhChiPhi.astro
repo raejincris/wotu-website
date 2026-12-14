@@ -1,0 +1,259 @@
+---
+/**
+ * Trang chủ mới, khối 7: TÍNH CHI PHÍ.
+ * Giá theo phòng lấy từ nhom.yml → phong.ds (tu / giua / den, đơn vị TRIỆU), nhúng vào trang lúc build.
+ * Bấm "Gửi bảng này": phát sự kiện `wotu:quote` (detail.topic) để form liên hệ điền sẵn, rồi cuộn tới #lien-he.
+ * Không có JS (html thiếu .hm-js): hiện bảng tĩnh phòng × mức thay cho máy tính.
+ */
+import home from '../../data/trang-chu.yml';
+import { phongData, tenCau } from '../../lib/danh-muc';
+
+const T = home.tinh;
+const muc = T.muc as { ten: string; truong: 'tu' | 'giua' | 'den'; note: string }[];
+const ds = phongData.ds;
+const ngu = ds.find((p) => p.slug === 'phong-ngu') ?? ds[0];
+const khac = ds.filter((p) => p !== ngu);
+const gia = (p: (typeof ds)[number]) => muc.map((m) => Number(p[m.truong]));
+
+const BEDS = 2;
+const LV = Math.min(muc.length - 1, Math.floor(muc.length / 2));
+const ON = 2; // số "phòng khác" bật sẵn
+const congTrinh = (home.congTrinh.ds as { ten: string; gia?: string; giaSo?: number }[])
+  .filter((c) => typeof c.giaSo === 'number' && c.gia)
+  .map((c) => ({ ten: c.ten, gia: tenCau(c.gia!), so: c.giaSo! }));
+
+const data = {
+  ngu: { ten: tenCau(ngu.ten), gia: gia(ngu) },
+  khac: khac.map((p) => ({ slug: p.slug, ten: p.ten, gia: gia(p) })),
+  muc: muc.map((m) => ({ ten: m.ten, note: m.note })),
+  congTrinh,
+};
+
+// Trạng thái ban đầu dựng sẵn trong HTML (khớp với script bên dưới).
+const tong0 = BEDS * data.ngu.gia[LV] + data.khac.slice(0, ON).reduce((s, p) => s + p.gia[LV], 0);
+const soPhong0 = BEDS + Math.min(ON, khac.length);
+const gan0 = congTrinh.length ? congTrinh.reduce((a, b) => (Math.abs(b.so - tong0) < Math.abs(a.so - tong0) ? b : a)) : null;
+---
+<section id="tinh-chi-phi" class="hm-sec tc" data-bg="#EBDCC6" data-tinh={JSON.stringify(data)} data-beds={BEDS} data-lv={LV}>
+  <div class="hm-wrap hm-g2 tc-g">
+    <div>
+      <h2 class="hm-rv" set:html={T.heading} />
+      <p class="hm-lead hm-rv tc-desc">{T.desc}</p>
+
+      <div class="tc-ctl">
+        <div class="hm-rv tc-blk" role="group" aria-labelledby="tc-lb-ngu">
+          <span class="tc-lb" id="tc-lb-ngu">{ngu.ten}</span>
+          <div class="tc-step">
+            <button type="button" class="tc-stp" data-tc-bed="-1" aria-label="Bớt một phòng ngủ">−</button>
+            <span class="hm-num tc-beds" data-tc-beds aria-hidden="true">{BEDS}</span>
+            <button type="button" class="tc-stp" data-tc-bed="1" aria-label="Thêm một phòng ngủ">+</button>
+          </div>
+        </div>
+        {khac.length > 0 && (
+          <div class="hm-rv tc-blk" role="group" aria-labelledby="tc-lb-khac">
+            <span class="tc-lb" id="tc-lb-khac">Phòng khác</span>
+            <div class="tc-pills">
+              {khac.map((p, i) => <button type="button" class="hm-pill" data-tc-room={i} aria-pressed={i < ON ? 'true' : 'false'}>{p.ten}</button>)}
+            </div>
+          </div>
+        )}
+        <div class="hm-rv tc-blk" role="group" aria-labelledby="tc-lb-muc">
+          <span class="tc-lb" id="tc-lb-muc">Mức đầu tư</span>
+          <div class="tc-pills">
+            {muc.map((m, i) => <button type="button" class="hm-pill" data-tc-lv={i} aria-pressed={i === LV ? 'true' : 'false'}>{m.ten}</button>)}
+          </div>
+          <p class="tc-note" data-tc-note>{muc[LV].note}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-right">
+      <!-- Máy tính: chỉ hiện khi có JS -->
+      <div class="hm-panel hm-rv tc-panel tc-live">
+        <p class="tc-sr" aria-live="polite" data-tc-live>Ước tính {tong0} triệu cho {soPhong0} phòng, mức {muc[LV].ten}.</p>
+        <p class="tc-cap">Ước tính cho <span data-tc-count>{soPhong0}</span> phòng</p>
+        <p class="hm-num tc-total" aria-hidden="true"><span data-tc-total>{tong0}</span><span class="tc-unit"> triệu</span></p>
+        <ul class="tc-rows">
+          <li data-tc-row="ngu"><span data-tc-row-ten>{BEDS} {data.ngu.ten}</span><b data-tc-row-gia>{BEDS * data.ngu.gia[LV]} triệu</b></li>
+          {data.khac.map((p, i) => <li data-tc-row={i} hidden={i >= ON}><span>{p.ten}</span><b data-tc-row-gia>{p.gia[LV]} triệu</b></li>)}
+          <li data-tc-row="trong" hidden><span>Chưa chọn phòng nào</span></li>
+        </ul>
+        {gan0 && (
+          <p class="tc-gan" data-tc-gan>Công trình thật gần mức này: <b data-tc-gan-ten>{gan0.ten}</b>, <span data-tc-gan-gia>{gan0.gia}</span>.</p>
+        )}
+        <a class="hm-btn hm-btn-1 tc-send" href="#lien-he" data-tc-send>{T.gui}</a>
+        <p class="tc-luuy">{T.luuY}</p>
+      </div>
+
+      <!-- Không có JS: bảng tĩnh phòng × mức -->
+      <div class="hm-panel tc-panel tc-static">
+        <table>
+          <caption>Chi phí ước tính theo phòng (triệu đồng)</caption>
+          <thead><tr><th scope="col">Phòng</th>{muc.map((m) => <th scope="col">{m.ten}</th>)}</tr></thead>
+          <tbody>
+            {ds.map((p) => <tr><th scope="row">{p.ten}</th>{gia(p).map((g) => <td>{g}</td>)}</tr>)}
+          </tbody>
+        </table>
+        <a class="hm-btn hm-btn-1 tc-send" href="#lien-he">{home.lienHe.submit}</a>
+        <p class="tc-luuy">{T.luuY}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tc .tc-g { align-items: start; }
+  .tc-desc { margin-top: 20px; }
+  .tc-ctl { display: none; }
+  :global(.hm-js) .tc-ctl { display: block; }
+  .tc-blk { margin-top: 28px; }
+  .tc-blk:first-child { margin-top: 36px; }
+  .tc-lb { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .tc-step { display: flex; align-items: center; gap: 18px; }
+  .tc-stp { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid color-mix(in oklab, currentColor 24%, transparent); background: transparent; color: inherit; font: 500 22px/1 var(--hm-font); cursor: pointer; transition: transform var(--hm-t1) var(--hm-e), opacity var(--hm-t1); }
+  .tc-stp:active { transform: scale(.92); }
+  .tc-stp[aria-disabled="true"] { opacity: .35; cursor: default; }
+  .tc-beds { font-size: 44px; line-height: 1; min-width: 28px; text-align: center; }
+  .tc-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tc-note { margin-top: 12px; font-size: 14px; color: var(--hm-ink2); min-height: 2.9em; max-width: 46ch; }
+
+  .tc-right { min-width: 0; }
+  .tc-panel { background: #FBF7F0; border-radius: 22px; padding: clamp(24px, 3.4vw, 48px); }
+  .tc-live { display: none; }
+  :global(.hm-js) .tc-live { display: block; }
+  :global(.hm-js) .tc-static { display: none; }
+  .tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tc-cap { font-size: 14px; color: var(--hm-ink2); }
+  .tc-total { font-size: clamp(64px, 8vw, 108px); line-height: 1; color: var(--hm-deep); margin-top: 6px; white-space: nowrap; }
+  .tc-unit { font-size: .36em; color: #2A2520; }
+  .tc-rows { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .tc-rows li { display: flex; justify-content: space-between; gap: 16px; }
+  .tc-rows li[hidden] { display: none; }
+  .tc-rows b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tc-gan { margin-top: 24px; padding-top: 20px; box-shadow: inset 0 1px 0 rgba(42, 37, 32, .12); font-size: 15px; color: var(--hm-ink2); }
+  .tc-gan[hidden] { display: none; }
+  .tc-gan b { color: #2A2520; font-weight: 600; }
+  .tc-send { width: 100%; margin-top: 24px; text-align: center; }
+  .tc-luuy { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--hm-ink2); }
+
+  .tc-static table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tc-static caption { text-align: left; font-size: 14px; color: var(--hm-ink2); padding-bottom: 12px; }
+  .tc-static th, .tc-static td { padding: 12px 8px 12px 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .tc-static th:first-child { text-align: left; }
+  .tc-static thead th { font-size: 14px; font-weight: 600; }
+  .tc-static tbody th { font-weight: 500; }
+  .tc-static tbody tr { box-shadow: inset 0 1px 0 rgba(42, 37, 32, .12); }
+
+  @media (min-width: 821px) {
+    .tc-live { position: sticky; top: 88px; }
+  }
+</style>
+
+<script>
+  import { reduced, ready } from '../../lib/home-motion';
+
+  interface Data {
+    ngu: { ten: string; gia: number[] };
+    khac: { slug: string; ten: string; gia: number[] }[];
+    muc: { ten: string; note: string }[];
+    congTrinh: { ten: string; gia: string; so: number }[];
+  }
+
+  ready(() => {
+    const root = document.querySelector<HTMLElement>('#tinh-chi-phi[data-tinh]');
+    if (!root) return;
+    const D = JSON.parse(root.dataset.tinh!) as Data;
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s);
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+
+    const roomBtns = $$<HTMLButtonElement>('[data-tc-room]');
+    const lvBtns = $$<HTMLButtonElement>('[data-tc-lv]');
+    const bedBtns = $$<HTMLButtonElement>('[data-tc-bed]');
+    const s = {
+      beds: Number(root.dataset.beds ?? 2),
+      lv: Number(root.dataset.lv ?? 1),
+      on: roomBtns.map((b) => b.getAttribute('aria-pressed') === 'true'),
+    };
+    const total = () => s.beds * D.ngu.gia[s.lv] + D.khac.reduce((a, p, i) => a + (s.on[i] ? p.gia[s.lv] : 0), 0);
+    const count = () => s.beds + s.on.filter(Boolean).length;
+
+    const elTotal = $('[data-tc-total]')!;
+    let shown = total(), raf = 0;
+    const countTo = (to: number) => {
+      cancelAnimationFrame(raf);
+      if (reduced || shown === to) { shown = to; elTotal.textContent = String(to); return; }
+      const from = shown;
+      let t0: number | null = null;
+      const tick = (t: number) => {
+        if (t0 === null) t0 = t;
+        let k = Math.min(1, (t - t0) / 600);
+        k = 1 - Math.pow(1 - k, 4);
+        shown = Math.round(from + (to - from) * k);
+        elTotal.textContent = String(shown);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    const render = () => {
+      const tot = total(), n = count();
+      $('[data-tc-beds]')!.textContent = String(s.beds);
+      // aria-disabled (không dùng disabled): nút đang giữ focus mà bị disabled thì bàn phím mất chỗ đứng.
+      bedBtns.forEach((b) => b.setAttribute('aria-disabled', String(Number(b.dataset.tcBed) < 0 ? s.beds <= 0 : s.beds >= 4)));
+      roomBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(s.on[i])));
+      lvBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === s.lv)));
+      $('[data-tc-note]')!.textContent = D.muc[s.lv].note;
+      $('[data-tc-count]')!.textContent = String(n);
+
+      const rNgu = $('[data-tc-row="ngu"]')!;
+      rNgu.hidden = s.beds === 0;
+      rNgu.querySelector('[data-tc-row-ten]')!.textContent = `${s.beds} ${D.ngu.ten}`;
+      rNgu.querySelector('[data-tc-row-gia]')!.textContent = `${s.beds * D.ngu.gia[s.lv]} triệu`;
+      D.khac.forEach((p, i) => {
+        const r = $(`[data-tc-row="${i}"]`)!;
+        r.hidden = !s.on[i];
+        r.querySelector('[data-tc-row-gia]')!.textContent = `${p.gia[s.lv]} triệu`;
+      });
+      $('[data-tc-row="trong"]')!.hidden = n > 0;
+
+      const gan = $('[data-tc-gan]');
+      if (gan) {
+        gan.hidden = n === 0;
+        if (n > 0) {
+          const g = D.congTrinh.reduce((a, b) => (Math.abs(b.so - tot) < Math.abs(a.so - tot) ? b : a));
+          gan.querySelector('[data-tc-gan-ten]')!.textContent = g.ten;
+          gan.querySelector('[data-tc-gan-gia]')!.textContent = g.gia;
+        }
+      }
+      // Trình đọc màn hình chỉ nghe câu tóm tắt cuối, không nghe con số đang đếm.
+      $('[data-tc-live]')!.textContent = n > 0
+        ? `Ước tính ${tot} triệu cho ${n} phòng, mức ${D.muc[s.lv].ten}.`
+        : 'Chưa chọn phòng nào.';
+      countTo(tot);
+    };
+
+    const topic = () => {
+      const parts: string[] = [];
+      if (s.beds > 0) parts.push(`${s.beds} ${D.ngu.ten}`);
+      D.khac.forEach((p, i) => { if (s.on[i]) parts.push(p.ten.charAt(0).toLowerCase() + p.ten.slice(1)); });
+      return `Ước tính ${total()} triệu: ${parts.join(', ')}, mức ${D.muc[s.lv].ten}`;
+    };
+
+    bedBtns.forEach((b) => b.addEventListener('click', () => {
+      s.beds = Math.max(0, Math.min(4, s.beds + Number(b.dataset.tcBed)));
+      render();
+    }));
+    roomBtns.forEach((b, i) => b.addEventListener('click', () => { s.on[i] = !s.on[i]; render(); }));
+    lvBtns.forEach((b, i) => b.addEventListener('click', () => { s.lv = i; render(); }));
+
+    $('[data-tc-send]')?.addEventListener('click', (e) => {
+      if (count() > 0) window.dispatchEvent(new CustomEvent('wotu:quote', { detail: { topic: topic() } }));
+      const to = document.getElementById('lien-he');
+      if (!to) return; // không có form trên trang: để liên kết tự xử lý
+      e.preventDefault();
+      to.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    render();
+  });
+</script>

@@ -1,0 +1,134 @@
+---
+/**
+ * Câu chuyện 5 bước (ghim theo cuộn). Dữ liệu: trang-chu.yml → story.
+ * Markup là MỘT danh sách <ol> 5 mục (ảnh + số + tiêu đề + mô tả).
+ * - Mặc định (không JS, hoặc máy bật giảm chuyển động, hoặc ?cms=1): danh sách dọc, đủ 5 bước.
+ * - Có JS + cho phép chuyển động: khối cao 5 màn, phần trong ghim lại, 5 mục chồng lên nhau trong cùng
+ *   một ô lưới (subgrid), cuộn tới đâu đổi bước tới đó.
+ * Chế độ ghim bật bằng CSS (`.hm-js` + prefers-reduced-motion: no-preference) để không giật bố cục lúc tải;
+ * JS gắn `.is-flat` để tắt ghim khi `reduced` do ?cms=1.
+ */
+import data from '../../data/trang-chu.yml';
+import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
+
+const story = data.story;
+const steps: { t: string; d: string; anh: string; alt: string }[] = story.steps;
+const so = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="cc" id="xuong" data-story data-bg="#F1E4CF" style={`--cc-n:${steps.length}`}>
+  <div class="cc-stk hm-wrap">
+    <h2 class="cc-label">{story.label}</h2>
+    <ol class="cc-list">
+      {steps.map((s, i) => (
+        <li class:list={['cc-step', i === 0 && 'is-seen is-on']} data-step>
+          <div class="cc-img">
+            <img
+              src={s.anh}
+              srcset={uploadSrcset(s.anh)}
+              sizes="(max-width: 820px) 100vw, 50vw"
+              style={uploadBg(s.anh) || undefined}
+              loading="lazy"
+              decoding="async"
+              alt={s.alt}
+            />
+          </div>
+          <div class="cc-txt">
+            <div class="cc-n" aria-hidden="true">{so(i)}</div>
+            <h3>{s.t}</h3>
+            <p class="hm-lead">{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="cc-bar" aria-hidden="true"><i data-bar></i></div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Mặc định: danh sách dọc, xem được không cần JS ---------- */
+  .cc { padding-block: clamp(72px, 10vw, 150px); }
+  .cc .cc-label { font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.6; color: var(--hm-ink2); margin: 0 0 18px; }
+  .cc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
+  .cc-step { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .cc-img { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--hm-soft); }
+  .cc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); color: var(--hm-acc); }
+  .cc-txt h3 { font-size: clamp(26px, 2.8vw, 38px); margin-top: 8px; }
+  .cc-txt p { margin-top: 14px; }
+  .cc-bar { display: none; height: 2px; background: rgba(42, 37, 32, .12); margin-top: 28px; overflow: hidden; }
+  .cc-bar i { display: block; height: 100%; background: var(--hm-acc); transform-origin: left; transform: scaleX(0); }
+  @media (max-width: 820px) {
+    .cc-step { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* ---------- Chế độ ghim: có JS và máy cho phép chuyển động ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.hm-js) .cc:not(.is-flat) { padding-block: 0; height: calc(var(--hm-vh) * var(--cc-n, 5)); }
+    :global(.hm-js) .cc:not(.is-flat) .cc-stk {
+      position: sticky; top: 0; height: var(--hm-vh);
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto 1fr;
+      column-gap: clamp(24px, 5vw, 80px);
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-label { grid-column: 2; grid-row: 2; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-bar { display: block; grid-column: 2; grid-row: 4; }
+    /* Danh sách và từng mục mượn lưới của phần ghim: 5 mục nằm chồng trong cùng các ô. */
+    :global(.hm-js) .cc:not(.is-flat) .cc-list,
+    :global(.hm-js) .cc:not(.is-flat) .cc-step {
+      grid-column: 1 / -1; grid-row: 1 / -1; gap: 0 clamp(24px, 5vw, 80px);
+      display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; align-items: stretch;
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img {
+      grid-column: 1; grid-row: 1 / -1; align-self: center;
+      aspect-ratio: auto; height: min(calc(var(--hm-vh) * .74), 620px); background: none;
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step:first-child .cc-img { background: var(--hm-soft); }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img img {
+      clip-path: inset(100% 0 0 0); transform: scale(1.4);
+      transition: clip-path var(--hm-t3) var(--hm-e), transform 1.5s var(--hm-e);
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img img { clip-path: inset(0); transform: none; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-txt {
+      grid-column: 2; grid-row: 3; min-height: 300px;
+      opacity: 0; transform: translateY(70px); pointer-events: none;
+      transition: opacity var(--hm-t2) var(--hm-e), transform var(--hm-t2) var(--hm-e);
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on .cc-txt { opacity: 1; transform: none; pointer-events: auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 820px) {
+    :global(.hm-js) .cc:not(.is-flat) .cc-stk { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img { grid-column: 1; grid-row: 2; height: calc(var(--hm-vh) * .46); margin-bottom: 20px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-label { grid-column: 1; grid-row: 3; margin-bottom: 10px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-txt { grid-column: 1; grid-row: 4; min-height: 0; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-bar { grid-column: 1; grid-row: 5; margin-top: 20px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-n { font-size: 72px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-txt h3 { font-size: 24px; margin-top: 4px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-txt p { margin-top: 10px; }
+  }
+</style>
+
+<script>
+  import { onScroll, progress, reduced, ready } from '../../lib/home-motion';
+
+  ready(() => {
+    const sec = document.querySelector<HTMLElement>('[data-story]');
+    if (!sec) return;
+    if (reduced) { sec.classList.add('is-flat'); return; }
+    const steps = [...sec.querySelectorAll<HTMLElement>('[data-step]')];
+    const bar = sec.querySelector<HTMLElement>('[data-bar]');
+    const n = steps.length;
+    let last = -1;
+    onScroll(({ vh }) => {
+      // Phần ghim cao bằng --hm-vh (có thể thấp hơn màn thật khi màn cao quá 1000px).
+      const stk = sec.firstElementChild as HTMLElement;
+      const p = progress(sec, Math.min(vh, stk.offsetHeight || vh));
+      if (bar) bar.style.transform = `scaleX(${p})`;
+      const st = Math.min(n - 1, Math.floor(p * n));
+      if (st === last) return;
+      last = st;
+      steps.forEach((el, i) => {
+        el.classList.toggle('is-seen', i <= st);
+        el.classList.toggle('is-on', i === st);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,112 @@
+---
+/**
+ * BayQua — video tua theo cuộn (khối 6 của trang chủ mới).
+ * Khối cao (1.2 + số chú thích) màn, bên trong ghim một màn: cuộn tới đâu video tua tới đó,
+ * chú thích đổi lần lượt (ngưỡng chia đều theo số chú thích trong trang-chu.yml → bayQua.caps).
+ * Không JS / giảm chuyển động / ?cms=1: không ghim, hiện poster + mọi chú thích xếp dọc.
+ */
+import data from '../../data/trang-chu.yml';
+const d = (data as any).bayQua;
+const caps: { t: string; d: string }[] = d.caps ?? [];
+---
+<section class="bq" data-bayqua data-bg="#14110E" data-dark style={`--bq-n:${caps.length}`}>
+  <div class="bq-stk">
+    <video
+      class="bq-v"
+      src={d.video}
+      poster={d.poster}
+      preload="none"
+      muted
+      playsinline
+      disablepictureinpicture
+      tabindex="-1"
+      aria-label={d.posterAlt}
+    ></video>
+    <div class="bq-sh" aria-hidden="true"></div>
+    <div class="bq-caps hm-wrap">
+      {caps.map((c, i) => (
+        <div class:list={['bq-cap', { on: i === 0 }]}>
+          <h2 set:html={c.t} />
+          <p>{c.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mặc định = bản tĩnh: một khung cao một màn, poster phủ kín, chú thích xếp dọc ở đáy. */
+  .bq { background: #14110E; color: #fff; }
+  .bq-stk { position: relative; min-height: var(--hm-vh); overflow: hidden; display: flex; align-items: flex-end; }
+  .bq-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; pointer-events: none; }
+  .bq-sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 14, .1) 45%, rgba(20, 17, 14, .8)); }
+  .bq-caps { position: relative; width: 100%; display: grid; gap: 32px; padding-block: calc(var(--hm-vh) * .3) clamp(40px, calc(var(--hm-vh) * .09), 96px); }
+  .bq-cap :global(h2) { color: #fff; }
+  .bq-cap :global(em) { color: #E9B79F; }
+  .bq-cap p { margin-top: 12px; color: rgba(255, 255, 255, .85); max-width: 44ch; }
+
+  /* Bản chạy: chỉ khi có JS và máy không bật giảm chuyển động (JS gắn .bq-static khi ?cms=1). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.hm-js) .bq:not(.bq-static) { height: calc(var(--hm-vh) * (1.2 + var(--bq-n))); }
+    :global(.hm-js) .bq:not(.bq-static) .bq-stk { position: sticky; top: 0; height: var(--hm-vh); min-height: 0; }
+    :global(.hm-js) .bq:not(.bq-static) .bq-caps { gap: 0; padding-top: 0; }
+    :global(.hm-js) .bq:not(.bq-static) .bq-cap { grid-area: 1 / 1; align-self: end; opacity: 0; transform: translateY(70px); transition: opacity .7s var(--hm-e), transform .9s var(--hm-e); }
+    :global(.hm-js) .bq:not(.bq-static) .bq-cap.on { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  import { onScroll, progress, reduced, ready } from '../../lib/home-motion';
+
+  ready(() => {
+    const sec = document.querySelector<HTMLElement>('[data-bayqua]');
+    if (!sec) return;
+    if (reduced) { sec.classList.add('bq-static'); return; }
+    const v = sec.querySelector<HTMLVideoElement>('video');
+    const caps = [...sec.querySelectorAll<HTMLElement>('.bq-cap')];
+    if (!v) return;
+    v.muted = true;
+    v.playsInline = true;
+    v.pause();
+
+    let q = 0;          // tiến độ cuộn 0→1
+    let hasMeta = v.readyState >= 1;
+    let lastCap = -1;
+
+    /* Tua tới đúng chỗ. Đang tua dở thì chờ `seeked` rồi gọi lại, không dồn lệnh. */
+    const seek = () => {
+      if (!hasMeta || v.seeking) return;
+      const dur = v.duration;
+      if (!dur || !isFinite(dur)) return;
+      const t = q * Math.max(0, dur - 0.2);
+      if (Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
+    };
+    v.addEventListener('seeked', seek);
+    v.addEventListener('loadedmetadata', () => {
+      hasMeta = true;
+      /* iOS Safari chỉ tua được khi video đã từng chạy: bật rồi dừng ngay (tắt tiếng nên được phép). */
+      const p = v.play();
+      if (p && typeof p.then === 'function') p.then(() => { v.pause(); seek(); }).catch(() => seek());
+      else { v.pause(); seek(); }
+    });
+
+    /* Chỉ tải video khi khối còn cách màn khoảng một màn hình. */
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      v.preload = 'auto';
+      v.load();
+    }, { rootMargin: '100% 0px' });
+    io.observe(sec);
+
+    onScroll(({ vh }) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      q = progress(sec, Math.max(520, Math.min(vh, 1000)));
+      seek();
+      const n = caps.length;
+      const c = Math.min(n - 1, Math.floor(q * n));
+      if (c !== lastCap) { lastCap = c; caps.forEach((el, i) => el.classList.toggle('on', i === c)); }
+    });
+  });
+</script>

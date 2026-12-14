@@ -1,0 +1,38 @@
+---
+// Một câu chữ lớn, sáng dần từng TỪ theo cuộn. Mặc định (không JS / giảm chuyển động): sáng hết.
+import data from '../../data/trang-chu.yml';
+const words = String(data.slogan).split(/\s+/).filter(Boolean);
+---
+<section class="hm-wrap sl" data-slogan data-bg="#94543D" data-dark>
+  <p class="sl-p">{words.map((w, i) => (<Fragment><span data-wd>{w}</span>{i < words.length - 1 ? ' ' : ''}</Fragment>))}</p>
+</section>
+
+<style>
+  .sl { padding-block: clamp(48px, 9vw, 140px); }
+  .sl-p { font: 500 clamp(34px, 5vw, 72px)/1.12 var(--hm-num); letter-spacing: -.01em; max-width: 20ch; }
+  .sl-p span { transition: opacity .35s; }
+  /* .34 là mức thấp nhất còn đọc được trên nền đất nung, không hạ thêm. */
+  .sl.is-dim .sl-p span { opacity: .34; }
+  .sl.is-dim .sl-p span.is-lit { opacity: 1; }
+</style>
+
+<script>
+  import { onScroll, reduced, ready } from '../../lib/home-motion';
+
+  ready(() => {
+    const sec = document.querySelector<HTMLElement>('[data-slogan]');
+    if (!sec || reduced) return;
+    const wds = [...sec.querySelectorAll<HTMLElement>('[data-wd]')];
+    sec.classList.add('is-dim');
+    let lit = -1;
+    onScroll(({ vh }) => {
+      const r = sec.getBoundingClientRect();
+      // Bắt đầu khi mép trên khối lên tới 90% màn, sáng đủ khi GIỮA khối tới giữa màn.
+      const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.4 + r.height / 2)));
+      const n = Math.round(p * wds.length);
+      if (n === lit) return;
+      lit = n;
+      wds.forEach((w, i) => w.classList.toggle('is-lit', i < n));
+    });
+  });
+</script>

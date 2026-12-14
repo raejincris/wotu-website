@@ -35,7 +35,7 @@ const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
   if (q && here) q.href = `#${here.id}`;
 
   const bar = document.querySelector<HTMLElement>('.cbar');
-  const forms = document.querySelectorAll('form[data-quote-form], #wotu-contact-form, form[data-apply-form]');
+  const forms = document.querySelectorAll('form[data-quote-form], form[data-fb], #wotu-contact-form, form[data-apply-form]');
   if (bar && forms.length && 'IntersectionObserver' in window) {
     const seen = new Set<Element>();
     const io = new IntersectionObserver((es) => {
