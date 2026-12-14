@@ -8,6 +8,7 @@ hero:
   cta1: { label: Tính chi phí nhà mình, href: "#tinh-chi-phi" }
   cta2: { label: Xem công trình, href: "#cong-trinh" }
   video: /media/flycam-dau-trang.mp4
+  videoM: /media/flycam-dau-trang-m.mp4   # bản nhỏ cho điện thoại
   poster: /media/flycam-dau-trang.webp
   posterAlt: Toà nhà WOTU ở Hoa Lư, Quy Nhơn nhìn từ flycam
   stats:

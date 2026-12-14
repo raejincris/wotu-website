@@ -19,7 +19,7 @@ const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, m
   <div class="hv-pin">
     <div class="hv-box" data-hero-box>
       <img class="hv-media" src={h.poster} alt={h.posterAlt} width="854" height="640" loading="eager" fetchpriority="high" decoding="async" />
-      <video class="hv-media" data-hero-video src={h.video} poster={h.poster} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+      <video class="hv-media" data-hero-video data-src={h.video} data-src-m={h.videoM ?? h.video} poster={h.poster} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
       <div class="hv-shade"></div>
     </div>
     <div class="hv-cur" aria-hidden="true"></div>
@@ -124,8 +124,14 @@ const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, m
       video.setAttribute('playsinline', '');
       video.addEventListener('playing', () => box.classList.add('is-scaled'), { once: true });
       const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-      // Ra khỏi màn thì dừng cho đỡ tốn máy, quay lại thì phát tiếp.
-      new IntersectionObserver((es) => { if (es[0].isIntersecting) play(); else video.pause(); }).observe(wrap);
+      // Video chỉ tải SAU khi trang đã hiện xong (ảnh poster là phần Google đo tốc độ), điện thoại dùng bản nhỏ.
+      const start = () => {
+        video.src = (innerWidth < 820 ? video.dataset.srcM : video.dataset.src) || '';
+        // Ra khỏi màn thì dừng cho đỡ tốn máy, quay lại thì phát tiếp.
+        new IntersectionObserver((es) => { if (es[0].isIntersecting) play(); else video.pause(); }).observe(wrap);
+      };
+      const later = () => setTimeout(() => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(start, { timeout: 2000 }) : start()), 600);
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
     }
 
     if (reduced) return;

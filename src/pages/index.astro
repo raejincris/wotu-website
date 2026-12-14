@@ -23,7 +23,7 @@ import CongTrinh from '../components/home/CongTrinh.astro';
 import FormBuoc from '../components/home/FormBuoc.astro';
 import data from '../data/trang-chu.yml';
 ---
-<ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ">
+<ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ" noInterPreload>
   <Fragment slot="head">
     <script is:inline>document.documentElement.classList.add('hm-js');</script>
     <link rel="preload" as="image" href={(data as any).hero.poster} fetchpriority="high" />

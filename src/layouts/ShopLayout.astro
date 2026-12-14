@@ -24,6 +24,8 @@ interface Props {
    * cùng chuỗi (Pagefind không tách khi value chứa `://`).
    */
   searchType?: string;
+  /** Trang chủ mới (12/2026) chữ chính là Be Vietnam Pro: tắt preload Inter để khỏi tải sớm 2 file không cần ở màn đầu. */
+  noInterPreload?: boolean;
 }
 
 const {
@@ -34,6 +36,7 @@ const {
   ogType = 'website',
   noSearchIndex = false,
   searchType,
+  noInterPreload = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
@@ -105,8 +108,8 @@ const shopAccentCss = [
     <slot name="head" />
 
     <!-- Preload critical woff2 (VN + Latin) — self-hosted, không CDN, không blocking. -->
-    <link rel="preload" href="/fonts/inter-normal-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {!noInterPreload && <link rel="preload" href="/fonts/inter-normal-vn.woff2" as="font" type="font/woff2" crossorigin />}
+    {!noInterPreload && <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href="/fonts/cormorant-normal-vn.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     {shopAccentCss && <style set:html={`body.shop{${shopAccentCss}}`} />}
