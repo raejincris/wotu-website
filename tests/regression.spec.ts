@@ -81,7 +81,7 @@ test.describe('2 · Shop homepage — smoke', () => {
   const NAV_MORE = ['/bao-gia/', '/noi-that-quy-nhon/'];
 
   test('Nav: link chính visible; link phụ trong dropdown "Thêm" (desktop) / attached (mobile)', async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto('/san-pham/');
     // Scope to the nav-links div to avoid matching the CTA "Đặt tư vấn" button.
     const navLinks = page.locator('.shop-nav-links');
     if (testInfo.project.name === 'desktop') {
@@ -106,7 +106,7 @@ test.describe('2 · Shop homepage — smoke', () => {
 
   test('Nav dropdown "Thêm": Esc đóng + trả focus; click ngoài đóng (desktop)', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'dropdown chỉ hiện trên desktop');
-    await page.goto('/');
+    await page.goto('/san-pham/');
     const more = page.locator('.shop-nav-more');
     const summary = more.locator('summary');
     await summary.click();
@@ -123,7 +123,7 @@ test.describe('2 · Shop homepage — smoke', () => {
 
   test('Nav drawer mobile: hamburger mở/đóng, đủ link, aria-expanded + focus', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'desktop', 'hamburger chỉ hiện ≤1100px');
-    await page.goto('/');
+    await page.goto('/san-pham/');
     const toggle = page.locator('.shop-nav-toggle');
     const drawer = page.locator('#wotu-shop-drawer');
     await expect(toggle).toBeVisible();
@@ -143,7 +143,7 @@ test.describe('2 · Shop homepage — smoke', () => {
 
   test('Nav mobile: không tràn ngang (scrollWidth ≤ clientWidth)', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'desktop', 'guard cho viewport hẹp');
-    await page.goto('/');
+    await page.goto('/san-pham/');
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -151,13 +151,13 @@ test.describe('2 · Shop homepage — smoke', () => {
   });
 
   test('Nav search inline: mở thanh → gõ "tu ao" → ra kết quả Pagefind; Esc đóng', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/san-pham/');
     const wrap = page.locator('[data-shop-search]');
     const input = wrap.locator('.shop-search-input');
     const panel = wrap.locator('.shop-search-panel');
     // Mở: click nút search → KHÔNG điều hướng sang /tim-kiem/, thanh input hiện.
     await wrap.locator('.shop-search-toggle').click();
-    await expect(page).toHaveURL(/\/$/); // vẫn ở trang chủ
+    await expect(page).toHaveURL(/\/san-pham\/$/); // vẫn ở trang cũ
     await expect(wrap).toHaveClass(/open/);
     await expect(input).toBeVisible();
     // Gõ query → panel kết quả có link tới sản phẩm (Pagefind chạy ở bản build).
@@ -618,7 +618,7 @@ test.describe('15 · Reveal animations & accessibility', () => {
 
   test('shop homepage: logo img có alt attribute', async ({ page }) => {
     await page.goto('/');
-    const logo = page.locator('nav.shop-nav img[alt="WOTU"]');
+    const logo = page.locator('header.hn img[alt="WOTU"]');
     await expect(logo).toBeAttached();
   });
 });
@@ -888,6 +888,45 @@ test.describe('27 · Trang ngắn trên điện thoại', () => {
       await expect(btn).toBeHidden();
     } else {
       await expect(btn).toBeHidden();
+    }
+  });
+});
+
+// Trang chủ 12/2026: menu toàn màn hình riêng (components/home/HomeMenu.astro). Các trang khác giữ Nav cũ.
+test.describe('29 · Trang chủ: menu toàn màn hình', () => {
+  const ALL = ['#cong-trinh', '#tinh-chi-phi', '/san-pham/', '#xuong', '/studio/', '/studio/blog/', '#lien-he',
+    '/studio/projects/', '/combo/', '/studio/dich-vu/', '/bao-gia/', '/noi-that-quy-nhon/', '/tim-kiem/'];
+
+  test('mở, đủ link (gồm mọi link của menu cũ), Esc đóng và trả focus', async ({ page }) => {
+    await page.goto('/');
+    const btn = page.locator('[data-hn-open]');
+    const menu = page.locator('#hn-menu');
+    await expect(menu).toBeHidden();
+    await btn.click();
+    await expect(menu).toBeVisible();
+    await expect(btn).toHaveAttribute('aria-expanded', 'true');
+    for (const href of ALL) await expect(menu.locator(`a[href="${href}"]`)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await expect(btn).toBeFocused();
+  });
+
+  test('bấm mục neo: đóng menu rồi cuộn tới khối', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-hn-open]').click();
+    await page.locator('#hn-menu a[href="#tinh-chi-phi"]').click();
+    await expect(page.locator('#hn-menu')).toBeHidden();
+    await expect(page).toHaveURL(/#tinh-chi-phi$/);
+    await expect.poll(() => page.locator('#tinh-chi-phi').evaluate((e) => Math.abs(e.getBoundingClientRect().top))).toBeLessThan(120);
+  });
+
+  test('Tab không thoát khỏi menu khi đang mở', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-hn-open]').click();
+    for (let k = 0; k < 25; k++) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => !!document.activeElement?.closest('#hn-menu') || document.activeElement === document.body)).toBe(true);
     }
   });
 });

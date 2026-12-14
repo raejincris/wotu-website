@@ -117,7 +117,14 @@ test('_redirects: mọi URL sản phẩm, combo, phòng mẫu cũ đều có đ�
 });
 
 test('menu bám theo khi cuộn, kể cả trang page-builder', async ({ page }) => {
-  for (const path of ['/', '/noi-that-quy-nhon/', '/bao-gia/', '/san-pham/tu-bep/']) {
+  // Trang chủ có menu riêng: ẩn khi cuộn xuống, hiện lại ngay khi cuộn lên (kiểm riêng bên dưới).
+  await page.goto('/');
+  await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await page.mouse.wheel(0, -200);
+  await expect.poll(() => page.locator('header.hn').evaluate((n) => Math.round(n.getBoundingClientRect().top))).toBe(0);
+  expect(await page.evaluate(() => { scrollTo(200, scrollY); return scrollX; })).toBe(0);
+  for (const path of ['/noi-that-quy-nhon/', '/bao-gia/', '/san-pham/tu-bep/']) {
     await page.goto(path);
     await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
     await page.waitForTimeout(200);
