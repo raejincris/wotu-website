@@ -9,7 +9,6 @@ import ShopLayout from '../layouts/ShopLayout.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShopNav from '../components/shop/Nav.astro';
 import ShopFooter from '../components/shop/Footer.astro';
-import StudioNav from '../components/Nav.astro';
 import StudioFooter from '../components/Footer.astro';
 import BlockRenderer from '../components/shop/blocks/BlockRenderer.astro';
 import AnchorNav from '../components/shop/AnchorNav.astro';
@@ -40,8 +39,8 @@ const toc = data.toc && !isStudio
 ---
 {isStudio ? (
   <BaseLayout title={title} description={description}>
-    <StudioNav variant="inner" homeRoute="/studio/" />
-    <div class="cms-sections" style="display:flex; flex-direction:column; padding-top:72px;">
+    <ShopNav />
+    <div class="cms-sections" style="display:flex; flex-direction:column;">
       {blocks.map((b: any) => (
         <section class="studio-block" data-reveal data-cms-section={b.id} style={secStyle(b.id)}>
           <BlockRenderer block={b} />

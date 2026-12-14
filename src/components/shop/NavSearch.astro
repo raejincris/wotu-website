@@ -1,0 +1,201 @@
+---
+/**
+ * Ô tìm kiếm trên thanh menu (tách từ Nav cũ 14/12/2026, giữ nguyên hành vi): bấm kính lúp → thanh nhập
+ * trượt ra, tìm ngay tại chỗ (sản phẩm không dấu + nội dung Pagefind), Cmd/Ctrl+K, gợi ý, lịch sử.
+ * Không JS → link thường tới /tim-kiem/. CSS nằm ở shop.css (.shop-search*).
+ */
+---
+  <div class="shop-search" data-shop-search>
+    <input class="shop-search-input" type="search" placeholder="Bạn muốn tìm gì?"
+           aria-label="Tìm kiếm sản phẩm" autocomplete="off" enterkeyhint="search" tabindex="-1" />
+    <a class="shop-icon-btn shop-search-toggle" href="/tim-kiem/" aria-label="Tìm kiếm sản phẩm"
+       aria-expanded="false" aria-controls="shop-search-panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </a>
+    <div class="shop-search-panel" id="shop-search-panel" hidden>
+      <div class="shop-search-results"></div>
+    </div>
+  </div>
+
+<script>
+  import { loadIndex, filterProducts, highlightMatch, logSearch, loadTop, type SearchEntry } from '../../lib/search/client';
+
+  // ===== Inline search — blend Sản phẩm (product index, không dấu) + Nội dung (Pagefind) =====
+  const searchWrap = document.querySelector<HTMLElement>('[data-shop-search]');
+  if (searchWrap) {
+    const sToggle = searchWrap.querySelector<HTMLAnchorElement>('.shop-search-toggle')!;
+    const sInput = searchWrap.querySelector<HTMLInputElement>('.shop-search-input')!;
+    const sPanel = searchWrap.querySelector<HTMLElement>('.shop-search-panel')!;
+    const sResults = searchWrap.querySelector<HTMLElement>('.shop-search-results')!;
+
+    const PRODUCT_CAP = 4, CONTENT_CAP = 4;
+    const SUGGEST = ['Tủ quần áo', 'Tủ bếp', 'Giường', 'Kệ TV', 'Ốp tường'];
+    const RKEY = 'wotu-recent-search';
+    const getRecent = (): string[] => { try { return (JSON.parse(localStorage.getItem(RKEY) || '[]') as string[]).slice(0, 6); } catch { return []; } };
+    const pushRecent = (q: string) => {
+      q = q.trim(); if (!q) return;
+      try {
+        const cur = getRecent().filter((x) => x.toLowerCase() !== q.toLowerCase());
+        cur.unshift(q);
+        localStorage.setItem(RKEY, JSON.stringify(cur.slice(0, 6)));
+      } catch {}
+    };
+
+    // Product index (fetch 1 lần, cache ở module client). Pagefind cho nội dung.
+    let INDEX: SearchEntry[] = [];
+    loadIndex().then((idx) => { INDEX = idx; });
+    // #9 Trending: top từ khoá thật (worker log). Chưa có → fallback SUGGEST.
+    let TOP: string[] = [];
+    loadTop().then((t) => { TOP = t; });
+    // Pagefind (WASM+worker) chỉ có ở bản build; dev/lỗi → bỏ qua nhóm nội dung.
+    let pf: any = null, pfLoading: Promise<any> | null = null;
+    const loadPf = () => {
+      if (pf) return Promise.resolve(pf);
+      if (!pfLoading) {
+        const src = '/pagefind/pagefind.js';
+        pfLoading = import(/* @vite-ignore */ src)
+          .then(async (m: any) => { await m.init?.(); pf = m; return m; })
+          .catch(() => null);
+      }
+      return pfLoading;
+    };
+
+    const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let activeIdx = -1; // #2 keyboard nav: chỉ số kết quả đang chọn (-1 = không)
+    const show = (html: string) => { sResults.innerHTML = html; sPanel.hidden = false; activeIdx = -1; };
+    const resultLinks = () => Array.from(sResults.querySelectorAll<HTMLAnchorElement>('a.shop-search-result'));
+    const setActive = (idx: number) => {
+      const links = resultLinks();
+      if (!links.length) return;
+      activeIdx = Math.max(-1, Math.min(idx, links.length - 1));
+      links.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
+      if (activeIdx >= 0) links[activeIdx].scrollIntoView({ block: 'nearest' });
+    };
+    const goSearch = () => {
+      const q = sInput.value.trim();
+      if (q) { pushRecent(q); logSearch(q, filterProducts(INDEX, { q }).length); }
+      window.location.href = q ? `/tim-kiem/?q=${encodeURIComponent(q)}` : '/tim-kiem/';
+    };
+
+    const prodHtml = (e: SearchEntry, q: string) => {
+      const media = e.img
+        ? `<img src="${esc(e.img)}" alt="" loading="lazy" />`
+        : `<span class="ssp-ph"></span>`;
+      const price = e.priceText ? `<span class="ssp-price">${esc(e.priceText)}</span>` : '';
+      // Tên SP tô đậm từ khoá (không dấu-aware); cat để thường.
+      return `<a class="shop-search-result ssp" href="${esc(e.url)}">
+        <span class="ssp-thumb">${media}</span>
+        <span class="ssp-txt"><b>${highlightMatch(e.title, q)}</b><span>${esc(e.cat)}</span></span>${price}</a>`;
+    };
+    // excerpt của Pagefind chứa <mark> (build-time, an toàn) → giữ để tô đậm.
+    const contHtml = (d: any) =>
+      `<a class="shop-search-result" href="${esc(d.url)}"><b>${esc(d.meta?.title || d.url)}</b><span>${d.excerpt || ''}</span></a>`;
+
+    const renderEmpty = () => {
+      const rec = getRecent();
+      let html = '';
+      if (rec.length) {
+        html += `<div class="shop-search-group"><p class="shop-search-gh">Tìm gần đây</p><div class="shop-search-chips">`
+          + rec.map((q) => `<button type="button" class="shop-search-chip" data-q="${esc(q)}">↺ ${esc(q)}</button>`).join('')
+          + `</div></div>`;
+      }
+      // Gợi ý = top từ khoá thật (nếu worker log đã có ≥3) ; ngược lại danh sách cứng.
+      const suggest = TOP.length >= 3 ? TOP : SUGGEST;
+      const gh = TOP.length >= 3 ? 'Phổ biến' : 'Gợi ý';
+      html += `<div class="shop-search-group"><p class="shop-search-gh">${gh}</p><div class="shop-search-chips">`
+        + suggest.map((q) => `<button type="button" class="shop-search-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')
+        + `</div></div>`;
+      show(html);
+    };
+
+    const buildResults = (prods: SearchEntry[], conts: any[], q: string): string | null => {
+      if (!prods.length && !conts.length) return null;
+      let html = '';
+      if (prods.length) html += `<div class="shop-search-group"><p class="shop-search-gh">Sản phẩm</p>` + prods.map((e) => prodHtml(e, q)).join('') + `</div>`;
+      if (conts.length) html += `<div class="shop-search-group"><p class="shop-search-gh">Bài viết &amp; trang</p>` + conts.map(contHtml).join('') + `</div>`;
+      html += `<a class="shop-search-all" href="/tim-kiem/?q=${encodeURIComponent(q)}">Xem tất cả kết quả cho “${esc(q)}” →</a>`;
+      return html;
+    };
+
+    let timer: number | undefined;
+    const renderQuery = (q: string) => {
+      const prods = filterProducts(INDEX, { q }).slice(0, PRODUCT_CAP);
+      // Sản phẩm hiện NGAY (không chờ Pagefind); nội dung bồi thêm khi sẵn sàng.
+      const first = buildResults(prods, [], q);
+      show(first ?? `<p class="shop-search-state">Đang tìm…</p>`);
+      loadPf().then(async (m) => {
+        let conts: any[] = [];
+        if (m) {
+          const s = await m.search(q);
+          if (sInput.value.trim() !== q) return; // query đổi khi đang chờ
+          conts = await Promise.all(s.results.slice(0, CONTENT_CAP).map((x: any) => x.data()));
+        }
+        if (sInput.value.trim() !== q) return;
+        const full = buildResults(prods, conts, q);
+        show(full ?? `<p class="shop-search-state">Không thấy kết quả cho “${esc(q)}”. <a href="/tim-kiem/?q=${encodeURIComponent(q)}">Tìm rộng hơn</a>.</p>`);
+      });
+    };
+
+    const openSearch = () => {
+      searchWrap.classList.add('open');
+      sToggle.setAttribute('aria-expanded', 'true');
+      sInput.tabIndex = 0;
+      loadPf();
+      if (!sInput.value.trim()) renderEmpty(); else renderQuery(sInput.value.trim());
+      requestAnimationFrame(() => sInput.focus());
+    };
+    const closeSearch = () => {
+      searchWrap.classList.remove('open');
+      sToggle.setAttribute('aria-expanded', 'false');
+      sInput.tabIndex = -1;
+      sPanel.hidden = true;
+    };
+
+    sToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (searchWrap.classList.contains('open')) {
+        if (sInput.value.trim()) sInput.focus();
+        else closeSearch();
+      } else openSearch();
+    });
+
+    sInput.addEventListener('input', () => {
+      const q = sInput.value.trim();
+      window.clearTimeout(timer);
+      if (!q) { renderEmpty(); return; }
+      timer = window.setTimeout(() => renderQuery(q), 160);
+    });
+
+    sInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSearch(); sToggle.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const links = resultLinks();
+        if (activeIdx >= 0 && links[activeIdx]) window.location.href = links[activeIdx].href;
+        else goSearch();
+      }
+    });
+
+    // Chip gợi ý / lịch sử → đổ vào input & tìm ngay.
+    sResults.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest('.shop-search-chip') as HTMLElement | null;
+      if (chip) { sInput.value = chip.dataset.q ?? ''; sInput.focus(); renderQuery(sInput.value.trim()); return; }
+      const link = (e.target as HTMLElement).closest('a[href]');
+      if (link) pushRecent(sInput.value); // lưu lịch sử khi chọn 1 kết quả
+    });
+
+    // Cmd/Ctrl+K → mở search toàn site.
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        if (searchWrap.classList.contains('open')) sInput.focus(); else openSearch();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (searchWrap.classList.contains('open') && !searchWrap.contains(e.target as Node)) closeSearch();
+    });
+  }
+</script>

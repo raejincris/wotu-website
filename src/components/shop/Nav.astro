@@ -1,341 +1,235 @@
 ---
+/**
+ * Menu toàn site (12/2026, theo bản mẫu trang chủ 14/12; anh Cris bảo đưa sang mọi trang 14/12).
+ * - Trang chủ: thanh trên trong suốt đè lên video, đổi màu chữ theo nền khối (html.hm-on-dark do
+ *   home-motion.ts gắn), ẩn khi cuộn xuống, hiện khi cuộn lên.
+ * - Trang khác: thanh dính đầu trang (sticky, nền kem, cao 64px như menu cũ để AnchorNav và các
+ *   khoảng ghim cũ không lệch), không ẩn khi cuộn. Link neo của trang chủ tự thành /#....
+ * Bấm "Menu" → <dialog> toàn màn: nền tối quét từ trên xuống, từng mục trượt lên lần lượt, rê chuột lên
+ * mục nào hiện ảnh mục đó (máy có chuột). <dialog> lo sẵn khoá focus, Esc, chặn bấm nền phía sau.
+ * Đủ mọi đường dẫn của menu cũ (mục chính + hàng phụ). Ô tìm kiếm tại chỗ giữ nguyên (NavSearch).
+ * Prop `active` giữ để các trang cũ không phải sửa; trang hiện tại tự tô theo đường dẫn.
+ */
+import '../../styles/fonts-bvp.css';
+import NavSearch from './NavSearch.astro';
 import { navPages } from '../../lib/custom-pages';
+import { uploadSrcset } from '../../lib/upload-srcset';
+interface Props { active?: string; }
+const home = Astro.url.pathname === '/';
+const fix = (h: string) => (h.startsWith('#') && !home ? `/${h}` : h);
+const cur = (h: string) => !h.includes('#') && (h === '/studio/' ? Astro.url.pathname === h : Astro.url.pathname.startsWith(h)) ? 'page' : undefined;
+import site from '../../data/site.yml';
 
-interface NavLink { label: string; href: string; }
-
-interface Props {
-  /** Active nav item label (visual highlight). */
-  active?: string;
-}
-
-const { active } = Astro.props;
-const pathname = Astro.url.pathname;
-
-// Desktop: 3 link chính + dropdown "Thêm" + 2 link đuôi — 9 link phẳng làm nav
-// vỡ dòng đè logo (fix 15/07). Trang tuỳ chỉnh (admin, nav:true) vào dropdown
-// để menu không phình khi thêm trang mới.
-// Một menu cho cả site (UI/UX đợt 2, 13/12/2026): phần Studio dùng chung menu này.
-const primaryLinks: NavLink[] = [
-  { label: 'Công trình', href: '/studio/projects/' },
-  { label: 'Sản phẩm', href: '/san-pham/' },
-  { label: 'Chi phí', href: '/combo/' },
-  { label: 'Dịch vụ', href: '/studio/dich-vu/' },
-  { label: 'Nhật ký', href: '/studio/blog/' },
+interface Item { t: string; href: string; anh: string; }
+const main: Item[] = [
+  { t: 'Công trình', href: '#cong-trinh', anh: '/uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp' },
+  { t: 'Tính chi phí', href: '#tinh-chi-phi', anh: '/uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp' },
+  { t: 'Sản phẩm', href: '/san-pham/', anh: '/uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp' },
+  { t: 'Quy trình và xưởng', href: '#xuong', anh: '/uploads/xuong/wotu-may-dan-canh.webp' },
+  { t: 'Về WOTU', href: '/studio/', anh: '/uploads/xuong/wotu-doi-ngu.webp' },
+  { t: 'Nhật ký', href: '/studio/blog/', anh: '/uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp' },
+  { t: 'Liên hệ', href: '#lien-he', anh: '/uploads/projects/noi-that-trang-nau-quy-nhon-that-phong-khach.webp' },
 ];
-const moreLinks: NavLink[] = [
-  ...navPages('shop').map((p) => ({ label: p.title, href: `/${p.slug}/` })),
+const phu = [
+  { t: 'Tất cả công trình', href: '/studio/projects/' },
+  { t: 'Chi phí theo phòng', href: '/combo/' },
+  { t: 'Dịch vụ', href: '/studio/dich-vu/' },
+  ...navPages('shop').map((p) => ({ t: p.title, href: `/${p.slug}/` })),
+  { t: 'Tìm kiếm', href: '/tim-kiem/' },
 ];
-const tailLinks: NavLink[] = [
-  { label: 'Về WOTU', href: '/studio/' },
-];
-// Drawer mobile: đủ mọi link, phẳng, đúng thứ tự cũ.
-const allLinks: NavLink[] = [...primaryLinks, ...moreLinks, ...tailLinks];
-
-const isCurrent = (l: NavLink): boolean => {
-  const isRoute = l.href.startsWith('/') && !l.href.includes('#');
-  // '/studio/' là trang Về WOTU: chỉ tô khi đúng trang đó, không tô ở mọi trang con /studio/*.
-  if (l.href === '/studio/') return pathname === '/studio/';
-  return isRoute && (pathname === l.href || pathname.startsWith(l.href));
-};
-const moreIsCurrent = moreLinks.some(isCurrent);
-
-const linkAttrs = (l: NavLink) => ({
-  href: l.href,
-  'aria-current': isCurrent(l) ? ('page' as const) : undefined,
-  style: active === l.label ? 'color: var(--shop-accent-deep);' : undefined,
-});
+const tel = `+84${site.hotline.replace(/\s+/g, '').slice(1)}`;
+const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
+const thumb = (s: string) => uploadSrcset(s)?.split(',')[0]?.trim().split(' ')[0] ?? s;
 ---
-<nav class="shop-nav" data-pagefind-ignore>
-  <div class="container shop-nav-inner">
-    <a href="/" class="shop-brand" aria-label="WOTU, trang chủ shop">
-      <img src="/logo.svg" alt="WOTU" width="160" height="64" style="height: 32px; width: auto; display: block;" />
-    </a>
-    <div class="shop-nav-links">
-      {primaryLinks.map((l) => <a {...linkAttrs(l)}>{l.label}</a>)}
-      {tailLinks.map((l) => <a {...linkAttrs(l)}>{l.label}</a>)}
-      <details class:list={['shop-nav-more', { 'is-current': moreIsCurrent }]}>
-        <summary>Xem thêm <span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="shop-nav-more-menu">
-          {moreLinks.map((l) => <a {...linkAttrs(l)}>{l.label}</a>)}
-        </div>
-      </details>
-    </div>
-    <div class="shop-nav-cta">
-      {/* Search: click → thanh input trượt ra bên trái, tìm ngay tại chỗ (Pagefind).
-          Toggle vẫn là <a href="/tim-kiem/"> → no-JS về trang tìm kiếm; JS chặn để mở inline. */}
-      <div class="shop-search" data-shop-search>
-        <input class="shop-search-input" type="search" placeholder="Bạn muốn tìm gì?"
-               aria-label="Tìm kiếm sản phẩm" autocomplete="off" enterkeyhint="search" tabindex="-1" />
-        <a class="shop-icon-btn shop-search-toggle" href="/tim-kiem/" aria-label="Tìm kiếm sản phẩm"
-           aria-expanded="false" aria-controls="shop-search-panel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        </a>
-        <div class="shop-search-panel" id="shop-search-panel" hidden>
-          <div class="shop-search-results"></div>
-        </div>
-      </div>
-      <a class="shop-btn shop-btn-primary" href="/#contact">Nhận báo giá</a>
-      <button type="button" class="shop-icon-btn shop-nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="wotu-shop-drawer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
+<header class:list={['hn', { 'hn--home': home }]} data-hn data-pagefind-ignore>
+  <a href="/" class="hn-logo" aria-label="WOTU, trang chủ"><img class="hn-lg-d" src="/logo.svg" alt="WOTU" width="160" height="64" /><img class="hn-lg-l" src="/logo-light.svg" alt="WOTU" width="160" height="64" /></a>
+  <div class="hn-r">
+    <NavSearch />
+    <a class="hn-cta" href={fix('#lien-he')}>Nhận báo giá</a>
+    <button type="button" class="hn-btn" data-hn-open aria-haspopup="dialog" aria-expanded="false" aria-controls="hn-menu">
+      <span>Menu</span><span class="hn-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
-</nav>
+</header>
 
-{/* Drawer NGOÀI .shop-nav — nav có view-transition-name: shop-nav, để trong sẽ
-    snapshot cả drawer khi chuyển trang. */}
-<div id="wotu-shop-drawer" class="shop-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" hidden>
-  <div class="shop-drawer-inner">
-    <div class="shop-drawer-head">
-      <a href="/" aria-label="WOTU, trang chủ shop">
-        <img src="/logo-light.svg" alt="WOTU" width="160" height="64" loading="lazy" decoding="async" style="height: 30px; width: auto; display: block;" />
-      </a>
-      <button type="button" class="shop-drawer-close" aria-label="Đóng menu">×</button>
-    </div>
-    <nav class="shop-drawer-nav">
-      {allLinks.map((l) => <a {...linkAttrs(l)}>{l.label}</a>)}
-    </nav>
+<dialog class="hn-menu" id="hn-menu" aria-label="Menu" data-hn-menu>
+  <div class="hn-top">
+    <a href="/" class="hn-logo" aria-label="WOTU, trang chủ"><img src="/logo-light.svg" alt="WOTU" width="160" height="64" /></a>
+    <button type="button" class="hn-btn" data-hn-close><span>Đóng</span><span class="hn-bars is-x" aria-hidden="true"><i></i><i></i></span></button>
   </div>
-</div>
+  <div class="hn-body">
+    <nav aria-label="Mục chính">
+      <ol class="hn-list">
+        {main.map((m, i) => (
+          <li style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>
+            <a href={fix(m.href)} aria-current={cur(m.href)} data-hn-i={i}><span class="hn-n">{String(i + 1).padStart(2, '0')}</span><span class="hn-t">{m.t}</span></a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="hn-pics" aria-hidden="true">
+      {main.map((m, i) => <img src={thumb(m.anh)} alt={`Ảnh minh hoạ mục ${m.t}`} loading="lazy" decoding="async" data-hn-pic={i} class:list={[{ 'is-on': i === 0 }]} />)}
+    </div>
+  </div>
+  <div class="hn-foot" style={`--d:${(0.18 + main.length * 0.06).toFixed(2)}s`}>
+    <nav aria-label="Trang khác" class="hn-phu">{phu.map((p) => <a href={p.href} aria-current={cur(p.href)}>{p.t}</a>)}</nav>
+    <div class="hn-ct">
+      <a href={`tel:${tel}`} class="hn-tel">{site.hotline}</a>
+      <a href={zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+      <span>Lô 17-18 Hoa Lư, Quy Nhơn</span>
+    </div>
+  </div>
+</dialog>
 
 <script>
-  import { loadIndex, filterProducts, highlightMatch, logSearch, loadTop, type SearchEntry } from '../../lib/search/client';
+  // Không dùng home-motion: trang thường không có .hm nên vòng cuộn chung không chạy.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const ready = (fn: () => void) => (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
+  ready(() => {
+    const bar = document.querySelector<HTMLElement>('[data-hn]');
+    const dlg = document.querySelector<HTMLDialogElement>('[data-hn-menu]');
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-hn-open]');
+    if (!bar || !dlg || !openBtn) return;
+    const DUR = reduced ? 0 : 650;
+    let closing = false;
 
-  // ===== Dropdown "Thêm" (desktop) — <details> native, JS chỉ enhancement =====
-  const more = document.querySelector<HTMLDetailsElement>('.shop-nav-more');
-  if (more) {
-    const summary = more.querySelector<HTMLElement>('summary');
-    document.addEventListener('click', (e) => {
-      if (more.open && !more.contains(e.target as Node)) more.open = false;
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && more.open) {
-        more.open = false;
-        summary?.focus();
-      }
-    });
-    more.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { more.open = false; }));
-  }
-
-  // ===== Mobile drawer — cùng pattern Nav studio (hidden attr + focus-trap) =====
-  const navToggle = document.querySelector<HTMLButtonElement>('.shop-nav-toggle');
-  const drawer = document.getElementById('wotu-shop-drawer');
-  const drawerClose = drawer?.querySelector<HTMLButtonElement>('.shop-drawer-close');
-
-  const openDrawer = () => {
-    if (!drawer || !navToggle) return;
-    drawer.hidden = false;
-    document.documentElement.classList.add('wotu-shop-drawer-open');
-    navToggle.setAttribute('aria-expanded', 'true');
-    // Đưa focus vào drawer cho keyboard user.
-    requestAnimationFrame(() => drawerClose?.focus());
-  };
-  const closeDrawer = () => {
-    if (!drawer || !navToggle) return;
-    drawer.hidden = true;
-    document.documentElement.classList.remove('wotu-shop-drawer-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.focus();
-  };
-
-  navToggle?.addEventListener('click', openDrawer);
-  drawerClose?.addEventListener('click', closeDrawer);
-  drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeDrawer()));
-
-  // Esc đóng + Tab focus-trap (giữ keyboard trong drawer khi mở — WCAG).
-  document.addEventListener('keydown', (e) => {
-    if (!drawer || drawer.hidden) return;
-    if (e.key === 'Escape') { closeDrawer(); return; }
-    if (e.key === 'Tab') {
-      const list = Array.from(
-        drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-      ).filter((el) => el.offsetParent !== null);
-      if (!list.length) return;
-      const first = list[0];
-      const last = list[list.length - 1];
-      const act = document.activeElement;
-      if (e.shiftKey && act === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && act === last) { e.preventDefault(); first.focus(); }
-      else if (!drawer.contains(act)) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  // ===== Inline search — blend Sản phẩm (product index, không dấu) + Nội dung (Pagefind) =====
-  const searchWrap = document.querySelector<HTMLElement>('[data-shop-search]');
-  if (searchWrap) {
-    const sToggle = searchWrap.querySelector<HTMLAnchorElement>('.shop-search-toggle')!;
-    const sInput = searchWrap.querySelector<HTMLInputElement>('.shop-search-input')!;
-    const sPanel = searchWrap.querySelector<HTMLElement>('.shop-search-panel')!;
-    const sResults = searchWrap.querySelector<HTMLElement>('.shop-search-results')!;
-
-    const PRODUCT_CAP = 4, CONTENT_CAP = 4;
-    const SUGGEST = ['Tủ quần áo', 'Tủ bếp', 'Giường', 'Kệ TV', 'Ốp tường'];
-    const RKEY = 'wotu-recent-search';
-    const getRecent = (): string[] => { try { return (JSON.parse(localStorage.getItem(RKEY) || '[]') as string[]).slice(0, 6); } catch { return []; } };
-    const pushRecent = (q: string) => {
-      q = q.trim(); if (!q) return;
-      try {
-        const cur = getRecent().filter((x) => x.toLowerCase() !== q.toLowerCase());
-        cur.unshift(q);
-        localStorage.setItem(RKEY, JSON.stringify(cur.slice(0, 6)));
-      } catch {}
+    const open = () => {
+      if (dlg.open) return;
+      dlg.showModal();
+      document.documentElement.classList.add('hn-lock');
+      openBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => dlg.classList.add('is-open'));
     };
+    /** Đóng có hiệu ứng. then: chạy sau khi đóng xong (vd cuộn tới khối). */
+    const close = (then?: () => void) => {
+      if (!dlg.open || closing) return;
+      closing = true;
+      dlg.classList.remove('is-open');
+      setTimeout(() => {
+        dlg.close();
+        closing = false;
+        document.documentElement.classList.remove('hn-lock');
+        openBtn.setAttribute('aria-expanded', 'false');
+        then?.();
+      }, DUR);
+    };
+    openBtn.addEventListener('click', open);
+    dlg.querySelector('[data-hn-close]')!.addEventListener('click', () => close());
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc
 
-    // Product index (fetch 1 lần, cache ở module client). Pagefind cho nội dung.
-    let INDEX: SearchEntry[] = [];
-    loadIndex().then((idx) => { INDEX = idx; });
-    // #9 Trending: top từ khoá thật (worker log). Chưa có → fallback SUGGEST.
-    let TOP: string[] = [];
-    loadTop().then((t) => { TOP = t; });
-    // Pagefind (WASM+worker) chỉ có ở bản build; dev/lỗi → bỏ qua nhóm nội dung.
-    let pf: any = null, pfLoading: Promise<any> | null = null;
-    const loadPf = () => {
-      if (pf) return Promise.resolve(pf);
-      if (!pfLoading) {
-        const src = '/pagefind/pagefind.js';
-        pfLoading = import(/* @vite-ignore */ src)
-          .then(async (m: any) => { await m.init?.(); pf = m; return m; })
-          .catch(() => null);
-      }
-      return pfLoading;
-    };
-
-    const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    let activeIdx = -1; // #2 keyboard nav: chỉ số kết quả đang chọn (-1 = không)
-    const show = (html: string) => { sResults.innerHTML = html; sPanel.hidden = false; activeIdx = -1; };
-    const resultLinks = () => Array.from(sResults.querySelectorAll<HTMLAnchorElement>('a.shop-search-result'));
-    const setActive = (idx: number) => {
-      const links = resultLinks();
-      if (!links.length) return;
-      activeIdx = Math.max(-1, Math.min(idx, links.length - 1));
-      links.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
-      if (activeIdx >= 0) links[activeIdx].scrollIntoView({ block: 'nearest' });
-    };
-    const goSearch = () => {
-      const q = sInput.value.trim();
-      if (q) { pushRecent(q); logSearch(q, filterProducts(INDEX, { q }).length); }
-      window.location.href = q ? `/tim-kiem/?q=${encodeURIComponent(q)}` : '/tim-kiem/';
-    };
-
-    const prodHtml = (e: SearchEntry, q: string) => {
-      const media = e.img
-        ? `<img src="${esc(e.img)}" alt="" loading="lazy" />`
-        : `<span class="ssp-ph"></span>`;
-      const price = e.priceText ? `<span class="ssp-price">${esc(e.priceText)}</span>` : '';
-      // Tên SP tô đậm từ khoá (không dấu-aware); cat để thường.
-      return `<a class="shop-search-result ssp" href="${esc(e.url)}">
-        <span class="ssp-thumb">${media}</span>
-        <span class="ssp-txt"><b>${highlightMatch(e.title, q)}</b><span>${esc(e.cat)}</span></span>${price}</a>`;
-    };
-    // excerpt của Pagefind chứa <mark> (build-time, an toàn) → giữ để tô đậm.
-    const contHtml = (d: any) =>
-      `<a class="shop-search-result" href="${esc(d.url)}"><b>${esc(d.meta?.title || d.url)}</b><span>${d.excerpt || ''}</span></a>`;
-
-    const renderEmpty = () => {
-      const rec = getRecent();
-      let html = '';
-      if (rec.length) {
-        html += `<div class="shop-search-group"><p class="shop-search-gh">Tìm gần đây</p><div class="shop-search-chips">`
-          + rec.map((q) => `<button type="button" class="shop-search-chip" data-q="${esc(q)}">↺ ${esc(q)}</button>`).join('')
-          + `</div></div>`;
-      }
-      // Gợi ý = top từ khoá thật (nếu worker log đã có ≥3) ; ngược lại danh sách cứng.
-      const suggest = TOP.length >= 3 ? TOP : SUGGEST;
-      const gh = TOP.length >= 3 ? 'Phổ biến' : 'Gợi ý';
-      html += `<div class="shop-search-group"><p class="shop-search-gh">${gh}</p><div class="shop-search-chips">`
-        + suggest.map((q) => `<button type="button" class="shop-search-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')
-        + `</div></div>`;
-      show(html);
-    };
-
-    const buildResults = (prods: SearchEntry[], conts: any[], q: string): string | null => {
-      if (!prods.length && !conts.length) return null;
-      let html = '';
-      if (prods.length) html += `<div class="shop-search-group"><p class="shop-search-gh">Sản phẩm</p>` + prods.map((e) => prodHtml(e, q)).join('') + `</div>`;
-      if (conts.length) html += `<div class="shop-search-group"><p class="shop-search-gh">Bài viết &amp; trang</p>` + conts.map(contHtml).join('') + `</div>`;
-      html += `<a class="shop-search-all" href="/tim-kiem/?q=${encodeURIComponent(q)}">Xem tất cả kết quả cho “${esc(q)}” →</a>`;
-      return html;
-    };
-
-    let timer: number | undefined;
-    const renderQuery = (q: string) => {
-      const prods = filterProducts(INDEX, { q }).slice(0, PRODUCT_CAP);
-      // Sản phẩm hiện NGAY (không chờ Pagefind); nội dung bồi thêm khi sẵn sàng.
-      const first = buildResults(prods, [], q);
-      show(first ?? `<p class="shop-search-state">Đang tìm…</p>`);
-      loadPf().then(async (m) => {
-        let conts: any[] = [];
-        if (m) {
-          const s = await m.search(q);
-          if (sInput.value.trim() !== q) return; // query đổi khi đang chờ
-          conts = await Promise.all(s.results.slice(0, CONTENT_CAP).map((x: any) => x.data()));
-        }
-        if (sInput.value.trim() !== q) return;
-        const full = buildResults(prods, conts, q);
-        show(full ?? `<p class="shop-search-state">Không thấy kết quả cho “${esc(q)}”. <a href="/tim-kiem/?q=${encodeURIComponent(q)}">Tìm rộng hơn</a>.</p>`);
-      });
-    };
-
-    const openSearch = () => {
-      searchWrap.classList.add('open');
-      sToggle.setAttribute('aria-expanded', 'true');
-      sInput.tabIndex = 0;
-      loadPf();
-      if (!sInput.value.trim()) renderEmpty(); else renderQuery(sInput.value.trim());
-      requestAnimationFrame(() => sInput.focus());
-    };
-    const closeSearch = () => {
-      searchWrap.classList.remove('open');
-      sToggle.setAttribute('aria-expanded', 'false');
-      sInput.tabIndex = -1;
-      sPanel.hidden = true;
-    };
-
-    sToggle.addEventListener('click', (e) => {
+    // Link neo trong trang: đóng menu rồi mới cuộn (cuộn trong lúc dialog mở bị khoá).
+    dlg.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
-      if (searchWrap.classList.contains('open')) {
-        if (sInput.value.trim()) sInput.focus();
-        else closeSearch();
-      } else openSearch();
+      const id = a.getAttribute('href')!;
+      close(() => {
+        const el = document.querySelector<HTMLElement>(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        history.replaceState(null, '', id);
+        el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      });
+    }));
+
+    // Rê chuột (hoặc Tab) lên mục nào → hiện ảnh mục đó.
+    const pics = dlg.querySelectorAll<HTMLElement>('[data-hn-pic]');
+    const show = (i: string) => pics.forEach((p) => p.classList.toggle('is-on', p.dataset.hnPic === i));
+    dlg.querySelectorAll<HTMLElement>('[data-hn-i]').forEach((a) => {
+      if (hasHover) a.addEventListener('pointerenter', () => show(a.dataset.hnI!));
+      a.addEventListener('focus', () => show(a.dataset.hnI!));
     });
 
-    sInput.addEventListener('input', () => {
-      const q = sInput.value.trim();
-      window.clearTimeout(timer);
-      if (!q) { renderEmpty(); return; }
-      timer = window.setTimeout(() => renderQuery(q), 160);
-    });
-
-    sInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeSearch(); sToggle.focus(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
-      else if (e.key === 'Enter') {
-        e.preventDefault();
-        const links = resultLinks();
-        if (activeIdx >= 0 && links[activeIdx]) window.location.href = links[activeIdx].href;
-        else goSearch();
+    // Chỉ trang chủ: nền mờ khi rời đầu trang; ẩn khi cuộn xuống, hiện khi cuộn lên.
+    if (!bar.classList.contains('hn--home')) return;
+    let lastY = scrollY, raf = 0;
+    const tick = () => {
+      raf = 0;
+      const y = scrollY;
+      bar.classList.toggle('is-solid', y > 40);
+      if (!reduced && !dlg.open && !bar.contains(document.activeElement)) {
+        if (y > 400 && y > lastY + 2) bar.classList.add('is-hidden');
+        else if (y < lastY - 2 || y <= 400) bar.classList.remove('is-hidden');
       }
-    });
-
-    // Chip gợi ý / lịch sử → đổ vào input & tìm ngay.
-    sResults.addEventListener('click', (e) => {
-      const chip = (e.target as HTMLElement).closest('.shop-search-chip') as HTMLElement | null;
-      if (chip) { sInput.value = chip.dataset.q ?? ''; sInput.focus(); renderQuery(sInput.value.trim()); return; }
-      const link = (e.target as HTMLElement).closest('a[href]');
-      if (link) pushRecent(sInput.value); // lưu lịch sử khi chọn 1 kết quả
-    });
-
-    // Cmd/Ctrl+K → mở search toàn site.
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
-        e.preventDefault();
-        if (searchWrap.classList.contains('open')) sInput.focus(); else openSearch();
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (searchWrap.classList.contains('open') && !searchWrap.contains(e.target as Node)) closeSearch();
-    });
-  }
+      lastY = y;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    tick();
+    // Focus vào thanh khi đang ẩn (Tab) thì hiện lại.
+    bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
+  });
 </script>
+
+<style>
+  .hn, .hn-menu { --hn-font: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif; --hn-num: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; --hn-pad: clamp(20px, 4vw, 48px); }
+  /* Trang thường: dính đầu trang, nền kem đặc, cao 64px như menu cũ. */
+  .hn { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 var(--hn-pad); background: #FBF7F0; color: #2A2520; font-family: var(--hn-font); view-transition-name: shop-nav; transition: transform .6s cubic-bezier(.16, 1, .3, 1), background-color .4s, color .4s; }
+  /* Trang chủ: nổi trên video tối, chữ sáng; sau đó theo nền khối đang ở giữa màn. */
+  .hn--home { position: fixed; inset: 0 0 auto; height: 72px; background: transparent; view-transition-name: none; }
+  :global(html:not(.hm-on-dark)) .hn--home:not(.is-solid), :global(html.hm-on-dark) .hn--home { color: #FBF7F0; }
+  :global(html:not(.hm-on-dark)) .hn--home.is-solid { color: #2A2520; }
+  .hn--home.is-solid { background: color-mix(in oklab, #FBF7F0 86%, transparent); backdrop-filter: blur(12px); }
+  :global(html.hm-on-dark) .hn--home.is-solid { background: color-mix(in oklab, #1B1714 72%, transparent); }
+  .hn.is-hidden { transform: translateY(-100%); }
+  .hn-logo { display: inline-flex; min-height: 44px; align-items: center; }
+  .hn-logo img { height: 30px; width: auto; display: block; }
+  /* Hai bản logo: tối cho nền sáng, sáng cho nền tối. */
+  .hn-lg-l { display: none !important; }
+  :global(html:not(.hm-on-dark)) .hn--home:not(.is-solid) .hn-lg-d, :global(html.hm-on-dark) .hn--home .hn-lg-d { display: none !important; }
+  :global(html:not(.hm-on-dark)) .hn--home:not(.is-solid) .hn-lg-l, :global(html.hm-on-dark) .hn--home .hn-lg-l { display: block !important; }
+  /* Ô tìm kiếm (CSS ở shop.css): nút theo màu chữ thanh, thanh nhập vẫn nền sáng. */
+  .hn :global(.shop-search-toggle) { color: inherit; background: transparent; width: 44px; height: 44px; }
+  .hn-r { display: flex; align-items: center; gap: 6px; }
+    .hn-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #94543D; color: #fff; font: 600 14px/1 var(--hn-font); text-decoration: none; margin-right: 6px; }
+  .hn-cta:hover { background: #7d4532; }
+  .hn-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: inherit; font: 500 15px/1 var(--hn-font); cursor: pointer; }
+  .hn-bars { position: relative; width: 26px; height: 12px; }
+  .hn-bars i { position: absolute; left: 0; right: 0; height: 1.6px; background: currentColor; transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
+  .hn-bars i:first-child { top: 0; } .hn-bars i:last-child { bottom: 0; }
+  .hn-bars.is-x i:first-child { transform: translateY(5.2px) rotate(45deg); }
+  .hn-bars.is-x i:last-child { transform: translateY(-5.2px) rotate(-45deg); }
+  .hn :focus-visible, .hn-menu :focus-visible { outline: 2px solid #E9B79F; outline-offset: 3px; border-radius: 6px; }
+
+  .hn-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 var(--hn-pad) clamp(20px, 4vw, 40px); border: 0; background: #2A2520; color: #FBF7F0; display: none; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    clip-path: inset(0 0 100% 0); transition: clip-path .65s cubic-bezier(.16, 1, .3, 1); font-family: var(--hn-font); }
+  .hn-menu[open] { display: flex; }
+  .hn-menu.is-open { clip-path: inset(0); }
+  .hn-menu::backdrop { background: transparent; }
+  .hn-top { display: flex; align-items: center; justify-content: space-between; height: 72px; flex: none; }
+  .hn-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding-block: 12px; }
+  .hn-list { list-style: none; margin: 0; padding: 0; }
+  .hn-list li { overflow: hidden; }
+  .hn-list a { display: flex; align-items: baseline; gap: 18px; padding: 4px 0; color: #FBF7F0; text-decoration: none; transform: translateY(105%); opacity: 0; transition: transform .7s cubic-bezier(.16, 1, .3, 1) var(--d), opacity .7s cubic-bezier(.16, 1, .3, 1) var(--d); }
+  .hn-menu.is-open .hn-list a { transform: none; opacity: 1; }
+  .hn-n { font: italic 500 clamp(16px, 1.4vw, 20px)/1 var(--hn-num); color: #E9B79F; min-width: 2ch; }
+  .hn-t { font-weight: 500; font-size: clamp(30px, 4.6vw, 58px); line-height: 1.16; letter-spacing: -.035em; transition: color .25s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .hn-list a:hover .hn-t, .hn-list a:focus-visible .hn-t, .hn-list a[aria-current] .hn-t { color: #E9B79F; }
+  .hn-list a:hover .hn-t, .hn-list a:focus-visible .hn-t { transform: translateX(14px); }
+  .hn-phu a[aria-current] { color: #E9B79F; }
+  .hn-pics { position: relative; aspect-ratio: 4 / 5; max-height: 62vh; border-radius: 22px; overflow: hidden; background: #1B1714; opacity: 0; transition: opacity .6s .3s; }
+  .hn-menu.is-open .hn-pics { opacity: 1; }
+  .hn-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .6s, transform 1s cubic-bezier(.16, 1, .3, 1); }
+  .hn-pics img.is-on { opacity: 1; transform: none; }
+  .hn-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 20px; border-top: 1px solid rgba(251, 247, 240, .14); opacity: 0; transition: opacity .6s var(--d); }
+  .hn-menu.is-open .hn-foot { opacity: 1; }
+  .hn-phu, .hn-ct { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; font-size: 15px; }
+  .hn-phu a, .hn-ct a { color: #D3C9BC; text-decoration: none; padding-block: 12px; margin-block: -6px; }
+  .hn-phu a:hover, .hn-ct a:hover { color: #FBF7F0; }
+  .hn-ct span { color: #D3C9BC; }
+  .hn-tel { font: 500 22px/1 var(--hn-num) !important; color: #FBF7F0 !important; font-variant-numeric: lining-nums; }
+  :global(html.hn-lock) { overflow: hidden; }
+
+  @media (max-width: 820px) {
+    .hn--home { height: 64px; } .hn-top { height: 64px; }
+    .hn-cta { display: none; }
+    .hn-body { grid-template-columns: 1fr; align-items: start; padding-top: 16px; }
+    .hn-pics { display: none; }
+    .hn-list a { gap: 14px; padding: 6px 0; }
+    .hn-foot { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hn, .hn-menu, .hn-list a, .hn-pics, .hn-pics img, .hn-foot, .hn-t, .hn-bars i { transition: none !important; }
+    .hn-menu { clip-path: none; }
+    .hn-list a, .hn-foot, .hn-pics { transform: none; opacity: 1; }
+  }
+</style>

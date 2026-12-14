@@ -80,65 +80,26 @@ test.describe('2 · Shop homepage — smoke', () => {
   const NAV_TOP = ['/studio/projects/', '/san-pham/', '/combo/', '/studio/dich-vu/', '/studio/blog/', '/studio/'];
   const NAV_MORE = ['/bao-gia/', '/noi-that-quy-nhon/'];
 
-  test('Nav: link chính visible; link phụ trong dropdown "Thêm" (desktop) / attached (mobile)', async ({ page }, testInfo) => {
+  // Menu toàn màn hình (14/12/2026) thay menu ngang + dropdown + drawer cũ ở MỌI trang.
+  test('Menu trang thường: mở, đủ link cũ, link neo trỏ về trang chủ, tô mục đang xem', async ({ page }) => {
     await page.goto('/san-pham/');
-    // Scope to the nav-links div to avoid matching the CTA "Đặt tư vấn" button.
-    const navLinks = page.locator('.shop-nav-links');
-    if (testInfo.project.name === 'desktop') {
-      for (const href of NAV_TOP) {
-        await expect(navLinks.locator(`a[href="${href}"]`)).toBeVisible();
-      }
-      // Link trong dropdown: attached khi đóng → visible sau khi mở.
-      for (const href of NAV_MORE) {
-        await expect(navLinks.locator(`.shop-nav-more a[href="${href}"]`)).toBeAttached();
-      }
-      await navLinks.locator('.shop-nav-more summary').click();
-      for (const href of NAV_MORE) {
-        await expect(navLinks.locator(`.shop-nav-more a[href="${href}"]`)).toBeVisible();
-      }
-    } else {
-      // Mobile: .shop-nav-links CSS-hidden — chỉ cần attached.
-      for (const href of [...NAV_TOP, ...NAV_MORE]) {
-        await expect(navLinks.locator(`a[href="${href}"]`)).toBeAttached();
-      }
+    await page.locator('[data-hn-open]').click();
+    const menu = page.locator('#hn-menu');
+    await expect(menu).toBeVisible();
+    for (const href of [...NAV_TOP, ...NAV_MORE, '/#cong-trinh', '/#tinh-chi-phi', '/#lien-he']) {
+      await expect(menu.locator(`a[href="${href}"]`)).toBeVisible();
     }
-  });
-
-  test('Nav dropdown "Thêm": Esc đóng + trả focus; click ngoài đóng (desktop)', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'dropdown chỉ hiện trên desktop');
-    await page.goto('/san-pham/');
-    const more = page.locator('.shop-nav-more');
-    const summary = more.locator('summary');
-    await summary.click();
-    await expect(more).toHaveAttribute('open', '');
+    await expect(menu.locator('a[href="/san-pham/"]')).toHaveAttribute('aria-current', 'page');
     await page.keyboard.press('Escape');
-    await expect(more).not.toHaveAttribute('open', '');
-    await expect(summary).toBeFocused();
-    // Mở lại → click ra ngoài (giữa trang) → đóng.
-    await summary.click();
-    await expect(more).toHaveAttribute('open', '');
-    await page.mouse.click(10, 300); // mép trái trang — chắc chắn không trúng link
-    await expect(more).not.toHaveAttribute('open', '');
+    await expect(menu).toBeHidden();
+    await expect(page.locator('[data-hn-open]')).toBeFocused();
   });
 
-  test('Nav drawer mobile: hamburger mở/đóng, đủ link, aria-expanded + focus', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'desktop', 'hamburger chỉ hiện ≤1100px');
-    await page.goto('/san-pham/');
-    const toggle = page.locator('.shop-nav-toggle');
-    const drawer = page.locator('#wotu-shop-drawer');
-    await expect(toggle).toBeVisible();
-    await expect(drawer).toBeHidden();
-    await toggle.click();
-    await expect(drawer).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(drawer.locator('.shop-drawer-nav a')).toHaveCount(NAV_TOP.length + NAV_MORE.length);
-    for (const href of [...NAV_TOP, ...NAV_MORE]) {
-      await expect(drawer.locator(`a[href="${href}"]`)).toBeVisible();
-    }
-    await drawer.locator('.shop-drawer-close').click();
-    await expect(drawer).toBeHidden();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(toggle).toBeFocused();
+  test('Menu trang thường: thanh trên dính đầu trang khi cuộn', async ({ page }) => {
+    await page.goto('/studio/blog/');
+    await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    expect(await page.locator('header.hn').evaluate((n) => Math.round(n.getBoundingClientRect().top))).toBe(0);
   });
 
   test('Nav mobile: không tràn ngang (scrollWidth ≤ clientWidth)', async ({ page }, testInfo) => {
@@ -261,7 +222,7 @@ test.describe('8 · /studio/ — trang Về WOTU', () => {
     for (const id of ['philosophy', 'services', 'projects', 'process', 'about', 'contact']) {
       await expect(page.locator(`.cms-sections [data-cms-section="${id}"]`)).toHaveCount(1);
     }
-    await expect(page.locator('.shop-nav')).toBeAttached();
+    await expect(page.locator('header.hn')).toBeAttached();
     await expect(page.locator('.shop-footer')).toBeAttached();
     await expect(page.locator('#contact form[data-quote-form]')).toHaveCount(1);
     await expect(page.locator('[name="email"]')).toHaveCount(0);
@@ -403,9 +364,9 @@ test.describe('10 · Studio dùng menu chung', () => {
   for (const path of ['/studio/', '/studio/projects/', '/studio/blog/', '/studio/dich-vu/']) {
     test(`${path}: menu phần chính, "Về WOTU" chỉ tô ở /studio/`, async ({ page }) => {
       await page.goto(path);
-      await expect(page.locator('.shop-nav')).toHaveCount(1);
+      await expect(page.locator('header.hn')).toHaveCount(1);
       await expect(page.locator('.wotu-nav')).toHaveCount(0);
-      const ve = page.locator('.shop-nav-links a[href="/studio/"]');
+      const ve = page.locator('#hn-menu a[href="/studio/"]');
       if (path === '/studio/') await expect(ve).toHaveAttribute('aria-current', 'page');
       else await expect(ve).not.toHaveAttribute('aria-current', 'page');
     });
@@ -416,11 +377,10 @@ test.describe('10 · Studio dùng menu chung', () => {
 // 11. STUDIO — menu điện thoại (dùng drawer của phần chính)
 // ---------------------------------------------------------------------------
 test.describe('11 · Studio mobile menu', () => {
-  test('hamburger mở/đóng drawer chung trên /studio/projects/', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'desktop', 'hamburger chỉ hiện ≤1100px');
+  test('nút Menu mở/đóng menu toàn màn hình trên /studio/projects/', async ({ page }) => {
     await page.goto('/studio/projects/');
-    const toggle = page.locator('.shop-nav-toggle');
-    const drawer = page.locator('#wotu-shop-drawer');
+    const toggle = page.locator('[data-hn-open]');
+    const drawer = page.locator('#hn-menu');
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(drawer).toBeVisible();
@@ -618,7 +578,7 @@ test.describe('15 · Reveal animations & accessibility', () => {
 
   test('shop homepage: logo img có alt attribute', async ({ page }) => {
     await page.goto('/');
-    const logo = page.locator('header.hn img[alt="WOTU"]');
+    const logo = page.locator('header.hn img.hn-lg-d[alt="WOTU"]');
     await expect(logo).toBeAttached();
   });
 });
