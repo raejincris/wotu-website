@@ -12,7 +12,8 @@ import data from '../../data/trang-chu.yml';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 const story = data.story;
-const steps: { t: string; d: string; anh: string; alt: string }[] = story.steps;
+// tran: ảnh PNG nền trong suốt (sa bàn) đặt to hơn khung, tràn ra ngoài viền.
+const steps: { t: string; d: string; anh: string; alt: string; tran?: boolean }[] = story.steps;
 const so = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <section class="cc" id="xuong" data-story data-bg="#F1E4CF" style={`--cc-n:${steps.length}`}>
@@ -21,12 +22,12 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
     <ol class="cc-list">
       {steps.map((s, i) => (
         <li class:list={['cc-step', i === 0 && 'is-seen is-on']} data-step>
-          <div class="cc-img">
+          <div class:list={['cc-img', s.tran && 'is-tran']}>
             <img
               src={s.anh}
               srcset={uploadSrcset(s.anh)}
-              sizes="(max-width: 820px) 100vw, 50vw"
-              style={uploadBg(s.anh) || undefined}
+              sizes={s.tran ? '(max-width: 820px) 110vw, 60vw' : '(max-width: 820px) 100vw, 50vw'}
+              style={(!s.tran && uploadBg(s.anh)) || undefined}
               loading="lazy"
               decoding="async"
               alt={s.alt}
@@ -52,6 +53,14 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
   .cc-step { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
   .cc-img { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--hm-soft); }
   .cc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Sa bàn tràn khung: khung kem giữ nguyên, ảnh rộng hơn khung, đáy lấn ra ngoài. */
+  .cc { overflow-x: clip; }
+  .cc-img.is-tran { position: relative; overflow: visible; }
+  .cc-img.is-tran img {
+    position: absolute; left: 50%; bottom: -8%; translate: -50% 0;
+    width: 130%; height: auto; max-height: 115%; object-fit: contain;
+    filter: drop-shadow(0 18px 24px rgba(60, 40, 25, .16));
+  }
   .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); color: var(--hm-acc); }
   .cc-txt h3 { font-size: clamp(26px, 2.8vw, 38px); margin-top: 8px; }
   .cc-txt p { margin-top: 14px; }
@@ -87,6 +96,14 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
       transition: clip-path var(--hm-t3) var(--hm-e), transform 1.5s var(--hm-e);
     }
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img img { clip-path: inset(0); transform: none; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran { background: var(--hm-soft); }
+    /* Các bước nằm chồng một ô: bước đang xem lên trên, không thì khung kem bước sau che ảnh. */
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on { z-index: 2; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran img {
+      clip-path: none; opacity: 0; transform: translateY(90px) scale(.92);
+      transition: opacity var(--hm-t2) var(--hm-e), transform 1.2s var(--hm-e);
+    }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on .cc-img.is-tran img { opacity: 1; transform: none; }
     :global(.hm-js) .cc:not(.is-flat) .cc-txt {
       grid-column: 2; grid-row: 3; min-height: 300px;
       opacity: 0; transform: translateY(70px); pointer-events: none;
@@ -96,7 +113,7 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
   }
   @media (prefers-reduced-motion: no-preference) and (max-width: 820px) {
     :global(.hm-js) .cc:not(.is-flat) .cc-stk { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; }
-    :global(.hm-js) .cc:not(.is-flat) .cc-img { grid-column: 1; grid-row: 2; height: calc(var(--hm-vh) * .46); margin-bottom: 20px; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-img { grid-column: 1; grid-row: 2; height: calc(var(--hm-vh) * .4); margin-bottom: 32px; }
     :global(.hm-js) .cc:not(.is-flat) .cc-label { grid-column: 1; grid-row: 3; margin-bottom: 10px; }
     :global(.hm-js) .cc:not(.is-flat) .cc-txt { grid-column: 1; grid-row: 4; min-height: 0; }
     :global(.hm-js) .cc:not(.is-flat) .cc-bar { grid-column: 1; grid-row: 5; margin-top: 20px; }

@@ -21,9 +21,9 @@ slogan: "WOTU không bán đồ nội thất.\nWOTU bán sự hài lòng:\nđo �
 story:
   label: Từ lúc gọi đến lúc dọn vào
   steps:
-    - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/buoc/b1.webp, alt: "Hình vẽ: bản vẽ mặt bằng có ghi kích thước, thước cuộn, máy tính mở phối cảnh 3D và tờ báo giá từng dòng" }
-    - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/buoc/b2.webp, alt: "Hình vẽ: máy CNC cắt tấm ván theo bản vẽ, bên cạnh là chồng ván đã cắt dán nhãn mã" }
-    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/buoc/b3.webp, alt: "Hình vẽ: tấm ván trên bàn thợ được dán nẹp kín cả bốn cạnh" }
+    - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/buoc/gpt-1.webp, tran: true, alt: "Sa bàn thu nhỏ: thợ WOTU đo tường bằng máy laser, nhà thiết kế cùng khách xem phối cảnh 3D và bản vẽ" }
+    - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/buoc/gpt-2.webp, tran: true, alt: "Sa bàn thu nhỏ: máy CNC cắt ván tại xưởng, thợ xếp các tấm đã cắt dán nhãn lên pallet" }
+    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/buoc/gpt-3.webp, tran: true, alt: "Sa bàn thu nhỏ: thợ đưa tấm ván vào máy dán cạnh, cuộn nẹp và chồng ván đã dán bên cạnh" }
     - { t: "Thợ WOTU mang tới lắp", d: "Đóng tại xưởng thường 20 đến 30 ngày. Chính thợ của xưởng lắp, không đặt gia công bên ngoài.", anh: /uploads/buoc/b4.webp, alt: "Hình vẽ: thùng tủ đang lắp tại nhà, cánh tủ dựng chờ, hộp đồ nghề và máy khoan" }
     - { t: "Bàn giao, bảo hành 2 năm", d: "Lắp xong căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận.", anh: /uploads/buoc/b5.webp, alt: "Hình vẽ: phòng đã lắp xong tủ, tủ trưng bày có đèn và kệ tivi, chìa khoá đặt trên thảm" }
 soSanh:
