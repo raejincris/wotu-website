@@ -101,6 +101,8 @@ export function initHome() {
     const mid = vh * 0.55;
     let nb: HTMLElement | null = null;
     for (const el of bgs) { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) nb = el; }
+    // Đã cuộn quá đáy .hm (đang ở chân trang): giữ nền của khối cuối, không thì form xanh mất nền khi còn trên màn.
+    if (!nb && root.getBoundingClientRect().bottom <= mid) return;
     if (nb === cur) return;
     cur = nb;
     // Giữa màn không có khối nào khai data-bg (trang con): về nền gốc, không giữ màu khối trước.
