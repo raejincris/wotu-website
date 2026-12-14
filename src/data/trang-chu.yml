@@ -1,0 +1,86 @@
+# Trang chủ mới (thiết kế lại 12/2026). Bản mẫu anh Cris duyệt 14/12: https://claude.ai/artifact/DrHBg2o5Rc5bRFPKxebo4m
+# MỌI CON SỐ ở đây lấy từ shop-home.yml và nhom.yml đang có. Không thêm số mới, không đưa lại đánh giá/sao.
+# Giá theo phòng (khối tinh) KHÔNG ghi ở đây: lấy từ nhom.yml → phong.ds (tu / giua / den).
+# Ảnh bấm được có file riêng: anh-bam.yml.
+hero:
+  title: Nội thất <em>trọn gói</em> tại Quy Nhơn
+  sub: WOTU đo tại nhà, đóng tại xưởng riêng ở Hoa Lư rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
+  cta1: { label: Tính chi phí nhà mình, href: "#tinh-chi-phi" }
+  cta2: { label: Xem công trình, href: "#cong-trinh" }
+  video: /media/flycam-dau-trang.mp4
+  poster: /media/flycam-dau-trang.webp
+  posterAlt: Toà nhà WOTU ở Hoa Lư, Quy Nhơn nhìn từ flycam
+  stats:
+    - { so: 500, hau: "+", label: tổ ấm đã hoàn thiện }
+    - { so: 2022, tu: 2000, label: bắt đầu làm nghề }
+    - { so: 2, hau: " năm", label: bảo hành phần khung }
+marquee: [Đo tại nhà, Đóng tại xưởng, Lắp hoàn thiện]
+slogan: "WOTU không bán đồ nội thất. WOTU bán sự hài lòng: đo đúng từng phân, báo giá từng dòng, đóng tại xưởng của mình."
+story:
+  label: Từ lúc gọi đến lúc dọn vào
+  steps:
+    - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-3d-phong-khach.webp, alt: "Bản vẽ 3D phòng khách với kệ tivi và tủ trưng bày" }
+    - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/xuong/wotu-may-cnc.webp, alt: "Máy CNC cắt ván tại xưởng WOTU" }
+    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/xuong/wotu-may-dan-canh.webp, alt: "Máy dán cạnh tại xưởng WOTU" }
+    - { t: "Thợ WOTU mang tới lắp", d: "Đóng tại xưởng thường 20 đến 30 ngày. Chính thợ của xưởng lắp, không đặt gia công bên ngoài.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-dang-lap.webp, alt: "Thợ WOTU đang lắp tủ tại nhà khách" }
+    - { t: "Bàn giao, bảo hành 2 năm", d: "Lắp xong căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-phong-khach.webp, alt: "Kệ tivi và tủ trưng bày sau khi lắp xong" }
+soSanh:
+  heading: Bản vẽ sao, <em>nhà thật vậy</em>
+  desc: Kéo thanh trượt để so phối cảnh 3D WOTU gửi khách duyệt với tủ áo và bàn làm việc sau khi lắp xong, cùng một góc phòng.
+  note: Công trình nội thất trắng nâu, Quy Nhơn.
+  truoc: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-3d-tu-ao.webp, nhan: Bản vẽ 3D, alt: "Phối cảnh 3D tủ áo và bàn làm việc" }
+  sau: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp, nhan: Nhà thật, alt: "Tủ áo và bàn làm việc thật sau khi lắp xong" }
+bayQua:
+  # Tạm dùng đoạn văn phòng. Đoạn bay qua xưởng chờ anh Cris quay flycam lại (xưởng dọn gọn), có clip thì thay video + thêm chú thích.
+  video: /media/flycam-van-phong.mp4
+  poster: /media/flycam-van-phong.webp
+  posterAlt: Văn phòng WOTU với tường mẫu ván
+  caps:
+    - { t: "Cuộn để <em>ghé văn phòng WOTU</em>", d: "Lô 17-18 Hoa Lư, Quy Nhơn. Mở cửa thứ 2 đến thứ 7." }
+    - { t: "Mẫu ván, bảng màu <em>treo kín tường</em>", d: "Sờ tận tay mẫu ván và màu cánh trước khi chốt bản vẽ." }
+tinh:
+  heading: Nhà mình <em>hết bao nhiêu?</em>
+  desc: Chọn phòng cần làm và mức đầu tư. Con số tính từ những phòng WOTU đã báo giá cho khách năm 2026.
+  muc:
+    - { ten: Tiết kiệm, truong: tu, note: "Mức thấp trong các báo giá: vật liệu cơ bản, ít phụ kiện." }
+    - { ten: Phổ biến, truong: giua, note: "Mức nằm giữa các báo giá WOTU đã gửi khách." }
+    - { ten: Cao cấp, truong: den, note: "Mức cao: tủ khổ lớn, cánh kính, đá tốt, ốp vách nhiều." }
+  luuY: Mức ước tính, chưa gồm VAT. Giá cuối tính theo số đo thật, vật liệu và phụ kiện anh chị chọn.
+  gui: Gửi bảng này cho WOTU
+congTrinh:
+  heading: Nhà thật, <em>chi phí thật</em>
+  desc: Ảnh chụp tại nhà khách của WOTU ở Quy Nhơn. Bấm vào từng căn bên dưới để xem ảnh và chi phí.
+  # Tường ảnh tự trôi: ảnh thật trong /uploads/projects/ (dùng bản -640). Thêm bớt tuỳ ý, nên từ 16 ảnh.
+  tuong:
+    - /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-phong-an.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-bep-trang-da-den.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-phong-ngu-master.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-tu-bep.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-ke-tv-vom-den.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-tu-ao-xam.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-tu-bar-xanh.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-vach-lam-go-den-hat.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-cau-thang-da-den.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-giuong-boc-nem.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-phong-khach.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-that-phong-khach.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp
+  ds:
+    - { id: nha-anh-phuc-phu-tai, ten: "Nhà anh Phúc, Phú Tài", info: "Nhà phố, làm cả nhà trong 1 tháng.", gia: Khoảng 380 triệu, giaSo: 380, anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp, alt: "Phòng khách nhà phố Phú Tài tông trắng đen, sofa da và vách ốp trắng" }
+    - { id: can-ho-flc-quy-nhon, ten: Căn hộ FLC Sea Tower, info: "Căn hộ phong cách Indochine, làm trong 1 tháng.", gia: Khoảng 285 triệu, giaSo: 285, anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp, alt: "Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh" }
+    - { id: can-ho-studio-tms-quy-nhon, ten: Căn hộ studio TMS, info: "Một không gian, bếp và giường chung phòng.", gia: Khoảng 80 đến 100 triệu, giaSo: 90, anh: /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp, alt: "Căn studio TMS với bàn ăn tròn cạnh giường bọc nỉ xám" }
+    - { id: noi-that-trang-nau-quy-nhon, ten: Nội thất trắng nâu, info: "Kệ tivi, tủ áo, tủ gầm cầu thang.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-phong-khach.webp, alt: "Kệ tivi trắng nâu và tủ trưng bày có đèn" }
+  xem: Xem từng phòng
+lienHe:
+  heading: Kể WOTU nghe <em>về căn nhà của bạn</em>
+  desc: Ba bước ngắn. WOTU gọi lại trong giờ làm việc để hỏi nhu cầu và hẹn ngày đo.
+  needs: ["Cả căn nhà", "Một vài phòng", "Đóng lẻ vài món", "Cần tư vấn thêm"]
+  submit: Nhận báo giá
+  note: WOTU chỉ dùng thông tin này để gọi lại cho bạn.
