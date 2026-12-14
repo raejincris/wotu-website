@@ -53,27 +53,37 @@ congTrinh:
   heading: Nhà thật, <em>chi phí thật</em>
   desc: Ảnh chụp tại nhà khách của WOTU ở Quy Nhơn. Bấm vào từng căn bên dưới để xem ảnh và chi phí.
   # Tường ảnh tự trôi: ảnh thật trong /uploads/projects/ (dùng bản -640). Thêm bớt tuỳ ý, nên từ 16 ảnh.
+  # Tường ảnh tự trôi: 4 hàng × 7 ảnh = 28 ảnh KHÁC NHAU (thiếu thì ảnh bị lặp). Chỉ ảnh nhà thật đã bàn giao,
+  # không ảnh 3D, không ảnh đang lắp; hai ảnh cạnh nhau khác công trình. Chọn 14/12/2026.
   tuong:
     - /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-goc-lam-viec.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-bep-trang-da-den.webp
     - /uploads/projects/can-ho-flc-quy-nhon-phong-an.webp
     - /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp
-    - /uploads/projects/nha-anh-phuc-phu-tai-bep-trang-da-den.webp
-    - /uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp
-    - /uploads/projects/can-ho-studio-tms-quy-nhon-ke-tv-mang-xanh.webp
-    - /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp
-    - /uploads/projects/can-ho-flc-quy-nhon-phong-ngu-master.webp
-    - /uploads/projects/can-ho-studio-tms-quy-nhon-tu-bep.webp
-    - /uploads/projects/nha-anh-phuc-phu-tai-ke-tv-vom-den.webp
-    - /uploads/projects/noi-that-mau-be-quy-nhon-tu-ao-xam.webp
-    - /uploads/projects/can-ho-flc-quy-nhon-tu-bar-xanh.webp
-    - /uploads/projects/can-ho-studio-tms-quy-nhon-vach-lam-go-den-hat.webp
-    - /uploads/projects/nha-anh-phuc-phu-tai-cau-thang-da-den.webp
-    - /uploads/projects/noi-that-mau-be-quy-nhon-giuong-boc-nem.webp
-    - /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp
     - /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
-    - /uploads/projects/noi-that-trang-nau-quy-nhon-phong-khach.webp
-    - /uploads/projects/noi-that-trang-nau-quy-nhon-that-phong-khach.webp
-    - /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-tranh-tuong-moc-lan.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-ban-trang-diem.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-tu-ao-ban-lam-viec.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-cau-thang-da-den.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-giuong-ban-cong.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-tu-bar-xanh.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-ke-tv-vom-den.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-vach-lam-go-den-hat.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp
+    - /uploads/projects/noi-that-trang-nau-quy-nhon-tu-cau-thang.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-phong-ngu-master.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-phong-khach-sofa.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-tu-bep.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-tran-guong.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-tu-console.webp
+    - /uploads/projects/noi-that-mau-be-quy-nhon-tu-ke-tivi.webp
+    - /uploads/projects/can-ho-studio-tms-quy-nhon-vach-ngan-xanh.webp
+    - /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-cau-thang.webp
+    - /uploads/projects/can-ho-flc-quy-nhon-phong-ngu-tu-ao.webp
   ds:
     - { id: nha-anh-phuc-phu-tai, ten: "Nhà anh Phúc, Phú Tài", info: "Nhà phố, làm cả nhà trong 1 tháng.", gia: Khoảng 380 triệu, giaSo: 380, anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp, alt: "Phòng khách nhà phố Phú Tài tông trắng đen, sofa da và vách ốp trắng" }
     - { id: can-ho-flc-quy-nhon, ten: Căn hộ FLC Sea Tower, info: "Căn hộ phong cách Indochine, làm trong 1 tháng.", gia: Khoảng 285 triệu, giaSo: 285, anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp, alt: "Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh" }
