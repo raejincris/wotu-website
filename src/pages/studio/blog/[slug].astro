@@ -209,9 +209,10 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
   .nk-prose :global(tbody tr:nth-child(even) td) { background: color-mix(in oklab, #2A2520 3.5%, var(--hm-soft)); }
   @media (max-width: 640px) {
     .nk-prose :global(table) { font-size: 14px; }
-    /* Bảng từ 4 cột trở lên mới cần cuộn ngang; 3 cột thì vừa màn. */
-    .nk-prose :global(table:has(th:nth-child(4)) thead), .nk-prose :global(table:has(th:nth-child(4)) tbody) { min-width: 480px; }
-    .nk-prose :global(th), .nk-prose :global(td) { padding: 11px 12px; }
+    /* Điện thoại: bảng rộng hơn màn và vuốt ngang, để chữ trong ô không bị bẻ giữa từ (3 cột chia đều quá hẹp). */
+    .nk-prose :global(thead), .nk-prose :global(tbody) { min-width: 500px; }
+    .nk-prose :global(table:has(th:nth-child(4)) thead), .nk-prose :global(table:has(th:nth-child(4)) tbody) { min-width: 600px; }
+    .nk-prose :global(th), .nk-prose :global(td) { padding: 11px 10px; }
   }
 
   /* Chia sẻ: component chung, chỉ cho ăn chữ của trang. */

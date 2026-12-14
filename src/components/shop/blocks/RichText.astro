@@ -73,7 +73,7 @@ const fold = block.fold === true || block.fold === 'true';
   .blk-body :global(table) { width: 100%; border-collapse: separate !important; border-spacing: 0 8px; font-size: 16px !important; line-height: 1.4; }
   .blk-body :global(th) { border: 0 !important; padding: 0 20px 2px !important; font-size: 14px; font-weight: 500; color: var(--hm-ink2); }
   .blk-body :global(td) { border: 0 !important; padding: 14px 20px !important; background: color-mix(in oklab, currentColor 6%, transparent); vertical-align: middle; }
-  .blk-body :global(td:first-child) { border-radius: 16px 0 0 16px; font-weight: 500; color: var(--hm-ink); }
+  .blk-body :global(td:first-child) { border-radius: 16px 0 0 16px; font-weight: 500; color: var(--hm-ink); white-space: nowrap; } /* tên phòng, tên mục ngắn: không gãy giữa chữ */
   .blk-body :global(td:last-child) { border-radius: 0 16px 16px 0; white-space: nowrap; }
   .blk-body :global(td:last-child strong) { font-family: var(--hm-num); font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; color: var(--hm-deep); }
   :global(.hm-dark) .blk-body :global(td:first-child) { color: inherit; }

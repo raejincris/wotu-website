@@ -29,7 +29,7 @@
 .hm h1, .hm h2, .hm h3 { font-family: var(--hm-font); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; margin: 0; text-wrap: balance; }
 .hm h2 { font-size: clamp(26px, 3.3vw, 44px); }
 .hm h3 { font-size: clamp(22px, 2.3vw, 30px); }
-.hm p { margin: 0; }
+.hm p { margin: 0; text-wrap: pretty; }
 /* Chỗ nhấn trong tiêu đề: Cormorant nghiêng màu đất, to hơn chút vì serif trông nhỏ hơn. */
 .hm em { font-family: var(--hm-num); font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 1.14em; color: var(--hm-acc); }
 .hm .hm-num { font-family: var(--hm-num); font-weight: 500; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }

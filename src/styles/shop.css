@@ -84,6 +84,12 @@ body.shop button { font-family: inherit; cursor: pointer; border: 0; background:
 body.shop :is(h1, h2, h3, h4):not(.hm *) { font-weight: 500 !important; letter-spacing: -.03em !important; font-style: normal; }
 /* Chỗ nhấn trong tiêu đề: Cormorant nghiêng màu đất, to hơn chút vì serif trông nhỏ hơn. */
 body.shop :is(h1, h2, h3, h4) em:not(.hm *) { font-family: var(--shop-num); font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 1.14em; color: var(--shop-accent-deep); }
+/* Xuống dòng (anh Cris 14/12/2026: không để chữ rớt một mình xuống dòng cuối). Tiêu đề, nhãn ngắn: chia đều các dòng.
+   Đoạn văn, ô bảng, mục danh sách: "pretty" để dòng cuối không còn một chữ. Trình duyệt chưa hỗ trợ thì xuống dòng như cũ. */
+body.shop :is(h1, h2, h3, h4, h5, summary, figcaption, label, td, button, .hm-btn, .hm-lead) { text-wrap: balance; }
+body.shop :is(p, li, dd, dt, blockquote) { text-wrap: pretty; }
+/* Tiêu đề cột bảng là nhãn 1 đến 4 chữ: không gãy dòng (bảng đã tự cuộn ngang khi chật). */
+body.shop th { white-space: nowrap; }
 /* Chữ nghiêng ngoài tiêu đề (trích dẫn, ghi chú): Be Vietnam Pro không nạp bản nghiêng nên dùng Cormorant. */
 body.shop :is(blockquote, cite, i):not(.hm *) { font-family: var(--shop-num); }
 

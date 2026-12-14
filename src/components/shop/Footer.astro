@@ -12,7 +12,7 @@ const zalo = `https://zalo.me/${telRaw}`;
 <footer class="shop-footer" data-pagefind-ignore>
   <div class="shop-foot-wrap">
     <div class="shop-foot-top">
-      {site.slogan && <p class="shop-foot-slogan">{site.slogan}</p>}
+      {site.slogan && <p class="shop-foot-slogan">{String(site.slogan).split(/,\s*/).map((v, i, a) => <span>{v}{i < a.length - 1 ? ',' : ''}</span>)}</p>}
       <div class="shop-foot-acts">
         <a class="shop-foot-btn shop-foot-btn-1" href={tel}>Gọi {site.hotline}</a>
         <a class="shop-foot-btn" href={zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
@@ -111,6 +111,7 @@ const zalo = `https://zalo.me/${telRaw}`;
   /* Slogan hai dòng, ba nút một hàng ngay dưới, canh trái cùng mép với các cột link. */
   .shop-foot-top { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 3vw, 36px); justify-items: start; padding-bottom: clamp(44px, 6vw, 80px); }
   .shop-foot-slogan { font: italic 500 clamp(34px, 5vw, 68px)/1.08 var(--ft-num); letter-spacing: -.01em; color: #FBF7F0; max-width: 24ch; text-wrap: balance; }
+  .shop-foot-slogan span { display: block; }
   .shop-foot-acts { display: flex; flex-wrap: wrap; gap: 10px; }
   .shop-footer a.shop-foot-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: rgba(251, 247, 240, .1); color: #FBF7F0; font: 600 16px/1 var(--ft-font); white-space: nowrap; transition: transform .25s var(--ft-e), background-color .25s; }
   .shop-footer a.shop-foot-btn:hover { background: rgba(251, 247, 240, .18); }
