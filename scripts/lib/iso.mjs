@@ -1,4 +1,4 @@
-// Bộ vẽ isometric dùng chung cho hình minh hoạ trang chủ (gen-anh-bam.mjs, gen-buoc.mjs).
+// Bộ vẽ isometric dùng chung cho hình minh hoạ trang chủ (gen-buoc.mjs).
 // Toạ độ phòng: x chạy dọc tường phải, y dọc tường trái, z lên trên; 1 đơn vị ~ 30 cm.
 const C = Math.cos(Math.PI / 6), S = 0.5;
 
