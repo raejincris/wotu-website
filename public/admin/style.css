@@ -710,3 +710,6 @@ button { font-family: inherit; }
 .ab-dot { position: absolute; width: 30px; height: 30px; margin: -15px; border-radius: 50%; border: 2px solid #fff; background: #2A2520; color: #fff; font: 600 13px/1 inherit; cursor: grab; display: grid; place-items: center; padding: 0; box-shadow: 0 2px 8px rgba(0,0,0,.35); touch-action: none; }
 .ab-dot.on { background: #BD6B4C; transform: scale(1.15); }
 .ab-dot:active { cursor: grabbing; }
+
+/* Trang chủ: lưới ô ảnh tường ảnh tự trôi */
+.tc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; }

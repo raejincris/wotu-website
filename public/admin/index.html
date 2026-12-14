@@ -74,8 +74,11 @@
 
       <p class="sidebar-section-label">Trang chủ · Sản phẩm</p>
 
-      <a href="/admin/cms/#/collections/trang_chu" class="sidebar-link" target="_blank" rel="noopener">
-        <span class="sidebar-icon-emoji">🏠</span> Trang chủ ↗
+      <a href="#trang-chu" class="sidebar-link" data-panel="trang-chu">
+        <span class="sidebar-icon-emoji">🏠</span> Trang chủ
+      </a>
+      <a href="#anh-bam" class="sidebar-link" data-panel="anh-bam">
+        <span class="sidebar-icon-emoji">📍</span> Ảnh bấm được
       </a>
       <a href="/admin/cms/#/collections/mau" class="sidebar-link" target="_blank" rel="noopener">
         <span class="sidebar-icon-emoji">🗄</span> Mẫu sản phẩm ↗
@@ -103,9 +106,6 @@
       </a>
       <a href="#footer" class="sidebar-link" data-panel="footer">
         <span class="sidebar-icon-emoji">🔗</span> Footer &amp; Menu
-      </a>
-      <a href="#anh-bam" class="sidebar-link" data-panel="anh-bam">
-        <span class="sidebar-icon-emoji">📍</span> Ảnh bấm được
       </a>
       <a href="#tuyen-dung" class="sidebar-link" data-panel="tuyen-dung">
         <span class="sidebar-icon-emoji">🧑‍🔧</span> Trang tuyển dụng
@@ -311,6 +311,15 @@
       <!-- ╔══════════════════════════════════
            ║  EDITOR: Trang tuyển dụng
            ╚══════════════════════════════════ -->
+      <div id="panel-trang-chu" class="panel editor-panel" hidden>
+        <div class="panel-page-header">
+          <h2>Trang chủ</h2>
+          <p class="panel-page-sub">src/data/trang-chu.yml → /</p>
+        </div>
+        <div class="editor-body" id="editor-trang-chu-body"></div>
+        <div class="editor-footer" id="editor-trang-chu-footer" hidden></div>
+      </div>
+
       <div id="panel-anh-bam" class="panel editor-panel" hidden>
         <div class="panel-page-header">
           <h2>Ảnh bấm được</h2>

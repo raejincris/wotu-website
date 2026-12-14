@@ -95,3 +95,49 @@ test.describe('Ảnh bấm được — Admin', () => {
     expect(await draft(page)).toBeUndefined();
   });
 });
+
+// Trang chủ mới: mục sửa chữ trong Admin (/admin/#trang-chu).
+test.describe('Trang chủ — Admin', () => {
+  const files = { 'src/data/trang-chu.yml': readFileSync('src/data/trang-chu.yml', 'utf8') };
+  async function boot(page: import('@playwright/test').Page) {
+    await page.addInitScript(({ f }) => {
+      sessionStorage.setItem('wotu_admin_session', JSON.stringify({ token: 'tok', login: 'tester', avatar_url: '', expires_at: Date.now() + 3600e3 }));
+      const realFetch = window.fetch;
+      window.fetch = (async (url: RequestInfo | URL, init?: RequestInit) => {
+        const u = String(url);
+        if (!u.includes('api.github.com')) return realFetch(url, init);
+        const m = u.match(/contents\/([^?]+)/);
+        if (m) {
+          const text = (f as Record<string, string>)[decodeURIComponent(m[1])];
+          if (text === undefined) return new Response('{}', { status: 404 });
+          return new Response(JSON.stringify({ sha: 'SHA1', content: btoa(unescape(encodeURIComponent(text))) }), { status: 200 });
+        }
+        return new Response('[]', { status: 200 });
+      }) as typeof fetch;
+    }, { f: files });
+    await page.goto('/admin/#trang-chu');
+    await expect(page.locator('#tc-hero-title')).toHaveValue(/trọn gói/);
+  }
+  const draft = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('wotu-admin-drafts-v1') || '{}')['src/data/trang-chu.yml']?.content as string | undefined);
+
+  test('sửa tiêu đề và một con số, lưu thành nháp giữ nguyên phần không sửa', async ({ page }) => {
+    await boot(page);
+    await page.locator('#tc-hero-title').fill('Nội thất <em>trọn gói</em> Quy Nhơn THỬ');
+    await page.locator('#tc-hero-stats-0-so').fill('520');
+    await page.locator('#save-trang-chu').click();
+    await expect.poll(() => draft(page)).toContain('THỬ');
+    const y = (await draft(page))!;
+    expect(y).toMatch(/so: 520\b/);
+    expect(y).toContain('video: /media/flycam-dau-trang.mp4'); // phần không có trong form vẫn còn
+    expect(y).toContain('giaSo: 285');
+  });
+
+  test('ô số gõ chữ thì không cho lưu', async ({ page }) => {
+    await boot(page);
+    await page.locator('#tc-hero-stats-0-so').fill('năm trăm');
+    await page.locator('#save-trang-chu').click();
+    await expect(page.locator('body')).toContainText('không phải số');
+    expect(await draft(page)).toBeUndefined();
+  });
+});

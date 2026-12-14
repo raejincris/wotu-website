@@ -171,6 +171,7 @@ const FILE_LABEL = {
   'src/data/services.yml': 'Dịch vụ',
   'src/data/tuyen-dung.yml': 'Trang tuyển dụng',
   'src/data/anh-bam.yml': 'Ảnh bấm được',
+  'src/data/trang-chu.yml': 'Trang chủ (mới)',
 };
 const fileLabel = (p) => (FILE_LABEL[p] ? `${FILE_LABEL[p]} (${p})` : p);
 
@@ -311,7 +312,7 @@ const PANELS = [
   'panel-site', 'panel-home-hero',
   'panel-footer',
   'panel-studio-home', 'panel-services', 'panel-privacy', 'panel-theme',
-  'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung', 'panel-anh-bam',
+  'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung', 'panel-anh-bam', 'panel-trang-chu',
 ];
 
 const HASH_MAP = {
@@ -329,6 +330,7 @@ const HASH_MAP = {
   'pages':       'panel-pages',
   'tuyen-dung':  'panel-tuyen-dung',
   'anh-bam':     'panel-anh-bam',
+  'trang-chu':   'panel-trang-chu',
 };
 
 const PANEL_META = {
@@ -345,6 +347,7 @@ const PANEL_META = {
   'panel-pages':     { title: 'Trang tuỳ chỉnh',          preview: null },
   'panel-tuyen-dung': { title: 'Trang tuyển dụng',        preview: 'https://www.wotu.vn/tuyen-dung/' },
   'panel-anh-bam':   { title: 'Ảnh bấm được',            preview: 'https://www.wotu.vn/' },
+  'panel-trang-chu': { title: 'Trang chủ',               preview: 'https://www.wotu.vn/' },
 };
 
 const EDITOR_MAP = {
@@ -360,6 +363,7 @@ const EDITOR_MAP = {
   'pages':      '/admin/editors/pages.js',
   'tuyen-dung': '/admin/editors/tuyen-dung.js',
   'anh-bam':    '/admin/editors/anh-bam.js',
+  'trang-chu':  '/admin/editors/trang-chu.js',
 };
 
 const FILE_STATUS_CONFIG = [
@@ -371,6 +375,7 @@ const FILE_STATUS_CONFIG = [
   { name: 'Thông tin liên hệ', path: 'src/data/site.yml',           hash: 'site' },
   { name: 'Footer & Menu',     path: 'src/data/footer.yml',          hash: 'footer' },
   { name: 'Trang tuyển dụng',  path: 'src/data/tuyen-dung.yml',      hash: 'tuyen-dung' },
+  { name: 'Trang chủ',         path: 'src/data/trang-chu.yml',       hash: 'trang-chu' },
   { name: 'Ảnh bấm được',      path: 'src/data/anh-bam.yml',         hash: 'anh-bam' },
   { name: 'Chính sách bảo mật', path: 'src/data/bao-mat.yml',        hash: 'privacy' },
   // Giao diện

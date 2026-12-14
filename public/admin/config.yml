@@ -532,8 +532,9 @@ collections:
                   - { name: nhom, label: 'Nhóm liên quan (đường dẫn)', widget: list }
 
   # ---- Trang chủ ----
+  # Từ 12/2026 trang chủ đọc src/data/trang-chu.yml (sửa ở /admin/#trang-chu). shop-home.yml không còn hiện lên web.
   - name: trang_chu
-    label: 'Trang chủ'
+    label: 'Trang chủ cũ (không còn dùng)'
     files:
       - name: trang_chu
         label: 'Nội dung trang chủ'

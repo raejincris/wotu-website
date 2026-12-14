@@ -61,7 +61,8 @@ function labelOf(id, page, blockMap) {
 export async function init({ token, showToast, setLoading }) {
   const body = document.getElementById(BODY);
   const footer = document.getElementById(FOOTER);
-  let pageKey = 'shop';
+  // Trang chủ mới (12/2026) có 10 khối cố định theo bản mẫu, không bật tắt/sắp xếp ở đây nữa.
+  let pageKey = 'studio';
   let obj = null;
   let sha = null;
 
@@ -147,8 +148,7 @@ export async function init({ token, showToast, setLoading }) {
       <div class="form-card">
         <p class="form-card-title">Chọn trang</p>
         <div class="lay-pagesel">
-          <button type="button" class="lay-page active" data-page="shop">Trang chủ Shop</button>
-          <button type="button" class="lay-page" data-page="studio">Trang chủ Studio</button>
+          <button type="button" class="lay-page active" data-page="studio">Trang Về WOTU (/studio/)</button>
         </div>
       </div>
       <div class="form-card">
