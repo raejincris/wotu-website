@@ -12,7 +12,7 @@ import data from '../../data/trang-chu.yml';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 const story = data.story;
-// tran: ảnh PNG nền trong suốt (sa bàn) đặt to hơn khung, tràn ra ngoài viền.
+// tran: ảnh PNG nền trong suốt (sa bàn) đứng thẳng trên nền khối, không có khung.
 const steps: { t: string; d: string; anh: string; alt: string; tran?: boolean }[] = story.steps;
 const so = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -53,12 +53,12 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
   .cc-step { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
   .cc-img { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--hm-soft); }
   .cc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Sa bàn tràn khung: khung kem giữ nguyên, ảnh rộng hơn khung, đáy lấn ra ngoài. */
+  /* Sa bàn không khung: ảnh trong suốt đứng thẳng trên nền khối, rộng hơn cột một chút. */
   .cc { overflow-x: clip; }
-  .cc-img.is-tran { position: relative; overflow: visible; }
+  .cc-img.is-tran { position: relative; overflow: visible; background: none; border-radius: 0; }
   .cc-img.is-tran img {
-    position: absolute; left: 50%; bottom: -8%; translate: -50% 0;
-    width: 130%; height: auto; max-height: 115%; object-fit: contain;
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 118%; height: auto; max-height: 100%; object-fit: contain;
     filter: drop-shadow(0 18px 24px rgba(60, 40, 25, .16));
   }
   .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); color: var(--hm-acc); }
@@ -96,7 +96,7 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
       transition: clip-path var(--hm-t3) var(--hm-e), transform 1.5s var(--hm-e);
     }
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img img { clip-path: inset(0); transform: none; }
-    :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran { background: var(--hm-soft); }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step .cc-img.is-tran { background: none; }
     /* Các bước nằm chồng một ô: bước đang xem lên trên, không thì khung kem bước sau che ảnh. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on { z-index: 2; }
     :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran img {
