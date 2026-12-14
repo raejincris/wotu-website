@@ -9,7 +9,7 @@ tone: deep
 ratio: 4/3
 order: 0
 duration: "1 tháng"
-cost: "khoảng 380 triệu"
+cost: "~380 triệu"
 excerpt: 'Full nội thất nhà phố Phú Tài theo tông trắng đen bóng: ốp tường kịch trần, trần gương, hệ bếp và cầu thang ốp đá vân vàng. Thi công 1 tháng, chi phí khoảng 380 triệu.'
 photo: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-cau-thang.webp
 photoDetail: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-doc.webp

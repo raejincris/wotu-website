@@ -9,7 +9,7 @@ tone: deep
 ratio: "4/5"
 order: -2
 duration: "2 tuần sản xuất và lắp đặt"
-cost: "khoảng 87 triệu"
+cost: "~87 triệu"
 excerpt: "Đồ nội thất trắng nâu cho phòng khách, hai phòng ngủ, gầm cầu thang và lavabo của một nhà phố ở Quy Nhơn, khoảng 87 triệu. Xem bản 3D cạnh ảnh thật."
 photo: "/uploads/projects/noi-that-trang-nau-quy-nhon-tu-ao-ban-lam-viec.webp"
 photoDetail: "/uploads/projects/noi-that-trang-nau-quy-nhon-goc-lam-viec.webp"

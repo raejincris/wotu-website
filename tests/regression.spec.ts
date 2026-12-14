@@ -644,7 +644,7 @@ test.describe('22b · Trang dự án: hỏi giá cuối bài', () => {
     await page.goto('/studio/projects/can-ho-flc-quy-nhon/');
     const form = page.locator('#hoi-gia form[data-fb]');
     await expect(form).toHaveCount(1);
-    await expect(form.locator('[data-quote-topic]')).toHaveValue('Giống công trình: Căn hộ FLC Sea Tower (khoảng 285 triệu)');
+    await expect(form.locator('[data-quote-topic]')).toHaveValue('Giống công trình: Căn hộ FLC Sea Tower (~285 triệu)');
     await expect(form.locator('input[name="subject"]')).toHaveValue('[WOTU] Hỏi giá giống Căn hộ FLC Sea Tower');
     await expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
   });

@@ -148,8 +148,8 @@ services:
         - { item: "Nhà ở, làm từng phần", price: "16 đến 146 triệu", basis: "7 nhà" }
         - { item: "Căn hộ chung cư", price: "73 đến 115 triệu", basis: "3 căn ở Ecolife và Lamer 2" }
         - { item: "Căn studio 35 đến 40m², full nội thất", price: "80 đến 100 triệu", basis: "<a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn hộ studio TMS</a>" }
-        - { item: "Căn hộ 2 phòng ngủ, thiết kế riêng", price: "khoảng 285 triệu", basis: "<a href='/studio/projects/can-ho-flc-quy-nhon/'>Căn hộ FLC Sea Tower</a>" }
-        - { item: "Nhà phố, full nội thất", price: "khoảng 380 triệu", basis: "<a href='/studio/projects/nha-anh-phuc-phu-tai/'>Nhà anh Phúc, Phú Tài</a>" }
+        - { item: "Căn hộ 2 phòng ngủ, thiết kế riêng", price: "~285 triệu", basis: "<a href='/studio/projects/can-ho-flc-quy-nhon/'>Căn hộ FLC Sea Tower</a>" }
+        - { item: "Nhà phố, full nội thất", price: "~380 triệu", basis: "<a href='/studio/projects/nha-anh-phuc-phu-tai/'>Nhà anh Phúc, Phú Tài</a>" }
       note: "Cùng một diện tích, chi phí chênh nhau chủ yếu ở ba chỗ: lớp phủ bề mặt, ngũ kim, và số hạng mục phải làm tại nhà như ốp đá hay vách kịch trần. Căn studio TMS tính ra khoảng 2 đến 2,9 triệu mỗi mét vuông sàn, nhưng đừng lấy con số đó nhân với nhà mình. Gửi kích thước hoặc vài tấm ảnh phòng qua <a href='tel:0933774708'>0933 774 708</a>, chúng tôi nói cho bạn biết nhà mình nằm ở khoảng nào."
     pricingTitle: "Đơn giá khởi điểm từng hạng mục"
     pricing:
@@ -385,12 +385,12 @@ services:
       intro: "Đây là số tiền của các căn WOTU đã bàn giao, làm tròn. Bốn căn ở Nhơn Phú, Ecolife và Lamer 2 chưa gồm VAT."
       columns: ["Căn hộ", "Chi phí", "Tiền nằm ở đâu"]
       rows:
-        - { item: "Nhơn Phú, chỉ làm bếp và rèm", price: "khoảng 18 triệu", basis: "Tủ bếp dưới, mặt đá và bồn rửa gần 13 triệu, rèm hơn 5 triệu" }
-        - { item: "Ecolife, trọng tâm là phòng khách", price: "khoảng 73 triệu", basis: "Phòng khách 52 triệu, bếp 12 triệu, tủ áo và bàn học 8 triệu" }
-        - { item: "Lamer 2, làm hai phòng ngủ và phòng khách", price: "khoảng 80 triệu", basis: "Hai phòng ngủ 48 triệu, phòng khách 24 triệu, khung tủ lạnh và tủ cao ở bếp gần 7 triệu" }
+        - { item: "Nhơn Phú, chỉ làm bếp và rèm", price: "~18 triệu", basis: "Tủ bếp dưới, mặt đá và bồn rửa gần 13 triệu, rèm hơn 5 triệu" }
+        - { item: "Ecolife, trọng tâm là phòng khách", price: "~73 triệu", basis: "Phòng khách 52 triệu, bếp 12 triệu, tủ áo và bàn học 8 triệu" }
+        - { item: "Lamer 2, làm hai phòng ngủ và phòng khách", price: "~80 triệu", basis: "Hai phòng ngủ 48 triệu, phòng khách 24 triệu, khung tủ lạnh và tủ cao ở bếp gần 7 triệu" }
         - { item: "Studio TMS 35 đến 40m², đủ nội thất", price: "80 đến 100 triệu", basis: "Cả căn, xem <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>công trình căn studio TMS</a>" }
-        - { item: "Lamer 2, trọng tâm là bếp", price: "khoảng 115 triệu", basis: "Tủ bếp, đá và thiết bị bếp 73 triệu, phòng khách 20 triệu, còn lại là tủ áo, tủ lavabo và lưới bảo vệ" }
-        - { item: "FLC Sea Tower, hai phòng ngủ, thiết kế riêng", price: "khoảng 285 triệu", basis: "Cả căn phong cách Indochine, xem <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a>" }
+        - { item: "Lamer 2, trọng tâm là bếp", price: "~115 triệu", basis: "Tủ bếp, đá và thiết bị bếp 73 triệu, phòng khách 20 triệu, còn lại là tủ áo, tủ lavabo và lưới bảo vệ" }
+        - { item: "FLC Sea Tower, hai phòng ngủ, thiết kế riêng", price: "~285 triệu", basis: "Cả căn phong cách Indochine, xem <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a>" }
       note: "Nhìn hai căn Lamer 2 sẽ thấy rõ: căn 80 triệu gần như không làm bếp, căn 115 triệu thì riêng bếp và thiết bị đã 73 triệu. Trước khi hỏi giá cả căn, hãy xem chủ đầu tư bàn giao sẵn những gì ở bếp. Gửi mặt bằng hoặc vài tấm ảnh qua <a href='tel:0933774708'>0933 774 708</a> để biết căn của bạn gần với trường hợp nào."
     sections:
       - heading: "Chung cư khác nhà phố ở đâu khi làm nội thất"

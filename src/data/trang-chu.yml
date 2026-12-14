@@ -85,9 +85,9 @@ congTrinh:
     - /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-cau-thang.webp
     - /uploads/projects/can-ho-flc-quy-nhon-phong-ngu-tu-ao.webp
   ds:
-    - { id: nha-anh-phuc-phu-tai, ten: "Nhà anh Phúc, Phú Tài", info: "Nhà phố, làm cả nhà trong 1 tháng.", gia: Khoảng 380 triệu, giaSo: 380, anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp, alt: "Phòng khách nhà phố Phú Tài tông trắng đen, sofa da và vách ốp trắng" }
-    - { id: can-ho-flc-quy-nhon, ten: Căn hộ FLC Sea Tower, info: "Căn hộ phong cách Indochine, làm trong 1 tháng.", gia: Khoảng 285 triệu, giaSo: 285, anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp, alt: "Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh" }
-    - { id: can-ho-studio-tms-quy-nhon, ten: Căn hộ studio TMS, info: "Một không gian, bếp và giường chung phòng.", gia: Khoảng 80 đến 100 triệu, giaSo: 90, anh: /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp, alt: "Căn studio TMS với bàn ăn tròn cạnh giường bọc nỉ xám" }
+    - { id: nha-anh-phuc-phu-tai, ten: "Nhà anh Phúc, Phú Tài", info: "Nhà phố, làm cả nhà trong 1 tháng.", gia: ~380 triệu, giaSo: 380, anh: /uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp, alt: "Phòng khách nhà phố Phú Tài tông trắng đen, sofa da và vách ốp trắng" }
+    - { id: can-ho-flc-quy-nhon, ten: Căn hộ FLC Sea Tower, info: "Căn hộ phong cách Indochine, làm trong 1 tháng.", gia: ~285 triệu, giaSo: 285, anh: /uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp, alt: "Phòng khách Indochine với khung vòm gỗ đen và tranh mộc lan xanh" }
+    - { id: can-ho-studio-tms-quy-nhon, ten: Căn hộ studio TMS, info: "Một không gian, bếp và giường chung phòng.", gia: ~80 đến 100 triệu, giaSo: 90, anh: /uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp, alt: "Căn studio TMS với bàn ăn tròn cạnh giường bọc nỉ xám" }
     - { id: noi-that-trang-nau-quy-nhon, ten: Nội thất trắng nâu, info: "Kệ tivi, tủ áo, tủ gầm cầu thang.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-phong-khach.webp, alt: "Kệ tivi trắng nâu và tủ trưng bày có đèn" }
   xem: Xem từng phòng
 lienHe:

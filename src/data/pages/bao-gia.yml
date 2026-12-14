@@ -29,10 +29,10 @@ blocks:
     items:
       - image: "/uploads/projects/nha-anh-phuc-phu-tai-phong-khach-tong-the.webp"
         alt: "Phòng khách nhà phố anh Phúc ở Phú Tài, Quy Nhơn, làm cả nhà trong 1 tháng"
-        caption: "Nhà anh Phúc, Phú Tài: khoảng 380 triệu"
+        caption: "Nhà anh Phúc, Phú Tài: ~380 triệu"
       - image: "/uploads/projects/can-ho-flc-quy-nhon-phong-khach-indochine.webp"
         alt: "Phòng khách Indochine căn hộ FLC Sea Tower Quy Nhơn"
-        caption: "Căn hộ FLC Sea Tower: khoảng 285 triệu"
+        caption: "Căn hộ FLC Sea Tower: ~285 triệu"
       - image: "/uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp"
         alt: "Căn hộ studio TMS Quy Nhơn, góc bàn ăn và khu ngủ chung một không gian"
         caption: "Căn studio TMS: 80 đến 100 triệu"
