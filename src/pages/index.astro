@@ -8,7 +8,6 @@
  * Chữ và ảnh đầu trang có ngay trong HTML (LCP); tắt JS hoặc bật giảm chuyển động vẫn đủ nội dung.
  */
 import ShopLayout from '../layouts/ShopLayout.astro';
-import '../styles/home.css';
 import Nav from '../components/shop/Nav.astro';
 import Footer from '../components/shop/Footer.astro';
 import HeroVideo from '../components/home/HeroVideo.astro';
@@ -23,15 +22,11 @@ import CongTrinh from '../components/home/CongTrinh.astro';
 import FormBuoc from '../components/home/FormBuoc.astro';
 import data from '../data/trang-chu.yml';
 ---
-<ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ" noInterPreload>
+<ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ">
   <Fragment slot="head">
-    <script is:inline>document.documentElement.classList.add('hm-js');</script>
     <link rel="preload" as="image" href={(data as any).hero.poster} fetchpriority="high" />
-    <link rel="preload" href="/fonts/bevietnam-500-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bevietnam-500-latin.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
   <Nav />
-  <div class="hm-prog" aria-hidden="true"><i></i></div>
   <div class="hm-dot" aria-hidden="true"><span>Xem</span></div>
   <div class="hm">
     <HeroVideo />
@@ -48,7 +43,3 @@ import data from '../data/trang-chu.yml';
   <Footer />
 </ShopLayout>
 
-<script>
-  import { initHome, ready } from '../lib/home-motion';
-  ready(initHome);
-</script>

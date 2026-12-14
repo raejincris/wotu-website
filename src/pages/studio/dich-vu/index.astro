@@ -19,7 +19,7 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
   <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dịch vụ' }]} />
 
   <header style="padding: 40px var(--pad-x) 64px;">
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(37px, 5.1vw, 73px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
       Thiết kế, xây dựng <em style="font-style: italic; color: var(--shop-accent-deep);">và nội thất</em>
     </h1>
     <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">
@@ -56,7 +56,7 @@ const services = ((servicesData as any).services as any[]).sort((a, b) => a.orde
   /* Mỗi dịch vụ một dòng: ảnh công trình thật trái, chữ phải; tách bằng khoảng trống, không kẻ đường (13/12/2026). */
   section :global(.svc-row) { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px 48px; align-items: center; padding: 28px 0; color: var(--shop-ink); text-decoration: none; }
   section :global(.svc-row img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
-  section :global(.svc-row h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; margin: 0; text-wrap: balance; }
+  section :global(.svc-row h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(24px, 2.9vw, 37px); line-height: 1.08; margin: 0; text-wrap: balance; }
   section :global(.svc-row p) { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch; }
   section :global(.svc-xem) { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 600; }
   section :global(.svc-row:hover .svc-xem) { text-decoration: underline; text-underline-offset: 4px; }

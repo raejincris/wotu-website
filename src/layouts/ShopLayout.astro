@@ -5,6 +5,7 @@ import PostHog from '../components/PostHog.astro';
 import theme from '../data/theme.yml';
 import ContactBar from '../components/ContactBar.astro';
 import RevealOnScroll from '../components/shop/RevealOnScroll.astro';
+import '../styles/home.css';
 import StructuredData from '../components/StructuredData.astro';
 
 interface Props {
@@ -24,8 +25,6 @@ interface Props {
    * cùng chuỗi (Pagefind không tách khi value chứa `://`).
    */
   searchType?: string;
-  /** Trang chủ mới (12/2026) chữ chính là Be Vietnam Pro: tắt preload Inter để khỏi tải sớm 2 file không cần ở màn đầu. */
-  noInterPreload?: boolean;
 }
 
 const {
@@ -36,7 +35,6 @@ const {
   ogType = 'website',
   noSearchIndex = false,
   searchType,
-  noInterPreload = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
@@ -65,7 +63,7 @@ const shopAccentCss = [
   <head>
     <meta charset="UTF-8" />
     {/* Có JS mới ẩn khối chờ hiện dần: tắt JS hoặc script lỗi thì nội dung vẫn hiện đủ. */}
-    <script is:inline>document.documentElement.classList.add('js-reveal')</script>
+    <script is:inline>document.documentElement.classList.add('js-reveal','hm-js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://unpkg.com https://static.cloudflareinsights.com https://challenges.cloudflare.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://avatars.githubusercontent.com; connect-src 'self' https://api.web3forms.com https://app.wotu.vn https://api.github.com https://github.com https://unpkg.com https://cloudflareinsights.com https://wotu-search-log.raejin-cris.workers.dev https://us.i.posthog.com https://eu.i.posthog.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://github.com https://api.web3forms.com;" />
@@ -108,10 +106,10 @@ const shopAccentCss = [
     <slot name="head" />
 
     <!-- Preload critical woff2 (VN + Latin) — self-hosted, không CDN, không blocking. -->
-    {!noInterPreload && <link rel="preload" href="/fonts/inter-normal-vn.woff2" as="font" type="font/woff2" crossorigin />}
-    {!noInterPreload && <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />}
-    <link rel="preload" href="/fonts/cormorant-normal-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-400-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-vn.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-latin.woff2" as="font" type="font/woff2" crossorigin />
     {shopAccentCss && <style set:html={`body.shop{${shopAccentCss}}`} />}
   </head>
   <body class="shop" data-shop-density={shopDensity}>
@@ -121,7 +119,14 @@ const shopAccentCss = [
     {/* Giỏ hàng (CartDrawer) tắt 13/12/2026: mọi món đều đóng theo số đo. Component giữ lại để bật khi có hàng bán sẵn. */}
     <ContactBar />
 
+    {/* Hệ trang chủ dùng cho mọi trang (14/12/2026): trang nào bọc nội dung trong MỘT <div class="hm"> thì có
+        hiện dần (.hm-rv, .hm-im), nền đổi màu (data-bg, data-dark) và thanh tiến độ. Trang chưa bọc thì không đổi gì. */}
+    <div class="hm-prog" aria-hidden="true"><i></i></div>
     <RevealOnScroll />
+    <script>
+      import { initHome, ready } from '../lib/home-motion';
+      ready(initHome);
+    </script>
 
     <script is:inline>
       // Fade-in ảnh card khi tải xong (skeleton nhẹ). CHỈ fade ảnh CHƯA load →

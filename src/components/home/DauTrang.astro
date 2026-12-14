@@ -1,0 +1,30 @@
+---
+/**
+ * Đầu trang con, dùng chung mọi trang bên trong (đồng bộ trang chủ, 14/12/2026).
+ * PHẢI nằm trong <div class="hm">. Tiêu đề là <h1> DUY NHẤT của trang.
+ * - title: chữ tiêu đề, cho phép <em> làm chỗ nhấn (Cormorant nghiêng màu đất). GIỮ NGUYÊN chữ H1 cũ của trang (SEO).
+ * - lead: một câu dẫn. crumbs: đường dẫn về trang trước [{ label, href }], mục cuối không có href.
+ * - slot mặc định: nút bấm hoặc nội dung thêm dưới câu dẫn (bọc sẵn trong .hm-top-acts).
+ * - slot "aside": ảnh hoặc khối bên phải (máy tính 2 cột, điện thoại xuống dưới).
+ */
+interface Props { title: string; lead?: string; crumbs?: { label: string; href?: string }[]; bg?: string; dark?: boolean; }
+const { title, lead, crumbs = [], bg, dark = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<header class="hm-top" data-bg={bg} data-dark={dark ? '' : undefined}>
+  <div class:list={['hm-wrap', hasAside && 'hm-g2']}>
+    <div>
+      {crumbs.length > 0 && (
+        <nav aria-label="Đường dẫn">
+          <ol class="hm-crumb">
+            {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+          </ol>
+        </nav>
+      )}
+      <h1 class="hm-rv" set:html={title} />
+      {lead && <p class="hm-lead hm-rv" set:html={lead} />}
+      {Astro.slots.has('default') && <div class="hm-top-acts hm-rv"><slot /></div>}
+    </div>
+    {hasAside && <div><slot name="aside" /></div>}
+  </div>
+</header>

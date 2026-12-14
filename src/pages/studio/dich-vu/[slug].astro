@@ -66,7 +66,7 @@ const serviceSchema = {
 
   <header style="padding: 40px var(--pad-x) 56px;">
     {/* Nhãn "Dịch vụ /04" bỏ 13/12/2026 (s.eyebrow vẫn trong services.yml). */}
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
+    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(37px, 5.1vw, 73px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
       {s.title}
     </h1>
     <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">
@@ -176,7 +176,7 @@ const serviceSchema = {
     <div class="svc-steps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
       {s.process.map((step: any, i: number) => (
         <div>
-          <h3 style="font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--bark); margin-bottom: 8px;">{step.t}</h3>
+          <h3 style="font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.1; color: var(--bark); margin-bottom: 8px;">{step.t}</h3>
           {step.time && <div class="svc-time">{step.time}</div>}
           <p style="font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft);">{step.d}</p>
         </div>
@@ -210,7 +210,7 @@ const serviceSchema = {
   <section style="padding: 0 var(--pad-x) var(--pad-section);">
     <div style="background: var(--ink); border-radius: 6px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between;">
       <div>
-        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: var(--bone); max-width: 18ch;">Bắt đầu từ một cuộc trò chuyện.</h2>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3.4vw, 37px); line-height: 1.05; color: var(--bone); max-width: 18ch;">Bắt đầu từ một cuộc trò chuyện.</h2>
         <p style="margin-top: 12px; font-size: 15px; color: var(--sand); max-width: 44ch;">Gọi <a href="tel:0933774708" style="color: var(--bone); border-bottom: 1px solid var(--bone);">0933 774 708</a> hoặc để lại thông tin, chúng tôi sẽ khảo sát và tư vấn miễn phí.</p>
       </div>
       <a href="/studio/#contact" class="shop-btn shop-btn-light">Đặt tư vấn <span class="arr" aria-hidden="true">→</span></a>
@@ -232,7 +232,7 @@ const serviceSchema = {
   .svc-label {
     font-family: var(--shop-serif);
     font-weight: 400;
-    font-size: clamp(28px, 3.2vw, 40px);
+    font-size: clamp(24px, 2.7vw, 34px);
     line-height: 1.1;
     color: var(--shop-ink);
     margin: 0 0 28px;
@@ -241,7 +241,7 @@ const serviceSchema = {
   .svc-h2 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(26px, 3.4vw, 41px);
     line-height: 1.08;
     color: var(--bark);
     text-wrap: balance;
@@ -275,7 +275,7 @@ const serviceSchema = {
   .svc-table__per { display: none; }
 
   .svc-items { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 40px; margin-top: 36px; }
-  .svc-items h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--bark); margin: 0 0 10px; }
+  .svc-items h3 { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.15; color: var(--bark); margin: 0 0 10px; }
   .svc-items p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--shop-ink-soft); }
 
   .svc-faq {
@@ -288,7 +288,7 @@ const serviceSchema = {
     cursor: pointer;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(19px, 2.2vw, 24px);
+    font-size: clamp(19px, 1.9vw, 20px);
     line-height: 1.3;
     color: var(--bark);
     list-style: none;

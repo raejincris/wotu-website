@@ -72,7 +72,7 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
 
 <style>
   .ab-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px 64px; align-items: end; margin-bottom: 32px; }
-  .ab-head :global(h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .ab-head :global(h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(29px, 4.1vw, 53px); line-height: 1.02; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
   .ab-head :global(h2 em) { font-style: italic; color: var(--shop-accent); }
   .ab-head p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 46ch; color: var(--shop-ink-soft); }
   .ab-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
@@ -91,10 +91,10 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
   .ab-card { display: flex; flex-direction: column; width: 100%; }
   .ab-card[hidden] { display: none; }
   .ab-count, .ab-lbl { margin: 0; font-size: 14px; color: var(--shop-ink-soft); }
-  .ab-card h3 { font-family: var(--shop-serif); font-weight: 500; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; margin: 8px 0 0; }
+  .ab-card h3 { font-family: var(--shop-serif); font-weight: 500; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.1; margin: 8px 0 0; }
   .ab-mota { margin: 14px 0 0; color: var(--shop-ink-soft); line-height: 1.6; }
   .ab-lbl { margin-top: auto; padding-top: 28px; }
-  .ab-gia { margin: 4px 0 20px; font-family: var(--shop-serif); font-weight: 500; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.15; color: var(--shop-accent-deep); }
+  .ab-gia { margin: 4px 0 20px; font-family: var(--shop-serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; color: var(--shop-accent-deep); }
   .ab-card .shop-btn { align-self: flex-start; }
   @media (max-width: 900px) { .ab-head, .ab-room { grid-template-columns: 1fr; } .ab-head { margin-bottom: 24px; } }
   @media (prefers-reduced-motion: reduce) { .ab-dot::after { animation: none; } }

@@ -24,9 +24,12 @@
   --line-soft: rgba(43, 35, 28, 0.06);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
-  --font-sans:    'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  /* 14/12/2026: đồng bộ trang chủ mới. Tiêu đề + chữ thường = Be Vietnam Pro (@font-face ở fonts-bvp.css, shop.css nạp);
+     Cormorant chỉ còn cho chữ số lớn và chỗ nhấn (--font-num). */
+  --font-sans:    'Be Vietnam Pro', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-num:     'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+  --font-mono:    var(--font-sans);
 
   /* Spacing scale (8pt base) */
   --s-1: 4px;
