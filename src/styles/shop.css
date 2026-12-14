@@ -431,7 +431,8 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 /* ============================================================
    SECTION HEADERS
    ============================================================ */
-.shop section { padding: var(--shop-section-py) 0; }
+/* Không áp trong .hm (trang kiểu mới tự lo khoảng cách bằng .hm-sec). :where giữ nguyên độ ưu tiên cũ. */
+.shop section:not(:where(.hm *)) { padding: var(--shop-section-py) 0; }
 /* Điện thoại: 100px trên + 100px dưới mỗi khối là gần 4 màn khoảng trắng ở trang
    13 khối (/noi-that-quy-nhon/). 48px vẫn tách khối rõ. body.shop thắng [data-shop-density]. */
 @media (max-width: 680px) { body.shop { --shop-section-py: 48px; } }
@@ -484,44 +485,13 @@ html.wotu-shop-drawer-open { overflow: hidden; }
    nhưng trước badge/label/sticker (các overlay tự nổi lên trên ảnh). */
 .shop-illo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* ============================================================
-   FOOTER (shop)
-   ============================================================ */
-.shop-footer {
-  background: var(--shop-ink);
-  color: color-mix(in oklab, var(--shop-bg) 80%, transparent);
-  padding: 70px 0 30px;
-  /* Không cộng thêm khoảng trống: khối cuối của trang đã có padding riêng. */
-  margin-top: 0;
-}
-.shop-footer .shop-brand { color: var(--shop-bg); }
-.shop-foot-grid {
-  display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px;
-}
-.shop-foot-grid h5 {
-  /* Chữ thường, cỡ đọc được: không dùng nhãn nhỏ in hoa giãn chữ (13/12/2026). */
-  font-size: 16px; letter-spacing: 0; text-transform: none;
-  color: var(--shop-bg);
-  margin: 0 0 18px; font-weight: 600;
-}
-.shop-foot-col ul {
-  list-style: none; padding: 0; margin: 0;
-  display: flex; flex-direction: column; gap: 10px; font-size: 16px;
-}
+/* FOOTER: toàn bộ CSS chân trang đã chuyển sang <style is:global> của components/shop/Footer.astro (14/12/2026). */
 /* Vùng chạm ~45px cho link chữ đứng riêng: padding + margin âm, bố cục không xê dịch. */
-.shop-foot-col li a,
 .shop .crumb a,
 .shop td a,
 .shop .price a { display: inline-block; padding-block: 12px; margin-block: -12px; }
 .shop .crumb a { padding-block: 14px; margin-block: -14px; }
 .shop td a, .shop .price a { padding-block: 12px; margin-block: -12px; }
-.shop-foot-col li a:hover { color: var(--shop-accent); }
-.shop-foot-about p { font-size: 14px; max-width: 320px; line-height: 1.55; }
-.shop-foot-bottom {
-  margin-top: 50px; padding-top: 24px;
-  display: flex; justify-content: space-between; font-size: 14px;
-  color: color-mix(in oklab, var(--shop-bg) 55%, transparent);
-}
 
 /* ============================================================
    RESPONSIVE
@@ -529,10 +499,8 @@ html.wotu-shop-drawer-open { overflow: hidden; }
 @media (max-width: 1100px) {
   .shop-nav-links { display: none; }
   .shop-nav-toggle { display: grid; } /* hamburger thế chỗ links */
-  .shop-foot-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
-  .shop-foot-grid { grid-template-columns: 1fr; }
   .shop .container { padding: 0 18px; }
 }
 /* ≤600px: logo + search + cart + pill + hamburger ≈ 396px > 339px khả dụng →

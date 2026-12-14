@@ -24,6 +24,7 @@ const steps = ['Nhu cầu', 'Căn nhà', 'Liên hệ'];
       <h2 class="hm-rv" set:html={L.heading} />
       <p class="hm-lead hm-rv fb-desc">{L.desc}</p>
       <p class="hm-rv fb-tel"><a class="hm-num" href={`tel:${tel}`}>{site.hotline}</a></p>
+      <p class="hm-rv fb-zalo"><a href={`https://zalo.me/${site.hotline.replace(/\s+/g, '')}`} target="_blank" rel="noopener noreferrer">Nhắn Zalo cho WOTU</a></p>
     </div>
 
     <div class="hm-panel hm-rv fb-panel" id="contact">
@@ -90,6 +91,10 @@ const steps = ['Nhu cầu', 'Căn nhà', 'Liên hệ'];
 
 <style>
   .fbs { position: relative; }
+  /* Tắt JS: không có script đổi nền nên khối tự mang nền xanh rừng và chữ kem. */
+  :global(html:not(.hm-js)) .fbs { background: #3E5A4B; color: #FBF7F0; --hm-ink2: #D3C9BC; }
+  .fb-zalo { margin-top: 6px; }
+  .fb-zalo a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
   .fb-neo { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
   .fbs .fb-g { align-items: start; }
   .fb-desc { margin-top: 20px; max-width: 42ch; }

@@ -1,17 +1,17 @@
 ---
-/** Khối số liệu nổi bật: tiêu đề (tuỳ chọn) + lưới các con số (value + label). */
+/** Khối số liệu nổi bật: tiêu đề (tuỳ chọn) + lưới các con số (value + label). Con số bằng chữ số Cormorant lớn. */
 interface Props { block: any; }
 const { block } = Astro.props;
 const id = block.id;
 const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) => it && (it.value || it.label));
 ---
-<div class="container blk-stats">
-  {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
+<div class="hm-wrap blk-stats">
+  {block.heading && <h2 class="hm-rv" data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {items.length > 0 && (
     <div class="blk-stats-grid" style={`--n:${items.length}`} data-n={items.length}>
       {items.map((it: any) => (
-        <div class="blk-stat">
-          <div class="blk-stat-value" set:html={it.value} />
+        <div class="blk-stat hm-rv">
+          <div class="blk-stat-value hm-num" set:html={it.value} />
           {it.label && <div class="blk-stat-label">{it.label}</div>}
         </div>
       ))}
@@ -20,32 +20,17 @@ const items = (Array.isArray(block.items) ? block.items : []).filter((it: any) =
 </div>
 
 <style>
-  .blk-stats { max-width: var(--shop-maxw); display: flex; flex-direction: column; gap: 28px; }
-  .blk-stats h2 {
-    font-family: var(--shop-serif); font-weight: 400; text-align: center;
-    font-size: clamp(26px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.01em;
-    color: var(--shop-ink); margin: 0;
-  }
-  .blk-stats :global(h2 em) { font-style: italic; color: var(--shop-accent); }
-  .blk-stats-grid {
-    display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 24px;
-    padding: 8px 0;
-  }
-  .blk-stat { text-align: center; }
-  .blk-stat-value {
-    font-family: var(--shop-num); font-weight: 500; color: var(--shop-accent);
-    font-size: clamp(34px, 5vw, 58px); line-height: 1; letter-spacing: -0.02em;
-  }
-  .blk-stat-label {
-    margin-top: 10px; font-size: 14px; letter-spacing: 0.04em; color: var(--shop-ink-soft);
-  }
+  .blk-stats { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .blk-stats-grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 28px clamp(20px, 4vw, 64px); }
+  /* Cỡ số theo bề ngang cột (cqi): "30 ngày" hay "500+" đều nằm gọn một dòng ở mọi số cột. */
+  .blk-stat { container-type: inline-size; }
+  .blk-stat-value { font-size: clamp(32px, 29cqi, 112px); line-height: .92; white-space: nowrap; color: var(--hm-deep); }
+  .blk-stat-label { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--hm-ink2); max-width: 24ch; }
   @media (max-width: 720px) {
-    .blk-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
-  }
-  /* 3 con số vẫn đứng 1 hàng trên điện thoại (trước đây xếp dọc, gần 1 màn). */
-  @media (max-width: 720px) {
+    .blk-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+    /* 3 con số vẫn đứng 1 hàng trên điện thoại (xếp dọc thì gần 1 màn). */
     .blk-stats-grid[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .blk-stats-grid[data-n="3"] .blk-stat-label { font-size: 14px; letter-spacing: 0; line-height: 1.4; }
+    .blk-stat-label { font-size: 14px; line-height: 1.4; margin-top: 10px; }
   }
   @media (max-width: 420px) {
     .blk-stats-grid:not([data-n="3"]) { grid-template-columns: 1fr; }

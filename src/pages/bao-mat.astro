@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/shop/Nav.astro';
 import Footer from '../components/shop/Footer.astro';
+import DauTrang from '../components/home/DauTrang.astro';
 import site from '../data/site.yml';
 import baoMat from '../data/bao-mat.yml';
 
@@ -24,50 +25,35 @@ const fill = (html: string) =>
 >
   <Nav />
 
-  <article class="legal" style="padding: 140px var(--pad-x) var(--pad-section);">
-    <header style="max-width: 64ch; margin: 0 auto 64px;">
-      <div style="font-family: var(--font-mono); font-size: 14px; color: var(--earth); margin-bottom: 16px;">
-        Cập nhật {updated}
-      </div>
-      <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(41px, 6vw, 82px); line-height: 1.0; color: var(--bark);">
-        Chính sách <em style="font-style: italic; color: var(--earth);">bảo mật</em>
-      </h1>
-    </header>
+  <div class="hm">
+    <DauTrang title="Chính sách <em>bảo mật</em>" lead={`Cập nhật ${updated}`} crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Chính sách bảo mật' }]} />
 
-    <div class="legal-body" style="max-width: 64ch; margin: 0 auto; font-family: var(--font-sans); font-size: 16px; line-height: 1.75; color: var(--ink);">
-      {sections.map((s: { heading: string; body: string }) => (
-        <Fragment>
-          <h2>{s.heading}</h2>
-          <Fragment set:html={fill(s.body)} />
-        </Fragment>
-      ))}
-    </div>
-  </article>
+    <article class="hm-wrap legal">
+      <div class="hm-prose legal-body">
+        {sections.map((s: { heading: string; body: string }) => (
+          <Fragment>
+            <h2>{s.heading}</h2>
+            <Fragment set:html={fill(s.body)} />
+          </Fragment>
+        ))}
+      </div>
+    </article>
+  </div>
 
   <Footer />
 </BaseLayout>
 
 <style>
-  .legal-body :global(h2) {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(20px, 2.2vw, 27px);
-    line-height: 1.2;
-    margin: 2.4em 0 0.6em;
-    color: var(--bark);
-  }
-  .legal-body :global(p) { margin-bottom: 1.4em; }
-  .legal-body :global(ul) {
-    margin: 0 0 1.4em 1.5em;
-    padding: 0;
-  }
-  .legal-body :global(li) { margin-bottom: 0.5em; }
-  .legal-body :global(strong) { color: var(--bark); }
+  /* Trang để đọc: cột .hm-prose, thân bài tĩnh (14/12/2026). */
+  .legal { padding-bottom: clamp(72px, 10vw, 150px); }
+  .legal-body :global(h2:first-child) { margin-top: 0; }
+  .legal-body :global(ul) { margin-left: 0; padding-left: 1.3em; }
+  .legal-body :global(li + li) { margin-top: .5em; }
+  .legal-body :global(strong) { font-weight: 600; }
+  /* Chữ nghiêng trong thân bài là chữ thường, không phải chỗ nhấn Cormorant. */
+  .legal-body :global(em) { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
   .legal-body :global(code) {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    background: var(--linen);
-    padding: 1px 6px;
-    border-radius: 2px;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 14px;
+    background: var(--hm-soft); padding: 2px 7px; border-radius: 6px; overflow-wrap: anywhere;
   }
 </style>

@@ -1,18 +1,21 @@
 ---
 /** Trang một nhóm sản phẩm: giá + ước tính → mẫu thật → câu hỏi → form báo giá.
  * Giá đứng trước mẫu (UI/UX đợt 3, 13/12/2026): trên điện thoại khách thấy giá trong 2 màn đầu,
- * trước đây phải cuộn qua cả 11 mẫu (khoảng 12 màn). Mẫu hiện 6, còn lại bấm "Xem thêm". */
+ * trước đây phải cuộn qua cả 11 mẫu (khoảng 12 màn). Mẫu hiện 6, còn lại bấm "Xem thêm".
+ * 14/12/2026: bọc trong .hm (đồng bộ trang chủ), đầu trang DauTrang, form 3 bước FormBuoc, ô ước tính thành khối riêng. */
 import ShopLayout from '../../layouts/ShopLayout.astro';
 import Nav from '../../components/shop/Nav.astro';
 import Footer from '../../components/shop/Footer.astro';
 import Lightbox from '../../components/shop/Lightbox.astro';
 import MauCard from '../../components/shop/MauCard.astro';
 import Estimator from '../../components/shop/Estimator.astro';
-import QuoteForm from '../../components/shop/QuoteForm.astro';
+import DauTrang from '../../components/home/DauTrang.astro';
+import FormBuoc from '../../components/home/FormBuoc.astro';
+import MoiBaoGia from '../../components/trang-con/ban-hang/MoiBaoGia.astro';
 import AnchorNav from '../../components/shop/AnchorNav.astro';
 import site from '../../data/site.yml';
 import { jsonLd } from '../../lib/jsonld';
-import { getMau, nhomList, vnd, giaTu, luuYGia, tenCau, type Nhom } from '../../lib/danh-muc';
+import { getMau, nhomList, vnd, luuYGia, tenCau, type Nhom } from '../../lib/danh-muc';
 
 export async function getStaticPaths() {
   const mau = await getMau();
@@ -51,137 +54,163 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
     <script type="application/ld+json" set:html={jsonLd(crumb)} />
   </Fragment>
   <Nav active="Sản phẩm" />
+  <div class="hm">
+    <DauTrang bg="#FBF7F0" title={n.h1} lead={n.gioiThieu}
+      crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Sản phẩm', href: '/san-pham/' }, { label: n.ten }]}>
+      <p class="price"><strong>Từ <b class="hm-num">{vnd(n.gia[0].tu)}</b>/{n.gia[0].donVi}</strong> <a class="hm-pill" href="#mau">Xem {mau.length} mẫu đã làm</a></p>
+    </DauTrang>
 
-  <nav class="container crumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a> / <a href="/san-pham/">Sản phẩm</a> / <span aria-current="page">{n.ten}</span></nav>
+    <AnchorNav items={neo} label={`Các phần của trang ${tenCau(n.ten)}`} />
 
-  <header class="container top">
-    <h1 set:html={n.h1} />
-    <div>
-      <p class="lede">{n.gioiThieu}</p>
-      <p class="price"><strong>{giaTu(n)}</strong> <a href="#mau">Xem {mau.length} mẫu đã làm</a></p>
-    </div>
-  </header>
+    <section class="gia" id="gia" data-bg="#FBF7F0">
+      <div class="hm-wrap gia-in">
+        <div>
+          <h2 class="hm-rv">Giá khởi điểm</h2>
+          <p class="note hm-rv">{luuYGia}</p>
+          <p class="note hm-rv">Đo tại nhà và báo giá miễn phí tại Quy Nhơn. Bảo hành 2 năm phần khung.</p>
+        </div>
+        <div class="hm-rv">
+          <table>
+            <tbody>{n.gia.map((g) => <tr><th scope="row">{g.loai}</th><td>từ <b class="hm-num">{vnd(g.tu)}</b><small>/{g.donVi}</small></td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-  <AnchorNav items={neo} label={`Các phần của trang ${tenCau(n.ten)}`} />
+    {n.uocTinh && <section class="hm-sec uoc" id="uoc-tinh" data-bg="#EBDCC6"><div class="hm-wrap"><Estimator nhom={n} /></div></section>}
 
-  <section class="gia" id="gia">
-    <div class:list={['container gia-in shop-reveal-stagger', { solo: !n.uocTinh }]}>
+    <section class="hm-sec mau-sec" id="mau" data-bg="#FBF7F0">
+      <div class="hm-wrap">
+        <h2 class="hm-rv sp-h">Mẫu đã làm cho khách</h2>
+        <div class="grid" aria-label={`Mẫu ${tenCau(n.ten)}`} data-more-grid>
+          {mau.map((m, i) => <MauCard mau={m} eager={i < 2} pick />)}
+        </div>
+        {mau.length > SHOW && (
+          <p class="more-wrap"><button type="button" class="hm-btn hm-btn-3" data-more hidden>Xem thêm {mau.length - SHOW} mẫu</button></p>
+        )}
+        {/* Gập ngay lúc dựng trang (không nháy). Không JS: thấy đủ mẫu, nút vẫn ẩn. */}
+        <script is:inline>(function(){var s=document.currentScript,g=s.parentNode.querySelector('[data-more-grid]'),b=s.parentNode.querySelector('[data-more]');if(g&&b){g.classList.add('is-folded');b.hidden=false;}})();</script>
+      </div>
+    </section>
+
+    <section class="hm-sec hoi" id="hoi" data-bg="#F4ECDD"><div class="hm-wrap hoi-in">
       <div>
-        <h2>Giá khởi điểm</h2>
-        <table>
-          <tbody>{n.gia.map((g) => <tr><th scope="row">{g.loai}</th><td>từ {vnd(g.tu)}<small>/{g.donVi}</small></td></tr>)}</tbody>
-        </table>
-        <p class="note">{luuYGia}</p>
-        <p class="note">Đo tại nhà và báo giá miễn phí tại Quy Nhơn. Bảo hành 2 năm phần khung.</p>
+        <h2 class="hm-rv">Hay được hỏi</h2>
+        {n.xemThem && <p class="more hm-rv">Đọc thêm: <a href={n.xemThem.href}>{n.xemThem.label}</a></p>}
       </div>
-      {n.uocTinh && <div id="uoc-tinh"><Estimator nhom={n} /></div>}
-    </div>
-  </section>
+      <div class="hoi-ds">{n.hoi.map((h, i) => (
+        <details class="hm-rv" open={i === 0}>
+          <summary><span>{h.q}</span><i aria-hidden="true"></i></summary>
+          <p>{h.a}</p>
+        </details>
+      ))}</div>
+    </div></section>
 
-  <section class="mau-sec" id="mau">
-    <div class="container">
-      <h2>Mẫu đã làm cho khách</h2>
-      <div class="grid shop-reveal-stagger" aria-label={`Mẫu ${tenCau(n.ten)}`} data-more-grid>
-        {mau.map((m, i) => <MauCard mau={m} eager={i < 2} pick />)}
-      </div>
-      {mau.length > SHOW && (
-        <p class="more-wrap"><button type="button" class="shop-btn shop-btn-outline" data-more hidden>Xem thêm {mau.length - SHOW} mẫu</button></p>
-      )}
-      {/* Gập ngay lúc dựng trang (không nháy). Không JS: thấy đủ mẫu, nút vẫn ẩn. */}
-      <script is:inline>(function(){var s=document.currentScript,g=s.parentNode.querySelector('[data-more-grid]'),b=s.parentNode.querySelector('[data-more]');if(g&&b){g.classList.add('is-folded');b.hidden=false;}})();</script>
-    </div>
-  </section>
+    <nav class="others" aria-label="Nhóm sản phẩm khác" data-bg="#FBF7F0" data-pagefind-ignore><div class="hm-wrap">
+      <h2 class="hm-rv">Nhóm khác</h2>
+      <ul class="hm-rv">{khac.map((x) => <li><a class="hm-pill" href={`/san-pham/${x.slug}/`}>{x.ten}</a></li>)}</ul>
+    </div></nav>
 
-  <section class="hoi" id="hoi"><div class="container">
-    <h2>Hay được hỏi</h2>
-    <dl class="shop-reveal-stagger">{n.hoi.map((h) => <div><dt>{h.q}</dt><dd>{h.a}</dd></div>)}</dl>
-    {n.xemThem && <p class="more">Đọc thêm: <a href={n.xemThem.href}>{n.xemThem.label}</a></p>}
-  </div></section>
-
-  <section class="bg" id="bao-gia"><div class="container bg-in">
-    <div>
-      <h2>Gửi kích thước, nhận báo giá</h2>
-      <p>WOTU gọi lại để hỏi thêm vài chi tiết, rồi gửi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
-      <p><a class="shop-btn shop-btn-outline" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a></p>
-    </div>
-    <QuoteForm subject={`[WOTU] Báo giá ${tenCau(n.ten)}`} topic={`Quan tâm: ${n.ten}`} />
-  </div></section>
-
-  <nav class="container others" aria-label="Nhóm sản phẩm khác" data-pagefind-ignore>
-    <h2>Nhóm khác</h2>
-    <ul>{khac.map((x) => <li><a href={`/san-pham/${x.slug}/`}>{x.ten}</a></li>)}</ul>
-  </nav>
+    <MoiBaoGia heading="Gửi kích thước, nhận báo giá" text="WOTU gọi lại để hỏi thêm vài chi tiết, rồi gửi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.">
+      <a class="hm-pill" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a>
+    </MoiBaoGia>
+    <FormBuoc subject={`[WOTU] Báo giá ${tenCau(n.ten)}`} />
+    {/* Chủ đề mặc định của trang (bản cũ: prop topic của QuoteForm). Mẫu hoặc ô ước tính sẽ ghi đè. */}
+    <span hidden data-topic-default={`Quan tâm: ${n.ten}`}></span>
+  </div>
 
   <Lightbox />
   <Footer />
 </ShopLayout>
 
 <style>
-  .crumb { padding-block: 22px 6px; font-size: 14px; color: var(--shop-ink-soft); }
-  .crumb a { color: inherit; }
-  .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; padding-block: 28px 48px; }
-  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(34px, 5.1vw, 65px); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-  h1 :global(em) { color: var(--shop-accent-deep); }
-  .lede { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0 0 16px; max-width: 56ch; }
-  .price { margin: 0; font-size: 16px; } .price strong { font-weight: 600; margin-right: 12px; } .price a { color: var(--shop-ink); text-underline-offset: 3px; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
+  .price { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 0; font-size: 16px; }
+  .price strong { font-weight: 500; white-space: nowrap; }
+  .price strong b { font-size: clamp(40px, 4.4vw, 58px); line-height: 1; color: var(--hm-deep); margin-inline: 4px 2px; }
+  .price a { display: inline-flex; align-items: center; text-decoration: none; }
+
+  /* Thanh neo (component chung, dùng lề .container): kéo về cùng lề với .hm-wrap. */
+  :global(.hm .anchor-nav) { background: #F4ECDD; color: #2A2520; }
+  :global(.hm .anchor-nav > .container) { max-width: 1240px; padding-inline: var(--hm-pad); }
+
+  :global(.hm) .gia { padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+  :global(.hm) .uoc { padding-block: clamp(56px, 7vw, 104px); }
+  :global(.hm) .mau-sec, :global(.hm) .hoi { padding-block: clamp(64px, 8vw, 120px); }
+  .gia-in { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(28px, 6vw, 96px); align-items: start; }
+  .note { font-size: 15px; line-height: 1.6; color: var(--hm-ink2); margin: 16px 0 0; max-width: 46ch; }
+  .gia h2 + .note { margin-top: 20px; }
+  /* Bảng giá: mỗi dòng một thẻ nền mềm (nền pha từ màu chữ, hợp mọi nền trang), số tiền Cormorant. */
+  table { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-block: -8px; }
+  th, td { background: color-mix(in oklab, var(--hm-deep) 9%, transparent); padding: 18px 0; vertical-align: middle; }
+  th { text-align: left; font-weight: 500; font-size: 17px; line-height: 1.35; padding-left: clamp(18px, 2.4vw, 28px); padding-right: 12px; border-radius: 16px 0 0 16px; }
+  td { text-align: right; font-size: 14px; white-space: nowrap; padding-right: clamp(18px, 2.4vw, 28px); border-radius: 0 16px 16px 0; color: var(--hm-ink2); }
+  td b { font-size: clamp(28px, 3vw, 36px); line-height: 1; color: var(--hm-deep); margin-inline: 3px 1px; }
+  td small { font-size: 14px; }
+
+  .sp-h { margin-bottom: clamp(28px, 4vw, 56px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(16px, 2.2vw, 28px); }
   .grid.is-folded > :global(:nth-child(n + 7)) { display: none; }
-  .more-wrap { margin: 40px 0 0; text-align: center; }
-  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.08; margin: 0 0 24px; text-wrap: balance; }
-  :global(.shop) .gia, :global(.shop) .mau-sec, :global(.shop) .hoi, :global(.shop) .bg { padding-block: 80px; }
-  :global(.shop) .gia { padding-block: 48px 80px; }
-  .mau-sec { background: var(--shop-bg); }
-  .gia-in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
-  .gia-in.solo { grid-template-columns: minmax(0, 640px); }
-  table { width: 100%; border-collapse: collapse; }
-  tr { border-bottom: 1px solid var(--shop-line); }
-  th { text-align: left; font-weight: 400; font-size: 16px; padding: 14px 12px 14px 0; line-height: 1.4; }
-  td { text-align: right; font-weight: 600; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } td small { font-weight: 400; color: var(--shop-ink-soft); font-size: 14px; }
-  .note { font-size: 16px; line-height: 1.55; color: var(--shop-ink-soft); margin: 14px 0 0; max-width: 60ch; }
-  .hoi { background: var(--shop-bg-soft); }
-  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 48px; }
-  dt { font-weight: 600; font-size: 18px; line-height: 1.4; margin-bottom: 8px; } dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); }
-  .more { margin: 36px 0 0; } .more a { color: var(--shop-ink); text-underline-offset: 3px; }
-  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px 64px; align-items: start; }
-  .bg-in > div p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 46ch; }
-  .others { padding-block: 0 80px; } .others h2 { font-size: 24px; margin-bottom: 12px; }
-  .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
-  .others a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); text-underline-offset: 4px; }
+  .grid > :global(:nth-child(3n + 2) .mau-img) { transition-delay: .12s !important; }
+  .grid > :global(:nth-child(3n) .mau-img) { transition-delay: .24s !important; }
+  .more-wrap { margin: clamp(40px, 5vw, 64px) 0 0; text-align: center; }
+  .more-wrap [hidden] { display: none; }
+
+  .hoi-in { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(28px, 6vw, 96px); align-items: start; }
+  .more { margin: 20px 0 0; font-size: 15px; color: var(--hm-ink2); max-width: 40ch; }
+  .more a { color: var(--hm-deep); text-underline-offset: 4px; display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .hoi-ds { display: grid; gap: 8px; }
+  details { border-radius: 18px; background: color-mix(in oklab, var(--hm-deep) 9%, transparent); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 16px clamp(18px, 2.4vw, 28px); font-size: 17px; font-weight: 500; line-height: 1.4; cursor: pointer; list-style: none; border-radius: 18px; }
+  summary::-webkit-details-marker { display: none; }
+  /* Dấu cộng thành dấu trừ khi mở: hai thanh, thanh dọc thu lại. */
+  summary i { position: relative; flex: none; width: 16px; height: 16px; }
+  summary i::before, summary i::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; border-radius: 1px; background: currentColor; transition: transform var(--hm-t1) var(--hm-e); }
+  summary i::after { transform: rotate(90deg); }
+  details[open] summary i::after { transform: rotate(90deg) scaleX(0); }
+  details p { margin: 0; padding: 0 clamp(18px, 2.4vw, 28px) 22px; font-size: 16px; line-height: 1.65; color: var(--hm-ink2); max-width: 62ch; }
+
+  :global(.hm) .others { display: block; padding-block: clamp(56px, 7vw, 96px) 0; }
+  :global(.hm) .others h2 { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: 20px; }
+  .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a { display: inline-flex; align-items: center; text-decoration: none; }
+  .others a:hover { background: #2A2520; border-color: #2A2520; color: #FBF7F0; }
+
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Máy tính: ô ước tính đứng cạnh bảng giá, mục "Ước tính" trên thanh neo thừa. */
-  @media (min-width: 801px) { :global(.anchor-nav li:has(a[href="#uoc-tinh"])) { display: none; } }
-  @media (max-width: 800px) {
-    .top, .gia-in, .bg-in { grid-template-columns: 1fr; } .top { padding-block: 16px 32px; }
-    :global(.shop) .gia, :global(.shop) .mau-sec, :global(.shop) .hoi, :global(.shop) .bg { padding-block: 56px; }
-    :global(.shop) .gia { padding-block: 32px 56px; }
-  }
+  @media (max-width: 820px) { .gia-in, .hoi-in { grid-template-columns: 1fr; } }
   /* Điện thoại: 2 cột, thẻ gọn (ẩn mô tả, chữ nhỏ lại). Đủ thông tin để chọn, bấm ảnh xem lớn. */
   @media (max-width: 600px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
-    .grid :global(.mau h3) { font-size: 18px; margin-top: 10px; }
+    .grid { gap: 32px 12px; }
+    .grid :global(.mau h3) { font-size: 16px; margin-top: 12px; }
     .grid :global(.mau-desc) { display: none; }
-    .grid :global(.mau dl) { font-size: 14px; }
+    .grid :global(.mau dl) { font-size: 13px; margin-top: 6px; }
     .grid :global(.mau dl div) { grid-template-columns: 1fr; gap: 0; }
     .grid :global(.mau dt) { display: none; }
-    .grid :global(.mau-foot) { font-size: 14px; padding-top: 8px; gap: 0; }
-    .grid :global(.mau-foot button) { width: 100%; padding: 10px 8px; font-size: 14px; }
-    .grid :global(.mau-img) { border-radius: var(--shop-radius); }
-    th { font-size: 16px; }
+    .grid :global(.mau-foot) { font-size: 13px; padding-top: 8px; gap: 0; }
+    .grid :global(.mau-foot button) { width: 100%; padding: 0 8px; font-size: 14px; }
+    .grid :global(.mau-img) { border-radius: 14px; }
+    th { font-size: 16px; } td b { font-size: 26px; }
+    td small { display: block; margin-top: 2px; }
+    summary { font-size: 16px; }
   }
 </style>
 
 <script>
-  // "Báo giá mẫu này" và ô ước tính cùng đổ nội dung vào form, rồi đưa khách tới form.
-  const input = document.querySelector<HTMLInputElement>('[data-quote-topic]');
-  const view = document.querySelector<HTMLElement>('[data-quote-topic-view]');
-  const go = (t: string) => {
-    if (!input || !view) return;
-    input.value = t; view.textContent = t; view.hidden = false;
-    document.getElementById('bao-gia')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    document.querySelector<HTMLInputElement>('#bao-gia input[name="name"]')?.focus({ preventScroll: true });
+  // "Báo giá mẫu này" và ô ước tính cùng đổ nội dung vào form 3 bước (FormBuoc nghe `wotu:quote`), rồi đưa khách tới form.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toForm = () => {
+    const sec = document.getElementById('lien-he');
+    if (!sec) return;
+    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    sec.querySelector<HTMLElement>('[data-fb-step="0"] legend')?.focus({ preventScroll: true });
   };
-  document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => go(`Mẫu: ${b.dataset.pick}`)));
-  document.addEventListener('wotu:quote', (e) => go((e as CustomEvent<string>).detail));
+  document.addEventListener('wotu:quote', toForm);
+  document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('wotu:quote', { detail: `Mẫu: ${b.dataset.pick}` }));
+  }));
+  // Chủ đề mặc định của trang: ghi thẳng vào trường ẩn của form, không hiện dòng "Đã kèm" khi khách chưa chọn gì.
+  const topic = document.querySelector<HTMLInputElement>('#lien-he [data-quote-topic]');
+  const def = document.querySelector<HTMLElement>('[data-topic-default]')?.dataset.topicDefault;
+  if (topic && def && !topic.value) topic.value = def;
 
   // "Xem thêm N mẫu": mở hết, đưa focus vào mẫu đầu tiên vừa hiện (người dùng bàn phím không bị lạc).
   const grid = document.querySelector<HTMLElement>('[data-more-grid]');

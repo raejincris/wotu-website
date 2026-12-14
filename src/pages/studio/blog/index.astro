@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/shop/Nav.astro';
 import Footer from '../../../components/shop/Footer.astro';
-import Reveal from '../../../components/Reveal.astro';
+import DauTrang from '../../../components/home/DauTrang.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
 
@@ -22,62 +22,78 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 <BaseLayout title="Nhật ký · WOTU" description="Ghi chép của WOTU về giá, vật liệu và cách làm nội thất ở Quy Nhơn, viết từ các công trình đã làm.">
   <Nav />
 
-  <header style="padding: 48px var(--pad-x) 40px;">
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(37px, 5.1vw, 73px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); text-wrap: balance;">
-      Nhật ký <em style="font-style: italic; color: var(--shop-accent-deep);">làm nội thất</em>
-    </h1>
-    <p style="margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 56ch;">Ghi chép về giá, vật liệu và cách làm nội thất ở Quy Nhơn, viết từ các công trình WOTU đã làm.</p>
-  </header>
+  {/* Đồng bộ trang chủ mới (14/12/2026): bọc .hm, bài mới nhất to ở đầu, còn lại lưới 2 cột.
+      Ảnh bìa là ảnh 16:9 CÓ CHỮ trong ảnh: khung .nk-im luôn đúng 16/9, không phóng ảnh khi rê chuột (cắt mất chữ). */}
+  <div class="hm">
+    <DauTrang
+      title="Nhật ký <em>làm nội thất</em>"
+      lead="Ghi chép về giá, vật liệu và cách làm nội thất ở Quy Nhơn, viết từ các công trình WOTU đã làm."
+      crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Về WOTU', href: '/studio/' }, { label: 'Nhật ký' }]}
+    />
 
-  {categories.length > 1 && (
-    <nav class="blog-filter" aria-label="Lọc theo chủ đề" style="padding: 0 var(--pad-x) 8px;">
-      <button class="bf-chip is-active" data-cat="" type="button">Tất cả</button>
-      {categories.map((c) => (
-        <button class="bf-chip" data-cat={c} type="button">{c}</button>
-      ))}
-    </nav>
-  )}
+    <div class="hm-wrap nk">
+      {categories.length > 1 && (
+        <nav class="blog-filter" aria-label="Lọc theo chủ đề">
+          <button class="bf-chip hm-pill is-active" data-cat="" type="button" aria-pressed="true">Tất cả</button>
+          {categories.map((c) => (
+            <button class="bf-chip hm-pill" data-cat={c} type="button" aria-pressed="false">{c}</button>
+          ))}
+        </nav>
+      )}
 
-  <section id="blog-list" style="padding: 0 var(--pad-x) var(--pad-section);">
-    {posts.map((post, i) => (
-      <Reveal
-        variant="reveal"
-        delay={i * 80}
-        as="a"
-        href={`/studio/blog/${post.id}/`}
-        class="blog-row"
-        data-category={post.data.category}
-      >
-        {/* Ảnh bìa trái, tiêu đề + thông tin bài phải (13/12/2026: trước là dòng chữ kẻ đường, ngày nằm trên tiêu đề). */}
-        {post.data.photo?.startsWith('/') && (
-          <img src={post.data.photo} srcset={uploadSrcset(post.data.photo)} style={uploadBg(post.data.photo) || undefined}
-            sizes="(max-width: 768px) 92vw, 300px" alt={post.data.photoAlt ?? post.data.title} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-        )}
-        <div>
-          <h2>{post.data.title}</h2>
-          <p class="br-meta">{post.data.category} · {readingTime(post.body)} phút đọc · {fmt.format(post.data.date)}</p>
-          {post.data.excerpt && <p class="br-ex">{post.data.excerpt}</p>}
-        </div>
-      </Reveal>
-    ))}
-    <p id="blog-empty" hidden style="padding: 48px 0; font-family: var(--font-mono); font-size: 14px; color: var(--earth);">
-      Chưa có bài viết trong chủ đề này.
-    </p>
-  </section>
+      <section id="blog-list" aria-label="Danh sách bài viết">
+        {posts.map((post, i) => (
+          <a
+            href={`/studio/blog/${post.id}/`}
+            class:list={['blog-row', i === 0 ? 'nk-first' : 'hm-rv']}
+            data-category={post.data.category}
+            style={`--nk-i: ${i === 0 ? 0 : (i - 1) % 2}`}
+          >
+            {post.data.photo?.startsWith('/') && (
+              <span class:list={['nk-im', i === 0 && 'hm-im']}>
+                <img src={post.data.photo} srcset={uploadSrcset(post.data.photo)} style={uploadBg(post.data.photo) || undefined}
+                  sizes={i === 0 ? '(max-width: 820px) 92vw, 660px' : '(max-width: 820px) 92vw, 560px'}
+                  width="1600" height="900"
+                  alt={post.data.photoAlt ?? post.data.title} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              </span>
+            )}
+            <div class:list={['nk-tx', i === 0 && 'hm-rv']}>
+              <p class="br-meta">{post.data.category} · {readingTime(post.body)} phút đọc · {fmt.format(post.data.date)}</p>
+              <h2>{post.data.title}</h2>
+              {post.data.excerpt && <p class="br-ex">{post.data.excerpt}</p>}
+            </div>
+          </a>
+        ))}
+        <p id="blog-empty" hidden>
+          Chưa có bài viết trong chủ đề này.
+        </p>
+      </section>
+    </div>
 
-  <Newsletter variant="studio" heading="Đọc WOTU đều đặn" sub="Nhận ghi chép mới về vật liệu, ánh sáng và nghề làm nhà, gửi thưa thớt, không spam." />
+    <div class="nk-nl">
+      <div class="hm-wrap">
+        <Newsletter variant="studio" heading="Đọc WOTU đều đặn" sub="Nhận ghi chép mới về vật liệu, ánh sáng và nghề làm nhà, gửi thưa thớt, không spam." />
+      </div>
+    </div>
+  </div>
   <Footer />
 </BaseLayout>
 
 <script>
   // Lọc bài theo category — client-side, không reload trang.
   const chips = document.querySelectorAll<HTMLButtonElement>('.bf-chip');
+  const list = document.getElementById('blog-list');
   const rows = document.querySelectorAll<HTMLElement>('#blog-list .blog-row');
   const empty = document.getElementById('blog-empty');
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const cat = chip.dataset.cat ?? '';
-      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      chips.forEach((c) => {
+        c.classList.toggle('is-active', c === chip);
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      // Đang lọc: bài đầu thôi làm bài to, cả danh sách về lưới đều.
+      list?.classList.toggle('is-filtered', !!cat);
       let visible = 0;
       rows.forEach((row) => {
         const show = !cat || row.dataset.category === cat;
@@ -90,42 +106,53 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 </script>
 
 <style>
-  .blog-filter {
-    max-width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0 0 8px;
-  }
-  .bf-chip {
-    min-height: 44px;
-    font-family: var(--shop-sans);
-    font-size: 14px;
-    color: var(--earth);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 9px 16px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .bf-chip:hover { border-color: var(--earth); color: var(--ink); }
-  .bf-chip.is-active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bone);
-  }
+  .nk { padding-bottom: clamp(72px, 9vw, 130px); }
+
+  /* Bộ lọc chuyên mục */
+  .blog-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 clamp(32px, 4.5vw, 60px); }
+  .bf-chip { white-space: nowrap; flex: none; }
+  .bf-chip:hover { border-color: currentColor; }
   .blog-row[hidden] { display: none !important; }
-  #blog-list { display: grid; gap: 12px; }
-  #blog-list :global(.blog-row) { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px 40px; align-items: center; padding: 20px 0; color: var(--shop-ink); text-decoration: none; }
-  #blog-list :global(.blog-row img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--shop-radius); display: block; }
-  #blog-list :global(.blog-row h2) { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(20px, 2vw, 29px); line-height: 1.12; margin: 0; text-wrap: balance; }
-  #blog-list :global(.blog-row:hover h2) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-  #blog-list :global(.br-meta) { margin: 10px 0 0; font-size: 14px; color: var(--shop-ink-soft); }
-  #blog-list :global(.br-ex) { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); max-width: 64ch; }
-  @media (max-width: 768px) {
-    #blog-list :global(.blog-row) { grid-template-columns: 136px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 0; }
-    #blog-list :global(.blog-row h2) { font-size: 19px; line-height: 1.25; }
-    #blog-list :global(.br-ex) { display: none; }
+
+  /* Lưới bài */
+  /* padding 0: luật chung `.shop section` ép 100px trên dưới cho mọi thẻ section. */
+  #blog-list { padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5.5vw, 80px) clamp(24px, 3.4vw, 48px); }
+  .blog-row { display: flex; flex-direction: column; gap: 20px; color: inherit; text-decoration: none; }
+  /* Script chung đặt độ trễ theo thứ tự anh em (18 bài = trễ 2 giây): ép về theo cột. */
+  #blog-list .blog-row.hm-rv { transition-delay: calc(var(--nk-i, 0) * .1s) !important; }
+  #blog-list .nk-first > * { transition-delay: 0s !important; }
+  .nk-im { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--hm-soft); }
+  /* contain: nếu khung lệch tỉ lệ vì lý do nào đó thì thà hở mép còn hơn cắt chữ trong ảnh. */
+  .nk-im img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hm :global(.nk-im.hm-im img) { object-fit: contain; }
+  .br-meta { font-size: 14px; color: var(--hm-ink2); }
+  .blog-row h2 { margin-top: 8px; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -.025em; text-wrap: pretty; transition: color var(--hm-t1); }
+  .blog-row:hover h2 { color: var(--hm-deep); }
+  .br-ex { margin-top: 10px; font-size: 16px; line-height: 1.65; color: var(--hm-ink2); max-width: 60ch; }
+
+  /* Bài mới nhất: ảnh lớn bên trái, chữ bên phải */
+  #blog-list:not(.is-filtered) .nk-first { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  #blog-list:not(.is-filtered) .nk-first h2 { margin-top: 12px; font-size: clamp(24px, 2.7vw, 38px); line-height: 1.16; letter-spacing: -.035em; }
+  #blog-list:not(.is-filtered) .nk-first .br-ex { margin-top: 16px; font-size: clamp(16px, 1.3vw, 18px); }
+
+  #blog-empty { grid-column: 1 / -1; padding: 24px 0; font-size: 16px; color: var(--hm-ink2); }
+
+  /* Nhận bài qua email: một bậc nền, không đường kẻ. Newsletter là component chung nên chỉnh qua :global. */
+  .nk-nl { background: var(--hm-soft); padding-block: clamp(48px, 6vw, 88px); }
+  .nk-nl :global(.nl-studio) { padding: 0; border-top: 0; }
+  .nk-nl :global(.nl-studio h3) { font-family: var(--hm-font); font-weight: 500; font-size: clamp(22px, 2.3vw, 30px); letter-spacing: -.035em; color: var(--hm-ink); }
+  .nk-nl :global(.nl-studio p) { font-family: var(--hm-font); font-size: 15px; color: var(--hm-ink2); }
+  .nk-nl :global(.nl-studio .nl-input) { min-height: 52px; border: 0; border-radius: 999px; padding-inline: 22px; background: var(--hm-bg); color: var(--hm-ink); font-size: 16px; }
+  .nk-nl :global(.nl-studio .nl-btn) { min-height: 52px; border-radius: 999px; padding-inline: 28px; background: #2A2520; color: #FBF7F0; font: 600 16px/1 var(--hm-font); }
+  .nk-nl :global(.nl-studio .nl-btn:hover:not(:disabled)) { background: var(--hm-deep); }
+  .nk-nl :global(.nl-studio .nl-feedback) { font-size: 14px; color: var(--hm-ink2); padding-inline: 22px; }
+
+  @media (max-width: 820px) {
+    #blog-list { grid-template-columns: 1fr; gap: 44px; }
+    #blog-list:not(.is-filtered) .nk-first { display: flex; }
+    .blog-row { gap: 16px; }
+    /* Hàng nút lọc cuộn ngang, tràn sát mép màn. */
+    .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--hm-pad) * -1); padding-inline: var(--hm-pad); scrollbar-width: none; }
+    .blog-filter::-webkit-scrollbar { display: none; }
   }
 </style>

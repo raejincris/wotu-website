@@ -1,52 +1,42 @@
 ---
-/** Khối banner kêu gọi hành động: tiêu đề + phụ đề + nút. tone: accent|dark|soft. */
+/**
+ * Khối banner kêu gọi hành động: tiêu đề + phụ đề + nút. tone: accent|dark|soft.
+ * Kiểu trang chủ (14/12/2026): cả trang đổi màu nền khi khối này tới giữa màn (data-bg, home-motion),
+ * không còn là hộp bo góc. accent = đất nung, dark = tối, soft = kem đậm. Mỗi trang chỉ nên có MỘT khối đậm.
+ */
 interface Props { block: any; }
 const { block } = Astro.props;
 const id = block.id;
 const tone = ['accent', 'dark', 'soft'].includes(block.tone) ? block.tone : 'accent';
 const href = block.btnHref || '#';
+const BG: Record<string, string> = { accent: '#94543D', dark: '#1B1714', soft: '#F4ECDD' };
+// Nút phải nổi cả trước lẫn sau khi nền đổi màu: nền đất nung dùng nút tối, còn lại nút đất nung.
+const btn = tone === 'accent' ? 'hm-btn-3' : 'hm-btn-1';
 ---
-<div class="container">
-  <div class="blk-banner" data-tone={tone}>
+<div class="blk-banner" data-tone={tone} data-bg={BG[tone]} data-dark={tone === 'soft' ? undefined : ''}>
+  <div class="hm-wrap blk-banner-in">
     <div class="blk-banner-text">
-      {block.heading && <h2 data-cms={`blk.${id}.heading`} set:html={block.heading} />}
-      {block.sub && <p data-cms={`blk.${id}.sub`}>{block.sub}</p>}
+      {block.heading && <h2 class="hm-rv" data-cms={`blk.${id}.heading`} set:html={block.heading} />}
+      {block.sub && <p class="hm-lead hm-rv" data-cms={`blk.${id}.sub`}>{block.sub}</p>}
     </div>
     {block.btnLabel && (
-      <a class="blk-banner-btn" href={href}>
-        <span data-cms={`blk.${id}.btnLabel`}>{block.btnLabel}</span> <span class="arr">→</span>
+      <a class:list={['hm-btn blk-banner-btn hm-rv', btn]} href={href}>
+        <span data-cms={`blk.${id}.btnLabel`}>{block.btnLabel}</span> <span class="arr" aria-hidden="true">→</span>
       </a>
     )}
   </div>
 </div>
 
 <style>
-  .blk-banner {
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-    flex-wrap: wrap; padding: 48px 56px; border-radius: var(--shop-radius-xl);
-    max-width: var(--shop-maxw); margin-inline: auto;
-  }
-  /* accent-deep: chữ trắng 16px trên accent sáng chỉ đạt 3,5:1, dưới chuẩn AA 4,5:1. */
-  .blk-banner[data-tone="accent"] { background: var(--shop-accent-deep); color: #fff; }
-  .blk-banner[data-tone="dark"]   { background: var(--shop-ink); color: var(--shop-bg); }
-  .blk-banner[data-tone="soft"]   { background: var(--shop-warm-soft); color: var(--shop-ink); }
-  .blk-banner h2 {
-    font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(24px, 3.1vw, 37px); line-height: 1.1; margin: 0 0 8px;
-  }
-  .blk-banner :global(h2 em) { font-style: italic; }
-  .blk-banner p { margin: 0; font-size: 16px; max-width: 52ch; }
-  .blk-banner-btn {
-    display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
-    background: var(--shop-bg-card); color: var(--shop-ink);
-    padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px;
-    transition: transform .2s;
-  }
-  .blk-banner-btn:hover { transform: translateY(-2px); }
-  .blk-banner-btn .arr { transition: transform .2s; }
+  .blk-banner { padding-block: clamp(72px, 10vw, 150px); }
+  .blk-banner-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px clamp(28px, 6vw, 96px); flex-wrap: wrap; }
+  .blk-banner-text { flex: 1 1 420px; min-width: 0; }
+  .blk-banner h2 { font-size: clamp(30px, 4.4vw, 60px); max-width: 16ch; }
+  .blk-banner p { margin-top: clamp(14px, 2vw, 24px); max-width: 52ch; }
+  /* Nền đậm: chữ phụ dùng màu chữ chính cho đủ tương phản (ink2 sáng trên đất nung chỉ 3,8:1). */
+  :global(.hm-dark) .blk-banner p { color: inherit; }
+  .blk-banner-btn { flex: none; min-height: 56px; }
+  .blk-banner-btn .arr { transition: transform var(--hm-t1) var(--hm-e); }
   .blk-banner-btn:hover .arr { transform: translateX(4px); }
-
-  @media (max-width: 680px) {
-    .blk-banner { padding: 32px 24px; }
-  }
+  @media (max-width: 600px) { .blk-banner-btn { width: 100%; } }
 </style>

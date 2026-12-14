@@ -1,12 +1,14 @@
 ---
-/** Danh mục: 8 nhóm → mẫu mới nhất → hạng mục khác → form. */
+/** Danh mục: 8 nhóm → mẫu mới nhất → hạng mục khác → form 3 bước. Bọc trong .hm (đồng bộ trang chủ, 14/12/2026). */
 import ShopLayout from '../../layouts/ShopLayout.astro';
 import Nav from '../../components/shop/Nav.astro';
 import Footer from '../../components/shop/Footer.astro';
 import Lightbox from '../../components/shop/Lightbox.astro';
 import NhomGrid from '../../components/shop/NhomGrid.astro';
 import MauCard from '../../components/shop/MauCard.astro';
-import QuoteForm from '../../components/shop/QuoteForm.astro';
+import DauTrang from '../../components/home/DauTrang.astro';
+import FormBuoc from '../../components/home/FormBuoc.astro';
+import MoiBaoGia from '../../components/trang-con/ban-hang/MoiBaoGia.astro';
 import { jsonLd } from '../../lib/jsonld';
 import { getMau, nhomList, khacList, vnd, luuYGia } from '../../lib/danh-muc';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
@@ -19,61 +21,57 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'D
 <ShopLayout title="Mẫu nội thất đóng theo kích thước tại Quy Nhơn | WOTU" description={`${mau.length} mẫu tủ áo, tủ bếp, giường, kệ TV, ốp tường WOTU đã lắp tại Quy Nhơn, ảnh chụp thật, có giá khởi điểm từng loại và ô ước tính theo kích thước.`} searchType="Sản phẩm">
   <script slot="head" type="application/ld+json" set:html={jsonLd(schema)} />
   <Nav active="Sản phẩm" />
-  <nav class="container crumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a> / <span aria-current="page">Sản phẩm</span></nav>
+  <div class="hm">
+    <DauTrang bg="#FBF7F0" title="Đồ đã đóng,<br /><em>chụp tại nhà khách</em>"
+      lead={`${mau.length} mẫu từ những căn nhà WOTU đã bàn giao. Chọn kiểu ưng ý, WOTU đóng lại theo số đo, màu và vật liệu của nhà bạn.`}
+      crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Sản phẩm' }]} />
 
-  <header class="container top">
-    <h1>Đồ đã đóng,<br /><em>chụp tại nhà khách</em></h1>
-    <p>{mau.length} mẫu từ những căn nhà WOTU đã bàn giao. Chọn kiểu ưng ý, WOTU đóng lại theo số đo, màu và vật liệu của nhà bạn.</p>
-  </header>
+    <section class="nhom" data-bg="#FBF7F0"><div class="hm-wrap"><NhomGrid eager /></div></section>
 
-  <div class="container nhom"><NhomGrid eager /></div>
+    <section class="hm-sec moi" data-bg="#F4ECDD"><div class="hm-wrap">
+      <h2 class="hm-rv sp-h">Vài mẫu để bắt đầu</h2>
+      <div class="grid">{moi.map((m) => <MauCard mau={m!} />)}</div>
+    </div></section>
 
-  <section class="moi"><div class="container">
-    <h2>Vài mẫu để bắt đầu</h2>
-    <div class="grid shop-reveal-stagger">{moi.map((m) => <MauCard mau={m!} />)}</div>
-  </div></section>
+    <section class="hm-sec khac" data-bg="#FBF7F0"><div class="hm-wrap">
+      <div class="hm-head">
+        <h2 class="hm-rv">Cũng nhận đóng</h2>
+        <p class="hm-lead hm-rv">Các món này WOTU làm thường xuyên, chưa kịp chụp đủ ảnh để mở trang riêng. {luuYGia}</p>
+      </div>
+      <ul>
+        {khacList.map((k) => (
+          <li class="hm-rv">
+            {k.anh && <img src={k.anh} srcset={uploadSrcset(k.anh)} style={uploadBg(k.anh) || undefined} sizes="96px" alt={k.alt} loading="lazy" decoding="async" />}
+            <span>{k.ten}</span><b>{k.tu ? <Fragment>từ <i class="hm-num">{vnd(k.tu)}</i>/{k.donVi}</Fragment> : k.ghiChu}</b>
+          </li>
+        ))}
+      </ul>
+    </div></section>
 
-  <section class="khac"><div class="container khac-in">
-    <div>
-      <h2>Cũng nhận đóng</h2>
-      <p class="note">Các món này WOTU làm thường xuyên, chưa kịp chụp đủ ảnh để mở trang riêng. {luuYGia}</p>
-    </div>
-    <ul class="shop-reveal-stagger">
-      {khacList.map((k) => (
-        <li>
-          {k.anh && <img src={k.anh} srcset={uploadSrcset(k.anh)} style={uploadBg(k.anh) || undefined} sizes="96px" alt={k.alt} loading="lazy" decoding="async" />}
-          <span>{k.ten}</span><b>{k.tu ? `từ ${vnd(k.tu)}/${k.donVi}` : k.ghiChu}</b>
-        </li>
-      ))}
-    </ul>
-  </div></section>
-
-  <section class="bg" id="bao-gia"><div class="container bg-in">
-    <div><h2>Chưa thấy món bạn cần?</h2><p>Gửi ảnh mẫu hoặc mô tả vài dòng. Món gì đóng được bằng ván, WOTU báo giá được.</p></div>
-    <QuoteForm subject="[WOTU] Hỏi mẫu từ trang Sản phẩm" needs={['Tủ áo', 'Tủ bếp', 'Phòng ngủ', 'Cả căn nhà', 'Món khác']} />
-  </div></section>
+    <MoiBaoGia heading="Chưa thấy món bạn cần?" text="Gửi ảnh mẫu hoặc mô tả vài dòng. Món gì đóng được bằng ván, WOTU báo giá được." />
+    <FormBuoc subject="[WOTU] Hỏi mẫu từ trang Sản phẩm" />
+  </div>
 
   <Lightbox />
   <Footer />
 </ShopLayout>
 
 <style>
-  .crumb { padding-block: 22px 6px; font-size: 14px; color: var(--shop-ink-soft); } .crumb a { color: inherit; }
-  .top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px 64px; align-items: end; padding-block: 28px 48px; }
-  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(34px, 5.4vw, 71px); line-height: 1; letter-spacing: -.02em; margin: 0; } h1 em { color: var(--shop-accent-deep); }
-  .top p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
-  .nhom { padding-block: 0 96px; }
-  h2 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.08; margin: 0 0 32px; text-wrap: balance; }
-  :global(.shop) .moi, :global(.shop) .khac, :global(.shop) .bg { padding-block: 88px; }
-  .moi { background: var(--shop-bg-soft); }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
-  .khac-in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 64px; align-items: start; } .khac h2 { margin-bottom: 16px; }
-  .note { font-size: 16px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 44ch; }
-  .khac ul { list-style: none; margin: 0; padding: 0; }
-  .khac li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px 12px 12px; border-radius: var(--shop-radius); background: var(--shop-bg-card); margin-bottom: 8px; font-size: 18px; }
-  .khac li img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; flex: none; } .khac li span { flex: 1; } .khac li b { font-weight: 600; font-size: 16px; text-align: right; }
-  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; } .bg h2 { margin-bottom: 16px; } .bg p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 800px) { .top, .khac-in, .bg-in { grid-template-columns: 1fr; } .top { padding-block: 16px 32px; } :global(.shop) .moi, :global(.shop) .khac, :global(.shop) .bg { padding-block: 56px; } .nhom { padding-block: 0 56px; } }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+  :global(.hm) .nhom { padding-block: 0 clamp(72px, 9vw, 130px); }
+  .sp-h { margin-bottom: clamp(28px, 4vw, 56px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(16px, 2.2vw, 28px); }
+  .grid > :global(:nth-child(3n + 2) .mau-img) { transition-delay: .12s !important; }
+  .grid > :global(:nth-child(3n) .mau-img) { transition-delay: .24s !important; }
+  .khac ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .khac li { display: flex; align-items: center; gap: 16px; min-height: 96px; padding: 12px 22px 12px 12px; border-radius: 18px; background: color-mix(in oklab, var(--hm-deep) 9%, transparent); font-size: 17px; font-weight: 500; }
+  .khac li img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; flex: none; }
+  .khac li span { flex: 1; min-width: 0; }
+  .khac li b { font-weight: 400; font-size: 14px; text-align: right; color: var(--hm-ink2); max-width: 46%; }
+  .khac li b i { font-style: normal; font-size: 24px; line-height: 1; color: var(--hm-deep); margin-inline: 2px 1px; white-space: nowrap; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .khac ul { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .khac li { font-size: 16px; padding-right: 16px; gap: 12px; } .khac li img { width: 60px; height: 60px; }
+    .khac li b { max-width: none; white-space: nowrap; } .khac li b i { font-size: 21px; }
+  }
 </style>

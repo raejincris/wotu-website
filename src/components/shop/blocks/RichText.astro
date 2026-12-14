@@ -4,10 +4,12 @@
  * Block `id: hero` (quy ước đầu mỗi trang page-builder trong src/data/pages/*.yml)
  * render heading thành <h1> — đây LÀ H1 duy nhất của trang, vì [page].astro
  * không tự phát H1 nào khác. Mọi block richText khác render <h2> như cũ.
+ * Kiểu trang chủ (14/12/2026): khối hero mang kiểu đầu trang con (.hm-top); máy tính tiêu đề trái, chữ phải.
+ * Thân bài là chữ để đọc nên đứng yên, chỉ tiêu đề trồi lên. `doc`: một cột hẹp, không chuyển động.
  */
 import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
-interface Props { block: any; }
-const { block } = Astro.props;
+interface Props { block: any; doc?: boolean; }
+const { block, doc = false } = Astro.props;
 const id = block.id;
 const align = block.align === 'center' ? 'center' : 'left';
 const Heading = id === 'hero' ? 'h1' : 'h2';
@@ -17,9 +19,9 @@ const hero = id === 'hero';
 // `fold: true`: trên điện thoại chỉ hiện ~12 dòng đầu + nút "Đọc tiếp". Chữ vẫn đủ trong HTML.
 const fold = block.fold === true || block.fold === 'true';
 ---
-<div class="container blk-richtext" data-align={align}>
+<div class:list={['hm-wrap blk-richtext', hero && 'hm-top blk-hero', doc && 'is-doc']} data-align={align}>
   {/* `eyebrow` (nhãn nhỏ trên tiêu đề) vẫn giữ trong YAML nhưng không hiện từ 13/12/2026: nhãn nhỏ in hoa đọc như trang mẫu. */}
-  {block.heading && <Heading data-cms={`blk.${id}.heading`} set:html={block.heading} />}
+  {block.heading && <Heading class:list={[!doc && 'hm-rv']} data-cms={`blk.${id}.heading`} set:html={block.heading} />}
   {block.body && <div class="blk-body" data-cms={`blk.${id}.body`} set:html={block.body} />}
   {block.body && fold && (
     <>
@@ -28,7 +30,7 @@ const fold = block.fold === true || block.fold === 'true';
     </>
   )}
   {img && (
-    <figure class="blk-img">
+    <figure class:list={['blk-img', !hero && 'hm-im']}>
       <img src={img} srcset={uploadSrcset(img)} sizes="(max-width: 1280px) 92vw, 1200px" style={uploadBg(img) || undefined}
         alt={block.imageAlt?.trim() || ''} loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : undefined} decoding="async" />
     </figure>
@@ -36,45 +38,66 @@ const fold = block.fold === true || block.fold === 'true';
 </div>
 
 <style>
-  .blk-richtext { display: flex; flex-direction: column; gap: 14px; max-width: var(--shop-maxw); }
-  .blk-richtext[data-align="center"] { align-items: center; text-align: center; }
-  .blk-richtext :is(h1, h2) {
-    font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(26px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.01em;
-    color: var(--shop-ink); margin: 0;
-  }
-  .blk-richtext h1 { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.02; }
-  /* Máy tính: tiêu đề cột trái, nội dung cột phải, ảnh trải hết. Trước đây chữ dồn nửa trái,
-     bỏ trống 44% bề ngang (skill thiết kế báo "lopsided"). Khối căn giữa giữ nguyên. */
+  .blk-richtext { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .blk-richtext[data-align="center"] { justify-items: center; text-align: center; }
+  .blk-richtext :is(h1, h2) { margin: 0; }
+  /* Máy tính: tiêu đề cột trái, nội dung cột phải, ảnh trải hết. Khối căn giữa và trang để đọc giữ một cột. */
   @media (min-width: 1000px) {
-    .blk-richtext[data-align="left"] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); row-gap: 14px; align-items: start; }
-    .blk-richtext[data-align="left"] > :is(h1, h2) { grid-column: 1; grid-row: 1 / span 3; }
-    .blk-richtext[data-align="left"] > :not(h1, h2, .blk-img) { grid-column: 2; }
-    .blk-richtext[data-align="left"] > .blk-img { grid-column: 1 / -1; }
-    .blk-richtext[data-align="left"]:not(:has(> :is(h1, h2))) > * { grid-column: 1 / -1; }
+    .blk-richtext[data-align="left"]:not(.is-doc) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 6vw, 96px); align-items: start; }
+    .blk-richtext[data-align="left"]:not(.is-doc) > :is(h1, h2) { grid-column: 1; grid-row: 1 / span 3; }
+    .blk-richtext[data-align="left"]:not(.is-doc) > :not(h1, h2, .blk-img) { grid-column: 2; }
+    .blk-richtext[data-align="left"]:not(.is-doc) > .blk-img { grid-column: 1 / -1; }
+    .blk-richtext[data-align="left"]:not(.is-doc):not(:has(> :is(h1, h2))) > * { grid-column: 1 / -1; }
+    /* Tiêu đề đi theo khi đọc thân bài dài, cột trái không bỏ trống. */
+    .blk-richtext[data-align="left"]:not(.is-doc, .blk-hero) > h2 { position: sticky; top: 148px; }
+    .blk-hero[data-align="left"]:not(.is-doc) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .blk-hero:not(.is-doc) h1 { font-size: clamp(40px, 4.6vw, 66px); }
   }
-  .blk-richtext :global(:is(h1, h2) em) { font-style: italic; color: var(--shop-accent); }
-  .blk-body { font-size: 18px; line-height: 1.7; color: var(--shop-ink-soft); max-width: 720px; }
+  /* Trang để đọc: cột 68 ký tự nằm giữa, tiêu đề cỡ bài viết. */
+  .blk-richtext.is-doc { max-width: calc(760px + 2 * var(--hm-pad)); row-gap: 14px; }
+  .blk-richtext.is-doc h2 { font-size: clamp(24px, 2.6vw, 34px); }
+  .blk-hero.is-doc h1 { font-size: clamp(34px, 4.4vw, 56px); max-width: none; }
+
+  .blk-body { font-size: 17px; line-height: 1.75; color: var(--hm-ink2); max-width: 68ch; }
+  .blk-hero .blk-body { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.7; }
   .blk-richtext[data-align="center"] .blk-body { margin-inline: auto; }
-  .blk-body :global(a) { color: var(--shop-accent-deep); text-decoration: underline; }
-  .blk-img { margin: 18px 0 0; width: 100%; aspect-ratio: 16 / 7; border-radius: var(--shop-radius-lg); overflow: hidden; background: var(--shop-bg-soft); }
+  /* home.css đặt `.hm p { margin: 0 }`, danh sách soạn trong Admin mang margin:0 inline: tự chia khoảng ở đây. */
+  .blk-body > :global(* + *) { margin-top: 1.1em !important; }
+  .blk-body :global(strong) { font-weight: 600; color: var(--hm-ink); }
+  :global(.hm-dark) .blk-body :global(strong) { color: inherit; }
+  .blk-body :global(a) { color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
+  .blk-body :global(em) { color: var(--hm-deep); }
+  .blk-body :global(li + li) { margin-top: .5em; }
+
+  /* Bảng soạn trong Admin (mang style inline có đường kẻ): mỗi dòng một thẻ nền mềm, giá bằng chữ số Cormorant. */
+  .blk-body :global(table) { width: 100%; border-collapse: separate !important; border-spacing: 0 8px; font-size: 16px !important; line-height: 1.4; }
+  .blk-body :global(th) { border: 0 !important; padding: 0 20px 2px !important; font-size: 14px; font-weight: 500; color: var(--hm-ink2); }
+  .blk-body :global(td) { border: 0 !important; padding: 14px 20px !important; background: color-mix(in oklab, currentColor 6%, transparent); vertical-align: middle; }
+  .blk-body :global(td:first-child) { border-radius: 16px 0 0 16px; font-weight: 500; color: var(--hm-ink); }
+  .blk-body :global(td:last-child) { border-radius: 0 16px 16px 0; white-space: nowrap; }
+  .blk-body :global(td:last-child strong) { font-family: var(--hm-num); font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; color: var(--hm-deep); }
+  :global(.hm-dark) .blk-body :global(td:first-child) { color: inherit; }
+
+  .blk-img { margin: clamp(14px, 2.4vw, 36px) 0 0; width: 100%; aspect-ratio: 16 / 7; border-radius: 18px; overflow: hidden; background: var(--hm-soft); }
   .blk-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* Bảng soạn trong Admin mang style inline padding 12px: điện thoại bẻ "từ / 2.350.000đ" thành 2 dòng. */
   .blk-more {
-    align-self: flex-start; min-height: 44px; padding: 0; background: none; cursor: pointer;
-    font: 600 16px/1 var(--shop-sans); color: var(--shop-accent-deep); text-decoration: underline; text-underline-offset: 4px;
+    justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 600 16px/1 var(--hm-font); color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px;
   }
+  .blk-more[hidden] { display: none; }
   @media (max-width: 600px) {
-    .blk-body { font-size: 16px; line-height: 1.65; }
+    .blk-body { font-size: 16px; line-height: 1.7; }
     .blk-body.is-folded {
       max-height: 20em; overflow: hidden;
       mask-image: linear-gradient(#000 65%, transparent); -webkit-mask-image: linear-gradient(#000 65%, transparent);
     }
-    .blk-img { aspect-ratio: 3 / 2; margin-top: 10px; }
-    .blk-body :global(table) { font-size: 14px !important; }
-    .blk-body :global(:is(td, th)) { padding: 10px 6px !important; }
-    .blk-body :global(:is(td, th):first-child) { padding-left: 0 !important; }
-    .blk-body :global(:is(td, th):last-child) { padding-right: 0 !important; white-space: nowrap; }
+    .blk-img { aspect-ratio: 3 / 2; }
+    .blk-body :global(table) { font-size: 15px !important; border-spacing: 0 6px; }
+    .blk-body :global(th) { padding: 0 8px 2px !important; }
+    .blk-body :global(td) { padding: 12px 8px !important; }
+    .blk-body :global(:is(td, th):first-child) { padding-left: 14px !important; }
+    .blk-body :global(:is(td, th):last-child) { padding-right: 14px !important; }
+    .blk-body :global(td:last-child strong) { font-size: 20px; }
   }
   @media (min-width: 601px) { .blk-more { display: none; } }
 </style>

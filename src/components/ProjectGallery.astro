@@ -3,7 +3,7 @@
  * ProjectGallery.astro — thư viện ảnh công trình cho projects/[slug].
  * Lưới thumbnail → click mở native <dialog> lightbox (focus-trap + Esc + backdrop
  * miễn phí từ browser) với prev/next + phím mũi tên + trả focus về trigger.
- * Self-contained, studio-styled. Chỉ render khi có ảnh. 0 dependency, CSP không đổi.
+ * Kiểu theo trang chủ mới: đặt trong .hm, ảnh mở dần khi cuộn tới. Chỉ render khi có ảnh. 0 dependency, CSP không đổi.
  *
  * gallery item: { src: Unsplash ID | '/uploads/...', alt? }
  */
@@ -23,22 +23,25 @@ const thumb = (s: string) => (isLocal(s) ? s : img(s, 1000, '4/3'));
 const full = (s: string) => (isLocal(s) ? s : img(s, 2000, '16/9'));
 ---
 {items.length > 0 && (
-  <section class="pg" aria-label={label} style="padding: 0 var(--pad-x) var(--pad-section);">
-    <div class="pg__label">{label}</div>
+  <section class="pg hm-wrap" aria-label={label}>
+    <h2 class="pg__label hm-rv">{label}</h2>
     <div class="pg__grid">
       {items.map((it, i) => (
-        <button type="button" class="pg__cell" data-pg-open={i} aria-label={`Phóng to ảnh ${i + 1}`}>
-          <img
-            src={thumb(it.src)}
-            srcset={uploadSrcset(it.src)}
-            sizes="(max-width: 768px) 50vw, 400px"
-            data-pg-full={full(it.src)}
-            style={uploadBg(it.src) || undefined}
-            alt={it.alt?.trim() ? it.alt : `${projectName} · ảnh ${i + 1}`}
-            loading="lazy"
-            decoding="async"
-          />
-        </button>
+        <div class="pg__it">
+          <div class="hm-im pg__im" style={uploadBg(it.src) || undefined}>
+            <button type="button" class="pg__cell" data-pg-open={i} data-cursor="xem" aria-label={`Phóng to ảnh ${i + 1}`}>
+              <img
+                src={thumb(it.src)}
+                srcset={uploadSrcset(it.src)}
+                sizes="(max-width: 700px) 92vw, (max-width: 1240px) 50vw, 600px"
+                data-pg-full={full(it.src)}
+                alt={it.alt?.trim() ? it.alt : `${projectName} · ảnh ${i + 1}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+        </div>
       ))}
     </div>
   </section>
@@ -55,44 +58,38 @@ const full = (s: string) => (isLocal(s) ? s : img(s, 2000, '16/9'));
 )}
 
 <style>
-  .pg__label {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--earth);
-    border-top: 1px solid var(--ink);
-    padding-top: 28px;
-    margin-bottom: 28px;
+  /* Kiểu trang chủ mới (14/12/2026): PHẢI nằm trong .hm. Ảnh mở dần khi cuộn tới (.hm-im), xếp nhịp 2 ảnh lớn rồi 3 ảnh nhỏ. */
+  .pg { padding-bottom: clamp(24px, 3vw, 40px); }
+  .pg__label { margin-bottom: clamp(24px, 3vw, 40px); }
+  .pg__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); }
+  .pg__it { grid-column: span 2; min-width: 0; }
+  .pg__it:nth-child(5n + 1), .pg__it:nth-child(5n + 2) { grid-column: span 3; }
+  .pg__im { aspect-ratio: 4 / 3; }
+  .pg__it:nth-child(5n + 1) .pg__im, .pg__it:nth-child(5n + 2) .pg__im { aspect-ratio: 3 / 2; }
+  /* Ảnh lẻ cuối cùng đứng một mình thì cho rộng hết hàng. */
+  .pg__it:last-child:nth-child(5n + 1) { grid-column: 1 / -1; }
+  .pg__it:last-child:nth-child(5n + 1) .pg__im { aspect-ratio: 16 / 9; }
+  .pg__it:last-child:nth-child(5n + 3) { grid-column: 1 / -1; }
+  .pg__it:last-child:nth-child(5n + 3) .pg__im { aspect-ratio: 16 / 9; }
+  .pg__it:nth-last-child(2):nth-child(5n + 3), .pg__it:last-child:nth-child(5n + 4) { grid-column: span 3; }
+  /* Ảnh cùng hàng hiện lần lượt. */
+  .pg__it:nth-child(5n + 2) .pg__im, .pg__it:nth-child(5n + 4) .pg__im { transition-delay: .12s !important; }
+  .pg__it:nth-child(5n + 5) .pg__im { transition-delay: .24s !important; }
+  .pg__cell { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .pg__cell:focus-visible { outline: 2px solid var(--hm-acc, #BD6B4C); outline-offset: -4px; }
+  :global(.hm-js .hm) .pg__im.is-in:hover img { transform: scale(1.045); }
+  @media (max-width: 700px) {
+    .pg__grid { grid-template-columns: 1fr 1fr; }
+    .pg__it, .pg__it:nth-child(5n + 2), .pg__it:nth-last-child(2):nth-child(5n + 3), .pg__it:last-child:nth-child(5n + 4) { grid-column: span 1; }
+    .pg__it:nth-child(5n + 1), .pg__it:last-child:nth-child(5n + 3) { grid-column: 1 / -1; }
+    .pg__it .pg__im, .pg__it:nth-child(5n + 2) .pg__im { aspect-ratio: 1 / 1; }
+    .pg__it:nth-child(5n + 1) .pg__im { aspect-ratio: 4 / 3; }
+    .pg__it:nth-child(5n + 4) .pg__im, .pg__it:nth-child(5n + 5) .pg__im { transition-delay: 0s !important; }
+    .pg__it:nth-child(5n + 3) .pg__im, .pg__it:nth-child(5n + 5) .pg__im { transition-delay: .12s !important; }
+    .pg__it:nth-child(5n + 2) .pg__im { transition-delay: 0s !important; }
   }
-  .pg__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .pg__cell {
-    display: block;
-    padding: 0;
-    border: 0;
-    background: var(--bone);
-    cursor: zoom-in;
-    overflow: hidden;
-    border-radius: 2px;
-    aspect-ratio: 4 / 3;
-  }
-  .pg__cell img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-  .pg__cell:hover img { transform: scale(1.04); }
-  .pg__cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
-    .pg__cell img { transition: none; }
-    .pg__cell:hover img { transform: none; }
-  }
-  @media (max-width: 768px) {
-    .pg__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    :global(.hm-js .hm) .pg__im.is-in:hover img { transform: none; }
   }
 
   /* Lightbox */
@@ -111,7 +108,7 @@ const full = (s: string) => (isLocal(s) ? s : img(s, 2000, '16/9'));
     box-shadow: var(--shop-shadow-modal);
     background: var(--bone);
   }
-  .pglb__cap { color: var(--shop-bg); font: 400 13px/1.4 var(--font-mono, sans-serif); text-align: center; max-width: 70ch; }
+  .pglb__cap { color: var(--shop-bg); font: 400 14px/1.4 var(--hm-font, sans-serif); text-align: center; max-width: 70ch; }
   .pglb__cap:empty { display: none; }
   .pglb__close {
     position: fixed; top: 18px; right: 18px; z-index: 2;

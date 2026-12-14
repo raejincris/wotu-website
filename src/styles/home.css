@@ -84,6 +84,8 @@
 .hm .hm-prose > * + * { margin-top: 1.1em; }
 .hm .hm-prose h2 { margin-top: 2em; font-size: clamp(24px, 2.6vw, 34px); }
 .hm .hm-prose h3 { margin-top: 1.6em; font-size: clamp(20px, 2vw, 24px); }
+/* Trong thân bài, <em> là chữ nghiêng thường (Cormorant vì Be Vietnam Pro không nạp bản nghiêng), không phải chỗ nhấn màu đất. */
+.hm .hm-prose em { font-size: 1.08em; font-weight: 400; color: inherit; }
 .hm .hm-prose a { color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
 /* Thẻ nền mềm (không viền, không bóng). */
 .hm .hm-card { padding: clamp(22px, 3vw, 36px); border-radius: 18px; background: var(--hm-soft); }

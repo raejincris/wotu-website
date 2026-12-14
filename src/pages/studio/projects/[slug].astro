@@ -4,15 +4,13 @@ import { getVisibleProjects } from '../../../lib/projects';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/shop/Nav.astro';
 import Footer from '../../../components/shop/Footer.astro';
-import Placeholder from '../../../components/Placeholder.astro';
-import Reveal from '../../../components/Reveal.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import ProjectItem from '../../../components/ProjectItem.astro';
-import ArticleProgress from '../../../components/ArticleProgress.astro';
+import TheCongTrinh from '../../../components/trang-con/cong-trinh/TheCongTrinh.astro';
 import ShareRow from '../../../components/ShareRow.astro';
 import ProjectGallery from '../../../components/ProjectGallery.astro';
 import CompareImages from '../../../components/CompareImages.astro';
-import QuoteForm from '../../../components/shop/QuoteForm.astro';
+import FormBuoc from '../../../components/home/FormBuoc.astro';
+import { uploadSrcset, uploadBg } from '../../../lib/upload-srcset';
 import { img } from '../../../lib/unsplash';
 import site from '../../../data/site.yml';
 
@@ -68,6 +66,16 @@ const ogImage = heroPhoto
       ? new URL(heroPhoto, Astro.site).href
       : img(heroPhoto, 1200, '16/9'))
   : undefined;
+const heroLocal = !!heroPhoto && (heroPhoto.startsWith('/') || heroPhoto.startsWith('http'));
+const heroSrc = heroPhoto ? (heroLocal ? heroPhoto : img(heroPhoto, 2000, '16/9')) : undefined;
+// Dải thông số: đúng những trường cột thông tin cũ đang hiện, không thêm. `so`: giá trị là con số → chữ số Cormorant.
+const thongSo = ([
+  ['Chi phí', p.cost, true],
+  ['Thời gian thi công', p.duration, true],
+  ['Hoàn thành', p.year ? String(p.year) : '', true],
+  ['Hạng mục', p.cat, false],
+  ['Địa điểm', p.loc, false],
+] as [string, string | undefined, boolean][]).filter(([, v]) => v);
 // Meta cho Pagefind → /tim-kiem hiện nhãn loại. KHÔNG nhồi `, image:URL` vào cùng
 // attribute: Pagefind không tách cặp thứ 2 khi value chứa `://` → cả chuỗi rơi vào
 // `type` (nhãn in nguyên URL, không ngắt dòng → tràn ngang). Thumbnail đã có sẵn từ
@@ -75,191 +83,218 @@ const ogImage = heroPhoto
 ---
 <BaseLayout title={p.metaTitle ?? `${p.name} · WOTU`} description={p.excerpt} ogImage={ogImage} schemaType="project">
   <Nav />
-  <ArticleProgress />
-  <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects/' }, { name: p.name }]} />
+  <div class="hm ctp">
+    <div data-bg="#FBF7F0">
+      <Breadcrumb items={[{ name: 'Về WOTU', href: '/studio/' }, { name: 'Dự án', href: '/studio/projects/' }, { name: p.name }]} />
 
-  <header style="padding: 40px var(--pad-x) 64px;"
-    data-pagefind-meta="type:Dự án" data-pagefind-filter="type:Dự án">
-    {/* Bỏ nhãn "DỰ ÁN 016 · hạng mục" (13/12/2026): số thứ tự không có nghĩa với khách, hạng mục đã ở cột thông tin. */}
-    <h1 style="font-family: var(--font-display); font-weight: 400; font-size: clamp(37px, 5.1vw, 73px); line-height: 1.0; letter-spacing: -0.02em; color: var(--shop-ink); max-width: 18ch; text-wrap: balance;">
-      {p.name}
-    </h1>
-    <p style="margin-top: 20px; font-size: 18px; line-height: 1.5; color: var(--shop-ink-soft);">
-      {p.loc}{p.cost && <> · {p.cost}</>}
-    </p>
-  </header>
+      <header class="hm-wrap ctp-top" data-pagefind-meta="type:Dự án" data-pagefind-filter="type:Dự án">
+        <h1 class="hm-rv">{p.name}</h1>
+        <p class="hm-lead hm-rv">{p.loc}{p.cost && <> · {p.cost}</>}</p>
+      </header>
 
-  <Reveal variant="reveal-img" delay={150} style="padding: 0 var(--pad-x);">
-    <Placeholder
-      label={`${p.cat.toUpperCase()} · ${p.id}`}
-      ratio="16/9"
-      tone={p.tone}
-      photo={p.photoDetail ?? p.photo}
-      alt={p.photoAlt ?? p.name}
-      sizes="100vw"
-    />
-  </Reveal>
-
-  <article class="project-body" style="padding: var(--pad-section) var(--pad-x);">
-    <div class="project-meta-grid" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--gap); align-items: start; max-width: 1280px; margin: 0 auto;">
-      {/* Cột thông tin: ô nền thay các đường kẻ (13/12/2026). */}
-      <aside class="pm" style="font-size: 16px; color: var(--shop-ink); line-height: 1.6; background: var(--shop-bg-soft); border-radius: var(--shop-radius-lg); padding: 24px;">
-        <div style="margin-bottom: 20px;">
-          <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Hạng mục</div>
-          <div style="color: var(--shop-ink); font-weight: 600;">{p.cat}</div>
-        </div>
-        <div style="margin-bottom: 20px;">
-          <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Địa điểm</div>
-          <div style="color: var(--shop-ink); font-weight: 600;">{p.loc}</div>
-        </div>
-        {p.year && (
-          <div>
-            <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">Hoàn thành</div>
-            <div style="color: var(--shop-ink); font-weight: 600;">{p.year}</div>
+      {heroSrc && (
+        <div class="ctp-hero">
+          <div class="hm-im ctp-hero-im" style={heroLocal ? uploadBg(heroPhoto) || undefined : undefined}>
+            <img src={heroSrc} srcset={heroLocal ? uploadSrcset(heroPhoto) : undefined} sizes="100vw" alt={p.photoAlt ?? p.name} loading="eager" fetchpriority="high" decoding="async" />
           </div>
+        </div>
+      )}
+
+      {/* Dải thông số: chữ số Cormorant lớn, thay cột thông tin bên trái (14/12/2026). */}
+      <div class="hm-wrap">
+        <dl class="pm ctp-so">
+          {thongSo.map(([k, v, so]) => (
+            <div class:list={['hm-rv', { 'ctp-so-rong': so && (v ?? '').length > 8 }]}>
+              <dt>{k}</dt>
+              <dd class:list={[so ? 'hm-num ctp-so-n' : 'ctp-so-t']}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <article class="project-body hm-wrap">
+        <div class="hm-prose">
+          <Content />
+        </div>
+      </article>
+
+      {p.compare && <div class="hm-wrap ctp-cmp"><CompareImages heading={p.compare.heading} pairs={p.compare.pairs} /></div>}
+
+      <ProjectGallery items={p.gallery} projectName={p.name} />
+
+      {/* Chia sẻ đặt sau ảnh: khách xem nhà trước, chia sẻ khi đã xem xong. */}
+      <div class="hm-wrap ctp-share">
+        <ShareRow url={canonical} title={p.name} />
+      </div>
+
+      {related.length > 0 && (
+        <section class="hm-wrap ctp-khac">
+          <h2 class="hm-rv">Công trình khác</h2>
+          <div class="related-grid">
+            {related.map((r) => (
+              <div class="ctp-khac-o">
+                <TheCongTrinh slug={r.slug} name={r.name} cat={r.cat} loc={r.loc} photo={r.photo} alt={r.photoAlt ?? `${r.name} · ${r.cat}`} sizes="(max-width: 820px) 92vw, 400px" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="hm-wrap ctp-cuoi">
+        {(prevProj || nextProj) && (
+          <nav class="proj-nav" aria-label="Dự án khác">
+            {prevProj ? (
+              <a class="proj-nav__item" href={`/studio/projects/${prevProj.id}/`}>
+                <span class="proj-nav__title"><span aria-hidden="true">← </span><span class="sr-only">Dự án trước: </span>{prevProj.data.name}</span>
+              </a>
+            ) : <span />}
+            {nextProj ? (
+              <a class="proj-nav__item proj-nav__item--next" href={`/studio/projects/${nextProj.id}/`}>
+                <span class="proj-nav__title"><span class="sr-only">Dự án sau: </span>{nextProj.data.name}<span aria-hidden="true"> →</span></span>
+              </a>
+            ) : <span />}
+          </nav>
         )}
-        {[['Thời gian thi công', p.duration], ['Chi phí', p.cost]].filter(([, v]) => v).map(([k, v]) => (
-          <div style="margin-top: 20px;">
-            <div style="color: var(--shop-ink-soft); font-size: 14px; margin-bottom: 2px;">{k}</div>
-            <div style="color: var(--shop-ink); font-weight: 600;">{v}</div>
+        <a class="ctp-ve" href="/studio/projects/">← Tất cả công trình</a>
+      </div>
+
+      {/* Lời dẫn vào form hỏi giá: chỉ nêu số có trong `cost`/`duration`. */}
+      <section class="hm-wrap ctp-hoi" aria-labelledby="hoi-gia-h">
+        <div class="hm-card ctp-hoi-in">
+          <h2 id="hoi-gia-h" class="hm-rv">Nhà bạn giống căn này?</h2>
+          <div class="hm-rv">
+            {tomTat && <p class="ask-sum">{tomTat}</p>}
+            <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích, hiện trạng và ngân sách nhà bạn, rồi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
+            <a class="ask-zalo" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh mặt bằng qua Zalo</a>
           </div>
-        ))}
-      </aside>
-      <div style="font-family: var(--font-sans); font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 64ch;">
-        <Content />
-      </div>
+        </div>
+      </section>
     </div>
-  </article>
 
-  {p.compare && <CompareImages heading={p.compare.heading} pairs={p.compare.pairs} />}
-
-  <ProjectGallery items={p.gallery} projectName={p.name} />
-
-  {/* Chia sẻ đặt sau ảnh: khách xem nhà trước, chia sẻ khi đã xem xong. */}
-  <div style="padding: 0 var(--pad-x) 56px;">
-    <ShareRow url={canonical} title={p.name} />
+    {/* Form 3 bước chung. Chủ đề (tên công trình + chi phí) điền sẵn qua sự kiện `wotu:quote`, xem <script> cuối file. */}
+    <div id="hoi-gia" data-hoi-gia-topic={hoiGiaTopic}>
+      <FormBuoc subject={`[WOTU] Hỏi giá giống ${p.name}`} />
+    </div>
   </div>
-
-  <section class="ask" id="hoi-gia" aria-labelledby="hoi-gia-h">
-    <div class="ask-in">
-      <div>
-        <h2 id="hoi-gia-h">Nhà bạn giống căn này?</h2>
-        {tomTat && <p class="ask-sum">{tomTat}</p>}
-        <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích, hiện trạng và ngân sách nhà bạn, rồi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
-        <a class="ask-zalo" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh mặt bằng qua Zalo</a>
-      </div>
-      <QuoteForm subject={`[WOTU] Hỏi giá giống ${p.name}`} topic={hoiGiaTopic} />
-    </div>
-  </section>
-
-  {related.length > 0 && (
-    <section style="padding: 0 var(--pad-x) var(--pad-section);">
-      <h2 style="font-family: var(--shop-serif); font-weight: 400; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.1; margin: 0 0 32px;">
-        Công trình khác
-      </h2>
-      <div class="related-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
-        {related.map((r, i) => <ProjectItem p={r} delay={i * 80} />)}
-      </div>
-    </section>
-  )}
-
-  {(prevProj || nextProj) && (
-    <nav class="proj-nav" aria-label="Dự án khác" style="padding: 0 var(--pad-x) 24px;">
-      {prevProj ? (
-        <a class="proj-nav__item" href={`/studio/projects/${prevProj.id}/`}>
-          <span class="proj-nav__title"><span aria-hidden="true">← </span><span class="sr-only">Dự án trước: </span>{prevProj.data.name}</span>
-        </a>
-      ) : <span />}
-      {nextProj ? (
-        <a class="proj-nav__item proj-nav__item--next" href={`/studio/projects/${nextProj.id}/`}>
-          <span class="proj-nav__title"><span class="sr-only">Dự án sau: </span>{nextProj.data.name}<span aria-hidden="true"> →</span></span>
-        </a>
-      ) : <span />}
-    </nav>
-  )}
-
-  <section style="padding: 0 var(--pad-x) var(--pad-section);">
-    <a href="/studio/projects/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; font-size: 16px; font-weight: 600; color: var(--shop-ink); text-decoration: underline; text-underline-offset: 4px;">← Tất cả công trình</a>
-  </section>
 
   <Footer />
 </BaseLayout>
 
+<script>
+  // Điền sẵn chủ đề vào form 3 bước (FormBuoc nghe `wotu:quote` và ghi vào trường ẩn `message` có data-quote-topic).
+  const box = document.getElementById('hoi-gia');
+  const topic = box?.dataset.hoiGiaTopic ?? '';
+  if (box && topic) {
+    const fill = () => {
+      const input = box.querySelector<HTMLInputElement>('[data-quote-topic]');
+      if (input && input.value !== topic) document.dispatchEvent(new CustomEvent('wotu:quote', { detail: topic }));
+      // Dự phòng nếu form chưa kịp gắn bộ nghe: ghi thẳng vào trường ẩn để thư gửi đi vẫn có chủ đề.
+      if (input && !input.value) input.value = topic;
+    };
+    fill();
+    if (document.readyState !== 'complete') {
+      document.addEventListener('DOMContentLoaded', fill, { once: true });
+      window.addEventListener('load', fill, { once: true });
+    }
+  }
+</script>
+
 <style>
-  /* QuoteForm viết theo token --shop-*; Studio không có nên ánh xạ sang token Studio ngay tại đây. */
-  .ask {
-    --shop-bg: var(--bone); --shop-bg-card: #FFFFFF; --shop-bg-soft: var(--linen);
-    --shop-ink: var(--ink); --shop-ink-soft: var(--earth);
-    --shop-accent-deep: var(--accent-deep); --shop-accent-2-deep: #4E6F5D; --shop-sans: var(--font-sans);
-    padding: 0 var(--pad-x) var(--pad-section); scroll-margin-top: 90px;
-  }
-  .ask-in {
-    max-width: 1280px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); background: var(--linen);
-    display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px clamp(32px, 5vw, 72px); align-items: start;
-  }
-  .ask h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(29px, 3.9vw, 48px); line-height: 1.05; color: var(--bark); margin-bottom: 20px; }
-  .ask p { font-family: var(--font-sans); font-size: 17px; line-height: 1.65; color: var(--earth); max-width: 46ch; margin-bottom: 14px; }
-  .ask .ask-sum { color: var(--ink); font-weight: 600; }
-  .ask-zalo {
-    display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;
-    font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--ink);
-    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-  }
-  .ask-zalo:hover { color: var(--accent-deep); }
-  @media (max-width: 860px) { .ask-in { grid-template-columns: 1fr; } }
-  .proj-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  /* Ô nền thay viền 1px (13/12/2026). */
-  .proj-nav__item {
-    display: flex;
-    flex-direction: column;
-    padding: 20px 22px;
-    background: var(--shop-bg-soft);
-    border-radius: var(--shop-radius);
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .proj-nav__item:hover { background: var(--shop-warm-soft); }
+  /* Đường dẫn: component cũ (giữ để phát JSON-LD BreadcrumbList), chỉnh về kiểu .hm-crumb của trang chủ. */
+  .ctp :global(.breadcrumb) { max-width: 1240px !important; margin-inline: auto; padding: clamp(40px, 7vw, 104px) var(--hm-pad) 0; }
+  .ctp :global(.breadcrumb ol) { font-family: var(--hm-font); font-size: 14px; color: var(--hm-ink2); gap: 4px 10px; }
+  .ctp :global(.breadcrumb li) { gap: 10px; }
+  .ctp :global(.breadcrumb a) { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); padding-block: 12px; margin-block: -12px; }
+  .ctp :global(.breadcrumb [aria-current="page"]) { color: var(--hm-ink2); }
+  .ctp :global(.breadcrumb .sep) { color: inherit; opacity: .5; }
+
+  .ctp-top { padding-block: clamp(20px, 3vw, 40px) clamp(28px, 4vw, 56px); }
+  .ctp-top h1 { font-size: clamp(34px, 5.2vw, 72px); line-height: 1.06; max-width: 18ch; }
+  .ctp-top .hm-lead { margin-top: clamp(16px, 2vw, 28px); max-width: 56ch; }
+
+  /* Ảnh đầu trang: rộng hơn khung chữ, gần tràn màn. */
+  .ctp-hero { max-width: 1640px; margin-inline: auto; padding-inline: clamp(12px, 2.4vw, 32px); }
+  .ctp-hero-im { aspect-ratio: 16 / 9; border-radius: clamp(14px, 1.8vw, 26px); }
+  @media (max-width: 700px) { .ctp-hero-im { aspect-ratio: 4 / 3; } }
+
+  /* Dải thông số. */
+  .ctp-so { display: flex; flex-wrap: wrap; gap: clamp(24px, 3.4vw, 44px) clamp(28px, 3.4vw, 48px); margin: 0; padding-block: clamp(36px, 5vw, 72px); }
+  .ctp-so > div { min-width: 0; max-width: 100%; }
+  .ctp-so dt { font-size: 14px; color: var(--hm-ink2); }
+  .ctp-so dd { margin: 8px 0 0; text-wrap: balance; }
+  .ctp-so .ctp-so-n { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.02; color: var(--hm-deep); }
+  .ctp-so-t { font-size: clamp(18px, 1.7vw, 22px); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; padding-top: clamp(6px, 1.2vw, 16px); max-width: 18ch; }
+
+  /* Thân bài: trang để đọc, giữ tĩnh. */
+  .project-body { padding-block: clamp(8px, 2vw, 24px) clamp(56px, 8vw, 110px); }
+  .project-body .hm-prose { margin-inline: auto; }
+  .project-body :global(p) { margin-bottom: 0; }
+  .project-body :global(strong) { font-weight: 600; }
+  .project-body :global(img) { max-width: 100%; height: auto; border-radius: 14px; }
+  .project-body :global(ul), .project-body :global(ol) { padding-left: 1.2em; }
+  .project-body :global(li + li) { margin-top: .4em; }
+  /* Bảng: bậc nền thay đường kẻ. */
+  .project-body :global(table) { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .project-body :global(th), .project-body :global(td) { padding: 12px 14px; text-align: left; vertical-align: top; }
+  .project-body :global(th) { font-weight: 600; background: var(--hm-soft); }
+  .project-body :global(th:first-child) { border-radius: 12px 0 0 12px; }
+  .project-body :global(th:last-child) { border-radius: 0 12px 12px 0; }
+  .project-body :global(tbody tr:nth-child(even) td) { background: color-mix(in oklab, var(--hm-soft) 55%, transparent); }
+  .project-body :global(td:last-child) { white-space: nowrap; }
+
+  /* So sánh bản 3D và ảnh thật: component dùng chung với trang dịch vụ, ở đây chỉ chỉnh kiểu. */
+  .ctp-cmp { padding-bottom: clamp(56px, 8vw, 110px); }
+  .ctp .ctp-cmp :global(.cmp) { padding: 0; scroll-margin-top: 100px; }
+  .ctp .ctp-cmp :global(.cmp h2) { font-family: var(--hm-font); font-weight: 500; font-size: clamp(26px, 3.3vw, 44px); line-height: 1.12; letter-spacing: -.035em; color: inherit; border: 0; padding: 0; margin: 0 0 clamp(24px, 3vw, 40px); }
+  .ctp .ctp-cmp :global(.cmp__imgs) { max-width: none; gap: clamp(10px, 1.6vw, 24px); }
+  .ctp .ctp-cmp :global(.cmp img) { border-radius: 18px; }
+  .ctp .ctp-cmp :global(.cmp figcaption) { font-family: var(--hm-font); font-size: 15px; font-weight: 500; color: var(--hm-ink2); }
+  .ctp .ctp-cmp :global(.cmp__note) { font-size: 16px; color: var(--hm-ink2); }
+  .ctp .ctp-cmp :global(.cmp__note a) { color: var(--hm-deep); }
+
+  .ctp-share { padding-block: clamp(28px, 4vw, 48px) clamp(64px, 8vw, 120px); }
+  .ctp-share :global(.share-row) { font-family: var(--hm-font); }
+  .ctp-share :global(.share-row__label) { color: var(--hm-ink2); }
+  .ctp-share :global(.share-row__btn) { background: var(--hm-soft); color: var(--hm-ink); font-weight: 500; }
+
+  .ctp-khac { padding-bottom: clamp(48px, 6vw, 88px); }
+  .ctp-khac h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+  .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 5vw, 56px) clamp(20px, 3vw, 40px); }
+  .ctp-khac-o { min-width: 0; }
+  .ctp-khac-o:nth-child(2) :global(.hm-im), .ctp-khac-o:nth-child(2) :global(.hm-rv) { transition-delay: .12s !important; }
+  .ctp-khac-o:nth-child(3) :global(.hm-im), .ctp-khac-o:nth-child(3) :global(.hm-rv) { transition-delay: .24s !important; }
+  .ctp-khac :global(.tct-ten) { font-size: clamp(20px, 1.9vw, 24px); }
+
+  .ctp-cuoi { padding-bottom: clamp(56px, 8vw, 110px); }
+  .proj-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .proj-nav__item { display: flex; flex-direction: column; justify-content: center; min-height: 72px; padding: 20px 24px; background: var(--hm-soft); border-radius: 18px; color: inherit; text-decoration: none; transition: background-color var(--hm-t1), transform var(--hm-t1) var(--hm-e); }
+  .proj-nav__item:hover { background: color-mix(in oklab, var(--hm-peach) 45%, var(--hm-soft)); }
+  .proj-nav__item:active { transform: scale(.985); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .proj-nav__item--next { text-align: right; align-items: flex-end; }
-  .proj-nav__dir {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--earth);
-  }
-  .proj-nav__title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(18px, 1.9vw, 22px);
-    line-height: 1.15;
-    color: var(--bark);
-  }
+  .proj-nav__title { font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.25; letter-spacing: -.02em; }
+  .ctp-ve { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; font-size: 16px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Lời dẫn vào form. */
+  .ctp-hoi { padding-bottom: clamp(56px, 8vw, 110px); }
+  .ctp-hoi-in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 6vw, 96px); align-items: start; padding: clamp(28px, 4.4vw, 64px); border-radius: 22px; }
+  .ctp-hoi p { font-size: 17px; line-height: 1.65; color: var(--hm-ink2); max-width: 46ch; }
+  .ctp-hoi p + p { margin-top: 14px; }
+  .ctp-hoi .ask-sum { color: var(--hm-ink); font-weight: 600; }
+  .ask-zalo { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
+  #hoi-gia { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) { .related-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 820px) { .ctp-hoi-in { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
+    .related-grid { grid-template-columns: 1fr; }
+    .ctp-khac-o :global(.hm-im), .ctp-khac-o :global(.hm-rv) { transition-delay: 0s !important; }
     .proj-nav { grid-template-columns: 1fr; }
     .proj-nav__item--next { text-align: left; align-items: flex-start; }
-  }
-  .project-body :global(p) { margin-bottom: 1.4em; }
-  .project-body :global(a) {
-    color: var(--accent-deep);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-  .project-body :global(table) { width: 100%; border-collapse: collapse; margin: 0.8em 0 1.8em; font-size: 0.92em; line-height: 1.5; }
-  .project-body :global(th), .project-body :global(td) { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .project-body :global(th) { border-bottom-color: var(--ink); font-weight: 600; }
-  .project-body :global(td:last-child) { white-space: nowrap; }
-  @media (max-width: 900px) {
-    .related-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
-  }
-  @media (max-width: 768px) {
-    .project-meta-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
-    /* Thông tin công trình: hai cột cho gọn, chữ vào bài sớm hơn */
-    .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-    .pm > div { margin: 0 !important; }
-    .related-grid { grid-template-columns: 1fr !important; }
+    .ctp-so { display: grid; grid-template-columns: 1fr 1fr; }
+    .ctp-so .ctp-so-rong { grid-column: 1 / -1; }
+    .project-body :global(table) { font-size: 15px; }
+    .project-body :global(th), .project-body :global(td) { padding: 10px; }
+    .project-body :global(td:last-child) { white-space: normal; }
   }
 </style>

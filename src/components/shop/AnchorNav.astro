@@ -20,26 +20,34 @@ const { items, label = 'Trong trang này', style } = Astro.props;
 <style>
   /* Heading đích không bị menu + thanh neo che khi nhảy tới. */
   :global(html) { scroll-padding-top: 124px; }
+  /* Thanh có nền riêng nên tự giữ màu chữ (trang .hm đổi màu chữ khi tới khối nền tối).
+     Biến --hm-* chỉ có trong .hm; ngoài .hm rơi về biến --shop-*. */
   .anchor-nav {
     position: sticky; top: 65px; z-index: 40;
     /* Bậc nền thay đường kẻ: thanh neo tách khỏi menu và nội dung. */
-    background: var(--shop-bg-soft);
+    background: var(--hm-soft, var(--shop-bg-soft)); color: #2A2520;
   }
+  :global(.hm) .anchor-nav > .container { max-width: 1240px; padding-inline: var(--hm-pad); }
   ul {
     list-style: none; margin: 0; padding: 0; display: flex; gap: 4px;
     overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   ul::-webkit-scrollbar { display: none; }
   a {
-    display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px;
-    font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--shop-ink-soft);
-    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px;
+    font-size: 14px; font-weight: 500; white-space: nowrap; color: #524A43; text-decoration: none;
+    transition: color var(--hm-t1, .25s);
   }
   li:first-child a { padding-left: 0; }
-  a:hover { color: var(--shop-ink); }
-  a[aria-current='true'] { color: var(--shop-accent-deep); border-bottom-color: currentColor; }
+  a:hover { color: #2A2520; }
+  /* Mục đang xem: vạch bo tròn dưới chữ (không dùng viền). */
+  a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 2px; background: #94543D; transform: scaleX(0); transform-origin: left; transition: transform var(--hm-t2, .6s) var(--hm-e, ease); }
+  li:first-child a::after { left: 0; }
+  a[aria-current='true'] { color: #94543D; }
+  a[aria-current='true']::after { transform: scaleX(1); }
   /* Điện thoại: 5 mục vừa một hàng 390px, không phải trượt ngang (trượt thì mục đầu dồn sát mép). */
-  @media (max-width: 600px) { ul { gap: 0; } a { padding: 0 9px; } }
+  @media (max-width: 600px) { ul { gap: 0; } a { padding: 0 9px; } a::after { left: 9px; right: 9px; } }
+  @media (prefers-reduced-motion: reduce) { a, a::after { transition: none; } }
 </style>
 
 <script>

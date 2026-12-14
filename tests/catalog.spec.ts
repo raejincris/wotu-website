@@ -50,12 +50,16 @@ test('"Báo giá mẫu này" điền sẵn tên mẫu vào form; gửi (mock) �
   await page.route('https://challenges.cloudflare.com/**', (r) => r.abort());
   await page.goto('/san-pham/ke-tv/');
   await page.locator('[data-pick="Kệ treo vân gỗ trên kính xanh"]').click();
-  const form = page.locator('form[data-quote-form]');
-  await expect(form.locator('[data-quote-topic-view]')).toHaveText('Mẫu: Kệ treo vân gỗ trên kính xanh');
+  // Form 3 bước dùng chung (14/12/2026): chủ đề hiện ở dòng "Đã kèm", đi 3 bước rồi gửi.
+  const form = page.locator('#contact form[data-fb]');
+  await expect(form.locator('[data-quote-topic-view]')).toContainText('Mẫu: Kệ treo vân gỗ trên kính xanh');
+  await form.locator('.fb-need').first().click();
+  await form.locator('[data-fb-next]').click();
+  await form.locator('[data-fb-next]').click();
   await form.locator('[name="name"]').fill('Khách thử');
   await form.locator('[name="phone"]').fill('0900 000 000');
   await form.locator('button[type="submit"]').click();
-  await expect(form.locator('[data-quote-status]')).toContainText('đã nhận được', { timeout: 10_000 });
+  await expect(form).toHaveAttribute('data-sent', '1', { timeout: 10_000 });
   expect(sent).toHaveLength(1);
   expect(sent[0].message).toContain('Kệ treo vân gỗ trên kính xanh');
 });

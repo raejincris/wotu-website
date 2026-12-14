@@ -224,7 +224,7 @@ test.describe('8 · /studio/ — trang Về WOTU', () => {
     }
     await expect(page.locator('header.hn')).toBeAttached();
     await expect(page.locator('.shop-footer')).toBeAttached();
-    await expect(page.locator('#contact form[data-quote-form]')).toHaveCount(1);
+    await expect(page.locator('#contact form[data-fb]')).toHaveCount(1);
     await expect(page.locator('[name="email"]')).toHaveCount(0);
     await expect(page.locator('#wotu-tweaks')).toHaveCount(0);
   });
@@ -395,7 +395,7 @@ test.describe('11 · Studio mobile menu', () => {
 test.describe('12 · /studio/ form báo giá', () => {
   test('tên + số điện thoại bắt buộc, không có ô email, có honeypot và subject riêng', async ({ page }) => {
     await page.goto('/studio/');
-    const form = page.locator('#contact form[data-quote-form]');
+    const form = page.locator('#contact form[data-fb]');
     await expect(form.locator('[name="name"]')).toHaveAttribute('required', '');
     await expect(form.locator('[name="phone"]')).toHaveAttribute('required', '');
     await expect(form.locator('[name="email"]')).toHaveCount(0);
@@ -556,10 +556,11 @@ test.describe('15 · Reveal animations & accessibility', () => {
     await page.goto('/studio/projects/');
     await page.waitForLoadState('domcontentloaded');
     await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
-    const reveals = await page.locator('[data-reveal]').all();
+    // Từ 14/12/2026 trang con dùng hệ hiện dần của trang chủ (.hm-rv, .hm-im): giảm chuyển động thì hiện ngay.
+    const reveals = await page.locator('.hm .hm-rv, .hm .hm-im').all();
     expect(reveals.length).toBeGreaterThan(0);
     for (const el of reveals) {
-      await expect(el).toHaveClass(/is-visible/);
+      await expect(el).toHaveCSS('opacity', '1');
     }
   });
 
@@ -621,8 +622,8 @@ test.describe('22 · Studio reading & gallery', () => {
 
   test('Về WOTU: số hotline và Zalo bấm được ngay ở khối liên hệ', async ({ page }) => {
     await page.goto('/studio/');
-    await expect(page.locator('#contact a[href^="tel:"]')).toHaveCount(1);
-    await expect(page.locator('#contact a[href*="zalo.me"]')).toHaveCount(1);
+    await expect(page.locator('#lien-he a[href^="tel:"]')).toHaveCount(1);
+    await expect(page.locator('#lien-he a[href*="zalo.me"]')).toHaveCount(1);
   });
 });
 
@@ -641,7 +642,7 @@ test.describe('22 · Studio reading & gallery', () => {
 test.describe('22b · Trang dự án: hỏi giá cuối bài', () => {
   test('form điền sẵn tên công trình và chi phí, gửi về web3forms', async ({ page }) => {
     await page.goto('/studio/projects/can-ho-flc-quy-nhon/');
-    const form = page.locator('#hoi-gia form[data-quote-form]');
+    const form = page.locator('#hoi-gia form[data-fb]');
     await expect(form).toHaveCount(1);
     await expect(form.locator('[data-quote-topic]')).toHaveValue('Giống công trình: Căn hộ FLC Sea Tower (khoảng 285 triệu)');
     await expect(form.locator('input[name="subject"]')).toHaveValue('[WOTU] Hỏi giá giống Căn hộ FLC Sea Tower');

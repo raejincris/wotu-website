@@ -1,29 +1,39 @@
 ---
-/** Chi phí theo phòng: thanh khoảng giá trên cùng một thang, số từ báo giá thật (nhom.yml). */
+/** Chi phí theo phòng: thanh khoảng giá trên cùng một thang, số từ báo giá thật (nhom.yml). PHẢI nằm trong .hm. */
 import { phongData } from '../../lib/danh-muc';
 const max = 45;
 const pct = (n: number) => `${(n / max) * 100}%`;
 ---
-<div class="pc shop-reveal-stagger">
+<div class="pc">
   {phongData.ds.map((p) => (
-    <div class="pc-row">
+    <div class="pc-row hm-rv">
       <div class="pc-name"><strong>{p.ten}</strong><span>{p.mau} {p.slug === 'bep' ? 'căn bếp' : 'phòng'} đã báo giá</span></div>
       <div class="pc-bar" role="img" aria-label={`${p.ten}: thường từ ${p.tu} đến ${p.den} triệu, mức ở giữa ${p.giua} triệu`}>
         <i style={`left:${pct(p.tu)};width:${pct(p.den - p.tu)}`}></i><b style={`left:${pct(p.giua)}`}></b>
       </div>
-      <div class="pc-val"><strong>{p.tu} đến {p.den} triệu</strong><span>ở giữa: {p.giua} triệu</span></div>
+      <div class="pc-val"><strong><span class="hm-num">{p.tu}</span> đến <span class="hm-num">{p.den}</span> triệu</strong><span>ở giữa: {p.giua} triệu</span></div>
     </div>
   ))}
 </div>
 
 <style>
-  .pc { display: grid; gap: 8px; }
-  .pc-row { display: grid; grid-template-columns: 180px 1fr 190px; gap: 12px 32px; align-items: center; padding: 20px 24px; border-radius: var(--shop-radius); background: color-mix(in oklab, currentColor 6%, transparent); }
-  .pc-name strong { display: block; font-family: var(--shop-serif); font-weight: 500; font-size: 20px; line-height: 1.1; }
-  .pc-name span, .pc-val span { font-size: 14px; opacity: .78; }
-  .pc-bar { position: relative; height: 18px; border-radius: 9px; background: color-mix(in oklab, currentColor 12%, transparent); }
-  .pc-bar i { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: var(--shop-accent); }
-  .pc-bar b { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: currentColor; }
-  .pc-val { text-align: right; } .pc-val strong { display: block; font-size: 18px; font-weight: 600; white-space: nowrap; }
-  @media (max-width: 760px) { .pc-row { grid-template-columns: 1fr auto; } .pc-bar { grid-column: 1 / -1; grid-row: 2; } .pc-name strong { font-size: 24px; } .pc-val strong { font-size: 18px; } }
+  .pc { display: grid; gap: 10px; }
+  /* Nền thẻ pha từ màu chữ: tự hợp với mọi màu nền trang (nền trang đổi theo khối). */
+  .pc-row { display: grid; grid-template-columns: 200px 1fr 230px; gap: 12px clamp(20px, 3vw, 40px); align-items: center; padding: clamp(20px, 2.4vw, 30px) clamp(20px, 2.6vw, 36px); border-radius: 18px; background: color-mix(in oklab, var(--hm-deep) 9%, transparent); }
+  .pc-name strong { display: block; font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+  .pc-name span, .pc-val > span { display: block; font-size: 14px; color: var(--hm-ink2); }
+  .pc-bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in oklab, currentColor 10%, transparent); }
+  .pc-bar i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--hm-acc); transform-origin: left; transition: transform 1.2s var(--hm-e) .25s; }
+  .pc-bar b { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; border-radius: 2px; background: currentColor; transition: opacity var(--hm-t2) 1s; }
+  :global(.hm-js) .pc-row:not(.is-in) .pc-bar i { transform: scaleX(0); }
+  :global(.hm-js) .pc-row:not(.is-in) .pc-bar b { opacity: 0; }
+  .pc-val { text-align: right; }
+  .pc-val strong { display: block; font-size: 16px; font-weight: 500; white-space: nowrap; line-height: 1.1; }
+  .pc-val strong :global(.hm-num) { font-size: clamp(38px, 4vw, 52px); color: var(--hm-deep); }
+  @media (max-width: 760px) {
+    .pc-row { grid-template-columns: 1fr auto; align-items: end; row-gap: 18px; }
+    .pc-bar { grid-column: 1 / -1; grid-row: 2; }
+    .pc-val strong { font-size: 14px; } .pc-val strong :global(.hm-num) { font-size: 34px; }
+    .pc-name strong { font-size: 20px; }
+  }
 </style>

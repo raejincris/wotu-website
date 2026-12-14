@@ -1,8 +1,8 @@
 ---
 /**
  * TableOfContents.astro — mục lục tự động cho bài dài (blog/[slug]).
- * Quét h2 trong container (mặc định .blog-body) ở client, gán id, dựng anchor list
- * fixed ở lề trái (chỉ ≥1200px), active-state qua IntersectionObserver.
+ * Quét h2 (thiếu thì h3) trong container (mặc định .blog-body) ở client, gán id, dựng anchor list
+ * dính (sticky) ở cột trái thân bài (chỉ ≥1180px), active-state qua IntersectionObserver.
  * Ẩn khi < 2 heading (không đủ để cần mục lục). Nhãn từ site.yml.
  */
 import site from '../data/site.yml';
@@ -20,48 +20,51 @@ const r = (site as any).reading ?? {};
 </nav>
 
 <style>
+  /* Mục lục đứng yên ở cột trái của thân bài (sticky), chỉ máy tính rộng. Trang bài viết đặt lưới
+     quanh nó (.nk-grid trong blog/[slug].astro). Không đường kẻ: mục đang đọc đậm lên, có chấm màu đất. */
   .toc { display: none; }
-  @media (min-width: 1200px) {
+  @media (min-width: 1180px) {
     .toc:not([hidden]) {
       display: block;
-      position: fixed;
-      top: 180px;
-      left: 32px;
-      width: 200px;
-      max-height: calc(100vh - 240px);
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      max-height: calc(100vh - 128px);
       overflow-y: auto;
-      z-index: 50;
+      scrollbar-width: thin;
     }
   }
-  .toc__label {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--earth);
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-    border-top: 1px solid var(--ink);
-    padding-top: 12px;
-  }
+  .toc__label { font-size: 14px; font-weight: 600; color: var(--hm-ink, #2A2520); margin-bottom: 6px; }
   .toc__list { list-style: none; margin: 0; padding: 0; }
   .toc__list :global(li) { margin: 0; }
   .toc__list :global(a) {
-    display: block;
-    padding: 6px 0;
-    font-family: var(--font-sans);
-    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 0 6px 16px;
+    font-size: 14px;
     line-height: 1.4;
-    color: var(--earth);
+    color: var(--hm-ink2, #524A43);
     text-decoration: none;
-    border-left: 2px solid transparent;
-    padding-left: 12px;
-    margin-left: -14px;
-    transition: color 0.2s, border-color 0.2s;
+    transition: color 0.2s;
   }
-  .toc__list :global(a:hover) { color: var(--ink); }
-  .toc__list :global(a.is-active) {
-    color: var(--bark);
-    border-left-color: var(--accent);
+  .toc__list :global(a::before) {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--hm-acc, #BD6B4C);
+    opacity: 0;
+    transition: opacity 0.2s;
   }
+  .toc__list :global(a:hover) { color: var(--hm-ink, #2A2520); }
+  .toc__list :global(a.is-active) { color: var(--hm-ink, #2A2520); }
+  .toc__list :global(a.is-active::before) { opacity: 1; }
 </style>
 
 <script>
@@ -72,7 +75,10 @@ const r = (site as any).reading ?? {};
     const container = document.querySelector<HTMLElement>(target);
     if (!container) return;
 
-    const heads = Array.from(container.querySelectorAll<HTMLElement>('h2'));
+    // Bài nhật ký viết tiêu đề phụ bằng h3 (###) nên chỉ quét h2 thì mục lục không bao giờ hiện:
+    // ưu tiên h2, thiếu thì lấy h3.
+    let heads = Array.from(container.querySelectorAll<HTMLElement>('h2'));
+    if (heads.length < 2) heads = Array.from(container.querySelectorAll<HTMLElement>('h3'));
     if (heads.length < 2) return; // không đủ để cần mục lục
 
     const slug = (s: string) =>
@@ -97,7 +103,7 @@ const r = (site as any).reading ?? {};
       while (used.has(unique)) unique = `${id}-${n++}`;
       used.add(unique);
       h.id = unique;
-      h.style.scrollMarginTop = '120px'; // tránh nấp dưới Nav fixed
+      h.style.scrollMarginTop = '96px'; // tránh nấp dưới menu dính 64px
 
       const li = document.createElement('li');
       const a = document.createElement('a');

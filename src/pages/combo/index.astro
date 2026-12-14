@@ -2,12 +2,15 @@
 /**
  * Chi phí theo phòng. URL giữ /combo/ vì Google đã index; 6 trang combo cũ chuyển hướng
  * về đây (public/_redirects). Số lấy từ báo giá thật trên app, xem src/data/nhom.yml.
+ * 14/12/2026: bọc trong .hm (đồng bộ trang chủ), mỗi phòng một thẻ, số tiền Cormorant lớn, form 3 bước.
  */
 import ShopLayout from '../../layouts/ShopLayout.astro';
 import Nav from '../../components/shop/Nav.astro';
 import Footer from '../../components/shop/Footer.astro';
 import PhongCost from '../../components/shop/PhongCost.astro';
-import QuoteForm from '../../components/shop/QuoteForm.astro';
+import DauTrang from '../../components/home/DauTrang.astro';
+import FormBuoc from '../../components/home/FormBuoc.astro';
+import MoiBaoGia from '../../components/trang-con/ban-hang/MoiBaoGia.astro';
 import { phongData, nhomList, tenCau, getMau } from '../../lib/danh-muc';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 const tong = phongData.ds.reduce((s, p) => s + p.mau, 0);
@@ -24,63 +27,77 @@ const mauCua = (p: (typeof phongData.ds)[number]) =>
 ---
 <ShopLayout title="Làm nội thất một phòng hết bao nhiêu tiền? | WOTU Quy Nhơn" description={`Chi phí làm phòng ngủ, bếp, phòng khách tại Quy Nhơn, tính từ ${tong} phòng WOTU đã báo giá năm 2026: phòng ngủ 13 đến 34 triệu, bếp 12 đến 40 triệu.`} ogImage={new URL(phongData.ds[0].anh, Astro.site).href} searchType="Chi phí">
   <Nav active="Chi phí" />
-  <nav class="container crumb" aria-label="Đường dẫn trang"><a href="/">Trang chủ</a> / <span aria-current="page">Chi phí theo phòng</span></nav>
-  <header class="container top">
-    <h1>Làm một phòng<br /><em>hết bao nhiêu?</em></h1>
-    <p>Đây là khoảng giá của {tong} phòng WOTU đã báo cho khách từ tháng 5 đến tháng 12 năm 2026. Một nửa số phòng nằm trong khoảng này, phần còn lại thấp hơn hoặc cao hơn.</p>
-  </header>
-  <div class="container chart"><PhongCost /><p class="note">Chưa gồm VAT, thiết bị điện máy và phần xây dựng. Cập nhật {phongData.capNhat}.</p></div>
+  <div class="hm">
+    <DauTrang bg="#FBF7F0" title="Làm một phòng<br /><em>hết bao nhiêu?</em>"
+      lead={`Đây là khoảng giá của ${tong} phòng WOTU đã báo cho khách từ tháng 5 đến tháng 12 năm 2026. Một nửa số phòng nằm trong khoảng này, phần còn lại thấp hơn hoặc cao hơn.`}
+      crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Chi phí theo phòng' }]} />
 
-  {phongData.ds.map((p, i) => (
-    <section class:list={['phong', { alt: i % 2 === 0 }]} id={p.slug}><div class="container phong-in shop-reveal-stagger">
-      {/* Tiêu đề đứng trước ảnh trong DOM: điện thoại đọc tiêu đề → ảnh → nội dung; máy tính xếp bằng grid-area. */}
-      <h2>{p.ten}: {p.tu} đến {p.den} triệu</h2>
-      <img class="phong-anh" src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" />
-      <div class="phong-body">
-        <h3>Thường gồm</h3>
-        <ul>{p.thuongCo.map((x) => <li>{x}</li>)}</ul>
-        <h3>Chi phí tăng khi có</h3>
-        <p>{p.lamTang}</p>
-        <p class="links">{p.nhom.map((s) => <a href={`/san-pham/${s}/`}>Mẫu {tenCau(ten(s).ten)}</a>)}</p>
-        {mauCua(p).length > 0 && (
-          <ul class="mau-mini" aria-label={`Mẫu đã làm cho ${tenCau(p.ten)}`}>
-            {mauCua(p).map((m) => (
-              <li><a href={`/san-pham/${m.data.nhom}/#mau-${m.id}`}>
-                <img src={m.data.anh} srcset={uploadSrcset(m.data.anh)} style={uploadBg(m.data.anh) || undefined} sizes="200px" alt={m.data.alt} loading="lazy" decoding="async" />
-                <span>{m.data.ten}</span>
-              </a></li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div></section>
-  ))}
+    <section class="chart" data-bg="#FBF7F0"><div class="hm-wrap"><PhongCost /><p class="note hm-rv">Chưa gồm VAT, thiết bị điện máy và phần xây dựng. Cập nhật {phongData.capNhat}.</p></div></section>
 
-  <section class="bg" id="bao-gia"><div class="container bg-in">
-    <div><h2>Làm nhiều phòng cùng lúc?</h2><p>Gửi mặt bằng hoặc ảnh hiện trạng, WOTU tính cho cả căn. Làm chung một đợt thì đo, vận chuyển và lắp đặt gọn hơn làm rải từng phòng.</p></div>
-    <QuoteForm subject="[WOTU] Hỏi chi phí theo phòng" needs={['Phòng ngủ', 'Bếp', 'Phòng khách', 'Cả căn']} needLabel="Bạn định làm" />
-  </div></section>
+    {phongData.ds.map((p, i) => (
+      <section class:list={['phong', { alt: i % 2 === 0 }]} id={p.slug} data-bg={i % 2 === 0 ? '#F4ECDD' : '#FBF7F0'}><div class="hm-wrap phong-in">
+        {/* Tiêu đề đứng trước ảnh trong DOM: điện thoại đọc tiêu đề → ảnh → nội dung; máy tính xếp bằng grid-area. */}
+        <h2 class="hm-rv"><span class="phong-ten">{p.ten}: </span><span class="phong-gia"><b class="hm-num">{p.tu}</b> đến <b class="hm-num">{p.den}</b> triệu</span></h2>
+        <div class="phong-anh hm-im"><img src={p.anh} srcset={uploadSrcset(p.anh)} style={uploadBg(p.anh) || undefined} sizes="(max-width: 800px) 92vw, 600px" alt={p.alt} loading="lazy" decoding="async" /></div>
+        <div class="phong-body">
+          <div class="phong-the hm-rv">
+            <h3>Thường gồm</h3>
+            <ul>{p.thuongCo.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="phong-the hm-rv">
+            <h3>Chi phí tăng khi có</h3>
+            <p>{p.lamTang}</p>
+          </div>
+          <p class="links hm-rv">{p.nhom.map((s) => <a class="hm-pill" href={`/san-pham/${s}/`}>Mẫu {tenCau(ten(s).ten)}</a>)}</p>
+          {mauCua(p).length > 0 && (
+            <ul class="mau-mini" aria-label={`Mẫu đã làm cho ${tenCau(p.ten)}`}>
+              {mauCua(p).map((m) => (
+                <li><a href={`/san-pham/${m.data.nhom}/#mau-${m.id}`}>
+                  <span class="hm-im"><img src={m.data.anh} srcset={uploadSrcset(m.data.anh)} style={uploadBg(m.data.anh) || undefined} sizes="200px" alt={m.data.alt} loading="lazy" decoding="async" /></span>
+                  <span class="mau-mini-ten">{m.data.ten}</span>
+                </a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div></section>
+    ))}
+
+    <MoiBaoGia heading="Làm nhiều phòng cùng lúc?" text="Gửi mặt bằng hoặc ảnh hiện trạng, WOTU tính cho cả căn. Làm chung một đợt thì đo, vận chuyển và lắp đặt gọn hơn làm rải từng phòng." bg={phongData.ds.length % 2 === 0 ? '#F4ECDD' : '#FBF7F0'} />
+    <FormBuoc subject="[WOTU] Hỏi chi phí theo phòng" />
+  </div>
   <Footer />
 </ShopLayout>
 
 <style>
-  .crumb { padding-block: 22px 6px; font-size: 14px; color: var(--shop-ink-soft); } .crumb a { color: inherit; }
-  .top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px 64px; align-items: end; padding-block: 28px 56px; }
-  h1 { font-family: var(--shop-serif); font-weight: 400; font-size: clamp(34px, 5.4vw, 71px); line-height: 1; letter-spacing: -.02em; margin: 0; } h1 em { color: var(--shop-accent-deep); }
-  .top p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 50ch; }
-  .chart { padding-block: 0 88px; } .note { font-size: 16px; color: var(--shop-ink-soft); margin: 14px 0 0; }
-  :global(.shop) .phong, :global(.shop) .bg { padding-block: 80px; } .phong.alt { background: var(--shop-bg-soft); }
-  .phong-in { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "anh h" "anh body"; gap: 0 64px; align-items: start; }
+  :global(.hm) .chart { padding-block: 0 clamp(72px, 9vw, 130px); }
+  .note { font-size: 15px; color: var(--hm-ink2); margin: 18px 0 0; }
+  :global(.hm) .phong { padding-block: clamp(64px, 8vw, 120px); scroll-margin-top: 60px; }
+  .phong-in { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "anh h" "anh body"; gap: 0 clamp(28px, 6vw, 96px); align-items: start; }
   .phong:not(.alt) .phong-in { grid-template-areas: "h anh" "body anh"; }
-  .phong-in > h2 { grid-area: h; align-self: end; } .phong-body { grid-area: body; } .phong-anh { grid-area: anh; align-self: center; }
-  .phong-anh { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius-lg); display: block; }
-  .mau-mini { list-style: none; padding: 0 !important; margin: 24px 0 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .mau-mini a { display: flex; flex-direction: column; gap: 8px; color: var(--shop-ink); text-decoration: none; font-size: 16px; }
-  .mau-mini img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--shop-radius); display: block; }
-  .mau-mini a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-  h2 { font-variant-numeric: lining-nums; font-family: var(--shop-serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.08; margin: 0 0 20px; text-wrap: balance; }
-  h3 { font-size: 16px; font-weight: 600; margin: 20px 0 6px; } .phong ul { margin: 0; padding-left: 20px; } .phong li, .phong p { font-size: 16px; line-height: 1.7; margin: 0; }
-  .phong .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 0 24px; } .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-ink); text-underline-offset: 4px; }
-  .bg-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; } .bg p { font-size: 18px; line-height: 1.6; color: var(--shop-ink-soft); margin: 0; max-width: 46ch; }
-  @media (max-width: 800px) { .top, .bg-in { grid-template-columns: 1fr; } .phong-in, .phong:not(.alt) .phong-in { grid-template-columns: 1fr; grid-template-areas: "h" "anh" "body"; row-gap: 20px; } :global(.shop) .phong, :global(.shop) .bg { padding-block: 56px; } .chart { padding-block: 0 56px; } .top { padding-block: 16px 32px; } }
+  .phong-in > h2 { grid-area: h; } .phong-body { grid-area: body; min-width: 0; } .phong-anh { grid-area: anh; align-self: start; position: sticky; top: 96px; }
+  .phong-anh { aspect-ratio: 5 / 4; }
+  :global(.hm) .phong h2 { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: clamp(24px, 3vw, 36px); }
+  .phong-ten { display: block; }
+  .phong-gia { display: block; margin-top: 6px; font-size: 18px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+  .phong-gia b { font-size: clamp(72px, 8.6vw, 124px); line-height: .95; color: var(--hm-deep); }
+  .phong-the { padding: clamp(20px, 2.4vw, 28px); border-radius: 18px; background: color-mix(in oklab, var(--hm-deep) 9%, transparent); margin-bottom: 10px; }
+  :global(.hm) .phong h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 8px; }
+  .phong-the ul { margin: 0; padding-left: 20px; } .phong-the li, .phong-the p { font-size: 16px; line-height: 1.7; margin: 0; color: var(--hm-ink2); }
+  .links { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-flex; align-items: center; text-decoration: none; }
+  .links a:hover { background: #2A2520; border-color: #2A2520; color: #FBF7F0; }
+  .mau-mini { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mau-mini a { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.35; }
+  .mau-mini :global(.hm-im) { display: block; aspect-ratio: 4 / 3; border-radius: 14px; }
+  .mau-mini li:nth-child(2n) :global(.hm-im) { transition-delay: .12s !important; }
+  .mau-mini .hm-im.is-in img { transition: transform .9s var(--hm-e); }
+  .mau-mini a:hover .hm-im.is-in img { transform: scale(1.06); }
+  .mau-mini a:hover .mau-mini-ten { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 820px) {
+    .phong-in, .phong:not(.alt) .phong-in { grid-template-columns: 1fr; grid-template-areas: "h" "anh" "body"; row-gap: 0; }
+    .phong-anh { position: static; aspect-ratio: 4 / 3; margin-bottom: 20px; }
+    :global(.hm) .phong h2 { margin-bottom: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mau-mini a:hover .hm-im img { transform: none !important; } }
 </style>

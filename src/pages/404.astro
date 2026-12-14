@@ -6,24 +6,25 @@ import Footer from '../components/shop/Footer.astro';
 <ShopLayout title="Không tìm thấy trang · WOTU" description="Trang bạn cần không tồn tại hoặc đã được chuyển. Quay lại trang chủ shop hoặc khám phá danh mục sản phẩm." noSearchIndex>
   <Nav />
 
-  <section class="nf-wrap container shop-reveal">
-    <div class="nf-num">404</div>
-    <h1>
+  <div class="hm">
+  <section class="hm-wrap nf-wrap">
+    <div class="hm-num nf-num hm-rv" aria-hidden="true">404</div>
+    <h1 class="hm-rv">
       Đây là <em>khoảng trống</em>
       <br/>chưa được dựng.
     </h1>
-    <p class="nf-sub">
+    <p class="hm-lead nf-sub hm-rv">
       Trang bạn vừa mở không tồn tại, hoặc đã được chuyển sang đường dẫn mới.
       Đường về nhà gần nhất:
     </p>
 
-    <div class="nf-actions">
-      <a class="shop-btn shop-btn-primary" href="/">Về trang chủ <span class="arr">→</span></a>
-      <a class="shop-btn shop-btn-outline" href="/san-pham/">Xem tất cả sản phẩm</a>
-      <a class="shop-btn shop-btn-ghost" href="/studio/">Studio thiết kế ↗</a>
+    <div class="nf-actions hm-rv">
+      <a class="hm-btn hm-btn-1" href="/">Về trang chủ <span class="arr" aria-hidden="true">→</span></a>
+      <a class="hm-btn hm-btn-3" href="/san-pham/">Xem tất cả sản phẩm</a>
+      <a class="hm-btn nf-ghost" href="/studio/">Studio thiết kế ↗</a>
     </div>
 
-    <div class="nf-links">
+    <div class="nf-links hm-rv">
       <h2>Hoặc bạn đang tìm…</h2>
       <ul>
         <li><a href="/studio/projects/">Công trình đã bàn giao</a></li>
@@ -35,57 +36,37 @@ import Footer from '../components/shop/Footer.astro';
       </ul>
     </div>
   </section>
+  </div>
 
   <Footer />
 </ShopLayout>
 
 <style>
-  .nf-wrap {
-    padding: 100px 28px var(--shop-section-py);
-    text-align: center;
-    display: flex; flex-direction: column; align-items: center;
-    gap: 0;
+  /* Áo mới (14/12/2026), đồng bộ trang chủ: số lớn Cormorant, chữ Be Vietnam Pro, thẻ link nền mềm. */
+  .nf-wrap { padding-block: clamp(48px, 8vw, 120px) clamp(72px, 10vw, 150px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 0 clamp(28px, 6vw, 96px); align-items: start; }
+  .nf-wrap > * { grid-column: 1; }
+  .nf-num { font-size: clamp(110px, 17vw, 220px); line-height: .82; letter-spacing: -.03em; color: var(--hm-acc); margin-bottom: clamp(16px, 2vw, 28px); }
+  .nf-wrap h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; }
+  .nf-sub { margin-top: clamp(16px, 2vw, 28px); max-width: 44ch; }
+  .nf-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: clamp(24px, 3vw, 40px); }
+  .hm a.nf-ghost { background: var(--hm-soft); color: var(--hm-ink); }
+  .hm-btn .arr { display: inline-block; transition: transform var(--hm-t1) var(--hm-e); }
+  .hm-btn:hover .arr { transform: translateX(4px); }
+
+  .nf-wrap > .nf-links { grid-column: 2; grid-row: 1 / span 4; align-self: end; padding: clamp(22px, 3vw, 36px); border-radius: 18px; background: var(--hm-soft); }
+  .nf-links h2 { font-size: clamp(20px, 2vw, 24px); margin-bottom: 10px; }
+  .nf-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+  .nf-links li a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding: 10px 0; font-size: 16px; color: inherit; text-decoration: none; transition: color var(--hm-t1), transform var(--hm-t1) var(--hm-e); }
+  .nf-links li a::after { content: '→'; color: var(--hm-deep); transition: transform var(--hm-t1) var(--hm-e); }
+  .nf-links li a:hover { color: var(--hm-deep); }
+  .nf-links li a:hover::after { transform: translateX(4px); }
+
+  @media (max-width: 860px) {
+    .nf-wrap { grid-template-columns: 1fr; }
+    .nf-wrap > .nf-links { grid-column: 1; grid-row: auto; margin-top: clamp(36px, 6vw, 56px); }
   }
-  .nf-num {
-    font-family: var(--shop-serif); font-size: clamp(102px, 18.7vw, 204px);
-    line-height: 0.85; color: var(--shop-accent);
-    letter-spacing: -.04em;
-    margin-bottom: 6px;
+  @media (max-width: 480px) {
+    .nf-actions { flex-direction: column; }
+    .nf-actions .hm-btn { width: 100%; }
   }
-  .nf-wrap h1 {
-    font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(31px, 5.1vw, 54px); line-height: 1; letter-spacing: -.02em;
-    margin: 0 0 24px;
-  }
-  .nf-wrap h1 em { font-style: italic; color: var(--shop-accent); }
-  .nf-sub {
-    font-size: 18px; color: var(--shop-ink-soft); line-height: 1.55;
-    max-width: 44ch; margin: 0 0 36px;
-  }
-  .nf-actions {
-    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-    margin-bottom: 56px;
-  }
-  .nf-links {
-    padding-top: 8px;
-    max-width: 480px; width: 100%;
-  }
-  .nf-links h2 {
-    font-family: var(--shop-serif); font-size: 20px; font-weight: 500;
-    color: var(--shop-ink); margin: 0 0 12px;
-  }
-  .nf-links ul {
-    list-style: none; padding: 0; margin: 0;
-    display: flex; flex-direction: column; gap: 12px;
-    text-align: left;
-  }
-  .nf-links li a {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 0;
-    font-size: 16px;
-    transition: color .2s, padding .2s;
-  }
-  .nf-links li a::after { content: '→'; color: var(--shop-accent); opacity: .5; transition: transform .2s, opacity .2s; }
-  .nf-links li a:hover { color: var(--shop-accent); padding-left: 6px; }
-  .nf-links li a:hover::after { transform: translateX(4px); opacity: 1; }
 </style>

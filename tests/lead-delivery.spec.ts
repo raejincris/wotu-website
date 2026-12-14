@@ -75,38 +75,24 @@ test('/: bảng ước tính và 2 ô bước 2 đi kèm thư lẫn app', async 
   expect(app[0].message).toContain('Khu vực: Phú Tài');
 });
 
-const QUOTE_PAGES = ['/san-pham/', '/san-pham/tu-quan-ao/', '/combo/'];
+// Từ 14/12/2026 mọi trang con dùng chung form 3 bước của trang chủ (FormBuoc).
+const QUOTE_PAGES = ['/san-pham/', '/san-pham/tu-quan-ao/', '/combo/', '/studio/', '/studio/dich-vu/tu-bep-quy-nhon/'];
 for (const path of QUOTE_PAGES) {
   test(`${path}: yêu cầu báo giá tới được cả email lẫn app khi Turnstile đang bật`, async ({ page }) => {
     const { mail, app } = await setup(page);
     await page.goto(path);
-    const form = page.locator('form[data-quote-form]').first();
+    const form = await toStep3(page);
     await form.locator('[name="name"]').fill('Thử tự động');
     await form.locator('[name="phone"]').fill('0900 000 000');
-    const chip = form.locator('.qf-chip').first();
-    if (await chip.count()) await chip.click();
     await form.locator('button[type="submit"]').click();
-    await expect(form.locator('[data-quote-status]')).toHaveAttribute('data-state', 'ok');
+    await expect(form).toHaveAttribute('data-sent', '1');
     await expect.poll(() => app.length).toBe(1);
     expect(mail).toHaveLength(1);
     expect(mail[0]).toMatchObject({ name: 'Thử tự động', phone: '0900 000 000' });
+    expect(mail[0]).not.toHaveProperty('cf-turnstile-response');
     expect(app[0]).toMatchObject({ kind: 'lien_he', ts: 'TOKEN', phone: '0900 000 000' });
   });
 }
-
-test('/studio/: form báo giá chung tới được cả email lẫn app khi Turnstile đang bật', async ({ page }) => {
-  const { mail, app } = await setup(page);
-  await page.goto('/studio/');
-  const form = page.locator('#contact form[data-quote-form]');
-  await form.locator('[name="name"]').fill('Thử tự động');
-  await form.locator('[name="phone"]').fill('0900000000');
-  await form.locator('.qf-chip').first().click();
-  await form.locator('button[type="submit"]').click();
-  await expect.poll(() => mail.length).toBe(1);
-  expect(mail[0]).not.toHaveProperty('cf-turnstile-response');
-  await expect.poll(() => app.length).toBe(1);
-  expect(app[0].ts).toBe('TOKEN');
-});
 
 test('số điện thoại: khớp quy tắc của app (đủ 10 số, nhận +84), sai thì báo ngay và không gửi', async ({ page }) => {
   const { mail } = await setup(page);
@@ -126,13 +112,13 @@ test('số điện thoại: khớp quy tắc của app (đủ 10 số, nhận +8
 
 test('điện thoại: thanh liên hệ ẩn khi form trên màn hình, kể cả lúc rời ô nhập', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
-  for (const [path, sel] of [['/san-pham/ke-tv/', 'form[data-quote-form]'], ['/studio/', '#contact form[data-quote-form]'], ['/tuyen-dung/', 'form[data-apply-form]']] as const) {
+  for (const [path, sel, f] of [['/san-pham/ke-tv/', '#contact form[data-fb]', '.fb-need'], ['/studio/', '#contact form[data-fb]', '.fb-need'], ['/tuyen-dung/', 'form[data-apply-form]', '[name="name"]']] as const) {
     await page.goto(path);
     const bar = page.locator('.cbar');
     await expect(bar).toBeVisible();
-    await page.locator(`${sel} [name="name"]`).focus();
+    await page.locator(`${sel} ${f}`).first().focus();
     await expect(bar).toBeHidden();
-    await page.locator(`${sel} [name="name"]`).blur();
+    await page.locator(`${sel} ${f}`).first().blur();
     await page.waitForTimeout(300);
     await expect(bar).toBeHidden();
   }

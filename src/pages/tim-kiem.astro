@@ -2,6 +2,7 @@
 import ShopLayout from '../layouts/ShopLayout.astro';
 import Nav from '../components/shop/Nav.astro';
 import Footer from '../components/shop/Footer.astro';
+import DauTrang from '../components/home/DauTrang.astro';
 import { nhomList } from '../lib/danh-muc';
 
 const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n.slug, label: n.tenNgan ?? n.ten }))];
@@ -13,16 +14,16 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
 >
   <Nav />
 
-  <div class="container ts-wrap">
-    <div class="ts-head">
-      <h1 class="serif">Tìm <em>đồ bạn cần</em>.</h1>
-      <div class="ts-search-box">
-        <svg class="ts-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="ts-input" class="ts-input" type="search" placeholder="Bạn muốn tìm gì? (tủ áo, tủ bếp, kệ tivi…)"
-               aria-label="Tìm kiếm" autocomplete="off" enterkeyhint="search" />
-      </div>
+  <div class="hm">
+  <DauTrang title="Tìm <em>đồ bạn cần</em>.">
+    <div class="ts-search-box">
+      <svg class="ts-search-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="ts-input" class="ts-input" type="search" placeholder="Bạn muốn tìm gì? (tủ áo, tủ bếp, kệ tivi…)"
+             aria-label="Tìm kiếm" autocomplete="off" enterkeyhint="search" />
     </div>
+  </DauTrang>
 
+  <div class="hm-wrap ts-wrap">
     <div class="ts-layout">
       <aside class="ts-filters" id="ts-filters" aria-label="Bộ lọc">
         <div class="ts-filters-head">
@@ -33,7 +34,7 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
           <h2 class="ts-flabel">Nhóm sản phẩm</h2>
           <div class="ts-chips" data-group="cat">
             {cats.map((c) => (
-              <button type="button" class="ts-chip" data-val={c.val} aria-pressed={c.val === '' ? 'true' : 'false'}>{c.label}<span class="ts-chip-n"></span></button>
+              <button type="button" class="hm-pill ts-chip" data-val={c.val} aria-pressed={c.val === '' ? 'true' : 'false'}>{c.label}<span class="ts-chip-n"></span></button>
             ))}
           </div>
         </div>
@@ -51,7 +52,7 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
         <section class="ts-section" id="ts-products-sec">
           <h2 class="ts-shead">Mẫu sản phẩm <span id="ts-pcount" class="ts-badge"></span></h2>
           <div class="ts-grid" id="ts-products"></div>
-          <button type="button" class="shop-btn shop-btn-outline ts-more" id="ts-more" hidden></button>
+          <button type="button" class="hm-pill ts-more" id="ts-more" hidden></button>
           <p class="ts-empty" id="ts-products-empty" hidden>Không có sản phẩm khớp bộ lọc. <button type="button" id="ts-clear2" class="ts-link">Xoá bộ lọc</button></p>
         </section>
 
@@ -65,17 +66,113 @@ const cats = [{ val: '', label: 'Tất cả' }, ...nhomList.map((n) => ({ val: n
     </div>
     <div class="ts-filter-overlay" id="ts-filter-overlay" hidden></div>
   </div>
+  </div>
 
   <Footer />
 </ShopLayout>
 
-<style>
-  /* Alias token cho main của ShopLayout (scoped không match main ở layout). */
-  :global(main) { --accent: var(--shop-accent); }
-  .ts-wrap { padding-block: 44px 96px; min-height: 60vh; }
-  .ts-head { margin-bottom: 36px; max-width: 720px; }
-  .ts-head h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1; margin: 8px 0 24px; }
-  .ts-head h1 em { font-style: italic; color: var(--shop-accent); }
+<style is:global>
+  /* Áo mới (14/12/2026), đồng bộ trang chủ. Thẻ kết quả do script vẽ nên dùng luật toàn cục, tiền tố `.hm .ts-wrap`
+     (và `.hm .hm-top` cho ô tìm) để thắng bộ `.shop .ts-*` cũ trong shop.css. Mọi id, class, data-* script dùng giữ nguyên. */
+  main { --accent: var(--shop-accent); }
+  .hm .hm-top:has(.ts-search-box) { padding-bottom: clamp(24px, 3vw, 40px); }
+  .hm .hm-top .hm-top-acts:has(.ts-search-box) { display: block; }
+  .hm .hm-top .ts-search-box { position: relative; display: flex; align-items: center; max-width: 680px; }
+  .hm .hm-top .ts-search-ico { position: absolute; left: 22px; color: var(--hm-ink2); pointer-events: none; }
+  .hm .hm-top .ts-input {
+    width: 100%; height: 64px; padding: 0 24px 0 56px; border: 0; border-radius: 999px;
+    background: var(--hm-soft); color: var(--hm-ink); font: 500 17px/1 var(--hm-font);
+  }
+  .hm .hm-top .ts-input::placeholder { color: var(--hm-ink2); font-weight: 400; opacity: 1; }
+  .hm .hm-top .ts-input:focus-visible { outline: 2px solid var(--hm-acc) !important; outline-offset: 2px; border-radius: 999px; }
+
+  .hm .ts-wrap { padding-bottom: clamp(72px, 9vw, 130px); min-height: 60vh; }
+  .hm .ts-wrap .ts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .hm .ts-wrap .ts-results { min-width: 0; min-height: 70vh; }
+
+  .hm .ts-wrap .ts-filters { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 20px; }
+  .hm .ts-wrap .ts-flabel { font: 600 15px/1.3 var(--hm-font); letter-spacing: 0; text-transform: none; color: var(--hm-ink); margin: 0; }
+  .hm .ts-wrap .ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hm .ts-wrap .ts-chip {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    border: 1.5px solid color-mix(in oklab, currentColor 24%, transparent); background: transparent; color: var(--hm-ink);
+    font: 500 15px/1 var(--hm-font);
+  }
+  .hm .ts-wrap .ts-chip:hover { border-color: var(--hm-ink); color: var(--hm-ink); }
+  .hm .ts-wrap .ts-chip[aria-pressed="true"] { background: #2A2520; border-color: #2A2520; color: #FBF7F0; }
+  .hm .ts-wrap .ts-chip-n { font-size: 13px; opacity: .75; margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .hm .ts-wrap .ts-chip[data-empty]:not([aria-pressed="true"]) { opacity: .45; }
+  .hm .ts-wrap .ts-chip[data-empty][aria-pressed="true"] { opacity: 1; }
+  .hm .ts-wrap .ts-clear { align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font: 500 15px/1 var(--hm-font); color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+  .hm .ts-wrap .ts-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .hm .ts-wrap .ts-count { flex: 1; min-width: 140px; margin: 0; font-size: 15px; color: var(--hm-ink2); }
+  .hm .ts-wrap .ts-filter-toggle {
+    display: none; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: var(--hm-soft); color: var(--hm-ink); font: 600 15px/1 var(--hm-font); cursor: pointer;
+  }
+  .hm .ts-wrap .ts-section { padding: 0; margin-bottom: clamp(40px, 5vw, 64px); }
+  .hm .ts-wrap .ts-section:last-of-type { margin-bottom: 0; }
+  .hm .ts-wrap .ts-shead { font: 500 clamp(22px, 2.2vw, 28px)/1.15 var(--hm-font); letter-spacing: -.03em; margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
+  .hm .ts-wrap .ts-badge { font: 600 14px/1 var(--hm-font); letter-spacing: 0; color: var(--hm-ink2); background: var(--hm-soft); padding: 6px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .hm .ts-wrap .ts-badge:empty { display: none; }
+  .hm .ts-wrap .ts-empty { color: var(--hm-ink2); font-size: 16px; padding: 8px 0; }
+  .hm .ts-wrap .ts-link { display: inline-block; padding-block: 12px; margin-block: -12px; border: 0; background: none; cursor: pointer; font: inherit; color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
+  .hm .ts-wrap .ts-empty a { color: var(--hm-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+  .hm .ts-wrap .ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(20px, 2.4vw, 32px) clamp(14px, 1.6vw, 22px); }
+  .hm .ts-wrap .ts-more { display: inline-flex; align-items: center; margin-top: 28px; }
+  .hm .ts-wrap .ts-more[hidden] { display: none; }
+  .hm .ts-wrap .ts-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .hm .ts-wrap .ts-card-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: var(--hm-soft); }
+  .hm .ts-wrap .ts-card-media .shop-illo { transition: transform var(--hm-t2) var(--hm-e); }
+  .hm .ts-wrap .ts-card:hover .ts-card-media .shop-illo { transform: scale(1.05); }
+  .hm .ts-wrap .ts-card-body { padding: 14px 2px 0; }
+  .hm .ts-wrap .ts-card-cat { font-size: 14px; color: var(--hm-ink2); margin: 0 0 4px; }
+  .hm .ts-wrap .ts-card-title { font: 500 17px/1.3 var(--hm-font); letter-spacing: -.02em; margin: 0 0 6px; color: var(--hm-ink); }
+  .hm .ts-wrap .ts-card-price { font: 600 15px/1.3 var(--hm-font); color: var(--hm-deep); font-variant-numeric: tabular-nums; }
+  .hm .ts-wrap mark { background: #F0DCCB; color: var(--hm-deep); padding: 0 2px; border-radius: 3px; }
+
+  .hm .ts-wrap .ts-content-list { display: flex; flex-direction: column; gap: 6px; }
+  .hm .ts-wrap .ts-content-item { display: flex; gap: 18px; padding: 14px; margin-inline: -14px; border-radius: 18px; color: inherit; text-decoration: none; transition: background-color var(--hm-t1); }
+  .hm .ts-wrap .ts-content-item:hover { background: var(--hm-soft); }
+  .hm .ts-wrap .ts-content-thumb { width: 104px; height: 78px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+  .hm .ts-wrap .ts-content-txt { min-width: 0; }
+  .hm .ts-wrap .ts-content-type { display: block; overflow-wrap: anywhere; font: 500 14px/1.3 var(--hm-font); letter-spacing: 0; text-transform: none; color: var(--hm-deep); }
+  .hm .ts-wrap .ts-content-txt h3 { font: 500 18px/1.3 var(--hm-font); letter-spacing: -.02em; margin: 4px 0 4px; color: var(--hm-ink); }
+  .hm .ts-wrap .ts-content-txt p { font-size: 15px; line-height: 1.5; color: var(--hm-ink2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .hm .ts-wrap .ts-filters-head { display: none; }
+  .hm .ts-wrap .ts-filter-overlay { position: fixed; inset: 0; z-index: 140; background: rgba(27, 23, 20, .45); }
+  .hm .ts-wrap .ts-filter-overlay[hidden] { display: none; }
+
+  @media (max-width: 860px) {
+    .hm .ts-wrap .ts-layout { grid-template-columns: 1fr; gap: 0; }
+    .hm .ts-wrap .ts-filter-toggle { display: inline-flex; }
+    /* Bộ lọc thành bảng trượt từ trái. Bảng nổi thật nên được có bóng. */
+    .hm .ts-wrap .ts-filters {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 150; width: min(330px, 86vw);
+      background: var(--hm-bg); padding: 18px 20px 32px; overflow-y: auto;
+      transform: translateX(-100%); visibility: hidden;
+      transition: transform .32s var(--hm-e), visibility 0s .32s;
+    }
+    .hm .ts-wrap .ts-filters.is-open { transform: none; visibility: visible; transition: transform .32s var(--hm-e); box-shadow: var(--shop-shadow-edge); }
+    .hm .ts-wrap .ts-filters-head { display: flex; align-items: center; justify-content: space-between; font: 500 22px/1.2 var(--hm-font); letter-spacing: -.03em; margin-bottom: 4px; }
+    .hm .ts-wrap .ts-filter-close { min-width: 44px; min-height: 44px; padding: 0; margin-right: -12px; border: 0; background: none; cursor: pointer; font-size: 30px; line-height: 1; color: var(--hm-ink); }
+  }
+  @media (min-width: 861px) { .hm .ts-wrap .ts-filter-overlay { display: none; } }
+  @media (max-width: 560px) {
+    .hm .hm-top .ts-input { height: 56px; padding-left: 52px; font-size: 16px; }
+    .hm .hm-top .ts-search-ico { left: 20px; }
+    .hm .ts-wrap .ts-content-thumb { width: 72px; height: 60px; }
+    /* Kết quả thành danh sách gọn: ảnh vuông trái, tên + giá phải. Tách dòng bằng khoảng trống, không kẻ. */
+    .hm .ts-wrap .ts-grid { grid-template-columns: 1fr; gap: 14px; }
+    .hm .ts-wrap .ts-card { flex-direction: row; align-items: center; gap: 16px; padding: 0; border: 0; }
+    .hm .ts-wrap .ts-card-media { width: 92px; aspect-ratio: 1; flex: none; border-radius: 14px; }
+    .hm .ts-wrap .ts-card-body { padding: 0; min-width: 0; }
+    .hm .ts-wrap .ts-card-title { font-size: 17px; margin-bottom: 4px; }
+    .hm .ts-wrap .ts-content-item { padding: 10px 0; margin-inline: 0; }
+  }
 </style>
 
 <script>

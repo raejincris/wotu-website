@@ -88,7 +88,7 @@ export function initHome() {
     const par = el.parentElement!;
     const n = seen.get(par) ?? 0;
     seen.set(par, n + 1);
-    if (!reduced) el.style.transitionDelay = `${n * 0.12}s`;
+    if (!reduced) el.style.transitionDelay = `${Math.min(n, 4) * 0.12}s`; // tối đa 0,48s: lưới nhiều thẻ không phải chờ
     io.observe(el);
   });
 
@@ -101,12 +101,13 @@ export function initHome() {
     const mid = vh * 0.55;
     let nb: HTMLElement | null = null;
     for (const el of bgs) { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) nb = el; }
-    if (nb && nb !== cur) {
-      cur = nb;
-      root.style.backgroundColor = nb.dataset.bg!;
-      root.classList.toggle('hm-dark', nb.hasAttribute('data-dark'));
-      document.documentElement.classList.toggle('hm-on-dark', nb.hasAttribute('data-dark'));
-    }
+    if (nb === cur) return;
+    cur = nb;
+    // Giữa màn không có khối nào khai data-bg (trang con): về nền gốc, không giữ màu khối trước.
+    root.style.backgroundColor = nb ? nb.dataset.bg! : '';
+    const dark = !!nb && nb.hasAttribute('data-dark');
+    root.classList.toggle('hm-dark', dark);
+    document.documentElement.classList.toggle('hm-on-dark', dark);
   };
   if (reduced) {
     let tick = false;

@@ -4,8 +4,8 @@ interface Props { block: any; }
 const { block } = Astro.props;
 const id = block.id;
 ---
-<div class="container blk-quote">
-  <figure>
+<div class="hm-wrap blk-quote">
+  <figure class="hm-rv">
     {block.text && <blockquote data-cms={`blk.${id}.text`} set:html={block.text} />}
     {(block.author || block.role) && (
       <figcaption>
@@ -17,25 +17,17 @@ const id = block.id;
 </div>
 
 <style>
-  .blk-quote { max-width: var(--shop-maxw); }
-  .blk-quote figure {
-    max-width: 880px; margin-inline: auto; text-align: center;
-    display: flex; flex-direction: column; gap: 22px; align-items: center;
-  }
+  .blk-quote figure { margin: 0; max-width: 980px; display: grid; gap: 24px; }
+  /* Câu trích là chữ lớn Be Vietnam Pro như tiêu đề; chỗ nhấn <em> mới dùng Cormorant (luật chung của .hm). */
   .blk-quote blockquote {
-    font-family: var(--shop-serif); font-weight: 400;
-    font-size: clamp(22px, 2.9vw, 34px); line-height: 1.28; letter-spacing: -0.01em;
-    color: var(--shop-ink); margin: 0; position: relative;
+    margin: 0; font-family: var(--hm-font); font-weight: 500; font-style: normal;
+    font-size: clamp(24px, 3.3vw, 44px); line-height: 1.22; letter-spacing: -.03em; text-wrap: balance;
   }
-  .blk-quote :global(blockquote em) { font-style: italic; color: var(--shop-accent); }
   .blk-quote blockquote::before {
-    content: "“"; font-family: var(--shop-serif); color: var(--shop-accent);
-    font-size: 1.4em; line-height: 0; vertical-align: -0.2em; margin-right: 0.05em;
+    content: "“"; display: block; font: italic 500 clamp(72px, 9vw, 128px)/.7 var(--hm-num); letter-spacing: 0;
+    color: var(--hm-acc); margin-bottom: 4px;
   }
-  .blk-quote figcaption { display: flex; flex-direction: column; gap: 4px; }
-  .blk-quote .q-author {
-    font-weight: 600; font-size: 16px; letter-spacing: 0.04em;
-    text-transform: uppercase; color: var(--shop-ink);
-  }
-  .blk-quote .q-role { font-size: 14px; color: var(--shop-ink-soft); }
+  .blk-quote figcaption { display: flex; flex-direction: column; gap: 2px; }
+  .blk-quote .q-author { font-weight: 600; font-size: 16px; }
+  .blk-quote .q-role { font-size: 14px; color: var(--hm-ink2); }
 </style>

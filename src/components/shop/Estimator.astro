@@ -1,57 +1,125 @@
 ---
-/** Ô ước tính giá theo kích thước. Kết quả là mức khởi điểm, luôn kèm chữ "từ". */
-import { vnd, type Nhom } from '../../lib/danh-muc';
+/**
+ * Ô ước tính giá theo kích thước, kiểu khối "Tính chi phí" của trang chủ: thanh kéo + ô số, con số Cormorant lớn,
+ * nút gửi sang form (sự kiện `wotu:quote`). Kết quả là mức khởi điểm, luôn kèm chữ "từ". PHẢI nằm trong .hm.
+ * Công thức giữ nguyên bản 13/12/2026: (ngang × cao, hoặc mét dài) × tổng đơn giá đã chọn, làm tròn 100.000đ.
+ * Ô số `name="ngang"` / `name="cao"` là nguồn số liệu; thanh kéo (không có name) chỉ đẩy số vào ô đó.
+ */
+import type { Nhom } from '../../lib/danh-muc';
 interface Props { nhom: Nhom; }
 const { nhom } = Astro.props;
 const u = nhom.uocTinh!;
 const bep = u.kieu === 'bep';
+const area = u.kieu === 'dien-tich';
+
+// Trạng thái ban đầu dựng sẵn trong HTML (khớp script bên dưới): không nháy số, tắt JS vẫn thấy mức mặc định.
+const vi = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
+const unit0 = bep ? nhom.gia.slice(0, 3).reduce((s, g) => s + g.tu, 0) : nhom.gia[0].tu;
+const qty0 = area ? u.ngang * (u.cao ?? 0) : u.ngang;
+const t0 = Math.round((qty0 * unit0) / 1e5) * 1e5;
+const calc0 = area ? `${vi(u.ngang)} × ${vi(u.cao ?? 0)}m = ${vi(qty0)}m²` : `${vi(u.ngang)} mét dài`;
+const R = { ngang: { min: 0.4, max: bep ? 10 : 6, step: 0.1 }, cao: { min: 0.4, max: 3.5, step: 0.05 } };
+const pct = (v: number, r: { min: number; max: number }) => `${Math.max(0, Math.min(100, ((v - r.min) / (r.max - r.min)) * 100))}%`;
 ---
-<form class="est" data-est={u.kieu} data-ten={nhom.ten} onsubmit="return false">
-  <h2>Ước tính theo kích thước nhà bạn</h2>
-  <div class="est-row">
-    <label><span>{bep ? 'Tổng chiều dài bếp (m)' : 'Chiều ngang (m)'}</span>
-      <input type="number" inputmode="decimal" name="ngang" min="0.4" max="15" step="0.1" value={u.ngang} /></label>
-    {u.kieu === 'dien-tich' && (
-      <label><span>Chiều cao (m)</span><input type="number" inputmode="decimal" name="cao" min="0.4" max="5" step="0.05" value={u.cao} /></label>
-    )}
+<form class="est hm-g2" data-est={u.kieu} data-ten={nhom.ten} onsubmit="return false">
+  <div class="est-l">
+    <h2 class="hm-rv">Ước tính theo kích thước nhà bạn</h2>
+    <div class="est-row hm-rv">
+      <div class="est-dim">
+        <label><span>{bep ? 'Tổng chiều dài bếp (m)' : 'Chiều ngang (m)'}</span>
+          <input type="number" inputmode="decimal" name="ngang" min="0.4" max="15" step="0.1" value={u.ngang} /></label>
+        <input class="est-rg" type="range" data-est-range="ngang" aria-label={bep ? 'Kéo để đổi chiều dài bếp' : 'Kéo để đổi chiều ngang'} min={R.ngang.min} max={R.ngang.max} step={R.ngang.step} value={u.ngang} style={`--p:${pct(u.ngang, R.ngang)}`} />
+      </div>
+      {area && (
+        <div class="est-dim">
+          <label><span>Chiều cao (m)</span><input type="number" inputmode="decimal" name="cao" min="0.4" max="5" step="0.05" value={u.cao} /></label>
+          <input class="est-rg" type="range" data-est-range="cao" aria-label="Kéo để đổi chiều cao" min={R.cao.min} max={R.cao.max} step={R.cao.step} value={u.cao} style={`--p:${pct(u.cao ?? 0, R.cao)}`} />
+        </div>
+      )}
+    </div>
+    {bep ? (
+      <fieldset class="hm-rv">
+        <legend>Hạng mục</legend>
+        <div class="est-opts">
+          {nhom.gia.map((g, i) => <label class="est-opt"><input type="checkbox" name="gia" value={g.tu} data-loai={g.loai} checked={i < 3} /><span class="hm-pill">{g.loai}</span></label>)}
+        </div>
+      </fieldset>
+    ) : nhom.gia.length > 1 ? (
+      <fieldset class="hm-rv">
+        <legend>Vật liệu</legend>
+        <div class="est-opts">
+          {nhom.gia.map((g, i) => <label class="est-opt"><input type="radio" name="gia" value={g.tu} data-loai={g.loai} checked={i === 0} /><span class="hm-pill">{g.loai}</span></label>)}
+        </div>
+      </fieldset>
+    ) : <input type="hidden" name="gia" value={nhom.gia[0].tu} data-loai={nhom.gia[0].loai} />}
   </div>
-  {bep ? (
-    <fieldset>
-      <legend>Hạng mục</legend>
-      {nhom.gia.map((g, i) => <label class="est-opt"><input type="checkbox" name="gia" value={g.tu} data-loai={g.loai} checked={i < 3} /><span>{g.loai}</span></label>)}
-    </fieldset>
-  ) : nhom.gia.length > 1 ? (
-    <fieldset>
-      <legend>Vật liệu</legend>
-      {nhom.gia.map((g, i) => <label class="est-opt"><input type="radio" name="gia" value={g.tu} data-loai={g.loai} checked={i === 0} /><span>{g.loai}</span></label>)}
-    </fieldset>
-  ) : <input type="hidden" name="gia" value={nhom.gia[0].tu} data-loai={nhom.gia[0].loai} />}
-  <p class="est-out" aria-live="polite"><strong data-est-out>{vnd(0)}</strong> <small data-est-calc></small></p>
-  <button type="button" class="shop-btn shop-btn-primary" data-est-send>Gửi kích thước này để nhận báo giá</button>
+
+  <div class="est-r hm-panel hm-rv">
+    <p class="est-out" aria-live="polite"><strong data-est-out><span data-est-pre>Từ </span><b class="hm-num" data-est-num>{vi(t0 / 1e6)}</b><span data-est-unit> triệu</span></strong> <small data-est-calc>{calc0}</small></p>
+    <button type="button" class="hm-btn hm-btn-1 est-send" data-est-send>Gửi kích thước này để nhận báo giá</button>
+  </div>
 </form>
 
 <style>
-  .est { background: var(--shop-bg-soft); border-radius: var(--shop-radius-lg); padding: 28px; display: grid; gap: 20px; align-content: start; }
-  .est h2 { font-family: var(--shop-serif); font-weight: 500; font-size: 20px; line-height: 1.1; margin: 0; }
-  .est-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
-  .est-row label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
-  .est-row input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--shop-ink) 25%, transparent); background: var(--shop-bg-card); font: 500 18px/1 var(--shop-sans); color: var(--shop-ink); }
-  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; }
-  legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 6px; }
-  .est-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
-  .est-opt input { width: 20px; height: 20px; accent-color: var(--shop-ink); flex: none; }
-  .est-out { margin: 36px 0 0; padding: 20px 22px; border-radius: 14px; background: var(--shop-bg-card); font-size: 16px; } /* ô kết quả riêng, tách khỏi lựa chọn phía trên */
-  .est-out strong { font-family: var(--shop-num); font-weight: 500; font-variant-numeric: lining-nums; font-size: 38px; line-height: 1.1; display: block; }
-  .est-out small { color: var(--shop-ink-soft); font-size: 14px; }
+  .est { align-items: start; }
+  .est-l, .est-r { min-width: 0; }
+  .est-row { display: grid; gap: 20px; margin-top: clamp(28px, 3vw, 40px); }
+  .est-dim label { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 600; }
+  .est-dim input[type="number"] { width: 104px; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 0; background: #FBF7F0; font: 500 20px/1 var(--hm-font); font-variant-numeric: tabular-nums; color: #2A2520; text-align: right; }
+  .est-dim input[type="number"]:focus { outline: 2px solid var(--hm-acc); outline-offset: 2px; }
+
+  /* Thanh kéo: vùng chạm cao 44px, phần đã kéo tô màu đất (--p do script đặt). */
+  .est-rg { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 4px 0 0; padding: 0; background: transparent; cursor: pointer; --p: 50%; }
+  .est-rg::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #94543D var(--p), rgba(42, 37, 32, .16) var(--p)); }
+  .est-rg::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #94543D var(--p), rgba(42, 37, 32, .16) var(--p)); }
+  .est-rg::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: #94543D; border: 5px solid #FBF7F0; transition: transform var(--hm-t1) var(--hm-e); }
+  .est-rg::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #94543D; border: 5px solid #FBF7F0; }
+  .est-rg:active::-webkit-slider-thumb { transform: scale(1.15); }
+  .est-rg:focus-visible { outline: none; }
+  .est-rg:focus-visible::-webkit-slider-thumb { outline: 2px solid #94543D; outline-offset: 3px; }
+  .est-rg:focus-visible::-moz-range-thumb { outline: 2px solid #94543D; outline-offset: 3px; }
+
+  fieldset { border: 0; margin: 28px 0 0; padding: 0; min-width: 0; }
+  legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 10px; }
+  .est-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .est-opt { position: relative; cursor: pointer; }
+  .est-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .est-opt :global(.hm-pill) { display: inline-flex; align-items: center; padding-block: 8px; line-height: 1.25; }
+  .est-opt input:checked + :global(.hm-pill) { background: #2A2520; border-color: #2A2520; color: #FBF7F0; }
+  .est-opt input:focus-visible + :global(.hm-pill) { outline: 2px solid var(--hm-acc); outline-offset: 3px; }
+
+  .est-r { background: #FBF7F0; border-radius: 22px; padding: clamp(24px, 3.4vw, 48px); }
+  .est-out { margin: 0; }
+  .est-out strong { display: block; font-weight: 500; font-size: clamp(64px, 8vw, 108px); line-height: 1; color: var(--hm-deep); white-space: nowrap; }
+  .est-out strong span { font-size: .3em; color: #2A2520; letter-spacing: -.02em; }
+  .est-out small { display: block; margin-top: 14px; font-size: 15px; color: var(--hm-ink2); min-height: 1.6em; font-variant-numeric: tabular-nums; }
+  .est-send { width: 100%; margin-top: 24px; text-align: center; min-height: 56px; padding-block: 12px; line-height: 1.3; }
+
+  @media (min-width: 821px) { .est-r { position: sticky; top: 140px; } }
+  @media (max-width: 420px) { .est-out strong { font-size: 60px; } }
 </style>
 
 <script>
   const f = document.querySelector<HTMLFormElement>('[data-est]');
   if (f) {
-    const out = f.querySelector('[data-est-out]')!, calc = f.querySelector('[data-est-calc]')!;
-    const num = (n: string) => Math.max(0, parseFloat((f.elements.namedItem(n) as HTMLInputElement | null)?.value.replace(',', '.') ?? '') || 0);
+    const pre = f.querySelector('[data-est-pre]')!, numEl = f.querySelector('[data-est-num]')!, unitEl = f.querySelector('[data-est-unit]')!;
+    const calc = f.querySelector('[data-est-calc]')!;
+    const field = (n: string) => f.elements.namedItem(n) as HTMLInputElement | null;
+    const num = (n: string) => Math.max(0, parseFloat(field(n)?.value.replace(',', '.') ?? '') || 0);
     const vi = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
     const picked = () => [...f.querySelectorAll<HTMLInputElement>('[name="gia"]')].filter((i) => i.type === 'hidden' || i.checked);
+    const ranges = [...f.querySelectorAll<HTMLInputElement>('[data-est-range]')];
+    const fill = (r: HTMLInputElement) => {
+      const min = Number(r.min), max = Number(r.max);
+      r.style.setProperty('--p', `${Math.max(0, Math.min(100, ((Number(r.value) - min) / (max - min)) * 100))}%`);
+    };
+    // Thanh kéo đẩy số vào ô (ô số mới là nguồn tính); gõ vào ô thì thanh chạy theo.
+    ranges.forEach((r) => {
+      const box = field(r.dataset.estRange!);
+      r.addEventListener('input', () => { if (box) box.value = r.value; fill(r); });
+      box?.addEventListener('input', () => { r.value = String(num(r.dataset.estRange!)); fill(r); });
+      fill(r);
+    });
     let topic = '';
     const render = () => {
       const ngang = num('ngang'), cao = num('cao'), area = f.dataset.est === 'dien-tich';
@@ -60,7 +128,9 @@ const bep = u.kieu === 'bep';
       const total = qty * unit;
       // Làm tròn 100.000đ: số lẻ gợi cảm giác chính xác mà ước tính không có.
       const t = Math.round(total / 1e5) * 1e5;
-      out.textContent = t ? `Từ ${vi(t / 1e6)} triệu` : 'Nhập kích thước';
+      pre.textContent = t ? 'Từ ' : 'Nhập kích thước';
+      numEl.textContent = t ? vi(t / 1e6) : '';
+      unitEl.textContent = t ? ' triệu' : '';
       calc.textContent = t ? (area ? `${vi(ngang)} × ${vi(cao)}m = ${vi(qty)}m²` : `${vi(ngang)} mét dài`) : '';
       const loai = picked().map((i) => i.dataset.loai).join(', ');
       topic = `${f.dataset.ten}: ${area ? `${vi(ngang)} × ${vi(cao)}m` : `${vi(ngang)}m dài`}, ${loai}. Ước tính từ ${vi(t / 1e6)} triệu.`;
