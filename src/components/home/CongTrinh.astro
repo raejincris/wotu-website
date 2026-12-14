@@ -154,6 +154,15 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
     /* Tường ảnh: chỉ trôi khi trong màn; cộng dịch theo cuộn và theo chuột qua `translate`. */
     const gm = document.querySelector<HTMLElement>('[data-gm]');
     if (!gm) return;
+    // Mỗi lần tải trang xáo lại vị trí các ô ảnh (anh Cris 14/12/2026). Đổi chỗ cả ô nên màu nền chờ đi theo ảnh;
+    // ảnh tải lười nên xáo trước khi khối lọt vào màn không tốn băng thông. Tắt JS thì giữ thứ tự trong trang-chu.yml.
+    const tiles = [...gm.querySelectorAll<HTMLElement>('.gm-t')];
+    const hang = [...gm.querySelectorAll<HTMLElement>('.gm-row')];
+    if (hang.length) {
+      const moiHang = Math.ceil(tiles.length / hang.length);
+      for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+      tiles.forEach((t, i) => hang[Math.min(hang.length - 1, Math.floor(i / moiHang))].appendChild(t));
+    }
     new IntersectionObserver((es) => es.forEach((e) => {
       gm.classList.toggle('is-run', e.isIntersecting);
       if (e.intersectionRatio >= 0.3) gm.classList.add('is-seen');
