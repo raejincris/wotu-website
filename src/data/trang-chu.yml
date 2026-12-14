@@ -16,15 +16,16 @@ hero:
     - { so: 2022, tu: 2000, label: bắt đầu làm nghề }
     - { so: 2, hau: " năm", label: bảo hành phần khung }
 marquee: [Đo tại nhà, Đóng tại xưởng, Lắp hoàn thiện]
-slogan: "WOTU không bán đồ nội thất. WOTU bán sự hài lòng: đo đúng từng phân, báo giá từng dòng, đóng tại xưởng của mình."
+# Mỗi dòng của slogan là một dòng trên trang (xuống dòng trong ô Admin là xuống dòng trên web).
+slogan: "WOTU không bán đồ nội thất.\nWOTU bán sự hài lòng:\nđo đúng từng phân,\nbáo giá từng dòng,\nđóng tại xưởng của mình."
 story:
   label: Từ lúc gọi đến lúc dọn vào
   steps:
-    - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-3d-phong-khach.webp, alt: "Bản vẽ 3D phòng khách với kệ tivi và tủ trưng bày" }
-    - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/xuong/wotu-may-cnc.webp, alt: "Máy CNC cắt ván tại xưởng WOTU" }
-    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/xuong/wotu-may-dan-canh.webp, alt: "Máy dán cạnh tại xưởng WOTU" }
-    - { t: "Thợ WOTU mang tới lắp", d: "Đóng tại xưởng thường 20 đến 30 ngày. Chính thợ của xưởng lắp, không đặt gia công bên ngoài.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-dang-lap.webp, alt: "Thợ WOTU đang lắp tủ tại nhà khách" }
-    - { t: "Bàn giao, bảo hành 2 năm", d: "Lắp xong căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận.", anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-phong-khach.webp, alt: "Kệ tivi và tủ trưng bày sau khi lắp xong" }
+    - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/buoc/b1.webp, alt: "Hình vẽ: bản vẽ mặt bằng có ghi kích thước, thước cuộn, máy tính mở phối cảnh 3D và tờ báo giá từng dòng" }
+    - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/buoc/b2.webp, alt: "Hình vẽ: máy CNC cắt tấm ván theo bản vẽ, bên cạnh là chồng ván đã cắt dán nhãn mã" }
+    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/buoc/b3.webp, alt: "Hình vẽ: tấm ván trên bàn thợ được dán nẹp kín cả bốn cạnh" }
+    - { t: "Thợ WOTU mang tới lắp", d: "Đóng tại xưởng thường 20 đến 30 ngày. Chính thợ của xưởng lắp, không đặt gia công bên ngoài.", anh: /uploads/buoc/b4.webp, alt: "Hình vẽ: thùng tủ đang lắp tại nhà, cánh tủ dựng chờ, hộp đồ nghề và máy khoan" }
+    - { t: "Bàn giao, bảo hành 2 năm", d: "Lắp xong căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận.", anh: /uploads/buoc/b5.webp, alt: "Hình vẽ: phòng đã lắp xong tủ, tủ trưng bày có đèn và kệ tivi, chìa khoá đặt trên thảm" }
 soSanh:
   heading: Bản vẽ sao, <em>nhà thật vậy</em>
   desc: Kéo thanh trượt để so phối cảnh 3D WOTU gửi khách duyệt với tủ áo và bàn làm việc sau khi lắp xong, cùng một góc phòng.

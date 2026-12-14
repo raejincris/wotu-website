@@ -24,7 +24,9 @@ const ROOT = resolve(__dirname, '..', 'public', 'uploads');
 
 // Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products/blog (line-art
 // ~20KB, không đáng).
-const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau', 'xuong'];
+const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau', 'xuong', 'anh-bam', 'buoc'];
+// Ảnh nền trong suốt: không lấy màu nền chờ (removeAlpha ra màu tối).
+const NO_COLOR = new Set(['anh-bam']);
 // 640 cho card lưới, 1024 cho ảnh đầu trang trên điện thoại (màn 2x đến 3x).
 const SIZES = [{ w: 640, q: 74 }, { w: 1024, q: 74 }];
 const IS_THUMB = /-(640|1024)\.webp$/;
@@ -56,6 +58,7 @@ console.log(`\nthumbnails: ${made} tạo mới · ${tiny} copy (đã nhỏ) · $
 // thay vì ô be trống (đọc qua uploadColor() trong src/lib/upload-srcset.ts).
 const colors = {};
 for (const folder of FOLDERS) {
+  if (NO_COLOR.has(folder)) continue;
   const dir = join(ROOT, folder);
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir).sort()) {

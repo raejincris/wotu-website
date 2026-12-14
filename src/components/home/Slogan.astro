@@ -1,19 +1,24 @@
 ---
-// Một câu chữ lớn, sáng dần từng TỪ theo cuộn. Mặc định (không JS / giảm chuyển động): sáng hết.
+// Câu chữ lớn nghiêng, sáng dần từng TỪ theo cuộn. Mặc định (không JS / giảm chuyển động): sáng hết.
+// Mỗi dòng trong yml là một dòng trên trang; trong một dòng, hai từ cuối dính nhau để không rớt một từ xuống dòng.
 import data from '../../data/trang-chu.yml';
-const words = String(data.slogan).split(/\s+/).filter(Boolean);
+const lines = String(data.slogan).split(/\n+/).map((l) => l.trim().split(/\s+/).filter(Boolean)).filter((l) => l.length);
 ---
 <section class="hm-wrap sl" data-slogan data-bg="#94543D" data-dark>
-  <p class="sl-p">{words.map((w, i) => (<Fragment><span data-wd>{w}</span>{i < words.length - 1 ? ' ' : ''}</Fragment>))}</p>
+  <p class="sl-p">{lines.map((ws) => (
+    <span class="sl-l">{ws.map((w, i) => (<Fragment><span data-wd>{w}</span>{i < ws.length - 1 ? (i === ws.length - 2 ? '\u00a0' : ' ') : ''}</Fragment>))}</span>
+  ))}</p>
 </section>
 
 <style>
   .sl { padding-block: clamp(48px, 9vw, 140px); }
-  .sl-p { font: 500 clamp(34px, 5vw, 72px)/1.12 var(--hm-num); letter-spacing: -.01em; max-width: 20ch; }
-  .sl-p span { transition: opacity .35s; }
+  .sl-p { font: italic 500 clamp(32px, 5vw, 72px)/1.12 var(--hm-num); letter-spacing: -.01em; }
+  .sl-l { display: block; text-wrap: balance; }
+  .sl-l + .sl-l { margin-top: .04em; }
+  .sl-p [data-wd] { transition: opacity .35s; }
   /* .34 là mức thấp nhất còn đọc được trên nền đất nung, không hạ thêm. */
-  .sl.is-dim .sl-p span { opacity: .34; }
-  .sl.is-dim .sl-p span.is-lit { opacity: 1; }
+  .sl.is-dim .sl-p [data-wd] { opacity: .34; }
+  .sl.is-dim .sl-p [data-wd].is-lit { opacity: 1; }
 </style>
 
 <script>

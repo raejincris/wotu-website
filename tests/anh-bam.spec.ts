@@ -68,7 +68,8 @@ test.describe('Ảnh bấm được — Admin', () => {
 
   test('bấm lên ảnh thêm chấm, chọn nhóm, lưu thành nháp đúng', async ({ page }) => {
     await boot(page);
-    const room = page.locator('#editor-anh-bam-body .ab-room').nth(1);
+    // Phòng khách (phòng thứ 3, 3 chấm): chỗ bấm 80% ngang, 50% dọc còn trống.
+    const room = page.locator('#editor-anh-bam-body .ab-room').nth(2);
     const img = room.locator('.ab-stage img');
     await img.scrollIntoViewIfNeeded();
     await expect(room.locator('.ab-dot')).toHaveCount(3);
@@ -78,7 +79,7 @@ test.describe('Ảnh bấm được — Admin', () => {
     await expect(room.locator('.ab-dot.on')).toHaveText('4');
 
     await room.locator('[data-d="nhom"]').selectOption('ke-tv');
-    await page.locator('#editor-anh-bam-body .ab-room').nth(1).locator('[data-d="moTa"]').fill('Kệ thử');
+    await page.locator('#editor-anh-bam-body .ab-room').nth(2).locator('[data-d="moTa"]').fill('Kệ thử');
     await page.locator('#save-anh-bam').click();
     await expect.poll(() => draft(page)).toContain('Kệ thử');
     const y = (await draft(page))!;
