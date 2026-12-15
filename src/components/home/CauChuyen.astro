@@ -61,7 +61,7 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
     width: 118%; height: auto; max-height: 100%; object-fit: contain;
     filter: drop-shadow(0 18px 24px rgba(60, 40, 25, .16));
   }
-  .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); color: var(--hm-acc); }
+  .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); font-variant-numeric: lining-nums; color: var(--hm-acc); }
   .cc-txt h3 { font-size: clamp(26px, 2.8vw, 38px); margin-top: 8px; }
   .cc-txt p { margin-top: 14px; }
   .cc-bar { display: none; height: 2px; background: rgba(42, 37, 32, .12); margin-top: 28px; overflow: hidden; }
@@ -96,6 +96,8 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
       transition: clip-path var(--hm-t3) var(--hm-e), transform 1.5s var(--hm-e);
     }
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img img { clip-path: inset(0); transform: none; }
+    /* Sa bàn: không cắt, không thì bóng đổ đứt ngang ở mép ảnh, nhìn thành cái khung. */
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img.is-tran img { clip-path: none; }
     :global(.hm-js) .cc:not(.is-flat) .cc-step .cc-img.is-tran { background: none; }
     /* Các bước nằm chồng một ô: bước đang xem lên trên, không thì khung kem bước sau che ảnh. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on { z-index: 2; }
