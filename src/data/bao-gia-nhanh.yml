@@ -1,0 +1,73 @@
+# BÁO GIÁ NHANH, trang /bao-gia-nhanh/. Sửa trong /admin/cms/ → "Báo giá nhanh" hoặc sửa thẳng file này.
+# Anh Cris chốt 15/12/2026: GIÁ TRÊN APP LÀM CHUẨN. Đối chiếu: `node scripts/doi-chieu-gia.mjs` (chỉ đọc app).
+# Nguồn (đọc 15/12/2026): bảng giá mẫu + 10 bộ mẫu theo phòng + 22 báo giá đã chốt và các báo giá đã gửi trên app.
+# - `gia` là GIÁ KHỞI ĐIỂM (đồng), chưa VAT. KHÔNG đưa giá vốn hay thông tin khách vào đây. Đổi giá phải hỏi anh Cris.
+# - `theo: "nhom | loại"`: giá lấy từ nhom.yml (giá đang công bố ở trang sản phẩm) để hai trang không nói hai số.
+#   Sửa giá món đó thì sửa ở nhom.yml; `gia` ở đây chỉ dùng khi không tìm thấy dòng kia.
+# - `tinh`: m2 (ngang × cao) · md (mét dài) · cai (số lượng) · mau (báo giá theo mẫu, không cộng vào tổng).
+# - `muc`: mức vật liệu áp cho cả nhà (mel / ply / acr). `co`: cỡ giường, đổi mức thì giữ nguyên cỡ.
+h1: "Báo giá nhanh <em>cho nhà bạn</em>"
+lead: "Chọn phòng, nhập kích thước, đổi vật liệu. Giá từng món hiện ngay, theo bảng giá khởi điểm của WOTU."
+luuY: "Giá khởi điểm, chưa gồm VAT, đồ rời (sofa, bàn ăn, rèm, nệm) và thiết bị điện máy. Giá cuối tính theo số đo thật và mẫu bạn chọn."
+
+vatLieu:
+  - { k: mel, ten: "MDF phủ melamine", note: "Ván chống ẩm, mặt phủ sẵn màu. Mức khởi điểm của WOTU." }
+  - { k: ply, ten: "Plywood phủ melamine", note: "Cốt gỗ dán nhiều lớp, bắt vít chắc hơn MDF." }
+  - { k: acr, ten: "Cánh acrylic bóng", note: "Áp cho tủ áo và tủ bếp. Bề mặt bóng, dễ lau." }
+
+nha:
+  - { k: can-1, ten: "Căn hộ 1 phòng ngủ", phong: [bep, phong-khach, ngu-lon] }
+  - { k: can-2, ten: "Căn hộ 2 phòng ngủ", phong: [bep, phong-khach, ngu-lon, ngu], macDinh: true }
+  - { k: can-3, ten: "Căn hộ 3 phòng ngủ", phong: [bep, phong-khach, ngu-lon, ngu, ngu-tre] }
+  - { k: nha-pho, ten: "Nhà phố", phong: [bep, phong-khach, ngu-lon, ngu, ngu-tre, cau-thang] }
+
+# `mon`: món có sẵn khi thêm phòng. `them`: món gợi ý, khách bấm mới cộng.
+# Viết "ma" hoặc "ma | lựa chọn | ngang | cao | số lượng" (bỏ trống thì dùng số mặc định của món).
+phong:
+  - { k: bep, ten: "Bếp", thuong: bep, dai: { nhan: "Chiều dài bếp", v: 4, min: 1, max: 10 }, mon: ["tu-bep-tren", "tu-bep-duoi", "da-bep", "kinh-bep", "led | | 4"], them: ["khung-tu-lanh", "tu-dao", "tu-ruou", "tu-kho", "gia-xoong", "gia-bat", "gia-dao", "gia-nang"] }
+  - { k: phong-khach, ten: "Phòng khách", thuong: phong-khach, mon: ["ke-tv", "op-tv", "tu-giay", "led | | 2.4"], them: ["op-sofa", "tu-trang-tri", "tu-ruou", "tu-cau-thang"] }
+  - { k: ngu-lon, ten: "Phòng ngủ lớn", thuong: phong-ngu, mon: ["giuong | 1m8", "tab | | | | 2", "tu-ao | | 2.6", "ban-trang-diem"], them: ["nem-dau-giuong", "op-dau-giuong", "led | | 5", "ban-lam-viec", "tu-trang-tri"] }
+  - { k: ngu, ten: "Phòng ngủ", thuong: phong-ngu, mon: ["giuong | 1m6", "tab", "tu-ao"], them: ["ban-lam-viec", "ban-trang-diem", "nem-dau-giuong", "op-dau-giuong", "led | | 4"] }
+  - { k: ngu-tre, ten: "Phòng ngủ trẻ em", thuong: phong-ngu, mon: ["giuong | 1m4", "tu-ao | | 1.5", "ban-hoc"], them: ["tu-sach", "tab", "nem-dau-giuong", "op-dau-giuong", "led | | 2"] }
+  - { k: cau-thang, ten: "Gầm cầu thang", mon: ["tu-cau-thang"], them: ["led | | 2"] }
+  - { k: phong-tam, ten: "Phòng tắm", mon: ["tu-lavabo"], them: [] }
+  - { k: phong-tho, ten: "Phòng thờ", mon: ["op-cnc", "ban-tho"], them: ["led | | 4"] }
+
+mon:
+  - { k: tu-bep-tren, ten: "Tủ bếp trên", tinh: md, ngang: 4, chung: true, nhom: tu-bep, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 2050000, theo: "tu-bep | Tủ bếp trên", muc: mel }, { k: macr, ten: "MDF, cánh acrylic", gia: 2450000, muc: acr }, { k: ply, ten: "Plywood phủ melamine", gia: 2450000, muc: ply }, { k: kinh, ten: "MDF, cánh kính", gia: 2850000 }, { k: pacr, ten: "Plywood, cánh acrylic", gia: 3050000 }, { k: nhua, ten: "Nhựa, cánh nhựa", gia: 3150000 }, { k: inox, ten: "Inox 304, cánh kính", gia: 5350000 }] }
+  - { k: tu-bep-duoi, ten: "Tủ bếp dưới", tinh: md, ngang: 4, chung: true, nhom: tu-bep, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 2250000, theo: "tu-bep | Tủ bếp dưới", muc: mel }, { k: macr, ten: "MDF, cánh acrylic", gia: 2650000, muc: acr }, { k: ply, ten: "Plywood phủ melamine", gia: 2650000, muc: ply }, { k: kinh, ten: "MDF, cánh kính", gia: 2850000 }, { k: pacr, ten: "Plywood, cánh acrylic", gia: 3250000 }, { k: nhua, ten: "Nhựa, cánh nhựa", gia: 3350000 }, { k: nkinh, ten: "Nhựa, cánh kính", gia: 4350000 }, { k: inox, ten: "Inox 304, cánh kính", gia: 5650000 }] }
+  - { k: da-bep, ten: "Mặt đá bếp", tinh: md, ngang: 4, chung: true, chon: [{ k: a, ten: "Mẫu đá khởi điểm", gia: 2100000, theo: "tu-bep | Mặt đá bếp" }] }
+  - { k: kinh-bep, ten: "Kính ốp tường bếp", tinh: md, ngang: 4, chung: true, phu: true, chon: [{ k: a, ten: "Kính cường lực", gia: 850000, theo: "tu-bep | Kính ốp tường bếp" }] }
+  - { k: led, ten: "Đèn LED hắt sáng", tinh: md, ngang: 3, phu: true, chon: [{ k: a, ten: "LED dây", gia: 250000, theo: "tu-bep | Đèn LED hắt sáng" }] }
+  - { k: khung-tu-lanh, ten: "Khung tủ lạnh và tủ cao", tinh: m2, ngang: 1, cao: 2.8, phu: true, chon: [{ k: ply, ten: "Plywood phủ melamine", gia: 1550000 }] }
+  - { k: tu-dao, ten: "Tủ đảo bếp", tinh: md, ngang: 2, phu: true, chon: [{ k: ply, ten: "Plywood phủ melamine", gia: 2800000 }] }
+  - { k: tu-ruou, ten: "Tủ rượu", tinh: m2, ngang: 0.9, cao: 2.5, phu: true, chon: [{ k: kinh, ten: "MDF, cánh kính", gia: 2850000 }, { k: pkinh, ten: "Plywood, cánh kính", gia: 3250000 }] }
+  - { k: tu-kho, ten: "Tủ kho", tinh: m2, ngang: 0.6, cao: 2.5, phu: true, chon: [{ k: ply, ten: "Plywood phủ melamine", gia: 2850000 }] }
+  - { k: gia-xoong, ten: "Giá kéo xoong nồi", tinh: cai, phu: true, chon: [{ k: a, ten: "Garis", gia: 2190000 }] }
+  - { k: gia-bat, ten: "Giá kéo bát đĩa", tinh: cai, phu: true, chon: [{ k: a, ten: "Garis", gia: 2052000 }] }
+  - { k: gia-dao, ten: "Giá dao thớt, gia vị", tinh: cai, phu: true, chon: [{ k: a, ten: "Garis", gia: 2220000 }] }
+  - { k: gia-nang, ten: "Giá bát đĩa nâng hạ", tinh: cai, phu: true, chon: [{ k: a, ten: "Garis", gia: 5454000 }] }
+  - { k: ke-tv, ten: "Kệ TV", tinh: md, ngang: 2.4, nhom: ke-tv, chon: [{ k: san, ten: "Đặt sàn, MDF phủ melamine", gia: 1650000, theo: "ke-tv | Kệ TV, MDF phủ melamine" }, { k: treo, ten: "Treo tường, MDF phủ melamine", gia: 1850000 }] }
+  - { k: op-tv, ten: "Ốp vách sau TV", tinh: m2, ngang: 3.2, cao: 2.7, phu: true, nhom: op-tuong-vach, chon: &op [{ k: phang, ten: "Ốp phẳng MDF phủ melamine", gia: 900000, theo: "op-tuong-vach | Ốp phẳng MDF phủ melamine" }, { k: tre, ten: "Tấm than tre", gia: 900000 }, { k: lam, ten: "Ốp lam sóng", gia: 1000000, theo: "op-tuong-vach | Ốp lam sóng" }] }
+  - { k: op-sofa, ten: "Ốp vách sau sofa", tinh: m2, ngang: 3.2, cao: 2.7, phu: true, nhom: op-tuong-vach, chon: *op }
+  - { k: op-dau-giuong, ten: "Ốp vách đầu giường", tinh: m2, ngang: 3.2, cao: 2.7, phu: true, nhom: op-tuong-vach, chon: *op }
+  - { k: tu-giay, ten: "Tủ giày", tinh: m2, ngang: 1.2, cao: 2.1, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1650000 }] }
+  - { k: tu-trang-tri, ten: "Tủ trang trí", tinh: m2, ngang: 1.1, cao: 2.5, phu: true, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1650000 }, { k: kinh, ten: "MDF, cánh kính", gia: 2850000 }] }
+  - { k: tu-cau-thang, ten: "Tủ gầm cầu thang", tinh: m2, ngang: 2, cao: 1.7, nhom: tu-cau-thang, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1900000, theo: "tu-cau-thang | Tủ gầm cầu thang, MDF phủ melamine" }] }
+  - { k: giuong, ten: "Giường", tinh: cai, nhom: giuong, chon: [{ k: 1m4, ten: "1m4, MDF phủ melamine", gia: 4000000, muc: mel, co: 1m4 }, { k: 1m6, ten: "1m6, MDF phủ melamine", gia: 4500000, theo: "giuong | Giường 1m6, MDF phủ melamine", muc: mel, co: 1m6 }, { k: 1m8, ten: "1m8, MDF phủ melamine", gia: 5000000, theo: "giuong | Giường 1m8, MDF phủ melamine", muc: mel, co: 1m8 }, { k: 2m, ten: "2m, MDF phủ melamine", gia: 5300000, muc: mel, co: 2m }, { k: 1m6p, ten: "1m6, Plywood", gia: 6500000, muc: ply, co: 1m6 }, { k: 1m8p, ten: "1m8, Plywood", gia: 6000000, muc: ply, co: 1m8 }] }
+  - { k: tab, ten: "Tab đầu giường", tinh: cai, nhom: giuong, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1600000, theo: "giuong | Tab đầu giường" }] }
+  - { k: nem-dau-giuong, ten: "Nệm bọc đầu giường", tinh: cai, phu: true, nhom: giuong, chon: [{ k: a, ten: "Bọc nệm", gia: 1500000, theo: "giuong | Nệm bọc đầu giường" }] }
+  - { k: tu-ao, ten: "Tủ quần áo", tinh: m2, ngang: 2.1, cao: 2.7, nhom: tu-quan-ao, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1950000, theo: "tu-quan-ao | MDF chống ẩm phủ melamine", muc: mel }, { k: ply, ten: "Plywood phủ melamine", gia: 2650000, theo: "tu-quan-ao | Plywood phủ melamine", muc: ply }, { k: kinh, ten: "MDF, cánh kính", gia: 2850000, theo: "tu-quan-ao | Cánh kính khung nhôm" }, { k: acr, ten: "Cánh acrylic bóng", gia: 3350000, theo: "tu-quan-ao | Cánh acrylic bóng", muc: acr }] }
+  - { k: ban-trang-diem, ten: "Bàn trang điểm", tinh: md, ngang: 1.2, nhom: ban-trang-diem, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1550000, theo: "ban-trang-diem | Bàn trang điểm, MDF phủ melamine", muc: mel }, { k: ply, ten: "Cánh plywood phủ melamine", gia: 2550000, muc: ply }] }
+  - { k: ban-lam-viec, ten: "Bàn làm việc", tinh: md, ngang: 1.4, phu: true, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1350000, muc: mel }, { k: ply, ten: "Thùng plywood, phủ melamine", gia: 1850000, muc: ply }, { k: nhua, ten: "Thùng nhựa, phủ melamine", gia: 2150000 }] }
+  - { k: ban-hoc, ten: "Bàn học", tinh: m2, ngang: 2.8, cao: 0.75, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1950000 }] }
+  - { k: tu-sach, ten: "Tủ sách", tinh: m2, ngang: 1.4, cao: 2, phu: true, chon: [{ k: mel, ten: "MDF phủ melamine", gia: 1550000 }] }
+  - { k: tu-lavabo, ten: "Tủ lavabo", tinh: cai, nhom: tu-lavabo, chon: [{ k: a, ten: "Trọn bộ", gia: 4500000, theo: "tu-lavabo | Tủ lavabo" }] }
+  - { k: op-cnc, ten: "Ốp vách thờ, cắt CNC", tinh: m2, ngang: 4, cao: 2.7, phu: true, chon: [{ k: a, ten: "CNC theo mẫu", gia: 1200000 }] }
+  - { k: ban-tho, ten: "Bàn thờ, tủ thờ", tinh: mau, chon: [{ k: a, ten: "Theo mẫu bạn chọn", gia: 0 }] }
+
+hoi:
+  - { q: "Giá này có phải giá cuối không?", a: "Chưa. Đây là giá khởi điểm của từng món, tính theo kích thước bạn nhập. WOTU đến đo miễn phí trong Quy Nhơn rồi gửi báo giá chốt từng dòng trong 24 giờ." }
+  - { q: "Chưa có số đo thì nhập thế nào?", a: "Cứ để số có sẵn. Đó là kích thước hay gặp trong các bảng báo giá của WOTU. Tủ áo tính bằng chiều ngang nhân chiều cao, tủ bếp tính theo tổng chiều dài sát tường." }
+  - { q: "Vì sao không có sofa, bàn ăn, rèm?", a: "Công cụ chỉ tính phần đóng theo kích thước nhà. Đồ rời và thiết bị bếp phụ thuộc mẫu bạn chọn, WOTU báo thành dòng riêng." }
+  - { q: "Gửi bảng cho người nhà xem được không?", a: "Được. Bấm Chép đường dẫn rồi dán vào Zalo. Người nhận mở ra thấy đúng bảng của bạn và sửa tiếp được." }

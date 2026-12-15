@@ -410,6 +410,84 @@ collections:
   - name: danh_muc
     label: 'Giá & nhóm sản phẩm'
     files:
+      - name: bao_gia_nhanh
+        label: 'Báo giá nhanh (bảng giá từng món)'
+        description: 'Trang /bao-gia-nhanh/. Món có dòng "Lấy giá từ" thì sửa giá ở mục "Giá, nhóm, chi phí theo phòng".'
+        file: 'src/data/bao-gia-nhanh.yml'
+        fields:
+          - { name: h1, label: 'Tiêu đề', widget: string }
+          - { name: lead, label: 'Câu dẫn', widget: text }
+          - { name: luuY, label: 'Lưu ý về giá', widget: text }
+          - name: vatLieu
+            label: 'Mức vật liệu cho cả nhà'
+            widget: list
+            allow_add: false
+            allow_remove: false
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: k, label: 'Mã (không đổi)', widget: string, readonly: true }
+              - { name: ten, label: 'Tên', widget: string }
+              - { name: note, label: 'Ghi chú', widget: string }
+          - name: nha
+            label: 'Loại nhà'
+            widget: list
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: k, label: 'Mã', widget: string }
+              - { name: ten, label: 'Tên', widget: string }
+              - { name: phong, label: 'Các phòng (mã phòng)', widget: list }
+              - { name: macDinh, label: 'Chọn sẵn', widget: boolean, required: false }
+          - name: phong
+            label: 'Phòng'
+            widget: list
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: k, label: 'Mã (không đổi)', widget: string }
+              - { name: ten, label: 'Tên', widget: string }
+              - { name: thuong, label: 'Khoảng giá lấy theo phòng', widget: string, required: false }
+              - name: dai
+                label: 'Thanh kéo chiều dài'
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: nhan, label: 'Nhãn', widget: string }
+                  - { name: v, label: 'Mặc định (m)', widget: number, value_type: float }
+                  - { name: min, label: 'Nhỏ nhất', widget: number, value_type: float }
+                  - { name: max, label: 'Lớn nhất', widget: number, value_type: float }
+              - { name: mon, label: 'Món có sẵn', hint: 'mã món | lựa chọn | ngang | cao | số lượng', widget: list }
+              - { name: them, label: 'Món gợi ý thêm', widget: list, required: false }
+          - name: mon
+            label: 'Món và đơn giá'
+            widget: list
+            summary: '{{fields.ten}}'
+            fields:
+              - { name: k, label: 'Mã (không đổi)', widget: string }
+              - { name: ten, label: 'Tên món', widget: string }
+              - { name: tinh, label: 'Cách tính', widget: select, options: [{ label: 'Mét vuông', value: m2 }, { label: 'Mét dài', value: md }, { label: 'Cái', value: cai }, { label: 'Báo theo mẫu', value: mau }] }
+              - { name: ngang, label: 'Ngang mặc định (m)', widget: number, value_type: float, required: false }
+              - { name: cao, label: 'Cao mặc định (m)', widget: number, value_type: float, required: false }
+              - { name: chung, label: 'Đi theo chiều dài bếp', widget: boolean, required: false }
+              - { name: phu, label: 'Món phụ (được gợi ý bỏ khi vượt ngân sách)', widget: boolean, required: false }
+              - { name: nhom, label: 'Nhóm sản phẩm', widget: string, required: false }
+              - name: chon
+                label: 'Vật liệu và giá'
+                widget: list
+                summary: '{{fields.ten}}: {{fields.gia}}đ'
+                fields:
+                  - { name: k, label: 'Mã (không đổi)', widget: string }
+                  - { name: ten, label: 'Tên', widget: string }
+                  - { name: gia, label: 'Giá từ (đồng)', widget: number, value_type: int }
+                  - { name: theo, label: 'Lấy giá từ (nhóm | dòng giá)', widget: string, required: false }
+                  - { name: muc, label: 'Thuộc mức vật liệu (mel, ply, acr)', widget: string, required: false }
+                  - { name: co, label: 'Cỡ', widget: string, required: false }
+          - name: hoi
+            label: 'Câu hỏi'
+            widget: list
+            summary: '{{fields.q}}'
+            fields:
+              - { name: q, label: 'Hỏi', widget: string }
+              - { name: a, label: 'Đáp', widget: text }
       - name: nhom
         label: 'Giá, nhóm, chi phí theo phòng'
         file: 'src/data/nhom.yml'

@@ -18,7 +18,7 @@ const escTxt = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;
 
 // Slug đã dùng cho trang/route hệ thống — không cho đặt trùng (sẽ đụng build).
 const RESERVED = new Set([
-  '', 'san-pham', 'combo', 'studio', 'yeu-thich', 'tim-kiem', 'bao-mat', 'admin',
+  '', 'san-pham', 'combo', 'studio', 'yeu-thich', 'tim-kiem', 'bao-gia-nhanh', 'bao-mat', 'admin',
   '404', 'index', 'og', 'fonts', 'uploads', 'logo', 'logo-light', 'favicon', 'robots', 'sitemap',
 ]);
 

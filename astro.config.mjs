@@ -78,6 +78,7 @@ export default defineConfig({
           { re: /^\/$/,                            priority: 1.0, changefreq: 'weekly'  }, // shop home
           { re: /^\/studio\/$/,                    priority: 0.9, changefreq: 'monthly' },
           { re: /^\/san-pham\/$/,                  priority: 0.9, changefreq: 'weekly'  },
+          { re: /^\/bao-gia-nhanh\//,              priority: 0.8, changefreq: 'monthly' }, // công cụ báo giá
           { re: /^\/combo\//,                      priority: 0.8, changefreq: 'monthly' }, // chi phí theo phòng
           { re: /^\/studio\/dich-vu\//,            priority: 0.8, changefreq: 'monthly' }, // service landing (local SEO)
           { re: /^\/san-pham\/.+/,                 priority: 0.8, changefreq: 'weekly'  }, // product detail

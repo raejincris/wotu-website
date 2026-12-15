@@ -1,0 +1,78 @@
+---
+/**
+ * Công cụ báo giá nhanh (trang /bao-gia-nhanh/). PHẢI nằm trong .hm, trang phải có FormBuoc (#lien-he).
+ * Bảng mặc định dựng sẵn lúc build bằng đúng hàm chạy trên máy khách (lib/bao-gia-nhanh.ts) nên không nháy, tắt JS vẫn đọc được.
+ * Trạng thái: đường dẫn (#b=…) → bản lưu trên máy (localStorage, chỉ ghi khi khách đã sửa) → mặc định.
+ * Đổi số thì chỉ thay chữ tiền; thêm, bỏ món hoặc đổi mức thì dựng lại danh sách và trả focus về chỗ cũ (data-id).
+ * CSS ở styles/bao-gia-nhanh.css (chung, vì danh sách phòng là HTML dựng từ chuỗi, không có mã cid của Astro).
+ */
+import '../../styles/bao-gia-nhanh.css';
+import site from '../../data/site.yml';
+import { baoGia as D, noiDung } from '../../lib/bao-gia-data';
+import { macDinh, tong, trieu, tongTheoMuc, dangMuc, htmlCacPhong, htmlTomTat, gan, so } from '../../lib/bao-gia-nhanh';
+const t = macDinh(D), T = tong(D, t), muc = dangMuc(D, t), g = gan(D, T);
+const soTrieu = (n: number) => so(Math.round(n / 1e5) / 10);
+---
+<section class="hm-sec bg" id="bang" data-bg="#F4ECDD" data-bang data-pagefind-ignore>
+  <script type="application/json" is:inline data-bg-data set:html={JSON.stringify(D).replace(/</g, '\\u003c')}></script>
+  <div class="bg-thanh"><span>Tạm tính từ <b data-bg-tong2>{trieu(T)}</b></span><a href="#tong">Xem bảng tổng</a></div>
+  <div class="hm-wrap bg-g">
+    <div class="bg-trai">
+      <div class="bg-khoi" role="group" aria-labelledby="bg-nha">
+        <h2 id="bg-nha">Nhà bạn là loại nào?</h2>
+        <div class="bg-pills">{D.nha.map((n) => <button type="button" class="hm-pill" data-act="nha" data-k={n.k} aria-pressed={n.k === t.nha ? 'true' : 'false'}>{n.ten}</button>)}</div>
+      </div>
+
+      <div class="bg-khoi" role="group" aria-labelledby="bg-vl">
+        <h2 id="bg-vl">Làm bằng vật liệu gì?</h2>
+        <div class="bg-muc">
+          {D.vatLieu.map((v) => (
+            <button type="button" data-act="muc" data-k={v.k} aria-pressed={v.k === muc ? 'true' : 'false'}>
+              <span class="bg-muc-ten">{v.ten}</span>
+              <span class="bg-muc-gia"><b class="hm-num" data-bg-muc={v.k}>{soTrieu(tongTheoMuc(D, t, v.k))}</b> triệu</span>
+              <span class="bg-muc-note">{v.note}</span>
+            </button>
+          ))}
+        </div>
+        <p class="hm-small bg-chu">Bấm để áp cho cả nhà. Từng món vẫn đổi riêng được ở dưới.</p>
+      </div>
+
+      <div class="bg-khoi">
+        <div class="bg-dau"><h2>Từng phòng, từng món</h2><button type="button" class="bg-link" data-act="hoan" hidden>Hoàn tác</button></div>
+        <div class="bg-cac" data-bg-cac set:html={htmlCacPhong(D, t)} />
+        <div class="bg-them bg-them-p" role="group" aria-label="Thêm phòng"><span>Thêm phòng</span>
+          {D.phong.map((p) => <button type="button" class="hm-pill" data-act="them-phong" data-k={p.k}>+ {p.ten}</button>)}
+        </div>
+      </div>
+    </div>
+
+    <aside class="bg-phai hm-panel" id="tong" aria-label="Bảng tổng">
+      <p class="bg-sr" aria-live="polite" data-bg-doc></p>
+      <p class="hm-small">Tạm tính cho <span data-bg-dem>{t.phong.length}</span> phòng, từ</p>
+      <p class="bg-tong"><b class="hm-num" data-bg-tong>{soTrieu(T)}</b> triệu</p>
+      <ul class="bg-tt" data-bg-tt set:html={htmlTomTat(D, t)} />
+
+      <div class="bg-ns">
+        <label><span>Ngân sách (triệu)</span><input type="number" inputmode="numeric" min="0" max="5000" step="5" placeholder="Ví dụ: 80" data-bg-ns /></label>
+        <div data-bg-goi hidden></div>
+      </div>
+
+      <p class="bg-gan" data-bg-gan>Nhà thật gần mức này: <a href={`/studio/projects/${g.id}/`}>{g.ten}</a><span data-bg-gan-gia>, {g.gia}.</span></p>
+
+      <button type="button" class="hm-btn hm-btn-1 bg-gui" data-act="gui">Gửi bảng này cho WOTU</button>
+      <div class="bg-nut">
+        <button type="button" class="hm-pill" data-act="chep">Chép đường dẫn</button>
+        <button type="button" class="hm-pill" data-act="in">In, lưu PDF</button>
+      </div>
+      <p class="bg-luuy">{noiDung.luuY}</p>
+      <button type="button" class="bg-link" data-act="lai">Làm lại từ đầu</button>
+    </aside>
+  </div>
+  <div class="bg-in" data-bg-in data-hotline={site.hotline} data-luuy={noiDung.luuY} aria-hidden="true"></div>
+</section>
+
+<script>
+  import { batBaoGia } from '../../lib/bao-gia-ui';
+  import { ready } from '../../lib/home-motion';
+  ready(batBaoGia);
+</script>

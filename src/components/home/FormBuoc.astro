@@ -234,17 +234,19 @@ const steps = ['Nhu cầu', 'Căn nhà', 'Liên hệ'];
     form.addEventListener('input', () => { err.textContent = ''; });
     form.addEventListener('change', () => { err.textContent = ''; });
 
-    const setTopic = (t: string) => {
+    // view: câu ngắn cho khách xem khi chủ đề dài (bảng báo giá nhanh). im: bảng đã kèm vừa được sửa, chỉ thay nội dung, giữ nguyên bước.
+    const setTopic = (t: string, view = '', im = false) => {
       const v = t.trim();
       if (!v || sent) return;
       topicInput.value = v;
-      topicView.textContent = `Đã kèm: ${v}`;
+      topicView.textContent = `Đã kèm: ${view || v}`;
       topicView.hidden = false;
-      if (!sending) show(0);
+      if (!sending && !im) show(0);
     };
     const onQuote = (e: Event) => {
-      const d = (e as CustomEvent<string | { topic?: string }>).detail;
-      setTopic(typeof d === 'string' ? d : d?.topic ?? '');
+      const d = (e as CustomEvent<string | { topic?: string; view?: string; im?: boolean }>).detail;
+      if (typeof d === 'string') setTopic(d);
+      else setTopic(d?.topic ?? '', d?.view, d?.im);
     };
     // Khối Tính chi phí phát trên window; Estimator của trang nhóm phát trên document. Nghe cả hai.
     window.addEventListener('wotu:quote', onQuote);

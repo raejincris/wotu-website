@@ -14,14 +14,14 @@ test.describe('Ảnh bấm được — trang chủ', () => {
 
     await room.locator('[data-ab-dot="3"]').click();
     await expect(room.locator('.ab-card:not([hidden]) h3')).toHaveText('Tab đầu giường');
-    await expect(room.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 1.300.000đ/cái');
+    await expect(room.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 1.600.000đ/cái');
     await expect(room.locator('.ab-card:not([hidden]) a')).toHaveAttribute('href', '/san-pham/giuong/');
 
     await ab.locator('[data-ab-tab="1"]').click();
     await expect(room).toBeHidden();
     const bep = ab.locator('[data-ab-room="1"]');
     await expect(bep.locator('.ab-card:not([hidden]) h3')).toHaveText('Tủ bếp trên');
-    await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.350.000đ/mét dài');
+    await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.050.000đ/mét dài');
   });
 
   test('chấm đủ lớn để chạm và không làm tràn ngang', async ({ page }) => {

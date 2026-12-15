@@ -1,6 +1,7 @@
 # Danh mục sản phẩm đóng theo kích thước. Trang: /san-pham/ và /san-pham/<slug>/.
-# GIÁ = GIÁ KHỞI ĐIỂM, lấy từ báo giá thật đã gửi khách trên app (05 đến 12/2026, mức thấp phổ biến),
-# riêng tủ áo và tủ bếp là mức anh Cris đã chốt và công bố từ 07/2026. Đổi giá phải hỏi anh Cris.
+# GIÁ = GIÁ KHỞI ĐIỂM. Anh Cris chốt 15/12/2026: GIÁ TRÊN APP LÀM CHUẨN (bảng giá mẫu hạng mục + bộ mẫu theo phòng).
+# Đối chiếu với app: `node scripts/doi-chieu-gia.mjs` (chỉ đọc). Món app chưa có giá mẫu (tủ áo acrylic, tủ lavabo,
+# tủ gầm cầu thang) giữ mức trong báo giá đã gửi. Đổi giá phải hỏi anh Cris.
 # Vật liệu: MDF chống ẩm phủ melamine, plywood, acrylic, nhựa, inox. KHÔNG ghi "gỗ sồi tự nhiên".
 luuYGia: "Giá khởi điểm, chưa gồm VAT. Giá cuối tính theo số đo thật, vật liệu và phụ kiện anh chị chọn."
 
@@ -19,10 +20,11 @@ nhom:
       - { loai: "MDF chống ẩm phủ melamine", tu: 1950000, donVi: "m²" }
       - { loai: "Plywood phủ melamine", tu: 2650000, donVi: "m²" }
       - { loai: "Cánh acrylic bóng", tu: 3350000, donVi: "m²" }
+      - { loai: "Cánh kính khung nhôm", tu: 2850000, donVi: "m²" }
     uocTinh: { kieu: dien-tich, ngang: 2.4, cao: 2.7 }
     hoi:
       - { q: "Giá tủ áo tính theo mét vuông nào?", a: "Tính theo mặt đứng của tủ: chiều ngang nhân chiều cao. Tủ ngang 2,4m cao 2,7m là 6,48m²." }
-      - { q: "Cánh kính có tính thêm không?", a: "Có. Cánh kính khung nhôm tính phụ thu theo diện tích cánh kính, ghi thành dòng riêng trong báo giá." }
+      - { q: "Cánh kính có tính thêm không?", a: "Có. Tủ cánh kính khung nhôm từ 2.850.000đ/m², tủ cánh ván từ 1.950.000đ/m². Chỉ làm vài cánh kính thì tính riêng phần đó." }
       - { q: "Tủ kịch trần có lấy được đồ trên cao không?", a: "Khoang trên cùng dành cho đồ ít dùng như chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
     xemThem: { href: "/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/", label: "Tủ quần áo ở Quy Nhơn giá bao nhiêu" }
 
@@ -34,14 +36,14 @@ nhom:
     moTa: "Chữ I, chữ L, kịch trần. Đá, kính ốp và đèn tính riêng từng dòng."
     h1: "Mẫu tủ bếp <em>WOTU đã đóng</em>"
     metaTitle: "Mẫu tủ bếp đẹp tại Quy Nhơn, có giá theo mét dài | WOTU"
-    metaDesc: "Mẫu tủ bếp WOTU đã lắp cho nhà phố và căn hộ ở Quy Nhơn. Tủ trên từ 2.350.000đ, tủ dưới từ 2.600.000đ mỗi mét dài. Ước tính giá theo chiều dài bếp."
+    metaDesc: "Mẫu tủ bếp WOTU đã lắp cho nhà phố và căn hộ ở Quy Nhơn. Tủ trên từ 2.050.000đ, tủ dưới từ 2.250.000đ mỗi mét dài. Ước tính giá theo chiều dài bếp."
     gioiThieu: "Mỗi căn bếp dưới đây là một mặt bằng khác nhau: nhà phố dài, căn hộ studio, căn hộ ba phòng ngủ. Anh chị xem cách bố trí trước, màu và vật liệu đổi được."
     gia:
-      - { loai: "Tủ bếp trên", tu: 2350000, donVi: "mét dài" }
-      - { loai: "Tủ bếp dưới", tu: 2600000, donVi: "mét dài" }
-      - { loai: "Mặt đá bếp", tu: 2150000, donVi: "mét dài" }
-      - { loai: "Kính ốp tường bếp", tu: 800000, donVi: "mét dài" }
-      - { loai: "Đèn LED hắt sáng", tu: 200000, donVi: "mét dài" }
+      - { loai: "Tủ bếp trên", tu: 2050000, donVi: "mét dài" }
+      - { loai: "Tủ bếp dưới", tu: 2250000, donVi: "mét dài" }
+      - { loai: "Mặt đá bếp", tu: 2100000, donVi: "mét dài" }
+      - { loai: "Kính ốp tường bếp", tu: 850000, donVi: "mét dài" }
+      - { loai: "Đèn LED hắt sáng", tu: 250000, donVi: "mét dài" }
     uocTinh: { kieu: bep, ngang: 4 }
     hoi:
       - { q: "Đo chiều dài bếp chữ L thế nào?", a: "Cộng chiều dài hai cạnh sát tường. Bếp 3m và 2m thì tính 5 mét dài, phần góc WOTU trừ lại khi đo thật." }
@@ -62,9 +64,9 @@ nhom:
     gioiThieu: "Giường đóng cùng tủ áo và tab thì màu ván, chiều cao và khoảng hở đều khớp nhau. Chọn đầu giường gỗ phẳng cho dễ lau, hoặc bọc nệm nếu anh chị hay ngồi tựa."
     gia:
       - { loai: "Giường 1m6, MDF phủ melamine", tu: 4500000, donVi: "cái" }
-      - { loai: "Giường 1m8, MDF phủ melamine", tu: 4800000, donVi: "cái" }
-      - { loai: "Tab đầu giường", tu: 1300000, donVi: "cái" }
-      - { loai: "Nệm bọc đầu giường", tu: 1500000, donVi: "m²" }
+      - { loai: "Giường 1m8, MDF phủ melamine", tu: 5000000, donVi: "cái" }
+      - { loai: "Tab đầu giường", tu: 1600000, donVi: "cái" }
+      - { loai: "Nệm bọc đầu giường", tu: 1500000, donVi: "cái" }
     hoi:
       - { q: "Giá giường đã gồm nệm nằm chưa?", a: "Chưa. Giá là phần khung giường, vạt và đầu giường. Nệm nằm anh chị mua loại mình quen." }
       - { q: "Đóng giường có ngăn kéo được không?", a: "Được. Ngăn kéo hoặc khoang nâng tính thêm theo số lượng, chọn lúc duyệt bản vẽ." }
@@ -78,12 +80,12 @@ nhom:
     phong: phong-khach
     moTa: "Ốp phẳng, lam sóng, lam gỗ, khung vòm. Giấu dây và che tường xấu."
     h1: "Ốp tường và vách <em>trang trí</em>"
-    metaTitle: "Mẫu ốp tường, vách lam gỗ tại Quy Nhơn từ 750.000đ/m² | WOTU"
-    metaDesc: "Mẫu ốp tường phòng khách, đầu giường, vách lam gỗ và khung vòm WOTU đã thi công ở Quy Nhơn. Giá từ 750.000đ/m², ước tính theo diện tích."
+    metaTitle: "Mẫu ốp tường, vách lam gỗ tại Quy Nhơn từ 900.000đ/m² | WOTU"
+    metaDesc: "Mẫu ốp tường phòng khách, đầu giường, vách lam gỗ và khung vòm WOTU đã thi công ở Quy Nhơn. Giá từ 900.000đ/m², ước tính theo diện tích."
     gioiThieu: "Một mảng ốp đúng chỗ thay được tranh, đèn và cả lớp sơn mới. Vách cũng là nơi giấu dây tivi, ổ điện và đèn hắt, nên nên chốt trước khi đi điện."
     gia:
-      - { loai: "Ốp phẳng MDF phủ melamine", tu: 750000, donVi: "m²" }
-      - { loai: "Ốp lam sóng", tu: 1100000, donVi: "m²" }
+      - { loai: "Ốp phẳng MDF phủ melamine", tu: 900000, donVi: "m²" }
+      - { loai: "Ốp lam sóng", tu: 1000000, donVi: "m²" }
     uocTinh: { kieu: dien-tich, ngang: 3, cao: 2.7 }
     hoi:
       - { q: "Tường ẩm có ốp được không?", a: "Phải xử lý nguồn thấm trước. WOTU kiểm tra tường khi đo và báo nếu cần chống thấm, vì ốp lên tường đang thấm thì ván nào cũng hỏng." }
@@ -115,11 +117,11 @@ nhom:
     phong: phong-ngu
     moTa: "Bàn treo hoặc có chân, gương và đèn đi kèm."
     h1: "Bàn trang điểm <em>vừa góc phòng</em>"
-    metaTitle: "Mẫu bàn trang điểm đóng tại Quy Nhơn từ 1.950.000đ | WOTU"
-    metaDesc: "Mẫu bàn trang điểm treo tường, bàn có chân kèm gương WOTU đã đóng ở Quy Nhơn. Giá từ 1.950.000đ mỗi mét dài, đóng theo góc phòng."
+    metaTitle: "Mẫu bàn trang điểm đóng tại Quy Nhơn từ 1.550.000đ | WOTU"
+    metaDesc: "Mẫu bàn trang điểm treo tường, bàn có chân kèm gương WOTU đã đóng ở Quy Nhơn. Giá từ 1.550.000đ mỗi mét dài, đóng theo góc phòng."
     gioiThieu: "Bàn trang điểm thường nằm ở góc còn thừa, nên đóng theo số đo lợi hơn mua sẵn. Đặt gần cửa sổ thì trang điểm đúng màu nhất."
     gia:
-      - { loai: "Bàn trang điểm, MDF phủ melamine", tu: 1950000, donVi: "mét dài" }
+      - { loai: "Bàn trang điểm, MDF phủ melamine", tu: 1550000, donVi: "mét dài" }
     uocTinh: { kieu: dai, ngang: 1.2 }
     hoi:
       - { q: "Giá đã gồm gương và đèn chưa?", a: "Chưa. Gương tính theo mét vuông, đèn LED tính theo mét dài, ghi dòng riêng trong báo giá." }
@@ -164,7 +166,8 @@ nhom:
 
 # Hạng mục WOTU có nhận đóng nhưng chưa đủ mẫu có ảnh để mở trang riêng (cần ít nhất 2 mẫu).
 khac:
-  - { ten: "Bàn học, bàn làm việc", tu: 2500000, donVi: "cái", anh: /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
+  - { ten: "Bàn làm việc", tu: 1350000, donVi: "mét dài", anh: /uploads/projects/noi-that-mau-be-quy-nhon-ban-hoc-doi.webp, alt: "Bàn học dài hai chỗ ngồi có tủ sách treo" }
+  - { ten: "Bàn học", tu: 1950000, donVi: "m²" }
   - { ten: "Tủ giày", tu: 1650000, donVi: "m²" }
   - { ten: "Tủ rượu", tu: 2850000, donVi: "m²" }
   - { ten: "Bàn thờ, tủ thờ", ghiChu: "Báo giá theo mẫu" }

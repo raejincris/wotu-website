@@ -10,7 +10,7 @@ photo: "/uploads/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu-anh.webp"
 photoAlt: "Tủ quần áo kịch trần màu be có cánh kính trong phòng ngủ ở Quy Nhơn"
 ---
 
-Câu trả lời ngắn: tủ quần áo đóng theo kích thước tại xưởng WOTU **bắt đầu từ 1.950.000đ mỗi mét vuông**, cánh kính từ **3.200.000đ mỗi mét vuông**. Nhưng nếu bạn đang so giá giữa vài nơi và thấy con số chênh nhau gấp đôi, gấp ba, nhiều khả năng không phải vì nơi rẻ hơn tay nghề kém, mà vì **hai bên đang tính m² theo hai cách khác nhau**.
+Câu trả lời ngắn: tủ quần áo đóng theo kích thước tại xưởng WOTU **bắt đầu từ 1.950.000đ mỗi mét vuông**, cánh kính từ **2.850.000đ mỗi mét vuông**. Nhưng nếu bạn đang so giá giữa vài nơi và thấy con số chênh nhau gấp đôi, gấp ba, nhiều khả năng không phải vì nơi rẻ hơn tay nghề kém, mà vì **hai bên đang tính m² theo hai cách khác nhau**.
 
 Đây là chỗ dễ bị hớ nhất khi đóng tủ quần áo, hơn cả chọn vật liệu.
 
@@ -47,7 +47,7 @@ Tủ bếp đối mặt nước trực tiếp, tủ quần áo đối mặt đ�
 | Hạng mục | Giá | Đơn vị |
 |---|---|---|
 | Tủ quần áo (melamine/laminate) | từ 1.950.000đ | mét vuông phủ bì |
-| Tủ quần áo cánh kính | từ 3.200.000đ | mét vuông phủ bì |
+| Tủ quần áo cánh kính | từ 2.850.000đ | mét vuông phủ bì |
 
 Đây là mức sàn lấy từ báo giá thật đã gửi khách, tính theo diện tích phủ bì như đã giải thích ở trên. Một tủ áo kịch trần khoảng 10m² phủ bì, cánh melamine thường, ray trượt phổ thông, rơi vào khoảng **19,5 đến 25 triệu** tuỳ ngũ kim đi kèm. Chi tiết đầy đủ và cách WOTU báo giá từng hạng mục nằm ở trang [xưởng nội thất Quy Nhơn](/studio/dich-vu/xuong-noi-that-quy-nhon/).
 

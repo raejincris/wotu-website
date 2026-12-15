@@ -63,7 +63,7 @@ const mauCua = (p: (typeof phongData.ds)[number]) =>
       </div></section>
     ))}
 
-    <MoiBaoGia heading="Làm nhiều phòng cùng lúc?" text="Gửi mặt bằng hoặc ảnh hiện trạng, WOTU tính cho cả căn. Làm chung một đợt thì đo, vận chuyển và lắp đặt gọn hơn làm rải từng phòng." bg={phongData.ds.length % 2 === 0 ? '#F4ECDD' : '#FBF7F0'} />
+    <MoiBaoGia heading="Làm nhiều phòng cùng lúc?" text="Gửi mặt bằng hoặc ảnh hiện trạng, WOTU tính cho cả căn. Làm chung một đợt thì đo, vận chuyển và lắp đặt gọn hơn làm rải từng phòng." bg={phongData.ds.length % 2 === 0 ? '#F4ECDD' : '#FBF7F0'}><a class="hm-pill" href="/bao-gia-nhanh/">Tự lập bảng từng món</a></MoiBaoGia>
     <FormBuoc subject="[WOTU] Hỏi chi phí theo phòng" />
   </div>
   <Footer />

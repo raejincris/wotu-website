@@ -35,11 +35,11 @@ test('ước tính tủ áo: 2,4 × 2,7m MDF = 12,6 triệu; đổi kích thư�
   await expect(out).toHaveText('Từ 22,3 triệu');          // 8,4m² × 2.650.000
 });
 
-test('ước tính tủ bếp 4m: trên + dưới + đá = 28,4 triệu; bỏ đá còn 19,8', async ({ page }) => {
+test('ước tính tủ bếp 4m: trên + dưới + đá = 25,6 triệu; bỏ đá còn 17,2', async ({ page }) => {
   await page.goto('/san-pham/tu-bep/');
-  await expect(page.locator('[data-est-out]')).toHaveText('Từ 28,4 triệu');
+  await expect(page.locator('[data-est-out]')).toHaveText('Từ 25,6 triệu');
   await page.locator('.est').getByText('Mặt đá bếp').click();
-  await expect(page.locator('[data-est-out]')).toHaveText('Từ 19,8 triệu');
+  await expect(page.locator('[data-est-out]')).toHaveText('Từ 17,2 triệu');
 });
 
 test('"Báo giá mẫu này" điền sẵn tên mẫu vào form; gửi (mock) → báo đã nhận, kèm mẫu', async ({ page }) => {
