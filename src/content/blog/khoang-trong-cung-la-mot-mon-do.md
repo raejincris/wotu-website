@@ -5,8 +5,8 @@ excerpt: "Phần đắt nhất của một căn phòng đẹp thường là ph�
 category: "Không gian"
 tags: ["không gian", "tối giản", "bố cục"]
 tone: light
-photo: "/uploads/blog/khoang-trong-cung-la-mot-mon-do.webp"
-photoAlt: "Ảnh bìa Nhật ký WOTU: Khoảng trống cũng là một món đồ nội thất"
+photo: "/uploads/blog/khoang-trong-cung-la-mot-mon-do-anh.webp"
+photoAlt: "Bếp trắng và bàn ăn sáu ghế với lối đi thoáng trong nhà phố Phú Tài"
 ---
 
 Khách hàng hay lo lắng khi nhìn bản 3D đầu tiên: "Sao trống thế? Có cần kê thêm gì không?". Câu trả lời của chúng tôi gần như luôn là: không.

@@ -22,9 +22,9 @@ import { dirname, resolve, join } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..', 'public', 'uploads');
 
-// Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products/blog (line-art
+// Folder có ảnh photographic nặng dùng làm card lưới. Bỏ products (line-art
 // ~20KB, không đáng).
-const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau', 'xuong', 'anh-bam', 'buoc'];
+const FOLDERS = ['phong-mau', 'combos', 'hero', 'projects', 'mau', 'xuong', 'anh-bam', 'buoc', 'blog'];
 // Ảnh nền trong suốt: không lấy màu nền chờ (removeAlpha ra màu tối).
 const NO_COLOR = new Set(['anh-bam']);
 // 640 cho card lưới, 1024 cho ảnh đầu trang trên điện thoại (màn 2x đến 3x).

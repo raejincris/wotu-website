@@ -5,8 +5,8 @@ excerpt: "Vì sao chúng tôi luôn ưu tiên vật liệu thô, không phủ v�
 category: "Vật liệu"
 tags: ["vật liệu", "gỗ", "bền vững"]
 tone: warm
-photo: "/uploads/blog/vat-lieu-gia-dep-theo-thoi-gian.webp"
-photoAlt: "Ảnh bìa Nhật ký WOTU: Vật liệu già đẹp theo thời gian"
+photo: "/uploads/blog/vat-lieu-gia-dep-theo-thoi-gian-anh.webp"
+photoAlt: "Mặt bếp và vách đá đen vân vàng cạnh chậu rửa inox"
 ---
 
 Khi một gia chủ hỏi: "Nhà này dùng được bao lâu?", chúng tôi không trả lời bằng số năm bảo hành. Chúng tôi trả lời bằng câu khác: "Bạn muốn nhà của bạn năm 2050 trông thế nào?"

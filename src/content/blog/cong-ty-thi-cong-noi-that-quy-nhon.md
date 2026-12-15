@@ -6,8 +6,8 @@ excerpt: "Tìm 'công ty thi công nội thất Quy Nhơn' trên Google, bạn s
 category: "Kinh nghiệm"
 tags: ["công ty thi công", "kinh nghiệm", "quy nhơn", "chọn đơn vị"]
 tone: warm
-photo: "/uploads/blog/cong-ty-thi-cong-noi-that-quy-nhon.webp"
-photoAlt: "Bìa bài viết: Công ty thi công nội thất ở Quy Nhơn, 3 kiểu đơn vị bạn sẽ gặp"
+photo: "/uploads/blog/cong-ty-thi-cong-noi-that-quy-nhon-anh.webp"
+photoAlt: "Máy dán cạnh ván trong xưởng WOTU ở Quy Nhơn"
 ---
 
 Gõ "công ty thi công nội thất Quy Nhơn" hay "thiết kế và thi công nội thất ở Quy Nhơn", bạn sẽ ra một danh sách trộn lẫn **ba loại đơn vị khác hẳn nhau**, dù tất cả đều tự gọi mình là "công ty nội thất". Gọi nhầm loại không hợp với nhu cầu là nguyên nhân phổ biến nhất khiến người lần đầu làm nhà đi vài buổi hẹn mà vẫn chưa tìm được ai làm đúng ý.

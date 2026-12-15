@@ -6,8 +6,8 @@ excerpt: "Ký biên bản nghiệm thu là lúc bạn trả nốt phần tiền 
 category: "Kinh nghiệm"
 tags: ["nghiệm thu", "bảo hành", "kinh nghiệm", "quy nhơn", "bàn giao"]
 tone: warm
-photo: "/uploads/blog/nghiem-thu-noi-that-quy-nhon-kiem-tra-gi.webp"
-photoAlt: "Bìa bài viết: Nghiệm thu nội thất ở Quy Nhơn, kiểm tra gì trước khi ký biên bản bàn giao"
+photo: "/uploads/blog/nghiem-thu-noi-that-quy-nhon-kiem-tra-gi-anh.webp"
+photoAlt: "Tủ áo trắng liền góc làm việc có đèn hắt, chụp sau khi lắp xong"
 ---
 
 Ngày nghiệm thu là ngày bạn có nhiều quyền nhất trong toàn bộ quá trình làm nội thất. Trước đó bạn đang chờ; sau khi ký biên bản và trả nốt phần tiền còn lại, mọi thứ chuyển sang giai đoạn bảo hành, nghĩa là bạn cần chứng minh lỗi thay vì chỉ cần chỉ tay. Mười lăm phút kiểm tra kỹ trước khi ký đáng giá hơn nhiều so với vài tuần đi lại đòi sửa sau đó.

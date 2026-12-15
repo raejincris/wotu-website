@@ -5,8 +5,8 @@ excerpt: "Phần lớn các căn nhà đẹp trên Pinterest có một thứ gi�
 category: "Ánh sáng"
 tags: ["ánh sáng", "thiết kế", "concept"]
 tone: deep
-photo: "/uploads/blog/anh-sang-truoc-do-noi-that.webp"
-photoAlt: "Ảnh bìa Nhật ký WOTU: Ánh sáng trước, đồ nội thất sau"
+photo: "/uploads/blog/anh-sang-truoc-do-noi-that-anh.webp"
+photoAlt: "Vách lam gỗ có đèn hắt cạnh cửa sổ trong căn studio TMS"
 ---
 
 Trong giai đoạn concept design, chúng tôi luôn vẽ ánh sáng trước khi vẽ đồ nội thất. Đầu tiên là ánh sáng tự nhiên: hướng cửa sổ, độ sâu hiên, vị trí giếng trời. Sau đó mới đến ánh sáng nhân tạo: đèn tường, đèn đứng, ánh sáng phản chiếu từ tường vữa.

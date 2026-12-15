@@ -6,6 +6,7 @@ import theme from '../data/theme.yml';
 import ContactBar from '../components/ContactBar.astro';
 import RevealOnScroll from '../components/shop/RevealOnScroll.astro';
 import '../styles/home.css';
+import { ogTheoTrang } from '../lib/og';
 import StructuredData from '../components/StructuredData.astro';
 
 interface Props {
@@ -40,7 +41,7 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 // Default OG: branded 1200×630 (public/og.png) — link preview Facebook/Zalo có
 // nhận diện thương hiệu kể cả khi page không pass prop.
-const ogImageURL = ogImage ?? new URL('/og.png', Astro.site).href;
+const ogImageURL = ogImage ?? new URL(ogTheoTrang(Astro.url.pathname), Astro.site).href;
 
 const cfToken = (site.analytics?.cfBeaconToken ?? '').trim();
 const cfBeaconConfig = cfToken ? JSON.stringify({ token: cfToken }) : '';
@@ -84,8 +85,9 @@ const shopAccentCss = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {/* Chỉ khai cỡ cho ảnh sinh sẵn 1200×630; ảnh công trình, bài viết mỗi ảnh một cỡ. */}
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />

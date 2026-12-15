@@ -5,8 +5,8 @@ excerpt: "Không phải món nào cũng đáng đặt riêng, nhưng có vài m�
 category: "Vật liệu"
 tags: ["đồ gỗ", "đặt riêng", "xưởng"]
 tone: deep
-photo: "/uploads/blog/do-dat-rieng-hay-mua-san.webp"
-photoAlt: "Ảnh bìa Nhật ký WOTU: Đồ đặt riêng, hay mua sẵn?"
+photo: "/uploads/blog/do-dat-rieng-hay-mua-san-anh.webp"
+photoAlt: "Bàn học hai chỗ ngồi đóng liền tủ treo suốt bức tường, có đèn hắt"
 ---
 
 Có một niềm tin phổ biến rằng đồ đặt riêng luôn tốt hơn đồ mua sẵn. Sự thật phức tạp hơn thế.

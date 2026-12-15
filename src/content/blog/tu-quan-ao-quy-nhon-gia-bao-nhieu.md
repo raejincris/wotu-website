@@ -6,8 +6,8 @@ excerpt: "Tủ quần áo đóng theo kích thước ở Quy Nhơn bắt đầu 
 category: "Chi phí"
 tags: ["tủ quần áo", "chi phí", "quy nhơn", "phòng ngủ", "xưởng"]
 tone: deep
-photo: "/uploads/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu.webp"
-photoAlt: "Tủ quần áo đóng kịch trần trong phòng ngủ căn hộ studio TMS Quy Nhơn do WOTU thi công"
+photo: "/uploads/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu-anh.webp"
+photoAlt: "Tủ quần áo kịch trần màu be có cánh kính trong phòng ngủ ở Quy Nhơn"
 ---
 
 Câu trả lời ngắn: tủ quần áo đóng theo kích thước tại xưởng WOTU **bắt đầu từ 1.950.000đ mỗi mét vuông**, cánh kính từ **3.200.000đ mỗi mét vuông**. Nhưng nếu bạn đang so giá giữa vài nơi và thấy con số chênh nhau gấp đôi, gấp ba, nhiều khả năng không phải vì nơi rẻ hơn tay nghề kém, mà vì **hai bên đang tính m² theo hai cách khác nhau**.

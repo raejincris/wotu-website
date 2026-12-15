@@ -6,8 +6,8 @@ excerpt: "Trọn gói đúng nghĩa phải đủ 4 phần: thiết kế, sản x
 category: "Chi phí"
 tags: ["trọn gói", "chi phí", "quy nhơn", "thi công", "thiết kế"]
 tone: deep
-photo: "/uploads/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi.webp"
-photoAlt: "Nhà phố tại Quy Nhơn được WOTU làm nội thất trọn gói, hệ ốp tường và cầu thang ốp đá"
+photo: "/uploads/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi-anh.webp"
+photoAlt: "Phòng khách nhà phố Phú Tài nhìn về cầu thang kính và tủ gầm thang đen"
 ---
 
 **Nội thất trọn gói Quy Nhơn** đúng nghĩa gồm bốn phần: **thiết kế và bản vẽ 3D, sản xuất đồ gỗ, thi công lắp đặt tại công trình, và bàn giao kèm bảo hành bằng văn bản.** Đơn vị nào thiếu một trong bốn phần đó thì bạn vẫn sẽ phải tự đi tìm người làm nốt, và phần tự đi tìm ấy mới là chỗ phát sinh chi phí.
