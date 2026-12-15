@@ -50,3 +50,18 @@ const meta = [cat, loc].filter(Boolean).join(' · ');
   .tct-ex { display: block; margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--hm-ink2); max-width: 56ch; }
   @media (prefers-reduced-motion: reduce) { .tct:hover .tct-im img { transform: none !important; } }
 </style>
+
+<script>
+  // Chuyển trang: ảnh thẻ vừa bấm phóng thành ảnh đầu trang công trình (view transition giữa 2 trang, kiểu ở home.css).
+  // Chỉ thẻ được bấm mang tên, và gỡ tên khỏi ảnh đầu trang hiện tại: trùng tên thì trình duyệt bỏ cả hiệu ứng.
+  document.addEventListener('click', (e) => {
+    const im = (e.target as Element).closest?.('.tct')?.querySelector<HTMLElement>('.tct-im');
+    if (!im || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    document.querySelectorAll<HTMLElement>('.tct-im, .ctp-hero-im').forEach((x) => { x.style.viewTransitionName = 'none'; });
+    im.style.viewTransitionName = 'anh-cong-trinh';
+  });
+  // Bấm Quay lại, trang lấy từ bộ nhớ đệm: trả về như cũ.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.querySelectorAll<HTMLElement>('.tct-im, .ctp-hero-im').forEach((x) => { x.style.viewTransitionName = ''; });
+  });
+</script>

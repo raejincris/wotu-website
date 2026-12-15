@@ -71,6 +71,10 @@
 .hm-js .hm .hm-im.is-in img { transform: none; }
 .hm-js .hm .hm-im.hm-now { clip-path: none; transition: none; }
 .hm-js .hm .hm-im.hm-now img { transform: none; transition: none; animation: hm-now 1.4s var(--hm-e) backwards; }
+/* Ảnh thẻ công trình phóng thành ảnh đầu trang khi chuyển trang (tên gắn ở TheCongTrinh.astro lúc bấm). */
+.ctp-hero-im { view-transition-name: anh-cong-trinh; }
+::view-transition-group(anh-cong-trinh) { animation-duration: .6s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+::view-transition-old(anh-cong-trinh), ::view-transition-new(anh-cong-trinh) { width: 100%; height: 100%; object-fit: cover; overflow: clip; border-radius: 18px; }
 @keyframes hm-now { from { transform: scale(1.1); } }
 
 /* Thanh tiến độ đọc trang + chấm theo chuột (chỉ máy có chuột). */
