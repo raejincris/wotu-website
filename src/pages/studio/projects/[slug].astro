@@ -94,7 +94,7 @@ const thongSo = ([
 
       {heroSrc && (
         <div class="ctp-hero">
-          <div class="hm-im ctp-hero-im" style={heroLocal ? uploadBg(heroPhoto) || undefined : undefined}>
+          <div class="hm-im hm-now ctp-hero-im" style={heroLocal ? uploadBg(heroPhoto) || undefined : undefined}>
             <img src={heroSrc} srcset={heroLocal ? uploadSrcset(heroPhoto) : undefined} sizes="100vw" alt={p.photoAlt ?? p.name} loading="eager" fetchpriority="high" decoding="async" />
           </div>
         </div>

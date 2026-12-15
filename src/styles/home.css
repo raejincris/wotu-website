@@ -58,12 +58,20 @@
 .hm-js .hm .hm-rv.is-in { opacity: 1; transform: none; }
 .hm-js .hm h2.hm-rv { opacity: 1; clip-path: inset(0 0 100% 0); transform: translateY(70%) skewY(5deg); transition: clip-path 1.2s var(--hm-e), transform 1.2s var(--hm-e); }
 .hm-js .hm h2.hm-rv.is-in { clip-path: inset(-10% -5% -25% -5%); transform: none; }
+/* Màn đầu của trang con KHÔNG chờ script: chữ hiện ngay, chỉ trượt nhẹ bằng CSS (chờ script thì LCP lên 6 giây trên máy yếu).
+ * .hm-now: khung ảnh đầu trang, cùng lý do. */
+.hm-js .hm .hm-top .hm-rv { opacity: 1; transform: none; transition: none; animation: hm-top .9s var(--hm-e) backwards; }
+.hm-js .hm .hm-top .hm-rv + .hm-rv { animation-delay: .08s; }
+@keyframes hm-top { from { transform: translateY(32px); } }
 .hm .hm-im { overflow: hidden; border-radius: 18px; background: var(--hm-soft); }
 .hm .hm-im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hm-js .hm .hm-im { clip-path: inset(100% 0 0 0); transition: clip-path var(--hm-t3) var(--hm-e); }
 .hm-js .hm .hm-im img { transform: scale(1.5); transition: transform 1.6s var(--hm-e); }
 .hm-js .hm .hm-im.is-in { clip-path: inset(0); }
 .hm-js .hm .hm-im.is-in img { transform: none; }
+.hm-js .hm .hm-im.hm-now { clip-path: none; transition: none; }
+.hm-js .hm .hm-im.hm-now img { transform: none; transition: none; animation: hm-now 1.4s var(--hm-e) backwards; }
+@keyframes hm-now { from { transform: scale(1.1); } }
 
 /* Thanh tiến độ đọc trang + chấm theo chuột (chỉ máy có chuột). */
 .hm-prog { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; }

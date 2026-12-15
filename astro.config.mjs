@@ -42,7 +42,20 @@ const SITE_VERSION = (() => {
   return sha ? `0.0.0+${sha}` : '0.0.0';
 })();
 
+/** Bài viết soạn tiêu đề phụ bằng ### (h3) ngay dưới <h1> của trang: nhảy cấp h1 → h3.
+ *  Bài nào không có h2 thì nâng h3 → h2, h4 → h3 lúc dựng trang, không phải sửa file bài. */
+function nangCapTieuDe() {
+  return (tree) => {
+    const hs = [];
+    const walk = (n) => { if (n.type === 'element' && /^h[2-4]$/.test(n.tagName)) hs.push(n); (n.children ?? []).forEach(walk); };
+    walk(tree);
+    if (!hs.length || hs.some((h) => h.tagName === 'h2')) return;
+    for (const h of hs) h.tagName = 'h' + (Number(h.tagName[1]) - 1);
+  };
+}
+
 export default defineConfig({
+  markdown: { rehypePlugins: [nangCapTieuDe] },
   site: 'https://www.wotu.vn',
   output: 'static',
   // Prefetch link nội bộ khi hover/touchstart → điều hướng gần tức thì. Chỉ tải
