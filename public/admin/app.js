@@ -166,7 +166,6 @@ const FILE_LABEL = {
   'src/data/shop-home.yml': 'Trang chủ',
   'src/data/home.yml': 'Trang chủ Studio',
   'src/data/site.yml': 'Thông tin chung',
-  'src/data/footer.yml': 'Chân trang',
   'src/data/theme.yml': 'Giao diện',
   'src/data/services.yml': 'Dịch vụ',
   'src/data/tuyen-dung.yml': 'Trang tuyển dụng',
@@ -310,7 +309,6 @@ function relabelSaveButtons() {
 const PANELS = [
   'panel-dashboard',
   'panel-site', 'panel-home-hero',
-  'panel-footer',
   'panel-studio-home', 'panel-services', 'panel-privacy', 'panel-theme',
   'panel-layout', 'panel-blocks', 'panel-pages', 'panel-tuyen-dung', 'panel-anh-bam', 'panel-trang-chu',
 ];
@@ -320,7 +318,6 @@ const HASH_MAP = {
   'dashboard':   'panel-dashboard',
   'site':        'panel-site',
   'home-hero':   'panel-home-hero',
-  'footer':      'panel-footer',
   'studio-home': 'panel-studio-home',
   'services':    'panel-services',
   'privacy':     'panel-privacy',
@@ -337,7 +334,6 @@ const PANEL_META = {
   'panel-dashboard': { title: 'Dashboard',                preview: null },
   'panel-site':      { title: 'Thông tin liên hệ',        preview: 'https://www.wotu.vn/studio/' },
   'panel-home-hero': { title: 'Trang chủ Studio',         preview: 'https://www.wotu.vn/studio/' },
-  'panel-footer':    { title: 'Footer & Menu',            preview: 'https://www.wotu.vn/studio/' },
   'panel-studio-home': { title: 'Studio — Các section',   preview: 'https://www.wotu.vn/studio/' },
   'panel-services':  { title: 'Trang dịch vụ',            preview: 'https://www.wotu.vn/studio/dich-vu/' },
   'panel-privacy':   { title: 'Chính sách bảo mật',       preview: 'https://www.wotu.vn/bao-mat' },
@@ -353,7 +349,6 @@ const PANEL_META = {
 const EDITOR_MAP = {
   'site':       '/admin/editors/site-info.js',
   'home-hero':  '/admin/editors/home-hero.js',
-  'footer':     '/admin/editors/footer.js',
   'studio-home': '/admin/editors/studio-home.js',
   'services':   '/admin/editors/services.js',
   'privacy':    '/admin/editors/privacy.js',
@@ -373,7 +368,6 @@ const FILE_STATUS_CONFIG = [
   { name: 'Trang dịch vụ',     path: 'src/data/services.yml',        hash: 'services' },
   // Chung · Toàn site
   { name: 'Thông tin liên hệ', path: 'src/data/site.yml',           hash: 'site' },
-  { name: 'Footer & Menu',     path: 'src/data/footer.yml',          hash: 'footer' },
   { name: 'Trang tuyển dụng',  path: 'src/data/tuyen-dung.yml',      hash: 'tuyen-dung' },
   { name: 'Trang chủ',         path: 'src/data/trang-chu.yml',       hash: 'trang-chu' },
   { name: 'Ảnh bấm được',      path: 'src/data/anh-bam.yml',         hash: 'anh-bam' },

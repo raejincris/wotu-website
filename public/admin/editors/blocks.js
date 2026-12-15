@@ -12,8 +12,7 @@ import { BLOCK_TYPES, blockSummary } from '../lib/block-types.js';
 
 const CUSTOM_DIR = 'src/data/pages';
 const PAGES = {
-  shop:   { label: 'Trang chủ Shop',   file: 'src/data/shop-home.yml', preview: 'https://www.wotu.vn/' },
-  studio: { label: 'Trang chủ Studio', file: 'src/data/home.yml',      preview: 'https://www.wotu.vn/studio/' },
+  studio: { label: 'Trang Về WOTU', file: 'src/data/home.yml',      preview: 'https://www.wotu.vn/studio/' },
 };
 const BODY = 'editor-blocks-body';
 const FOOTER = 'editor-blocks-footer';
@@ -26,7 +25,7 @@ export async function init({ token, showToast, setLoading }) {
   const footer = document.getElementById(FOOTER);
   footer.hidden = true;
 
-  let pageKey = 'shop';
+  let pageKey = 'studio';
   let blocks = [];
 
   // 1 hàng ảnh trong bộ sưu tập (imageList): ô ảnh + alt + chú thích + xoá.

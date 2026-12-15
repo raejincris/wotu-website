@@ -3,7 +3,7 @@
 # platform deploy auto-rebuild trong 1-2 phút → site live.
 #
 # Site có 2 phần:
-#   - Trang chủ / + /san-pham/ + /combo/: 3 collection trang_chu, danh_muc (nhom.yml), mau.
+#   - Trang chủ / + /san-pham/ + /combo/: 2 collection danh_muc (nhom.yml), mau. Trang chủ sửa ở /admin/#trang-chu.
 #     Nguồn ở src/data/ và src/content/mau/.
 #   - Studio /studio/ — Dự án + Nhật ký + Trang chủ + Footer/Menu — đều CMS.
 #
@@ -366,39 +366,6 @@ collections:
   #    Áp cho footer + Nav trên các route /studio/*.
   #    Shop / có Nav + Footer riêng (hardcode trong src/components/shop/).
   # ============================================================
-  - name: footer
-    label: 'Footer & Menu Studio'
-    files:
-      - name: footer
-        label: 'Footer & Menu /studio/'
-        file: 'src/data/footer.yml'
-        fields:
-          - { name: tagline, label: 'Tagline footer (cho phép br/)', widget: text }
-          - { name: copyright, label: 'Dòng copyright', widget: string }
-          - { name: signature, label: 'Chữ ký phải', widget: string }
-          - name: columns
-            label: '3 cột footer'
-            widget: list
-            fields:
-              - { name: title, label: 'Tiêu đề cột', widget: string }
-              - name: links
-                label: 'Links'
-                widget: list
-                fields:
-                  - { name: label, label: 'Nhãn', widget: string }
-                  - { name: href, label: 'Đường dẫn', widget: string }
-          - name: nav
-            label: 'Menu trên cùng'
-            widget: object
-            fields:
-              - name: links
-                label: 'Các link'
-                widget: list
-                fields:
-                  - { name: label, label: 'Nhãn', widget: string }
-                  - { name: anchor, label: 'Anchor (vd services)', widget: string, required: false }
-                  - { name: route, label: 'Route (vd /blog)', widget: string, required: false }
-
   # ---- Mẫu sản phẩm: mỗi mục là một món thật đã lắp (/san-pham/<nhóm>/) ----
   - name: mau
     label: 'Mẫu sản phẩm'
@@ -533,87 +500,6 @@ collections:
 
   # ---- Trang chủ ----
   # Từ 12/2026 trang chủ đọc src/data/trang-chu.yml (sửa ở /admin/#trang-chu). shop-home.yml không còn hiện lên web.
-  - name: trang_chu
-    label: 'Trang chủ cũ (không còn dùng)'
-    files:
-      - name: trang_chu
-        label: 'Nội dung trang chủ'
-        file: 'src/data/shop-home.yml'
-        fields:
-          - name: hero
-            label: 'Đầu trang'
-            widget: object
-            fields:
-              - { name: title, label: 'Tiêu đề', widget: string, hint: 'Dùng <em> để in nghiêng' }
-              - { name: sub, label: 'Câu phụ', widget: text }
-              - { name: cta1, label: 'Nút 1', widget: string }
-              - { name: cta2, label: 'Nút 2', widget: string }
-              - { name: photo, label: 'Ảnh', widget: image }
-              - { name: photoAlt, label: 'Mô tả ảnh', widget: string }
-              - { name: tagLabel, label: 'Chú thích ảnh', widget: string }
-              - { name: tagHref, label: 'Link chú thích', widget: string }
-              - { name: stats, label: 'Con số', widget: list, fields: [{ name: num, label: 'Số', widget: string }, { name: label, label: 'Chú thích', widget: string }] }
-          - name: sections
-            label: 'Các khối'
-            widget: object
-            fields:
-              - name: projects
-                label: 'Công trình'
-                widget: object
-                collapsed: true
-                fields:
-                  - { name: heading, label: 'Tiêu đề', widget: string }
-                  - { name: desc, label: 'Mô tả', widget: text }
-                  - name: items
-                    label: 'Công trình'
-                    widget: list
-                    summary: '{{fields.ten}}'
-                    fields:
-                      - { name: id, label: 'Mã dự án (đường dẫn)', widget: string }
-                      - { name: ten, label: 'Tên', widget: string }
-                      - { name: info, label: 'Thông tin', widget: string }
-                      - { name: gia, label: 'Chi phí', widget: string, required: false }
-                      - { name: anh, label: 'Ảnh', widget: image }
-                      - { name: alt, label: 'Mô tả ảnh', widget: string }
-              - { name: nhom, label: 'Nhóm sản phẩm', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
-              - { name: rooms, label: 'Chi phí theo phòng', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: cta, label: 'Link', widget: string }] }
-              - { name: process, label: 'Quy trình', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: steps, label: 'Các bước', widget: list, fields: [{ name: t, label: 'Tên bước', widget: string }, { name: d, label: 'Mô tả', widget: text }] }] }
-              - name: xuong
-                label: 'Người làm và xưởng'
-                widget: object
-                collapsed: true
-                required: false
-                fields:
-                  - { name: heading, label: 'Tiêu đề', widget: string }
-                  - { name: desc, label: 'Mô tả', widget: text }
-                  - { name: cta, label: 'Chữ link', widget: string, required: false }
-                  - { name: href, label: 'Link', widget: string, required: false }
-                  - name: items
-                    label: 'Ảnh (ảnh đầu tiên hiện to)'
-                    widget: list
-                    summary: '{{fields.cap}}'
-                    fields:
-                      - { name: anh, label: 'Ảnh', widget: image }
-                      - { name: alt, label: 'Mô tả ảnh (alt)', widget: string }
-                      - { name: cap, label: 'Chú thích', widget: string }
-              - { name: whyUs, label: 'Cam kết', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: items, label: 'Mục', widget: list, fields: [{ name: title, label: 'Tên', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: href, label: 'Link', widget: string }] }] }
-              - { name: cta, label: 'Form báo giá', widget: object, collapsed: true, fields: [{ name: heading, label: 'Tiêu đề', widget: string }, { name: desc, label: 'Mô tả', widget: text }, { name: form, label: 'Form', widget: object, fields: [{ name: needLabel, label: 'Câu hỏi nhu cầu', widget: string }, { name: needs, label: 'Lựa chọn', widget: list }, { name: submit, label: 'Chữ trên nút', widget: string }, { name: note, label: 'Ghi chú', widget: string }] }] }
-          - { name: layout, label: 'Thứ tự khối (sửa ở Admin, mục Bố cục trang)', widget: list, collapsed: true, fields: [{ name: id, label: 'Khối', widget: string }, { name: 'on', label: 'Hiện', widget: boolean }] }
-          - { name: blocks, label: 'Khối thêm (sửa ở Admin, mục Khối nội dung)', widget: hidden, required: false, default: [] }
-          - { name: reviewsSummary, label: 'Tổng hợp đánh giá', widget: hidden, required: false }
-          - name: reviews
-            label: 'Lời khách (chỉ điền khi có nguồn thật)'
-            widget: list
-            required: false
-            summary: '{{fields.name}}'
-            fields:
-              - { name: quote, label: 'Lời khách', widget: text }
-              - { name: name, label: 'Tên', widget: string }
-              - { name: role, label: 'Khu vực', widget: string }
-
-  # ============================================================
-  # 10. STUDIO — Trang dịch vụ (/studio/dich-vu/[slug])
-  # ============================================================
   - name: services
     label: 'Studio — Trang dịch vụ'
     files:
