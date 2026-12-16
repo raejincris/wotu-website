@@ -33,9 +33,9 @@ soSanh:
   truoc: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-3d-tu-ao.webp, nhan: Bản vẽ 3D, alt: "Phối cảnh 3D tủ áo và bàn làm việc" }
   sau: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp, nhan: Nhà thật, alt: "Tủ áo và bàn làm việc thật sau khi lắp xong" }
 bayQua:
-  # Tạm dùng đoạn văn phòng. Đoạn bay qua xưởng chờ anh Cris quay flycam lại (xưởng dọn gọn), có clip thì thay video + thêm chú thích.
-  video: /media/flycam-van-phong.mp4
-  poster: /media/flycam-van-phong.webp
+  # Đoạn văn phòng đã cắt bỏ thùng rác, túi đồ, bàn máy tính bừa dây (16/12/2026). Đoạn bay qua xưởng chờ anh Cris quay flycam lại (xưởng dọn gọn), có clip thì thay video + thêm chú thích.
+  video: /media/van-phong-cuon.mp4
+  poster: /media/van-phong-cuon.webp
   posterAlt: Văn phòng WOTU với tường mẫu ván
   caps:
     - { t: "Cuộn để <em>ghé văn phòng WOTU</em>", d: "Lô 17-18 Hoa Lư, Quy Nhơn. Mở cửa thứ 2 đến thứ 7." }

@@ -1,6 +1,8 @@
 /**
  * Đối chiếu giá công bố trên web với giá trên app quản lý. CHỈ ĐỌC, không sửa gì ở cả hai bên.
- *   node scripts/doi-chieu-gia.mjs        (máy phải có thư mục WOTU APP và đã đăng nhập railway)
+ *   node scripts/doi-chieu-gia.mjs         so giá trong code (máy phải có thư mục WOTU APP và đã đăng nhập railway)
+ *   node scripts/doi-chieu-gia.mjs --live  so giá khách đang thấy trên wotu.vn
+ * Chạy hằng ngày và báo anh Cris: scripts/bao-gia-lech.mjs. File này không tự sửa giá, anh duyệt mới đổi.
  * Anh Cris chốt 15/12/2026: giá trên app làm chuẩn. Thấy dòng LỆCH thì sửa src/data/nhom.yml hoặc bao-gia-nhanh.yml,
  * rồi chạy `npx playwright test bao-gia-nhanh`: test sẽ chỉ ra bài viết, trang dịch vụ nào còn ghi giá cũ.
  */
@@ -14,12 +16,13 @@ import yaml from 'js-yaml';
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const APP = process.env.WOTU_APP ?? resolve(SITE, '../../WOTU APP');
 
+// Đuôi "?" = app chưa có giá cũng không tính là lệch, có giá thì so luôn.
 // món web . lựa chọn → "mẫu app : tổ hợp" (bảng giá mẫu) hoặc "~tên dòng" (bộ mẫu theo phòng; * 0.6 = giá sau chiết khấu Garis 40%).
 const NOI = {
   'tu-bep-tren': { _: 'tu-bep-tren', mel: 'mdf|mdf-mel', macr: 'mdf|mdf-acr', ply: 'ply|ply-mel', kinh: 'mdf|kinh', pacr: 'ply|ply-acr', nhua: 'nhua|nhua', inox: 'inox|kinh' },
   'tu-bep-duoi': { _: 'tu-bep-duoi', mel: 'mdf|mdf-mel', macr: 'mdf|mdf-acr', ply: 'ply|ply-mel', kinh: 'mdf|kinh', pacr: 'ply|ply-acr', nhua: 'nhua|nhua', nkinh: 'nhua|kinh', inox: 'inox|kinh' },
-  'tu-ao': { _: 'tu-ao', mel: 'mdf|mdf-mel', ply: 'ply|ply-mel', kinh: 'mdf|kinh' },
-  giuong: { _: 'giuong', '1m4': '1m4|mdf', '1m6': '1m6|mdf', '1m8': '1m8|mdf', '2m': '2m|mdf', '1m6p': '1m6|ply', '1m8p': '~giường@1m8|ply' },
+  'tu-ao': { _: 'tu-ao', mel: 'mdf|mdf-mel', ply: 'ply|ply-mel', kinh: 'mdf|kinh', acr: 'mdf|mdf-acr?' },
+  giuong: { _: 'giuong', '1m4': '1m4|mdf', '1m6': '1m6|mdf', '1m8': '1m8|mdf', '2m': '2m|mdf', '1m6p': '1m6|ply', '1m8p': '1m8|ply' },
   tab: { _: 'tab-dau-giuong', mel: 'mdf|mdf-mel' },
   'ke-tv': { san: 'ke-tv-dat-dat:mdf|mdf-mel', treo: 'ke-tv-treo:mdf|mdf-mel' },
   'ban-trang-diem': { _: 'ban-trang-diem', mel: 'mdf|mdf-mel', ply: 'mdf|ply-mel' },
@@ -32,6 +35,7 @@ const NOI = {
   'gia-xoong': { a: '~giá xoong nồi garis*0.6' }, 'gia-bat': { a: '~giá bát đĩa garis*0.6' }, 'gia-dao': { a: '~giá dao thớt gia vị chai lọ garis*0.6' }, 'gia-nang': { a: '~giá bát đĩa nâng hạ garis*0.6' },
 };
 
+const LIVE = process.argv.includes('--live');
 const tam = mkdtempSync(join(tmpdir(), 'gia-'));
 let app;
 try {
@@ -59,20 +63,38 @@ const trongMau = (ma) => {
 
 const doc = (f) => yaml.load(readFileSync(join(SITE, 'src/data', f), 'utf8'));
 const nhom = doc('nhom.yml').nhom;
-let lech = 0;
+/** Giá khách đang thấy: trang báo giá nhanh nhúng sẵn bảng giá đã ghép. */
+const monLive = async () => {
+  const r = await fetch(`https://www.wotu.vn/bao-gia-nhanh/?doi-chieu=${Date.now()}`, { signal: AbortSignal.timeout(30000) });
+  const j = (await r.text()).match(/data-bg-data[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  if (!r.ok || !j) throw new Error(`Không đọc được bảng giá trên wotu.vn (mã ${r.status})`);
+  return JSON.parse(j).mon;
+};
+const mon = LIVE ? await monLive() : doc('bao-gia-nhanh.yml').mon;
+const lech = [];
 const chua = [];
-for (const m of doc('bao-gia-nhanh.yml').mon) {
+let so = 0;
+for (const m of mon) {
   if (m.tinh === 'mau') continue;
   for (const c of m.chon) {
     const [slug, loai] = (c.theo ?? '').split('|').map((s) => s.trim());
     const web = nhom.find((n) => n.slug === slug)?.gia.find((g) => g.loai === loai)?.tu ?? c.gia;
-    const N = NOI[['op-sofa', 'op-dau-giuong'].includes(m.k) ? 'op-tv' : m.k], ma = N?.[c.k];
+    const N = NOI[['op-sofa', 'op-dau-giuong'].includes(m.k) ? 'op-tv' : m.k], goc = N?.[c.k], ma = goc?.replace('?', '');
     if (!ma) { chua.push(`${m.ten}, ${c.ten}`); continue; }
     const [ms, to] = ma.includes(':') ? ma.split(':') : [N._, ma];
     const gia = ma[0] === '~' ? trongMau(ma.slice(1)) : bang[ms]?.[to]?.price;
-    if (gia !== web) { lech++; console.log(`LỆCH  ${m.ten}, ${c.ten}: web ${web.toLocaleString('vi-VN')} · app ${gia?.toLocaleString('vi-VN') ?? 'không còn'}`); }
+    if (gia == null && goc.endsWith('?')) { chua.push(`${m.ten}, ${c.ten}`); continue; }
+    so++;
+    if (gia !== web) lech.push({ ten: `${m.ten}, ${c.ten}`, web, app: gia ?? null });
   }
 }
-console.log(lech ? `\n${lech} dòng lệch.` : 'Giá trên web khớp app.');
-if (chua.length) console.log(`App chưa có giá mẫu, web dùng mức trong báo giá đã gửi: ${chua.join(' · ')}`);
-process.exitCode = lech ? 1 : 0;
+if (!so) throw new Error('Không so được món nào, cấu trúc dữ liệu đã đổi');
+const tien = (n) => (n == null ? 'không còn giá' : n.toLocaleString('vi-VN'));
+// --json cho bao-gia-lech.mjs: luôn thoát mã 0, mã khác 0 nghĩa là không đọc được.
+if (process.argv.includes('--json')) console.log('@@' + JSON.stringify({ so, lech, chua, mau: app.p.map((x) => x.slug).sort() }));
+else {
+  for (const l of lech) console.log(`LỆCH  ${l.ten}: web ${tien(l.web)} · app ${tien(l.app)}`);
+  console.log(lech.length ? `\n${lech.length} dòng lệch trên ${so} món.` : `Giá trên web khớp app (${so} món).`);
+  if (chua.length) console.log(`App chưa có giá mẫu, web dùng mức trong báo giá đã gửi: ${chua.join(' · ')}`);
+  process.exitCode = lech.length ? 1 : 0;
+}

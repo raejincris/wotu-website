@@ -106,6 +106,7 @@ const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, m
 
 <script>
   import { onScroll, progress, reduced, ready } from '../../lib/home-motion';
+  import { taiVideo } from '../../lib/tai-video';
 
   ready(() => {
     const wrap = document.querySelector<HTMLElement>('[data-hero]');
@@ -125,8 +126,8 @@ const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, m
       video.addEventListener('playing', () => box.classList.add('is-scaled'), { once: true });
       const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
       // Video chỉ tải SAU khi trang đã hiện xong (ảnh poster là phần Google đo tốc độ), điện thoại dùng bản nhỏ.
-      const start = () => {
-        video.src = (innerWidth < 820 ? video.dataset.srcM : video.dataset.src) || '';
+      const start = async () => {
+        await taiVideo(video, (innerWidth < 820 ? video.dataset.srcM : video.dataset.src) || '');
         // Ra khỏi màn thì dừng cho đỡ tốn máy, quay lại thì phát tiếp.
         new IntersectionObserver((es) => { if (es[0].isIntersecting) play(); else video.pause(); }).observe(wrap);
       };

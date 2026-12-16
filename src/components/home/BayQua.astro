@@ -13,7 +13,7 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
   <div class="bq-stk">
     <video
       class="bq-v"
-      src={d.video}
+      data-src={d.video}
       poster={d.poster}
       preload="none"
       muted
@@ -57,6 +57,7 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
 
 <script>
   import { onScroll, progress, reduced, ready } from '../../lib/home-motion';
+  import { taiVideo } from '../../lib/tai-video';
 
   ready(() => {
     const sec = document.querySelector<HTMLElement>('[data-bayqua]');
@@ -90,13 +91,13 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
       else { v.pause(); seek(); }
     });
 
-    /* Chỉ tải video khi khối còn cách màn khoảng một màn hình. */
+    /* Chỉ tải video khi khối còn cách màn khoảng hai màn hình. */
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
       v.preload = 'auto';
-      v.load();
-    }, { rootMargin: '100% 0px' });
+      void taiVideo(v, v.dataset.src ?? '');
+    }, { rootMargin: '200% 0px' });
     io.observe(sec);
 
     onScroll(({ vh }) => {
