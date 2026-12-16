@@ -130,7 +130,7 @@ test.describe('Trang chủ — Admin', () => {
     await expect.poll(() => draft(page)).toContain('THỬ');
     const y = (await draft(page))!;
     expect(y).toMatch(/so: 520\b/);
-    expect(y).toContain('video: /media/flycam-dau-trang.mp4'); // phần không có trong form vẫn còn
+    expect(y).toContain('video: /media/flycam-dau-trang-net.mp4'); // phần không có trong form vẫn còn
     expect(y).toContain('giaSo: 285');
   });
 

@@ -7,9 +7,9 @@ hero:
   sub: WOTU đo tại nhà, đóng tại xưởng riêng ở Hoa Lư rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
   cta1: { label: Tính chi phí nhà mình, href: "#tinh-chi-phi" }
   cta2: { label: Xem công trình, href: "#cong-trinh" }
-  video: /media/flycam-dau-trang.mp4
-  videoM: /media/flycam-dau-trang-m.mp4   # bản nhỏ cho điện thoại
-  poster: /media/flycam-dau-trang.webp
+  video: /media/flycam-dau-trang-net.mp4
+  videoM: /media/flycam-dau-trang-net-m.mp4   # bản nhỏ cho điện thoại
+  poster: /media/flycam-dau-trang-net.webp
   posterAlt: Toà nhà WOTU ở Hoa Lư, Quy Nhơn nhìn từ flycam
   stats:
     - { so: 500, hau: "+", label: tổ ấm đã hoàn thiện }
@@ -34,8 +34,8 @@ soSanh:
   sau: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp, nhan: Nhà thật, alt: "Tủ áo và bàn làm việc thật sau khi lắp xong" }
 bayQua:
   # Đoạn văn phòng đã cắt bỏ thùng rác, túi đồ, bàn máy tính bừa dây (16/12/2026). Đoạn bay qua xưởng chờ anh Cris quay flycam lại (xưởng dọn gọn), có clip thì thay video + thêm chú thích.
-  video: /media/van-phong-cuon.mp4
-  poster: /media/van-phong-cuon.webp
+  video: /media/van-phong-cuon-net.mp4
+  poster: /media/van-phong-cuon-net.webp
   posterAlt: Văn phòng WOTU với tường mẫu ván
   caps:
     - { t: "Cuộn để <em>ghé văn phòng WOTU</em>", d: "Lô 17-18 Hoa Lư, Quy Nhơn. Mở cửa thứ 2 đến thứ 7." }
