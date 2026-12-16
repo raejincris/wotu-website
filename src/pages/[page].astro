@@ -75,13 +75,12 @@ const Layout = isStudio ? BaseLayout : ShopLayout;
 <style>
   /* Khoảng cách khối: nửa nhịp .hm-sec mỗi phía, hai khối liền nhau cách nhau đúng một nhịp của trang chủ.
      Đè luật chung `.shop section { padding: 100px 0 }`. */
-  .blk-section { padding-block: clamp(36px, 5vw, 75px); }
+  .blk-section { padding-block: var(--hm-sec); }
   .blk-section.is-hero, .blk-section[data-blk="bannerCta"], .blk-section[data-blk="spacer"] { padding-block: 0; }
   /* Khối nền riêng (số liệu, ảnh kèm chữ): thêm chỗ thở để bậc nền đọc ra là một khối. */
-  .blk-section[data-blk="stats"], .blk-section[data-blk="imageText"] { padding-block: clamp(56px, 7.5vw, 112px); }
-  .cms-sections > .blk-section:last-child:not([data-blk="bannerCta"]) { padding-bottom: clamp(72px, 10vw, 150px); }
+  .cms-sections > .blk-section:last-child:not([data-blk="bannerCta"]) { padding-bottom: var(--hm-sec); }
   /* Trang để đọc: các mục nối nhau như một bài viết. */
   .is-doc > .blk-section:not(.is-hero, [data-blk="bannerCta"], [data-blk="spacer"]) { padding-block: clamp(18px, 2.2vw, 28px); }
   .is-doc > .blk-section.is-hero + .blk-section { padding-top: 0; }
-  .is-doc > .blk-section:has(+ [data-blk="bannerCta"]) { padding-bottom: clamp(72px, 10vw, 150px); }
+  .is-doc > .blk-section:has(+ [data-blk="bannerCta"]) { padding-bottom: var(--hm-sec); }
 </style>

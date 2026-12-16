@@ -29,11 +29,15 @@ const projectEntries = await getVisibleProjects();
 const related = (s.relatedSlugs?.length > 0
     ? s.relatedSlugs.map((id: string) => projectEntries.find((x) => x.id === id)).filter(Boolean)
     : projectEntries.sort((a, b) => a.data.order - b.data.order).slice(0, 3))
-  .map((x: any) => ({
+  .map((x: any) => {
+    // Trang tủ bếp: thay ảnh đại diện bằng ảnh bếp trong thư viện của căn đó (nhận theo alt có chữ "bếp").
+    const bep = s.slug === 'tu-bep-quy-nhon' && x.data.gallery?.find((g: any) => /bếp/i.test(g.alt ?? ''));
+    return {
     slug: x.id, name: x.data.name, id: x.data.id, loc: x.data.loc,
     cat: x.data.cat, tone: x.data.tone, ratio: x.data.ratio,
-    photo: x.data.photo, photoAlt: x.data.photoAlt,
-  }));
+    photo: bep ? bep.src : x.data.photo, photoAlt: bep ? bep.alt : x.data.photoAlt,
+    };
+  });
 
 const SITE_URL = 'https://www.wotu.vn';
 const faqSchema = {
@@ -225,7 +229,7 @@ const BG = '#FBF7F0';
             <h2 class="hm-rv">{s.relatedHeading}</h2>
             {s.relatedIntro && <p class="svc-lead">{s.relatedIntro}</p>}
           </div>
-          <div class="svc-projects">
+          <div class:list={['svc-projects', related.length === 2 && 'is-doi']}>
             {related.map((r, i) => <ProjectItem p={r} delay={i * 80} />)}
           </div>
         </div>
@@ -273,9 +277,9 @@ const BG = '#FBF7F0';
   /* Trang dịch vụ theo kiểu trang chủ (14/12/2026). Thẻ, dòng bảng, ô hỏi đáp dùng nền pha từ màu chữ
      (currentColor 6%): hợp mọi nền trang, kể cả lúc trang đang chuyển sang khối form xanh rừng. */
   .sv { --sv-card: color-mix(in oklab, currentColor 6%, transparent); --sv-px: clamp(18px, 2.4vw, 28px); }
-  .sv-sec { padding-block: clamp(40px, 5.5vw, 84px); }
-  .sv-mo { padding-top: clamp(16px, 2.5vw, 40px); }
-  .sv-head { display: grid; gap: clamp(14px, 1.6vw, 22px); margin-bottom: clamp(24px, 3.4vw, 48px); }
+  .sv-sec { padding-block: var(--hm-sec); }
+  .sv-mo { padding-top: clamp(12px, 2vw, 28px); }
+  .sv-head { display: grid; gap: clamp(12px, 1.4vw, 18px); margin-bottom: clamp(18px, 1.9vw, 28px); }
   .sv-head h2 { max-width: 22ch; }
   .svc-lead { font-size: 17px; line-height: 1.75; color: var(--hm-ink2); max-width: 62ch; }
   .svc-note { margin-top: 22px; font-size: 15px; line-height: 1.7; color: var(--hm-ink2); max-width: 66ch; }
@@ -327,8 +331,8 @@ const BG = '#FBF7F0';
   .svc-table__per { display: none; }
 
   /* Khối bản 3D / ảnh thật (component chung CompareImages): đưa về lề và kiểu chữ của trang. */
-  :global(.hm) .sv-cmp :global(.cmp) { max-width: 1240px; margin-inline: auto; padding: clamp(40px, 5.5vw, 84px) var(--hm-pad); }
-  :global(.hm) .sv-cmp :global(.cmp h2) { font-family: var(--hm-font); font-weight: 500; font-size: clamp(26px, 3.3vw, 44px); line-height: 1.12; letter-spacing: -.035em; color: inherit; border-top: 0; padding-top: 0; margin: 0 0 clamp(24px, 3.4vw, 48px); }
+  :global(.hm) .sv-cmp :global(.cmp) { max-width: 1240px; margin-inline: auto; padding: var(--hm-sec) var(--hm-pad); }
+  :global(.hm) .sv-cmp :global(.cmp h2) { font-family: var(--hm-font); font-weight: 500; font-size: clamp(26px, 3.3vw, 44px); line-height: 1.12; letter-spacing: -.035em; color: inherit; border-top: 0; padding-top: 0; margin: 0 0 clamp(18px, 1.9vw, 28px); }
   :global(.hm) .sv-cmp :global(.cmp img) { border-radius: 18px; }
   :global(.hm) .sv-cmp :global(.cmp figcaption) { font-family: var(--hm-font); color: var(--hm-ink2); }
   :global(.hm) .sv-cmp :global(.cmp__note) { color: var(--hm-ink2); }
@@ -341,7 +345,7 @@ const BG = '#FBF7F0';
   .svc-items p { font-size: 16px; line-height: 1.7; color: var(--hm-ink2); }
 
   /* Quy trình */
-  .sv-qt h2 { margin-bottom: clamp(28px, 4vw, 56px); }
+  .sv-qt h2 { margin-bottom: clamp(18px, 1.9vw, 28px); }
   .svc-steps { list-style: none; margin: 0; padding: 0; counter-reset: buoc; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px); }
   .svc-steps li { counter-increment: buoc; }
   .svc-steps li::before { content: counter(buoc, decimal-leading-zero); display: block; font: italic 500 clamp(64px, 7vw, 104px)/.9 var(--hm-num); color: var(--hm-acc); margin-bottom: 18px; }
@@ -351,6 +355,13 @@ const BG = '#FBF7F0';
 
   /* Công trình liên quan (component chung ProjectItem mang style inline) */
   .svc-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2.2vw, 28px); }
+  /* Ảnh cùng một khổ ngang để các cột bằng nhau, không hở mảng trống bên dưới. Chỉ có 2 công trình thì chia đôi hàng. */
+  .svc-projects :global(.reveal-img > div) { aspect-ratio: 4 / 3 !important; }
+  @media (min-width: 601px) { .svc-projects.is-doi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Địa điểm nằm dưới tên căn: để bên phải thì cột hẹp, chữ rớt thành 3, 4 dòng. */
+  .svc-projects :global(.reveal-img + div) { flex-direction: column; align-items: flex-start !important; gap: 2px !important; }
+  .svc-projects :global(.reveal-img + div > div:last-child) { text-align: left !important; }
+  .svc-projects :global(.reveal-img) { border-radius: 18px; overflow: hidden; }
   .svc-projects :global(h3) { font-family: var(--hm-font) !important; font-weight: 500 !important; font-size: clamp(20px, 1.9vw, 24px) !important; line-height: 1.2 !important; letter-spacing: -.02em; color: inherit !important; white-space: nowrap; }
   .svc-projects :global(a) { color: inherit; text-decoration: none; }
 
@@ -367,7 +378,6 @@ const BG = '#FBF7F0';
   .svc-faq p { padding: 0 var(--sv-px) 22px; font-size: 16px; line-height: 1.7; color: var(--hm-ink2); max-width: 64ch; }
 
   /* Lời mời + dịch vụ khác */
-  .sv-moi { padding-bottom: clamp(72px, 9vw, 130px); }
   .sv-moi .hm-head { align-items: start; }
   .sv-khac { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .sv-khac span { margin-right: 6px; font-size: 16px; color: var(--hm-ink2); }
@@ -399,7 +409,7 @@ const BG = '#FBF7F0';
     .svc-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 16px 18px; border-radius: 16px; background: var(--sv-card); }
     .svc-table tr + tr { margin-top: 8px; }
     .svc-table tbody th, .svc-table tbody td { display: block; width: auto !important; padding: 0; background: none; border-radius: 0; }
-    .svc-table tbody th { font-size: 16px; }
+    .svc-table tbody th { font-size: 16px; white-space: normal; text-wrap: balance; } /* shop.css đặt nowrap cho mọi th: tên dài tràn khỏi thẻ */
     .svc-table .svc-table__price { text-align: right; font-size: 22px; }
     .svc-table .svc-table__sub { font-size: 14px; }
     .svc-table--basis tr { grid-template-columns: minmax(0, 1fr); }

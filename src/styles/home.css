@@ -13,6 +13,9 @@
   --hm-bg: #FBF7F0; --hm-soft: #F4ECDD; --hm-ink: #2A2520; --hm-ink2: #524A43;
   --hm-acc: #BD6B4C; --hm-deep: #94543D; --hm-peach: #E9B79F; --hm-forest: #3E5A4B; --hm-night: #1B1714;
   --hm-pad: clamp(20px, 4vw, 48px);
+  /* Lề trên, dưới của MỖI khối. Hai khối cạnh nhau cộng lại gấp đôi, nên trang con để thấp (16/12/2026);
+     trang chủ (.hm-chu) giữ nhịp rộng. Khối mới ở trang con: dùng biến này, đừng tự đặt clamp riêng. */
+  --hm-sec: clamp(24px, 2.6vw, 38px);
   position: relative; overflow-x: clip;
   background: var(--hm-bg); color: var(--hm-ink);
   font: 400 16px/1.6 var(--hm-font);
@@ -34,7 +37,8 @@
 .hm em { font-family: var(--hm-num); font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 1.14em; color: var(--hm-acc); }
 .hm .hm-num { font-family: var(--hm-num); font-weight: 500; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
 .hm .hm-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--hm-pad); }
-.hm .hm-sec { padding-block: clamp(72px, 10vw, 150px); }
+.hm.hm-chu { --hm-sec: clamp(72px, 10vw, 150px); }
+.hm .hm-sec { padding-block: var(--hm-sec); }
 .hm .hm-lead { font-size: clamp(16px, 1.4vw, 18px); color: var(--hm-ink2); max-width: 46ch; }
 .hm .hm-small { font-size: 14px; color: var(--hm-ink2); }
 .hm .hm-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
@@ -84,7 +88,7 @@
 .hm-dot span { display: none; } .hm-dot.is-on { display: grid; } .hm-dot.is-big { width: 104px; height: 104px; margin: -52px; } .hm-dot.is-big span { display: block; }
 
 /* Đầu trang con (components/home/DauTrang.astro). */
-.hm .hm-top { padding-block: clamp(40px, 7vw, 104px) clamp(32px, 5vw, 72px); }
+.hm .hm-top { padding-block: clamp(40px, 7vw, 104px) clamp(20px, 2.6vw, 36px); }
 .hm .hm-top h1 { font-size: clamp(34px, 5.2vw, 72px); line-height: 1.06; max-width: 18ch; }
 .hm .hm-top .hm-lead { margin-top: clamp(16px, 2vw, 28px); max-width: 56ch; }
 .hm .hm-crumb { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; font-size: 14px; color: var(--hm-ink2); }

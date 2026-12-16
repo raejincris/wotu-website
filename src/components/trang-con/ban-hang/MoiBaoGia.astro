@@ -22,7 +22,7 @@ const { heading, text, id = 'bao-gia', bg = '#FBF7F0' } = Astro.props;
 </section>
 
 <style>
-  :global(.hm) .mbg { padding-block: clamp(56px, 7vw, 104px) clamp(48px, 6vw, 88px); scroll-margin-top: 60px; }
+  :global(.hm) .mbg { padding-block: var(--hm-sec); scroll-margin-top: 60px; }
   .mbg-in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 6vw, 96px); align-items: start; }
   .mbg-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .mbg-act :global(.hm-pill) { display: inline-flex; align-items: center; text-decoration: none; }

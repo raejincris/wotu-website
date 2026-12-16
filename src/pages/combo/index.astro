@@ -70,9 +70,9 @@ const mauCua = (p: (typeof phongData.ds)[number]) =>
 </ShopLayout>
 
 <style>
-  :global(.hm) .chart { padding-block: 0 clamp(72px, 9vw, 130px); }
+  :global(.hm) .chart { padding-block: clamp(12px, 2vw, 28px) var(--hm-sec); }
   .note { font-size: 15px; color: var(--hm-ink2); margin: 18px 0 0; }
-  :global(.hm) .phong { padding-block: clamp(64px, 8vw, 120px); scroll-margin-top: 60px; }
+  :global(.hm) .phong { padding-block: var(--hm-sec); scroll-margin-top: 60px; }
   .phong-in { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "anh h" "anh body"; gap: 0 clamp(28px, 6vw, 96px); align-items: start; }
   .phong:not(.alt) .phong-in { grid-template-areas: "h anh" "body anh"; }
   .phong-in > h2 { grid-area: h; } .phong-body { grid-area: body; min-width: 0; } .phong-anh { grid-area: anh; align-self: start; position: sticky; top: 96px; }

@@ -305,7 +305,9 @@ services:
         a: "Thường 2 đến 3 tuần kể từ khi chốt bản vẽ: khoảng 10 đến 14 ngày sản xuất tại xưởng và 1 đến 2 ngày lắp đặt tại nhà. Nếu làm cùng lúc với hạng mục khác trong nhà, chúng tôi xếp lịch để không phải dọn nhà nhiều lần."
       - q: "Có làm tủ bếp cho căn hộ chung cư không?"
         a: "Có. Căn hộ chung cư thường vướng trần thấp và hộp kỹ thuật, nên phần đo đạc quan trọng hơn nhà phố. Chúng tôi đã làm bếp cho căn hộ ở FLC Sea Tower và TMS, đều là chung cư tại Quy Nhơn."
-    relatedHeading: "Những căn bếp chúng tôi đã làm"
+    # Chỉ chọn căn CÓ làm bếp; trang này tự lấy ảnh bếp trong thư viện của từng căn ([slug].astro).
+    relatedHeading: "Công trình có bếp WOTU đã làm"
+    relatedSlugs: ["nha-anh-phuc-phu-tai", "can-ho-flc-quy-nhon", "can-ho-studio-tms-quy-nhon"]
 
   - slug: xuong-noi-that-quy-nhon
     order: 5

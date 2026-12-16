@@ -135,8 +135,6 @@ const XUONG = '/uploads/xuong/wotu-xuong-tho.webp';
 </BaseLayout>
 
 <style>
-  /* Khối liền nhau cùng nền nên khoảng cách gộp đôi: thu lại so với .hm-sec mặc định. */
-  .vw .cms-sections > section.hm-sec { padding-block: clamp(48px, 6.4vw, 96px); }
   .vw-hero-im { aspect-ratio: 4 / 3; }
   .vw-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 96px); align-items: start; }
   .vw-text p { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; max-width: 46ch; }
@@ -166,7 +164,7 @@ const XUONG = '/uploads/xuong/wotu-xuong-tho.webp';
   .vw-proc li h3 { font-size: clamp(20px, 1.9vw, 24px); }
   .vw-proc li p { margin-top: 6px; color: var(--hm-ink2); }
 
-  .vw-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); margin: 0 0 clamp(40px, 6vw, 88px); }
+  .vw-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); margin: 0 0 clamp(28px, 2.8vw, 40px); }
   .vw-stats dd { margin: 0; font-size: clamp(52px, 6.4vw, 92px); line-height: .95; color: var(--hm-deep); white-space: nowrap; }
   .vw-stats dt { margin-top: 12px; color: var(--hm-ink2); max-width: 22ch; }
   .vw-about-im { aspect-ratio: 21 / 9; }
