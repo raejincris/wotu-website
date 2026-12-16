@@ -85,7 +85,7 @@ Từ tủ áo, mặt bàn làm việc chạy liền ra tới đầu giường. P
 | Hai lavabo | Tủ treo, gương, kệ | gần 10 triệu |
 | Phòng ăn | Bộ bàn ăn 4 ghế | gần 9 triệu |
 
-Hệ tủ dùng ván MDF phủ melamine. Muốn so với nhà mình, xem khoảng giá theo từng loại việc ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/), hoặc nhập kích thước để ước tính riêng [tủ quần áo](/san-pham/tu-quan-ao/).
+Hệ tủ dùng ván MDF phủ melamine. Vì sao căn này 87 triệu mà căn nhà phố khác 380 triệu, xem bài [nội thất nhà phố Quy Nhơn hết bao nhiêu](/studio/blog/noi-that-nha-pho-quy-nhon-chi-phi/). Muốn so với nhà mình, xem khoảng giá theo từng loại việc ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/), hoặc nhập kích thước để ước tính riêng [tủ quần áo](/san-pham/tu-quan-ao/).
 
 ### Từ bản vẽ đến ngày lắp xong
 

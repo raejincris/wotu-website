@@ -172,7 +172,7 @@ services:
           - h: "Căn hộ chung cư"
             body: "Chung cư hay vướng trần thấp và hộp kỹ thuật, nên đo kỹ quan trọng hơn nhà phố. WOTU đã làm ở FLC Sea Tower, TMS, Ecolife và Lamer 2. Từng căn hết bao nhiêu, tiền nằm ở phòng nào, xem trang <a href='/studio/dich-vu/noi-that-chung-cu-quy-nhon/'>nội thất chung cư Quy Nhơn</a>."
           - h: "Nhà phố"
-            body: "Nhà ống sâu và hẹp, sáng hai đầu, tối khúc giữa. Ở <a href='/studio/projects/nha-anh-phuc-phu-tai/'>nhà anh Phúc, Phú Tài</a>, khúc tối đó được mở ra bằng mảng trần gương và vách ốp chạy liền từ phòng khách tới bếp."
+            body: "Nhà ống sâu và hẹp, sáng hai đầu, tối khúc giữa. Ở <a href='/studio/projects/nha-anh-phuc-phu-tai/'>nhà anh Phúc, Phú Tài</a>, khúc tối đó được mở ra bằng mảng trần gương và vách ốp chạy liền từ phòng khách tới bếp. Giá từng phòng: <a href='/studio/blog/noi-that-nha-pho-quy-nhon-chi-phi/'>nội thất nhà phố Quy Nhơn hết bao nhiêu</a>."
           - h: "Căn hộ cho thuê"
             body: "Khách thuê nhìn ảnh vài giây rồi quyết định, nên đồ phải đồng bộ, dễ lau và chịu được nhiều người dùng. <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn studio TMS</a> làm xong trong 3 tuần. Với nhà cho thuê, xong sớm một tuần là có tiền thuê sớm một tuần."
           - h: "Cửa hàng, văn phòng"
@@ -407,12 +407,12 @@ services:
       - heading: "Làm phòng nào trước nếu tiền chưa đủ"
         intro: "Không nhất thiết phải làm cả căn một lượt. Thứ tự dưới đây giúp bạn dọn vào ở sớm mà sau này không phải tháo ra làm lại."
         items:
-          - h: "Đợt đầu: bếp và chỗ ngủ"
+          - h: "Trước hết: ốp vách và trần"
+            body: "Phần này nhiều bụi nhất và dính tới dây điện của đèn. Làm xong rồi mới đo tủ thì tủ áp sát, khớp mép. Căn Ecolife trong bảng dành hơn 20 triệu cho phần ốp tường. Chưa đủ tiền ốp hết thì chốt trước mảng nào sẽ ốp và đi sẵn dây điện chờ."
+          - h: "Tiếp theo: bếp và chỗ ngủ"
             body: "Tủ bếp, tủ áo, giường là ba thứ thiếu thì chưa ở được. Đá bếp và đường điện nước nên làm luôn trong đợt này, vì thay sau phải tháo tủ."
-          - h: "Đợt hai: tủ giày, kệ tivi"
+          - h: "Sau cùng: tủ giày, kệ tivi"
             body: "Dọn vào ở vài tuần bạn sẽ biết đồ đạc bừa ra ở đâu, lúc đó đóng tủ mới đúng chỗ. Xem trước <a href='/san-pham/'>các mẫu WOTU đã đóng</a> để hình dung."
-          - h: "Để sau cùng: ốp vách, trang trí"
-            body: "Căn Ecolife trong bảng dành hơn 20 triệu cho phần ốp tường. Phần này đẹp nhưng không gấp, và làm sau vẫn được nếu đã chừa sẵn dây điện cho đèn."
     process:
       - { t: "Đo căn hộ", time: "1 đến 3 ngày", d: "Đo tường, dầm, hộp kỹ thuật, vị trí ổ điện và đường nước. Báo giá từng hạng mục trong 24 giờ sau khi đủ số đo." }
       - { t: "Duyệt bản vẽ", time: "1 đến 3 tuần", d: "Xem phòng trên bản 3D, chọn màu và vật liệu. Chốt xong mới cắt ván." }

@@ -129,6 +129,18 @@ test('dữ liệu không lộ giá vốn, không có tên khách', () => {
   expect(s).not.toMatch(/gi[áa] v[ốo]n|costPrice|09\d{8}/i);
 });
 
+// Bài nhà phố chép số từng phòng từ bảng này. Fail = vừa đổi giá, sửa lại bảng và câu mở đầu trong bài.
+test('bài nội thất nhà phố khớp bảng báo giá nhanh mặc định', async ({ page }) => {
+  const bai = readFileSync('src/content/blog/noi-that-nha-pho-quy-nhon-chi-phi.md', 'utf8');
+  await mo(page);
+  await page.locator('[data-act="nha"][data-k="nha-pho"]').click();
+  await expect(page.locator('[data-ptien]')).toHaveCount(6);
+  for (const t of await page.locator('[data-ptien]').allTextContents()) expect(bai).toContain(`| ${trieu(t).toString().replace('.', ',')} triệu |`);
+  expect(bai).toContain(`từ khoảng ${Math.round((await tong(page)) / 10) * 10} triệu**`);
+  await page.locator('[data-act="muc"][data-k="ply"]').click();
+  await expect.poll(() => tong(page).then((x) => bai.includes(`plywood thì từ khoảng ${Math.round(x / 10) * 10} triệu`))).toBe(true);
+});
+
 // Anh Cris chốt 15/12/2026: giá app làm chuẩn, cả site nói một giá. Giá đơn vị viết tay trong bài viết, trang dịch vụ, meta
 // phải có trong nhom.yml hoặc bao-gia-nhanh.yml. Fail = vừa đổi giá ở file dữ liệu mà còn sót bài ghi giá cũ.
 test('mọi giá viết tay trong nội dung đều khớp bảng giá', () => {

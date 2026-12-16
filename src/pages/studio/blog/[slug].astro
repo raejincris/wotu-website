@@ -209,10 +209,12 @@ const ogImage = cover && (cover.startsWith('/') || cover.startsWith('http'))
   .nk-prose :global(tbody tr:nth-child(even) td) { background: color-mix(in oklab, #2A2520 3.5%, var(--hm-soft)); }
   @media (max-width: 640px) {
     .nk-prose :global(table) { font-size: 14px; }
-    /* Điện thoại: bảng rộng hơn màn và vuốt ngang, để chữ trong ô không bị bẻ giữa từ (3 cột chia đều quá hẹp). */
-    .nk-prose :global(thead), .nk-prose :global(tbody) { min-width: 500px; }
+    /* Điện thoại: bảng 3 cột vừa màn, cột đầu rộng hơn; bảng từ 4 cột trở lên thì rộng hơn màn và vuốt ngang. */
+    .nk-prose :global(th) { white-space: normal; }
+    .nk-prose :global(tr > :nth-child(1):nth-last-child(3)) { width: 39%; }
+    .nk-prose :global(tr > :nth-child(2):nth-last-child(2)) { width: 33%; }
     .nk-prose :global(table:has(th:nth-child(4)) thead), .nk-prose :global(table:has(th:nth-child(4)) tbody) { min-width: 600px; }
-    .nk-prose :global(th), .nk-prose :global(td) { padding: 11px 10px; }
+    .nk-prose :global(th), .nk-prose :global(td) { padding: 11px 8px; }
   }
 
   /* Chia sẻ: component chung, chỉ cho ăn chữ của trang. */
