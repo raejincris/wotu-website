@@ -1,6 +1,8 @@
 # Khối "Ảnh bấm được" trên trang chủ. Sửa trong /admin/ → "Ảnh bấm được" (bấm lên ảnh để đặt chấm).
 # x, y: vị trí chấm, tính bằng % bề ngang và bề cao của ảnh.
 # nhom + loai: món này thuộc nhóm nào trong nhom.yml và dòng giá thứ mấy (0 là dòng đầu). GIÁ TỰ LẤY TỪ nhom.yml, không ghi giá ở đây.
+# lamBang, luuY: chữ hiện ở phần giữa thẻ. ngang, cao (mét) hoặc sl (số cái): kích thước để web TỰ NHÂN với giá ra dòng "Thử tính".
+# khac: dòng giá khác trong cùng nhóm (đếm từ 0) hiện ở "Đổi sang". Bỏ trống trường nào thì dòng đó không hiện.
 # ten: để trống thì lấy tên dòng giá. moTa: một câu, chỉ nói điều thấy trong ảnh.
 heading: "Bấm vào <em>từng món</em> trong phòng"
 desc: "Ba căn phòng dựng minh hoạ những món WOTU đóng. Chọn phòng, rồi chạm vào chấm tròn để biết món đó làm bằng gì và giá từ bao nhiêu."
@@ -11,23 +13,23 @@ phong:
     anh: /uploads/anh-bam/phong-ngu.webp
     alt: "Ảnh dựng phòng ngủ: tủ áo kịch trần có cánh kính, tường ốp gỗ có đèn hắt, giường đầu bọc nệm và hai tab"
     cham:
-      - { x: 26, y: 38, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, có hai cánh kính, chia ngăn theo đồ của từng người." }
-      - { x: 72, y: 24, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía trên." }
-      - { x: 76, y: 41, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường." }
-      - { x: 86, y: 61, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng tông gỗ với tủ áo." }
-      - { x: 57, y: 68, nhom: giuong, loai: 0, ten: "Giường", moTa: "Khung giường đóng theo cỡ nệm." }
+      - { x: 26, y: 38, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, có hai cánh kính, chia ngăn theo đồ của từng người.", lamBang: "MDF chống ẩm phủ melamine", ngang: 2.4, cao: 2.7, khac: 3, luuY: "Khoang trên cùng để chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
+      - { x: 72, y: 24, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía trên.", lamBang: "MDF chống ẩm phủ melamine", ngang: 3.2, cao: 2.7, khac: 1, luuY: "Chốt mẫu ốp trước khi đi điện để giấu được dây và ổ cắm." }
+      - { x: 76, y: 41, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường.", lamBang: "Nệm bọc da hoặc nỉ", luuY: "Hợp với người hay ngồi tựa. Muốn dễ lau thì chọn đầu giường gỗ phẳng." }
+      - { x: 86, y: 61, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng tông gỗ với tủ áo.", lamBang: "MDF chống ẩm phủ melamine", sl: 2, luuY: "Đóng cùng giường và tủ áo thì màu ván và chiều cao khớp nhau." }
+      - { x: 57, y: 68, nhom: giuong, loai: 0, ten: "Giường", moTa: "Khung giường đóng theo cỡ nệm.", lamBang: "MDF chống ẩm phủ melamine", khac: 1, luuY: "Giá chưa gồm nệm nằm. Ngăn kéo, khoang nâng tính thêm." }
   - ten: "Bếp"
     anh: /uploads/anh-bam/bep.webp
     alt: "Ảnh dựng bếp chữ L: tủ trên kịch trần, tủ dưới vân gỗ, mặt đá, kính ốp, đèn hắt và bàn ăn bốn ghế"
     cham:
-      - { x: 68, y: 20, nhom: tu-bep, loai: 0, ten: "", moTa: "Kịch trần, cánh trắng phẳng. Tính theo mét dài sát tường." }
-      - { x: 63, y: 49, nhom: tu-bep, loai: 1, ten: "", moTa: "Cánh vân gỗ, chừa sẵn chỗ lò nướng. Thiết bị báo thành dòng riêng." }
-      - { x: 31, y: 46, nhom: tu-bep, loai: 2, ten: "", moTa: "Mặt đá chạy liền chữ L, khoét sẵn chậu rửa và bếp." }
-      - { x: 38, y: 36, nhom: tu-bep, loai: 3, ten: "", moTa: "Kính ốp giữa tủ trên và mặt đá." }
-      - { x: 78, y: 37, nhom: tu-bep, loai: 4, ten: "", moTa: "Đèn hắt dưới tủ trên, soi sáng mặt bếp." }
+      - { x: 68, y: 20, nhom: tu-bep, loai: 0, ten: "", moTa: "Kịch trần, cánh trắng phẳng. Tính theo mét dài sát tường.", lamBang: "MDF chống ẩm phủ melamine", ngang: 4, luuY: "Làm kịch trần thì nóc tủ không còn khe bám bụi. Khoang trên cùng để đồ ít dùng." }
+      - { x: 63, y: 49, nhom: tu-bep, loai: 1, ten: "", moTa: "Cánh vân gỗ, chừa sẵn chỗ lò nướng. Thiết bị báo thành dòng riêng.", lamBang: "MDF chống ẩm phủ melamine", ngang: 4, luuY: "Khoang chậu rửa có thể đổi sang nhựa hoặc inox nếu bạn muốn chắc hơn." }
+      - { x: 31, y: 46, nhom: tu-bep, loai: 2, ten: "", moTa: "Mặt đá chạy liền chữ L, khoét sẵn chậu rửa và bếp.", lamBang: "Đá theo mẫu bạn chọn", ngang: 4, luuY: "Bếp chữ L thì cộng chiều dài hai cạnh sát tường. Phần góc WOTU trừ lại khi đo thật." }
+      - { x: 38, y: 36, nhom: tu-bep, loai: 3, ten: "", moTa: "Kính ốp giữa tủ trên và mặt đá.", lamBang: "Kính cường lực", ngang: 4, luuY: "Mặt kính phẳng nên lau dầu mỡ dễ hơn tường gạch có đường ron." }
+      - { x: 78, y: 37, nhom: tu-bep, loai: 4, ten: "", moTa: "Đèn hắt dưới tủ trên, soi sáng mặt bếp.", lamBang: "Đèn LED dây", ngang: 4, luuY: "Nên chốt vị trí đèn trước khi đi điện để giấu được dây nguồn." }
   - ten: "Phòng khách"
     anh: /uploads/anh-bam/phong-khach.webp
     alt: "Ảnh dựng phòng khách: kệ gỗ dài sát tường, vách hốc trang trí, sofa kem và bàn trà tròn"
     cham:
-      - { x: 30, y: 56, nhom: ke-tv, loai: 0, ten: "Kệ dài sát tường", moTa: "Ngăn kéo chạy suốt chiều dài tường, mặt kệ đặt được đồ trang trí." }
-      - { x: 22, y: 32, nhom: op-tuong-vach, loai: 0, ten: "Vách hốc trang trí", moTa: "Vách ốp phẳng, khoét hốc đặt đèn và đồ trang trí." }
+      - { x: 30, y: 56, nhom: ke-tv, loai: 0, ten: "Kệ dài sát tường", moTa: "Ngăn kéo chạy suốt chiều dài tường, mặt kệ đặt được đồ trang trí.", lamBang: "MDF chống ẩm phủ melamine", ngang: 2.4, luuY: "Nếu đặt tivi, kệ nên dài hơn tivi mỗi bên ít nhất 20cm để nhìn cân." }
+      - { x: 22, y: 32, nhom: op-tuong-vach, loai: 0, ten: "Vách hốc trang trí", moTa: "Vách ốp phẳng, khoét hốc đặt đèn và đồ trang trí.", lamBang: "MDF chống ẩm phủ melamine", ngang: 3, cao: 2.7, khac: 1, luuY: "Tường đang thấm thì phải xử lý trước khi ốp." }

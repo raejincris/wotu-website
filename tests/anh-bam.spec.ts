@@ -24,6 +24,36 @@ test.describe('Ảnh bấm được — trang chủ', () => {
     await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.050.000đ/mét dài');
   });
 
+  test('thẻ có vật liệu, số thử tính nhân từ giá, và không đổi chiều cao khi đổi chấm', async ({ page }) => {
+    await page.goto('/');
+    const room = page.locator('[data-ab-room="0"]');
+    await room.scrollIntoViewIfNeeded();
+    const ct = room.locator('.ab-card:not([hidden]) .ab-ct');
+    await expect(ct).toContainText('MDF chống ẩm phủ melamine');
+    await expect(ct).toContainText('Ngang 2,4m, cao 2,7m: ~12,6 triệu'); // 6,48 m² × 1.950.000đ
+    await expect(ct).toContainText('Cánh kính khung nhôm, từ 2.850.000đ/m²');
+    const cao = () => room.locator('.ab-info').evaluate((e) => (e as HTMLElement).offsetHeight);
+    const h = await cao();
+    for (const k of [1, 2, 3, 4]) {
+      await room.locator(`[data-ab-dot="${k}"]`).click();
+      await expect(room.locator('.ab-card:visible')).toHaveCount(1);
+      expect(await cao()).toBe(h);
+    }
+    await expect(ct).toContainText('Giường 1m8, MDF phủ melamine, từ 5.000.000đ/cái');
+  });
+
+  test('giá theo mét dài nằm gọn một dòng', async ({ page }) => {
+    await page.goto('/');
+    for (const w of [1440, 1100, 900, 390, 360]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      for (const r of [0, 1, 2]) {
+        await page.locator(`[data-ab-tab="${r}"]`).click();
+        const dong = await page.locator(`[data-ab-room="${r}"] .ab-gia`).evaluateAll((els) => els.map((e) => Math.round(e.clientHeight / parseFloat(getComputedStyle(e).lineHeight))));
+        expect(dong.every((n) => n === 1), `phòng ${r} ở ${w}px: ${dong}`).toBe(true);
+      }
+    }
+  });
+
   test('chấm đủ lớn để chạm và không làm tràn ngang', async ({ page }) => {
     await page.goto('/');
     const dot = page.locator('[data-ab-room="0"] [data-ab-dot="0"]');
@@ -86,6 +116,9 @@ test.describe('Ảnh bấm được — Admin', () => {
     expect(y).toContain('nhom: ke-tv');
     expect(y).toMatch(/x: (79|80)/);
     expect(y).not.toMatch(/gia:|tu: \d/); // không ghi giá vào file này
+    // Phần chi tiết của các chấm không sửa tới vẫn còn nguyên sau khi lưu.
+    const dem = (t: string, k: string) => t.split(`${k}: `).length;
+    for (const k of ['lamBang', 'luuY', 'ngang', 'cao', 'sl', 'khac']) expect(dem(y, k), k).toBe(dem(files['src/data/anh-bam.yml'].replace(/^#.*$/gm, ''), k));
   });
 
   test('thiếu mô tả ảnh thì không cho lưu', async ({ page }) => {

@@ -13,6 +13,7 @@ const NHOM_FILE = 'src/data/nhom.yml';
 const BODY = 'editor-anh-bam-body';
 const FOOTER = 'editor-anh-bam-footer';
 const MAX_DOTS = 8;
+const SO = ['ngang', 'cao', 'sl', 'khac']; // trường số của chấm, bỏ trống thì không ghi ra file
 
 const yaml = () => window.jsyaml;
 const escVal = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -47,6 +48,17 @@ export async function init({ token, showToast, setLoading }) {
     const n = nhom.find((x) => x.slug === slug);
     return (n?.gia || []).map((g, i) => `<option value="${i}"${i === (cur ?? 0) ? ' selected' : ''}>${escTxt(g.loai)} · từ ${vnd(g.tu)}/${escTxt(g.donVi)}</option>`).join('');
   };
+
+  /** Ô kích thước ví dụ, tuỳ đơn vị của dòng giá. Web tự nhân với giá ra dòng "Thử tính". */
+  function thuTinhHtml(c, i) {
+    const dv = nhom.find((x) => x.slug === c.nhom)?.gia?.[c.loai ?? 0]?.donVi;
+    const o = (f, nhan) => `<div class="form-row"><label class="form-label" for="ab-${f}-${i}">${nhan}</label>
+          <input class="form-input" id="ab-${f}-${i}" data-d="${f}" type="number" min="0" step="${f === 'sl' ? 1 : 0.1}" value="${escVal(c[f])}" autocomplete="off" /></div>`;
+    if (dv === 'm²') return o('ngang', 'Thử tính: ngang (mét)') + o('cao', 'Thử tính: cao (mét)');
+    if (dv === 'mét dài') return o('ngang', 'Thử tính: dài (mét)');
+    if (dv === 'cái') return o('sl', 'Thử tính: số cái (từ 2 trở lên mới hiện)');
+    return '';
+  }
 
   function roomHtml(r, i) {
     const k = sel[i];
@@ -87,6 +99,13 @@ export async function init({ token, showToast, setLoading }) {
           <input class="form-input" id="ab-dten-${i}" data-d="ten" type="text" value="${escVal(c.ten)}" autocomplete="off" /></div>
         <div class="form-row"><label class="form-label" for="ab-mota-${i}">Mô tả một câu (chỉ nói điều thấy trong ảnh)</label>
           <textarea class="form-input form-textarea" id="ab-mota-${i}" data-d="moTa" rows="2" autocomplete="off">${escTxt(c.moTa)}</textarea></div>
+        <div class="form-row"><label class="form-label" for="ab-lambang-${i}">Làm bằng (vật liệu ứng với dòng giá đã chọn)</label>
+          <input class="form-input" id="ab-lambang-${i}" data-d="lamBang" type="text" value="${escVal(c.lamBang)}" autocomplete="off" /></div>
+        ${thuTinhHtml(c, i)}
+        <div class="form-row"><label class="form-label" for="ab-khac-${i}">Đổi sang (giá tự lấy từ bảng giá chung)</label>
+          <select class="form-input" id="ab-khac-${i}" data-d="khac"><option value="">Không hiện</option>${loaiOpts(c.nhom, c.khac ?? -1)}</select></div>
+        <div class="form-row"><label class="form-label" for="ab-luuy-${i}">Lưu ý (một đến hai câu ngắn)</label>
+          <textarea class="form-input form-textarea" id="ab-luuy-${i}" data-d="luuY" rows="2" autocomplete="off">${escTxt(c.luuY)}</textarea></div>
         <button type="button" class="btn btn-ghost btn-sm" data-act="del-dot">Xoá chấm này</button>
       </div>` : (r.cham.length ? '<p class="form-hint" style="margin-top:10px;">Bấm một chấm để sửa.</p>' : '')}
     </div>`;
@@ -135,8 +154,9 @@ export async function init({ token, showToast, setLoading }) {
     el.querySelectorAll('[data-d]').forEach((inp) => inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => {
       const c = r.cham[sel[i]]; if (!c) return;
       const f = inp.dataset.d;
-      if (f === 'loai') c.loai = Number(inp.value);
-      else if (f === 'nhom') { c.nhom = inp.value; c.loai = 0; markDirty(); render(); return; }
+      if (f === 'loai') { c.loai = Number(inp.value); markDirty(); render(); return; } // đơn vị có thể đổi: vẽ lại ô thử tính
+      else if (SO.includes(f)) { if (inp.value === '') delete c[f]; else c[f] = Number(inp.value); }
+      else if (f === 'nhom') { c.nhom = inp.value; c.loai = 0; delete c.khac; markDirty(); render(); return; }
       else c[f] = inp.value;
       markDirty();
     }));
@@ -224,7 +244,10 @@ export async function init({ token, showToast, setLoading }) {
         desc: (obj.desc || '').trim(),
         phong: rooms.map((r) => ({
           ten: r.ten.trim(), anh: r.anh, alt: r.alt.trim(),
-          cham: r.cham.map((c) => ({ x: c.x, y: c.y, nhom: c.nhom, loai: c.loai ?? 0, ten: (c.ten || '').trim(), moTa: (c.moTa || '').trim() })),
+          cham: r.cham.map((c) => ({ x: c.x, y: c.y, nhom: c.nhom, loai: c.loai ?? 0, ten: (c.ten || '').trim(), moTa: (c.moTa || '').trim(),
+            ...(c.lamBang?.trim() ? { lamBang: c.lamBang.trim() } : {}),
+            ...Object.fromEntries(SO.filter((f) => Number.isFinite(c[f])).map((f) => [f, c[f]])),
+            ...(c.luuY?.trim() ? { luuY: c.luuY.trim() } : {}) })),
         })),
       };
       const newYaml = yaml().dump(out, { lineWidth: -1, noRefs: true, quotingType: '"' });

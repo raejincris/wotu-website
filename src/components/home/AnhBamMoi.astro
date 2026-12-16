@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import data from '../../data/anh-bam.yml';
-import { nhomList, vnd } from '../../lib/danh-muc';
+import { nhomList, vnd, type Gia } from '../../lib/danh-muc';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 /** Rộng × cao ảnh WebP đọc từ header, để khai width/height (giữ chỗ, không nhảy bố cục khi ảnh tải). */
@@ -27,6 +27,26 @@ function webpSize(src: string): { w: number; h: number } | null {
   return null;
 }
 
+/** 2.4 → "2,4" */
+const so = (n: number): string => String(n).replace('.', ',');
+
+/** Các dòng ở giữa thẻ. "Thử tính" = kích thước ví dụ × giá khởi điểm trong nhom.yml, nên đổi giá là số này đổi theo. */
+function chiTiet(c: any, g: Gia, gia: Gia[]): { nhan: string; chu: string }[] {
+  const rows: { nhan: string; chu: string }[] = [];
+  if (c.lamBang?.trim()) rows.push({ nhan: 'Làm bằng', chu: c.lamBang });
+
+  let kt = '', luong = 0;
+  if (g.donVi === 'm²' && c.ngang && c.cao) { kt = `Ngang ${so(c.ngang)}m, cao ${so(c.cao)}m`; luong = c.ngang * c.cao; }
+  else if (g.donVi === 'mét dài' && c.ngang) { kt = `Dài ${so(c.ngang)}m`; luong = c.ngang; }
+  else if (g.donVi === 'cái' && c.sl > 1) { kt = `${c.sl} cái`; luong = c.sl; }
+  if (luong) rows.push({ nhan: 'Thử tính', chu: `${kt}: ~${so(Math.round((luong * g.tu) / 1e5) / 10)} triệu` });
+
+  const k = typeof c.khac === 'number' ? gia[c.khac] : undefined;
+  if (k && k !== g) rows.push({ nhan: 'Đổi sang', chu: `${k.loai}, từ ${vnd(k.tu)}/${k.donVi}` });
+  if (c.luuY?.trim()) rows.push({ nhan: 'Lưu ý', chu: c.luuY });
+  return rows;
+}
+
 const rooms = ((data as any).phong ?? []).map((p: any) => ({
   ...p,
   size: p.anh ? webpSize(p.anh) : null,
@@ -34,7 +54,7 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
     const n = nhomList.find((x) => x.slug === c.nhom);
     const g = n?.gia[c.loai ?? 0] ?? n?.gia[0];
     if (!n || !g) return [];
-    return [{ x: c.x, y: c.y, ten: c.ten?.trim() ? c.ten : g.loai, moTa: c.moTa ?? '', gia: `Từ ${vnd(g.tu)}/${g.donVi}`, href: `/san-pham/${n.slug}/`, nhomTen: n.ten }];
+    return [{ x: c.x, y: c.y, ten: c.ten?.trim() ? c.ten : g.loai, moTa: c.moTa ?? '', rows: chiTiet(c, g, n.gia), gia: `Từ ${vnd(g.tu)}/${g.donVi}`, href: `/san-pham/${n.slug}/`, nhomTen: n.ten }];
   }),
 })).filter((p: any) => p.anh && p.cham.length);
 ---
@@ -67,6 +87,11 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
                   <h3>{c.ten}</h3>
                   {c.moTa && <p class="ab-mota">{c.moTa}</p>}
                 </div>
+                {c.rows.length > 0 && (
+                  <dl class="ab-ct">
+                    {c.rows.map((r: any) => <div><dt>{r.nhan}</dt><dd>{r.chu}</dd></div>)}
+                  </dl>
+                )}
                 <div>
                   <p class="ab-lbl">Giá khởi điểm, chưa gồm VAT</p>
                   <p class="ab-gia hm-num">{c.gia}</p>
@@ -138,21 +163,27 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
   .ab-dot:focus-visible { outline: 2px solid var(--hm-deep); outline-offset: -2px; }
   @keyframes ab-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 
-  .ab-info { display: flex; min-height: 300px; padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: #F4ECDD; }
-  .ab-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; width: 100%; }
-  .ab-card[hidden] { display: none; }
+  /* Các thẻ xếp chồng cùng một ô, thẻ ẩn vẫn giữ chỗ: khung luôn cao bằng món dài nhất, đổi chấm không giật. */
+  .ab-info { display: grid; padding: clamp(24px, 3vw, 40px); border-radius: 18px; background: #F4ECDD; }
+  .ab-card { container-type: inline-size; grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; width: 100%; }
+  .ab-card[hidden] { visibility: hidden; }
   .ab-count, .ab-lbl { font-size: 14px; color: var(--hm-ink2); }
   .ab-card h3 { font-size: clamp(26px, 2.8vw, 36px); margin-top: 8px; }
   .ab-mota { margin-top: 14px; color: var(--hm-ink2); }
-  .ab-gia { margin-top: 4px; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.15; color: var(--hm-deep); }
+  .ab-ct { display: grid; gap: 12px; margin: 0; }
+  .ab-ct > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+  .ab-ct dt { font-size: 14px; white-space: nowrap; color: var(--hm-ink2); }
+  .ab-ct dd { margin: 0; line-height: 1.5; text-wrap: pretty; }
+  /* Cỡ chữ theo bề rộng thẻ: "Từ 2.250.000đ/mét dài" luôn nằm gọn một dòng. */
+  .ab-gia { margin-top: 4px; font-size: clamp(22px, 10cqi, 38px); line-height: 1.15; color: var(--hm-deep); }
   .ab-card .hm-btn { margin-top: 20px; padding-block: 12px; line-height: 1.25; text-align: center; }
 
   /* Chuyển động: chỉ chạy sau lần bấm đầu (.is-live). Phần tử vừa bỏ `hidden` thì animation tự chạy lại. */
   .is-live .ab-room:not([hidden]) .ab-stage { animation: ab-wipe 1s var(--hm-e) both; }
   .is-live .ab-room:not([hidden]) .ab-stage img { animation: ab-zoom 1.6s var(--hm-e) both; }
   .is-live .ab-room:not([hidden]) .ab-dot { animation: ab-fade var(--hm-t2) var(--hm-e) .45s both; }
-  .is-live .ab-card:not([hidden]) > div { animation: ab-rise var(--hm-t2) var(--hm-e) both; }
-  .is-live .ab-card:not([hidden]) > div + div { animation-delay: .08s; }
+  .is-live .ab-card:not([hidden]) > * { animation: ab-rise var(--hm-t2) var(--hm-e) both; }
+  .is-live .ab-card:not([hidden]) > * + * { animation-delay: .08s; }
   @keyframes ab-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes ab-zoom { from { transform: scale(1.12); } to { transform: none; } }
   @keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -160,8 +191,5 @@ const rooms = ((data as any).phong ?? []).map((p: any) => ({
 
   @media (max-width: 820px) {
     .ab-room { grid-template-columns: 1fr; }
-    .ab-info { min-height: 0; }
-    /* Điện thoại: thẻ thông tin cao bằng nhau giữa các món để phần dưới không giật khi đổi chấm. */
-    .ab-card { min-height: 300px; }
   }
 </style>
