@@ -262,19 +262,21 @@ test.describe('9 · Studio content collections', () => {
     expect(response?.status()).toBe(404);
   });
 
-  test('dự án có cặp ảnh so sánh: đủ 2 ảnh mỗi cặp, ảnh tải được, link nhảy tới đúng khối', async ({ page }) => {
-    await page.goto('/studio/projects/noi-that-trang-nau-quy-nhon/');
+  for (const [slug, soCap] of [['noi-that-trang-nau-quy-nhon', 2], ['noi-that-mau-be-quy-nhon', 3]] as const) {
+  test(`dự án ${slug} có cặp ảnh so sánh: đủ 2 ảnh mỗi cặp, ảnh tải được, link nhảy tới đúng khối`, async ({ page }) => {
+    await page.goto(`/studio/projects/${slug}/`);
     await page.locator('.project-body a[href="#so-sanh"]').click();
     const block = page.locator('#so-sanh');
     await expect(block).toBeInViewport();
     const pairs = block.locator('.cmp__pair');
-    expect(await pairs.count()).toBe(2);
+    expect(await pairs.count()).toBe(soCap);
     for (const pair of await pairs.all()) {
       await pair.scrollIntoViewIfNeeded();
       await expect(pair.locator('img')).toHaveCount(2);
       for (const img of await pair.locator('img').all()) await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     }
   });
+  }
 
   test('trang thi công: bảng khoảng giá khớp với trang dự án, điện thoại thấy đủ giá và đơn vị', async ({ page }) => {
     await page.goto('/studio/dich-vu/thi-cong-noi-that/');

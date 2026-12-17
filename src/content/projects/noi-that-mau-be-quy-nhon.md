@@ -12,6 +12,36 @@ excerpt: "Ba phòng ngủ đóng riêng cho một gia đình ở Quy Nhơn: phò
 photo: "/uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp"
 photoDetail: "/uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp"
 photoAlt: "Nội thất màu be trong phòng ngủ lớn ở Quy Nhơn: tủ áo kịch trần cánh kính và giường bọc nệm do WOTU đóng"
+compare:
+  heading: "Bản 3D và ảnh thật"
+  pairs:
+    - ratio: "1/1"
+      items:
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-3d-tu-ao.webp"
+          label: "Bản 3D"
+          alt: "Bản vẽ 3D phòng ngủ lớn: tủ áo màu be kịch trần, góc ngoài bo tròn, hai cánh kính sẫm"
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-that-tu-ao.webp"
+          label: "Ảnh thật"
+          alt: "Ảnh chụp tủ áo sau khi lắp: góc bo tròn, hai cánh kính sẫm và tầng cánh trên giống bản vẽ 3D"
+      note: "Góc bo phía cửa, hai cánh kính sẫm, tầng cánh sát trần đều theo bản vẽ. Chỗ khác là số cánh: bản 3D vẽ sáu, lúc làm thật là năm."
+    - ratio: "3/4"
+      items:
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-3d-ban-trang-diem.webp"
+          label: "Bản 3D"
+          alt: "Bản vẽ 3D bàn trang điểm: mặt bàn bo góc, gương cao viền đèn, tủ kính đứng bên phải"
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-that-ban-trang-diem.webp"
+          label: "Ảnh thật"
+          alt: "Ảnh chụp bàn trang điểm sau khi lắp: gương viền đèn, ba ngăn kéo dưới mặt bàn và tủ kính có đèn"
+      note: "Gương viền đèn, ba ngăn kéo dưới mặt bàn, cụm bốn ngăn kéo và tủ kính nằm đúng vị trí đã vẽ. Chân bàn ngoài đời là khung kim loại màu nâu, không phải màu vàng như bản 3D."
+    - ratio: "4/3"
+      items:
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-3d-tu-ke-tivi.webp"
+          label: "Bản 3D"
+          alt: "Bản vẽ 3D mảng tường tivi: tủ ba cánh, hộc kệ mở và kệ tivi treo bo góc"
+        - src: "/uploads/projects/noi-that-mau-be-quy-nhon-that-tu-ke-tivi.webp"
+          label: "Ảnh thật"
+          alt: "Ảnh chụp mảng tường tivi sau khi lắp: tủ ba cánh, hộc kệ mở, kệ treo bốn ngăn kéo, chưa treo tivi"
+      note: "Ảnh thật chụp lúc chưa treo tivi. Ổ điện đã chờ sẵn trên vách, ngay chỗ tivi trong bản vẽ."
 gallery:
   - src: "/uploads/projects/noi-that-mau-be-quy-nhon-phong-ngu-lon.webp"
     alt: "Phòng ngủ lớn màu be với tủ áo kịch trần, vách ốp đầu giường và giường bọc nệm màu kem"
@@ -41,7 +71,7 @@ Ba phòng ngủ, ba người dùng khác nhau, nên không có lý do gì để 
 
 Phòng này dùng một tông be nâu duy nhất. Tủ áo làm kịch trần, vách ốp chạy tiếp từ mép tủ sang đầu giường, nên mắt nhìn không bị ngắt ở đâu cả. Đèn hắt vàng giấu dọc mép vách thay cho đèn ngủ, đủ sáng để đi lại ban đêm mà không chói.
 
-Hai cánh tủ dùng kính sẫm có LED bên trong. Toàn bộ phần còn lại là cánh kín, vì ít ai giữ được cả hệ tủ ngăn nắp để trưng ra mỗi ngày.
+Hai cánh tủ dùng kính sẫm có LED bên trong. Toàn bộ phần còn lại là cánh kín, vì ít ai giữ được cả hệ tủ ngăn nắp để trưng ra mỗi ngày. Làm ra có giống bản vẽ không, mời bạn xem [bản 3D đặt cạnh ảnh chụp thật](#so-sanh).
 
 Bàn trang điểm đặt cạnh cửa sổ để lấy sáng tự nhiên. Góc bàn phía lối đi được bo tròn để không va hông khi đi qua.
 
