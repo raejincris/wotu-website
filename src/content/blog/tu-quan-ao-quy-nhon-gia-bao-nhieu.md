@@ -2,7 +2,7 @@
 title: "Tủ quần áo Quy Nhơn giá bao nhiêu? Đóng theo kích thước so với mua sẵn"
 metaTitle: "Tủ quần áo Quy Nhơn giá bao nhiêu? Đóng hay mua sẵn | WOTU"
 date: 2026-08-17
-excerpt: "Tủ quần áo đóng theo kích thước ở Quy Nhơn bắt đầu từ 1.950.000đ/m². Nhưng con số đó chỉ có nghĩa khi bạn biết tủ mua sẵn tính m² theo cách khác hẳn."
+excerpt: "Tủ quần áo đóng theo kích thước ở Quy Nhơn từ 1.950.000đ/m², tính theo mặt đứng: ngang nhân cao. So giá giữa hai nơi thì hỏi cách tính m² trước."
 category: "Chi phí"
 tags: ["tủ quần áo", "chi phí", "quy nhơn", "phòng ngủ", "xưởng"]
 tone: deep
@@ -10,19 +10,19 @@ photo: "/uploads/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu-anh.webp"
 photoAlt: "Tủ quần áo kịch trần màu be có cánh kính trong phòng ngủ ở Quy Nhơn"
 ---
 
-Câu trả lời ngắn: tủ quần áo đóng theo kích thước tại xưởng WOTU **bắt đầu từ 1.950.000đ mỗi mét vuông**, cánh kính từ **2.850.000đ mỗi mét vuông**. Nhưng nếu bạn đang so giá giữa vài nơi và thấy con số chênh nhau gấp đôi, gấp ba, nhiều khả năng không phải vì nơi rẻ hơn tay nghề kém, mà vì **hai bên đang tính m² theo hai cách khác nhau**.
+Câu trả lời ngắn: tủ quần áo đóng theo kích thước tại xưởng WOTU **bắt đầu từ 1.950.000đ mỗi mét vuông**, cánh kính từ **2.850.000đ mỗi mét vuông**. Nếu bạn đang so giá giữa vài nơi mà thấy chênh nhau gấp đôi, hãy xem **hai bên có tính m² giống nhau không**.
 
 Đây là chỗ dễ bị hớ nhất khi đóng tủ quần áo, hơn cả chọn vật liệu.
 
-### Tính m² theo mặt bì và theo mặt phẳng, chênh nhau thế nào
+### Tính m² theo mặt đứng hay theo tổng diện tích ván
 
-Tủ quần áo là khối 3 chiều: có mặt hông, có nóc, có đáy, có vách ngăn bên trong. Có hai cách phổ biến để quy nó về đơn giá mét vuông.
+Cái tủ là một khối, có mặt trước, hai hông, nóc, đáy và vách ngăn. Quy ra mét vuông thì có hai cách.
 
-**Tính theo mặt bì (diện tích mặt trước)** chỉ nhân chiều cao với chiều rộng cánh tủ. Một tủ cao 2m4, rộng 2m thì ra 4,8m². Cách này con số nhìn đẹp trên báo giá, nhưng phần vách ngăn, hông tủ, các tầng kệ bên trong bị gộp mơ hồ vào đơn giá, dễ phát sinh khi thi công thực tế.
+**Tính theo mặt đứng** (cách WOTU dùng) là lấy chiều ngang nhân chiều cao. Tủ ngang 2m, cao 2m4 thì ra 4,8m². Bạn tự đo, tự nhân được, và hông, nóc, đáy đã nằm trong đơn giá.
 
-**Tính theo diện tích phủ bì thùng tủ** (cách WOTU dùng) cộng tất cả mặt của thùng tủ: mặt trước, hông, nóc, đáy, vách ngăn. Con số mét vuông ra cao hơn cách tính trước, nhưng đơn giá mỗi mét vuông rõ ràng hơn và không có phần nào "giấu" vào đâu cả. Một tủ áo kịch trần rộng 2 mét, cao 2m4, có 2 vách ngăn bên trong thường rơi vào khoảng **9 đến 11m² phủ bì**.
+**Tính theo tổng diện tích ván** là cộng hết các mặt lại. Cũng cái tủ đó, sâu 60cm, cộng thêm hai hông, nóc và đáy là khoảng 10m², chưa kể vách ngăn. Đơn giá mỗi mét vuông nhìn thấp hơn, nhưng số mét vuông nhiều gấp đôi.
 
-Vì vậy khi hỏi giá, câu quan trọng nhất không phải "bao nhiêu một mét vuông" mà là **"anh tính m² theo cách nào, cho em xem cách quy đổi"**. Hai đơn vị báo cùng 1.950.000đ/m² nhưng tính khác cách thì tổng tiền cuối cùng chênh nhau thật.
+Vì vậy khi hỏi giá, đừng dừng ở "bao nhiêu một mét vuông". Hỏi thêm: **"cái tủ này tính ra mấy mét vuông, tổng hết bao nhiêu"**. Hai nơi cùng báo 1.950.000đ/m² mà tính khác cách thì tổng tiền chênh nhau gấp đôi.
 
 ### Đóng theo kích thước hay mua tủ có sẵn
 
@@ -30,9 +30,9 @@ Cả hai đều có chỗ đứng, tuỳ vào phòng ngủ của bạn.
 
 **Mua sẵn** hợp khi phòng có mảng tường phẳng, đủ rộng cho khổ tủ tiêu chuẩn (thường 1m6, 1m8 hoặc 2m), và bạn cần dùng ngay. Giá rẻ hơn vì sản xuất hàng loạt, nhưng luôn để lại khe hở hai bên hoặc phía trên nếu tường không đúng khổ, và khe hở đó là nơi bụi và ẩm tích tụ theo năm tháng.
 
-**Đóng theo kích thước** đáng làm khi phòng có góc chéo, cột nhô, trần dốc theo mái, hoặc bạn muốn tủ kịch trần để không có khoảng chết phía trên hứng bụi. Ở những căn hộ chung cư Quy Nhơn có trần thấp hoặc hộp kỹ thuật lấn tường, như hai căn hộ FLC Sea Tower và Studio TMS mà WOTU đã làm, gần như bắt buộc phải đóng riêng vì không có khổ tủ mua sẵn nào vừa khít.
+**Đóng theo kích thước** đáng làm khi phòng có góc chéo, cột nhô, trần dốc theo mái, hoặc bạn muốn tủ kịch trần để không có khoảng chết phía trên hứng bụi. Ở những căn hộ chung cư Quy Nhơn có trần thấp hoặc hộp kỹ thuật lấn tường, tủ bán sẵn rất khó vừa khít, nên thường phải đóng riêng.
 
-Có một lựa chọn ở giữa hai thái cực này: một số xưởng bán **hệ khung module lắp ráp theo module** cố định (thường bội số 40 hoặc 45cm) rồi ghép linh hoạt theo chiều rộng phòng. Rẻ hơn đóng hoàn toàn theo kích thước, linh hoạt hơn mua sẵn nguyên khối, nhưng vẫn có giới hạn về chiều cao trần và độ sâu tủ.
+Có một lựa chọn ở giữa hai thái cực này: một số xưởng bán **hệ khung lắp ráp theo module** cố định (thường bội số 40 hoặc 45cm) rồi ghép linh hoạt theo chiều rộng phòng. Rẻ hơn đóng hoàn toàn theo kích thước, linh hoạt hơn mua sẵn nguyên khối, nhưng vẫn có giới hạn về chiều cao trần và độ sâu tủ.
 
 ### Cánh mở hay cánh trượt, ảnh hưởng gì tới giá
 
@@ -46,14 +46,14 @@ Tủ bếp đối mặt nước trực tiếp, tủ quần áo đối mặt đ�
 
 | Hạng mục | Giá | Đơn vị |
 |---|---|---|
-| Tủ quần áo (melamine, laminate) | từ 1.950.000đ | mét vuông phủ bì |
-| Tủ quần áo cánh kính | từ 2.850.000đ | mét vuông phủ bì |
+| Tủ quần áo (melamine, laminate) | từ 1.950.000đ | mét vuông mặt đứng |
+| Tủ quần áo cánh kính | từ 2.850.000đ | mét vuông mặt đứng |
 
-Đây là mức sàn lấy từ báo giá thật đã gửi khách, tính theo diện tích phủ bì như đã giải thích ở trên. Một tủ áo kịch trần khoảng 10m² phủ bì, cánh melamine thường, ray trượt phổ thông, rơi vào khoảng **19,5 đến 25 triệu** tuỳ ngũ kim đi kèm. Chi tiết đầy đủ và cách WOTU báo giá từng hạng mục nằm ở trang [xưởng nội thất Quy Nhơn](/studio/dich-vu/xuong-noi-that-quy-nhon/).
+Đây là giá khởi điểm với ván MDF chống ẩm phủ melamine, chưa gồm VAT. Tủ ngang 2m, cao 2m4 thì từ khoảng **9,4 triệu**. Tủ ngang 2m4, cao 2m7 thì từ khoảng **12,6 triệu**. Muốn tính cho phòng mình, nhập kích thước ở trang [tủ quần áo](/san-pham/tu-quan-ao/). Chi tiết đầy đủ và cách WOTU báo giá từng hạng mục nằm ở trang [xưởng nội thất Quy Nhơn](/studio/dich-vu/xuong-noi-that-quy-nhon/).
 
 ### Ba câu nên hỏi trước khi chốt tủ quần áo
 
-1. **Anh tính m² theo mặt bì hay phủ bì, cho em xem cách quy đổi?** Câu này lộ ra chênh lệch giá thật nhanh nhất.
+1. **Tính m² theo mặt đứng hay theo tổng diện tích ván, tổng cả tủ hết bao nhiêu?** Có tổng tiền thì hai nơi mới so với nhau được.
 2. **Vách ngăn và hộc kéo bên trong có tính thêm không?** Nhiều báo giá rẻ chỉ tính khung ngoài, phần bên trong phát sinh sau.
 3. **Ray trượt hoặc bản lề hãng nào, bảo hành bao lâu?** WOTU bảo hành 2 năm khung gỗ và kết cấu chính, ghi trong hợp đồng.
 

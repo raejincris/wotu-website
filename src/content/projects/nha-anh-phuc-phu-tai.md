@@ -28,7 +28,7 @@ gallery:
   - src: /uploads/projects/nha-anh-phuc-phu-tai-bep-ban-an.webp
     alt: Khu bếp nối liền bàn ăn mặt đá trắng và ghế bọc nỉ xám
   - src: /uploads/projects/nha-anh-phuc-phu-tai-chi-tiet-da-bep.webp
-    alt: Chi tiết chậu rửa âm bàn trên mặt đá đen vân vàng, vòi rửa đen mờ
+    alt: Chậu rửa inox âm mặt đá đen vân vàng, đá ốp liền lên tường
   - src: /uploads/projects/nha-anh-phuc-phu-tai-cau-thang-da-den.webp
     alt: Cầu thang ốp đá đen vân vàng với đèn hắt từng bậc và lan can kính
   - src: /uploads/projects/nha-anh-phuc-phu-tai-phong-ngu-master.webp
@@ -37,18 +37,18 @@ gallery:
     alt: Phòng ngủ phụ với tủ áo trắng kịch trần và bàn làm việc gắn tường
 ---
 
-Nhà phố ở Phú Tài có một đặc điểm ai làm nội thất cũng biết: sâu và hẹp. Ánh sáng chỉ vào được từ hai đầu, còn khúc giữa thì tối. Cách nhiều nhà xử lý là bật đèn cho sáng lên. Ở căn này, anh Phúc muốn đi xa hơn thế.
+Nhà anh Phúc là nhà phố ở Phú Tài, sâu và hẹp. Ánh sáng chỉ vào được từ hai đầu nên khúc giữa tối. Anh Phúc chọn tông trắng đen, bề mặt bóng. Kiểu này nhìn sáng và rộng nhưng khó làm, vì mặt bóng mà đường ghép lệch một chút là thấy ngay.
 
-Chủ nhà chọn tông trắng đen bóng, một hướng khó vì bề mặt bóng phơi bày mọi sai số thi công. Đường ghép lệch một milimet là mắt thấy ngay. Nhưng nếu làm chuẩn, đó là tông duy nhất khiến một căn nhà ống trở nên rộng và sâu hơn kích thước thật của nó.
+**Ốp tường kịch trần.** Tường phòng khách ốp trắng, xen vài mảng rãnh đứng, phía trước kê sofa da đen dài. Vách đối diện cũng màu trắng, có hốc đặt tivi, hốc kệ bo tròn gắn đèn vàng và một kệ đen thấp chạy dọc chân tường.
 
-**Ốp tường kịch trần chạy suốt thân nhà.** Thay vì sơn tường rồi kê đồ vào, chúng tôi đóng hệ ốp trắng rãnh dọc chạy liền mạch từ phòng khách qua bếp. Rãnh đứng kéo mắt nhìn lên cao, làm trần có cảm giác cao hơn thực tế; còn việc chạy liền không ngắt quãng thì xoá cảm giác nhà bị chia thành từng khúc. Sofa da đen đặt trước mảng trắng đó, đủ tương phản để căn phòng có điểm dừng.
+**Trần gương.** Khúc giữa nhà có một mảng trần gương đen viền đèn. Gương soi lại đèn và ánh sáng từ hai đầu nhà, nên đoạn này đỡ tối và trần trông cao hơn. Làm trần gương thì khung phải thật phẳng, chỉ cần võng nhẹ là hình trong gương bị méo.
 
-**Trần gương ở khúc giữa.** Đây là hạng mục anh Phúc thích nhất, và cũng là chỗ giải bài toán nhà ống. Mảng trần gương đen đặt đúng đoạn tối nhất, phản chiếu hệ LED âm trần và ánh sáng từ hai đầu nhà, khiến khúc giữa không còn là hành lang tối mà thành một không gian có chiều sâu. Gương trần đòi hỏi hệ khung phẳng tuyệt đối, chỉ cần võng nhẹ là hình phản chiếu méo.
+**Bếp.** Bếp chữ L, tủ trắng bóng kịch trần. Đá đen vân vàng ốp từ mặt bếp lên tường thành một mảng liền, lau dầu mỡ dễ hơn tường gạch có đường ron. Bàn ăn sáu ghế kê ngay bên cạnh.
 
-**Hệ bếp và đá ốp.** Bếp làm tủ trắng bóng kịch trần, tương phản với đá ốp tường màu đen vân vàng. Mặt bàn và chậu rửa cùng loại đá, ghép mạch liền để không có khe đọng nước. Đây là hạng mục ăn tiền nhất trong căn nhà, và cũng là chỗ khách nhìn đầu tiên khi bước vào.
+**Cầu thang.** Bậc ốp đá đen vân vàng giống ở bếp, dưới mũi bậc có đèn, lan can bằng kính. Gầm thang đóng thành tủ: phần cao là cánh kính đen có đèn bên trong, phần thấp là cánh trắng kín.
 
-**Cầu thang ốp đá.** Từng bậc ốp đá đen vân vàng, có đèn hắt dưới mũi bậc, lan can kính để không cắt ngang tầm nhìn. Ban đêm cầu thang tự sáng thành một khối đứng giữa nhà.
+**Phòng ngủ.** Phòng lớn có giường bọc da nâu và tủ áo cánh kính đen kín cả mảng tường. Phòng còn lại làm tủ áo trắng kịch trần, thêm một bàn nhỏ gắn tường cạnh cửa sổ.
 
-Toàn bộ hạng mục gồm thiết kế, sản xuất tại xưởng Hoa Lư và thi công hoàn thiện, gói trong **1 tháng**. Chi phí khoảng **380 triệu** cho full nội thất cả căn nhà phố. Với mặt bằng nhà phố Quy Nhơn cùng quy mô, đây là mức đầu tư của người xác định làm một lần dùng lâu, không phải làm tạm rồi sửa.
+Thiết kế, sản xuất tại xưởng Hoa Lư và thi công gói trong **1 tháng**. Chi phí khoảng **380 triệu** cho full nội thất cả căn. Số tiền này cao vì làm cả đá, tường, trần và cầu thang. Nhà phố chỉ đóng đồ thì nhẹ hơn nhiều, như [căn nội thất trắng nâu](/studio/projects/noi-that-trang-nau-quy-nhon/) hết khoảng 87 triệu.
 
-Nhà anh đang ở Quy Nhơn và cũng là nhà ống sâu hẹp? [WOTU Studio](/studio/) đo đạc và báo giá chi tiết trong 24 giờ, miễn phí. Giá từng phòng và thứ tự nên làm có trong bài [nội thất nhà phố Quy Nhơn hết bao nhiêu](/studio/blog/noi-that-nha-pho-quy-nhon-chi-phi/). Xem thêm khoảng giá theo từng loại việc ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/), cách tính giá ở [trang báo giá](/bao-gia/), hoặc tổng quan ở [Nội thất Quy Nhơn](/noi-that-quy-nhon/). Chưa rõ một gói [nội thất trọn gói Quy Nhơn](/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/) gồm những hạng mục nào? Bài này liệt kê đủ bốn phần kèm ba mức chi phí thật.
+Nhà anh chị ở Quy Nhơn cũng sâu và hẹp như vậy? [WOTU Studio](/studio/) tới đo và báo giá chi tiết trong 24 giờ, miễn phí. Giá từng phòng và thứ tự nên làm có trong bài [nội thất nhà phố Quy Nhơn hết bao nhiêu](/studio/blog/noi-that-nha-pho-quy-nhon-chi-phi/). Xem thêm khoảng giá theo từng loại việc ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/), cách tính giá ở [trang báo giá](/bao-gia/), các phần của một gói [nội thất trọn gói Quy Nhơn](/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/), hoặc tổng quan ở [Nội thất Quy Nhơn](/noi-that-quy-nhon/).

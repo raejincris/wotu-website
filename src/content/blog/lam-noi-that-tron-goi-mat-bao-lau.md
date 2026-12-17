@@ -16,7 +16,7 @@ Với một căn nhà hoặc căn hộ ở Quy Nhơn, phần **thi công thườ
 
 ### Ba công trình thật, ba mốc thời gian
 
-Con số dưới đây là thời gian thi công thật, không phải cam kết quảng cáo:
+Đây là thời gian thi công của ba công trình đã bàn giao:
 
 [Căn studio TMS Quy Nhơn](/studio/projects/can-ho-studio-tms-quy-nhon/), 35 đến 40m² làm cho thuê, full nội thất: **3 tuần**.
 
@@ -24,7 +24,7 @@ Con số dưới đây là thời gian thi công thật, không phải cam kết
 
 [Nhà phố Phú Tài](/studio/projects/nha-anh-phuc-phu-tai/), full nội thất có ốp tường kịch trần, trần gương, hệ bếp và cầu thang ốp đá: **1 tháng**.
 
-Điều đáng chú ý: căn nhà phố 380 triệu và căn hộ 285 triệu đều mất khoảng một tháng, dù quy mô khác nhau. Thời gian thi công không tỉ lệ thuận với tiền. Nó phụ thuộc vào **số hạng mục phải làm tại chỗ**, chứ không phải tổng giá trị hợp đồng. Đá ốp, trần gương, hệ tủ kịch trần là những thứ ăn thời gian ở công trình; còn đồ rời thì chỉ là chuyện chở tới và lắp.
+Điều đáng chú ý: căn nhà phố 380 triệu và căn hộ 285 triệu đều mất khoảng một tháng, dù quy mô khác nhau. Thời gian thi công không tỉ lệ thuận với tiền. Nó phụ thuộc vào **số hạng mục phải làm tại chỗ**. Đá ốp, trần gương, hệ tủ kịch trần là những thứ ăn thời gian ở công trình; còn đồ rời thì chỉ là chuyện chở tới và lắp.
 
 ### Thời gian đi đâu mất
 
@@ -40,11 +40,11 @@ Con số dưới đây là thời gian thi công thật, không phải cam kết
 
 ### Bốn thứ hay làm chậm tiến độ
 
-Theo các công trình đã bàn giao, chậm tiến độ hiếm khi đến từ khâu sản xuất. Nó thường đến từ bốn chỗ sau.
+Công trình bị trễ thường là do bốn chỗ sau.
 
 **Chốt bản vẽ muộn.** Cho đến khi bạn ký duyệt, xưởng không cắt được tấm gỗ nào. Mỗi tuần chần chừ ở bước này là một tuần cộng thẳng vào ngày bàn giao.
 
-**Đổi hạng mục giữa chừng.** Đổi màu sơn khi tủ đã phun xong, đổi vị trí bếp khi đã khoan, thêm một hệ tủ không có trong hợp đồng. Đổi ý là quyền của bạn, nhưng nên biết trước cái giá của nó tính bằng ngày chứ không chỉ bằng tiền.
+**Đổi hạng mục giữa chừng.** Đổi màu sơn khi tủ đã phun xong, đổi vị trí bếp khi đã khoan, thêm một hệ tủ không có trong hợp đồng. Đổi được, nhưng ngày bàn giao sẽ lùi theo, có khi còn phải trả thêm tiền.
 
 **Mặt bằng chưa sẵn sàng.** Nhà chưa xong phần thô, chưa đi điện nước, chưa sơn hoàn thiện, hoặc còn đơn vị khác đang làm dở. Nội thất là hạng mục vào sau cùng, nên nó gánh toàn bộ phần chậm của các khâu trước.
 

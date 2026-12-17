@@ -46,7 +46,7 @@ services:
     - num: /01
       title: Thiết kế
       em: kiến trúc và nội thất
-      desc: Từ ý niệm đến bản vẽ kỹ thuật. Quy hoạch không gian dựa trên ánh sáng tự nhiên, công năng thực tế và nhịp sống của gia chủ.
+      desc: Đo nhà, chia mặt bằng, dựng 3D rồi ra bản vẽ kỹ thuật cho thợ. Xem hướng sáng và thói quen của cả nhà trước khi chọn màu.
       tags:
         - Ý tưởng
         - Bản vẽ kỹ thuật
@@ -57,7 +57,7 @@ services:
     - num: /02
       title: Xây dựng
       em: và cải tạo
-      desc: Đội thi công tại chỗ, quản lý chất lượng vật liệu và tiến độ minh bạch theo tuần. Bảo hành kết cấu theo cam kết riêng trong hợp đồng.
+      desc: Đội thi công tại chỗ, kiểm vật liệu và báo tiến độ từng tuần. Bảo hành kết cấu ghi riêng trong hợp đồng.
       tags:
         - Phần thô
         - Cải tạo
@@ -85,11 +85,11 @@ process:
   number: /04
   label: Quy trình
   heading: Từ lần gặp đầu <em>tới ngày dọn vào</em>
-  intro: Trung bình một dự án nhà ở tại WOTU kéo dài 6 đến 9 tháng. Chúng tôi không vội, vì những thứ bền lâu thì cần thời gian.
+  intro: Trung bình một dự án nhà ở tại WOTU kéo dài 6 đến 9 tháng.
   steps:
     - n: '01'
       t: Lắng nghe
-      d: Gặp, xem hiện trạng, hỏi nhịp sống và ngân sách. Chưa hiểu thì chưa vẽ.
+      d: Gặp, xem hiện trạng, hỏi nhà có mấy người, cần gì, có khoảng bao nhiêu tiền.
     - n: '02'
       t: Định hình
       d: Bố trí mặt bằng, chọn tông và vật liệu. Ba phương án để cùng chọn.

@@ -18,7 +18,7 @@ Vấn đề của hai chữ "trọn gói" là mỗi nơi hiểu một kiểu. C�
 
 **Thiết kế và 3D.** Kiến trúc sư đến đo hiện trạng, không đo qua ảnh. Dựng 3D để bạn thấy trước không gian rồi mới chốt. Đây là bước rẻ nhất để đổi ý, vì sửa trên màn hình mất một buổi còn sửa ngoài đời mất vài triệu. Một bộ hồ sơ dùng được gồm những gì, xem trang [thiết kế nội thất Quy Nhơn](/studio/dich-vu/thiet-ke-noi-that/).
 
-**Sản xuất tại xưởng.** Hệ tủ đóng theo đúng kích thước căn nhà chứ không phải kích thước trung bình. Hỏi rõ ván loại gì, có phải ván chống ẩm không, có hoá đơn không, và cạnh ván dán kín đủ bốn cạnh chưa. Ở Quy Nhơn gần biển, hơi ẩm đi vào hệ tủ từ cạnh cắt và lỗ khoan, không phải từ bề mặt.
+**Sản xuất tại xưởng.** Hệ tủ đóng theo đúng kích thước căn nhà. Hỏi rõ ván loại gì, có phải ván chống ẩm không, có hoá đơn không, và cạnh ván dán kín đủ bốn cạnh chưa. Ở Quy Nhơn gần biển, hơi ẩm đi vào hệ tủ từ cạnh cắt và lỗ khoan, không phải từ bề mặt.
 
 **Thi công tại công trình.** Phần này quyết định chất lượng cuối cùng nhiều hơn người ta tưởng. Đồ đẹp mà lắp lệch, tường không vuông mà không xử lý, thì kết quả vẫn hỏng. Đội thi công nên là người của chính đơn vị đó, không phải thợ thuê ngoài theo ngày. Từng bước và thời gian của phần này, chúng tôi ghi ở trang [thi công nội thất Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/).
 
@@ -34,12 +34,12 @@ Căn hộ 2 phòng ngủ thiết kế riêng phong cách Indochine, đóng đồ
 
 Nhà phố full nội thất với ốp tường, trần gương và hệ đá, 1 tháng, khoảng **380 triệu**. Xem [nhà anh Phúc ở Phú Tài](/studio/projects/nha-anh-phuc-phu-tai/).
 
-Ba con số này không phải bảng giá. Chúng là chi phí thật của ba công trình thật, để bạn biết ngân sách của mình đang nằm ở khoảng nào trước khi gọi cho ai.
+Đây là chi phí của ba công trình cụ thể, bạn đừng coi là bảng giá. Dùng để ước lượng xem ngân sách của mình đang gần với căn nào.
 
 ### Khi nào nên chọn trọn gói, khi nào không
 
-Trọn gói đáng chọn khi nhà bạn có kích thước khó, khi bạn muốn cả căn đồng bộ một tông, hoặc khi bạn không có thời gian điều phối nhiều bên. Đổi lại, bạn giao gần như toàn bộ quyết định cho một đơn vị, nên việc chọn đúng người quan trọng hơn chọn đúng giá. Năm câu nên hỏi trước khi đặt cọc, chúng tôi viết riêng trong [bài này](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).
+Trọn gói đáng chọn khi nhà bạn có kích thước khó, khi bạn muốn cả căn đồng bộ một tông, hoặc khi bạn không có thời gian điều phối nhiều bên. Đổi lại, bạn giao gần như toàn bộ quyết định cho một đơn vị, nên hãy hỏi kỹ trước khi cọc. Năm câu nên hỏi trước khi đặt cọc, chúng tôi viết riêng trong [bài này](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).
 
-Ngược lại, nếu nhà mới xây và ngân sách còn hạn chế, làm từng đợt lại hợp lý hơn. Lấp phần cất đồ trước, phần trang trí để sau. Hoặc bắt đầu bằng một phòng, xem trước [từng phòng hết khoảng bao nhiêu](/combo/), rồi bổ sung dần.
+Ngược lại, nếu nhà mới xây và ngân sách còn hạn chế, làm từng đợt lại hợp lý hơn: ốp vách và trần trước, rồi bếp, tủ áo và giường, sau cùng là tủ giày, kệ. Hoặc bắt đầu bằng một phòng, xem trước [từng phòng hết khoảng bao nhiêu](/combo/), rồi bổ sung dần.
 
 Nhà anh chị đang ở Quy Nhơn và cần một đơn vị chịu trách nhiệm từ bản vẽ đến bàn giao? [WOTU Studio](/studio/) đo đạc và gửi báo giá chi tiết từng hạng mục trong 24 giờ, miễn phí và không ràng buộc. Gọi 0933 774 708, hoặc xem trước cách WOTU tính giá tại [trang báo giá](/bao-gia/) và [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).

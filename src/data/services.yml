@@ -165,7 +165,7 @@ services:
         - items:
             - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-dang-lap.webp", label: "Đang lắp", alt: "Thi công nội thất phòng ngủ ở Quy Nhơn: thùng tủ và khung giường đã ráp, đèn trong hộc tủ đang bật thử, chưa lắp cánh" }
             - { src: "/uploads/projects/thi-cong-noi-that-quy-nhon-ban-giao.webp", label: "Bàn giao", alt: "Cùng phòng ngủ đó khi bàn giao: tủ áo trắng kịch trần đã lắp cánh, hộc đèn vàng ở đầu giường, giường gỗ màu nâu" }
-          note: "Một phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Phần bạn không còn nhìn thấy sau ngày bàn giao cũng là phần quyết định tủ dùng được bao lâu."
+          note: "Một phòng ngủ trong công trình <a href='/studio/projects/noi-that-trang-nau-quy-nhon/'>Nội thất trắng nâu</a>, Quy Nhơn, tháng 11/2026. Thùng tủ và khung giường vào trước, đèn bật thử khi tủ còn trống, cánh tủ lắp sau cùng để căn khe cho đều. Lúc này còn nhìn thấy cạnh ván và lưng tủ, bạn nên ghé xem."
     sections:
       - heading: "Những loại nhà WOTU nhận thi công"
         items:
@@ -176,7 +176,7 @@ services:
           - h: "Căn hộ cho thuê"
             body: "Khách thuê nhìn ảnh vài giây rồi quyết định, nên đồ phải đồng bộ, dễ lau và chịu được nhiều người dùng. <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn studio TMS</a> làm xong trong 3 tuần. Với nhà cho thuê, xong sớm một tuần là có tiền thuê sớm một tuần."
           - h: "Cửa hàng, văn phòng"
-            body: "Tiến độ bám theo ngày khai trương chứ không theo lịch của thợ. Gần đây WOTU thiết kế và thi công một shop thời trang ở Sông Cầu, hoàn thành tháng 11/2026."
+            body: "Tiến độ bám theo ngày khai trương của bạn. Gần đây WOTU thiết kế và thi công một shop thời trang ở Sông Cầu, hoàn thành tháng 11/2026."
       - heading: "Ba câu nên hỏi trước khi chọn nơi thi công"
         intro: "Hỏi ba câu này với bất kỳ đơn vị nào ở Quy Nhơn, kể cả WOTU."
         items:
@@ -219,10 +219,10 @@ services:
     titleEm: "cải tạo"
     metaTitle: "Xây dựng & cải tạo nhà Quy Nhơn, Bình Định | WOTU"
     metaDescription: "WOTU thi công xây dựng phần thô và cải tạo nhà tại Quy Nhơn, Gia Lai (Bình Định cũ): quản lý dự án minh bạch theo tuần, giám sát chất lượng, bảo hành kết cấu."
-    lede: "Một ngôi nhà bền không nằm ở lớp sơn ngoài cùng. Nó nằm ở phần bạn không nhìn thấy: kết cấu, vật liệu thô và cách đội thi công làm việc khi không ai giám sát."
+    lede: "WOTU nhận làm phần thô và cải tạo nhà ở Quy Nhơn, rồi làm luôn nội thất nếu bạn cần. Mỗi tuần bạn nhận ảnh công trình, biết đang làm tới đâu và chi tới đâu."
     intro:
-      - "WOTU nhận thi công phần thô và cải tạo nhà tại Quy Nhơn và các tỉnh lân cận. Đội thi công làm việc tại chỗ, quản lý chất lượng vật liệu và báo cáo tiến độ minh bạch theo từng tuần, bạn luôn biết tiền và thời gian đang đi đâu."
-      - "Với nhà cũ, cải tạo đôi khi khó hơn xây mới: phải đọc được kết cấu hiện trạng và giữ lại những gì đáng giữ. Chúng tôi tiếp cận mỗi công trình cải tạo bằng sự tôn trọng với những gì ngôi nhà đã là."
+      - "WOTU nhận thi công phần thô và cải tạo nhà tại Quy Nhơn và các tỉnh lân cận. Đội thi công làm tại chỗ, kiểm vật liệu trước khi đưa vào dùng và báo tiến độ từng tuần."
+      - "Cải tạo nhà cũ có khi khó hơn xây mới, vì phải biết tường nào chịu lực, đường điện nước cũ chạy ở đâu. Chúng tôi khảo sát trước rồi mới nói chỗ nào giữ được, chỗ nào phải đập."
     includesTitle: "Bao gồm trong dịch vụ xây dựng"
     includes:
       - "Thi công phần thô (móng, kết cấu, tường, mái)"
@@ -238,11 +238,11 @@ services:
       - { t: "Nghiệm thu & bảo hành", d: "Bàn giao đúng cam kết, bảo hành kết cấu." }
     faq:
       - q: "WOTU có nhận cải tạo nhà cũ không?"
-        a: "Có. Cải tạo là một trong những thế mạnh của chúng tôi, từ nâng cấp công năng, mở rộng không gian đến làm mới toàn bộ. Chúng tôi khảo sát kết cấu hiện trạng trước khi đề xuất phương án."
+        a: "Có, từ sửa lại vài phòng, nới rộng đến làm mới toàn bộ. Chúng tôi khảo sát kết cấu hiện trạng trước khi đề xuất phương án."
       - q: "Tiến độ thi công được báo cáo thế nào?"
         a: "Chúng tôi báo cáo tiến độ minh bạch theo tuần, kèm hình ảnh thực tế tại công trình. Bạn luôn nắm được hạng mục đang làm, vật tư đang dùng và chi phí phát sinh (nếu có)."
       - q: "Có làm trọn gói cả xây dựng, thiết kế và nội thất không?"
-        a: "Có. Đây là cách WOTU làm tốt nhất, một đầu mối từ bản vẽ đến chìa khoá trao tay, tránh đùn đẩy trách nhiệm giữa các nhà thầu và đảm bảo công trình đúng như thiết kế."
+        a: "Có. WOTU lo từ bản vẽ đến ngày giao chìa khoá, có gì chưa đúng bạn chỉ cần gọi một nơi."
       - q: "Khu vực nhận thi công xây dựng?"
         a: "Chúng tôi nhận công trình tại Quy Nhơn, Gia Lai (Bình Định cũ) và các tỉnh lân cận. Liên hệ hotline 0933 774 708 để được khảo sát."
     relatedHeading: "Công trình tiêu biểu"
@@ -266,10 +266,10 @@ services:
     titleEm: "kích thước"
     metaTitle: "Đóng tủ bếp Quy Nhơn, giá từ 2.150.000đ/mét dài | WOTU"
     metaDescription: "WOTU đóng tủ bếp tại Quy Nhơn theo kích thước thật, làm tại xưởng riêng ở Hoa Lư. Tủ bếp trên từ 2.150.000đ/mét dài, tủ dưới từ 2.350.000đ, mặt đá từ 2.100.000đ. Bảo hành 2 năm khung gỗ."
-    lede: "Không có căn bếp nào giống căn bếp nào. Tủ bếp đóng sẵn cắt cho vừa luôn để lại những khe hở mà bạn phải nhìn mỗi ngày trong suốt mười năm sau đó."
+    lede: "WOTU đo bếp tại nhà rồi đóng tủ theo đúng bức tường đó. Tủ trên từ 2.150.000đ, tủ dưới từ 2.350.000đ mỗi mét dài, thường 2 đến 3 tuần là lắp xong kể từ khi chốt bản vẽ."
     intro:
-      - "Bếp là nơi bị dùng nhiều nhất và bị làm ẩu nhiều nhất trong một căn nhà. WOTU đo đạc tại chỗ rồi đóng tủ theo đúng kích thước thật của bức tường, kể cả khi tường không vuông góc, điều gần như luôn xảy ra với nhà ở Quy Nhơn."
-      - "Toàn bộ hệ tủ làm tại xưởng riêng ở Hoa Lư: cắt CNC, đóng bằng ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Ở khí hậu biển Quy Nhơn, hơi ẩm phá tủ từ cạnh cắt và lỗ khoan chứ không phải từ bề mặt, nên đây là khâu chúng tôi không rút ngắn."
+      - "Tường bếp ít khi vuông góc. Mua tủ đóng sẵn về cắt cho vừa thì hay hở ở góc và ở nóc, mà khe trong bếp thì bám dầu mỡ rất khó lau. Đo tường thật rồi mới đóng thì tránh được chuyện đó."
+      - "Toàn bộ hệ tủ làm tại xưởng riêng ở Hoa Lư: cắt CNC, đóng bằng ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Ở khí hậu biển Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, nên khâu dán cạnh chúng tôi không làm tắt."
     pricingTitle: "Giá tủ bếp tham khảo"
     pricing:
       - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
@@ -279,7 +279,7 @@ services:
       - { item: "Hệ đèn LED hắt sáng", price: "từ 250.000đ", unit: "mét dài" }
     # Câu ước tính "bếp chữ L 4 mét 20 đến 35 triệu" đã gỡ 13/12/2026 (anh Cris bảo
     # gỡ, số không có nguồn). Đừng thêm lại con số trọn bếp nếu anh chưa cho số thật.
-    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
+    pricingNote: "Đây là mức khởi điểm lấy từ báo giá thật đã gửi khách. Giá cuối phụ thuộc loại gỗ, ngũ kim (ray trượt, bản lề giảm chấn) và loại đá mặt bàn. WOTU đo đạc và <strong>báo giá chi tiết trong 24 giờ</strong>, miễn phí."
     includesTitle: "Bao gồm khi đóng tủ bếp"
     includes:
       - "Đo đạc tại nhà, xử lý tường lệch và góc chết"
@@ -300,7 +300,7 @@ services:
       - q: "Vì sao tủ bếp có loại 2 triệu, có loại hơn 6 triệu một mét?"
         a: "Chênh lệch nằm ở ba thứ: lớp phủ bề mặt (melamine ở mức phổ thông, laminate và acrylic ở mức cao hơn), ngũ kim (ray trượt và bản lề giảm chấn nhập khẩu đắt hơn hàng phổ thông đáng kể), và độ phức tạp của hệ tủ. WOTU báo giá tách riêng từng phần để bạn thấy rõ tiền đi vào đâu."
       - q: "Tủ bếp có bị hỏng vì độ ẩm ở Quy Nhơn không?"
-        a: "Rủi ro thật của ván công nghiệp không phải cong vênh mà là trương nở, và nước luôn đi vào từ cạnh cắt hoặc lỗ khoan chứ không phải từ bề mặt. Vì vậy xưởng WOTU dùng ván chống ẩm và dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất phía trong. Riêng khoang chậu rửa xử lý kỹ hơn phần còn lại. Chúng tôi bảo hành 2 năm phần khung và kết cấu chính."
+        a: "Ván công nghiệp sợ nhất là trương nở, và nước thường vào từ cạnh cắt hoặc lỗ khoan. Vì vậy xưởng WOTU dùng ván chống ẩm và dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất phía trong. Riêng khoang chậu rửa xử lý kỹ hơn phần còn lại. Chúng tôi bảo hành 2 năm phần khung và kết cấu chính."
       - q: "Đóng tủ bếp mất bao lâu?"
         a: "Thường 2 đến 3 tuần kể từ khi chốt bản vẽ: khoảng 10 đến 14 ngày sản xuất tại xưởng và 1 đến 2 ngày lắp đặt tại nhà. Nếu làm cùng lúc với hạng mục khác trong nhà, chúng tôi xếp lịch để không phải dọn nhà nhiều lần."
       - q: "Có làm tủ bếp cho căn hộ chung cư không?"
@@ -317,7 +317,7 @@ services:
     titleEm: "tại Quy Nhơn"
     metaTitle: "Xưởng nội thất Quy Nhơn, đóng đồ gỗ theo yêu cầu | WOTU"
     metaDescription: "Xưởng nội thất WOTU tại Lô 17-18 Hoa Lư, Quy Nhơn: cắt CNC, ván công nghiệp chống ẩm dán cạnh kín, đóng tủ áo từ 1.950.000đ/m². Khách ghé xem vật liệu và sản phẩm thật, thứ 2 đến thứ 7."
-    lede: "Phần lớn đơn vị nội thất ở Quy Nhơn đặt gia công bên ngoài rồi gắn tên mình lên. Chúng tôi có xưởng riêng, và bạn được vào xem."
+    lede: "WOTU có xưởng riêng ở Hoa Lư, đồ gỗ cho khách đóng tại đó. Bạn ghé xem được từ thứ 2 đến thứ 7, kể cả lúc tủ nhà mình đang đóng dở."
     intro:
       - "Xưởng WOTU đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, cùng địa chỉ với văn phòng, không phải xưởng thuê ở tỉnh khác. Máy CNC cắt theo file bản vẽ nên mối nối khít và các chi tiết giống hệt nhau giữa các món cùng bộ."
       - "Có xưởng riêng đổi được ba thứ cho khách: giá không phải cõng phần trung gian, sai sót sửa được ngay trong ngày thay vì chờ bên gia công, và bạn có thể ghé tận nơi sờ vào vật liệu trước khi chốt. Xưởng mở cửa thứ 2 đến thứ 7, 8h đến 17h30."
@@ -328,7 +328,7 @@ services:
       - { item: "Tủ quần áo cánh kính", price: "từ 2.850.000đ", unit: "mét vuông" }
       - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
       - { item: "Tủ bếp dưới", price: "từ 2.350.000đ", unit: "mét dài" }
-    pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách. Giá tính theo diện tích phủ bì của hệ tủ, thay đổi theo loại ván, lớp phủ và ngũ kim. Muốn biết chính xác cho nhà mình, gửi bản vẽ hoặc kích thước qua hotline <strong>0933 774 708</strong>, WOTU báo giá chi tiết trong 24 giờ."
+    pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách. Tủ áo tính theo mặt đứng, chiều ngang nhân chiều cao. Giá thay đổi theo loại ván, lớp phủ và ngũ kim. Muốn biết chính xác cho nhà mình, gửi bản vẽ hoặc kích thước qua hotline <strong>0933 774 708</strong>, WOTU báo giá chi tiết trong 24 giờ."
     includesTitle: "Xưởng làm được gì"
     includes:
       - "Cắt CNC theo file bản vẽ, sai số thấp"

@@ -1,7 +1,7 @@
 ---
 title: "Ngân sách thật cho một lần làm nhà"
 date: 2026-04-28
-excerpt: "Con số đầu tiên bạn nghe không bao giờ là con số cuối cùng, và đó không phải lúc nào cũng là chuyện xấu."
+excerpt: "Tiền làm nhà nên dồn vào đâu trước, phần nào để sau cũng được."
 category: "Quy trình"
 tags: ["ngân sách", "quy trình", "chi phí"]
 tone: warm
@@ -9,12 +9,12 @@ photo: "/uploads/blog/ngan-sach-that-cho-mot-lan-lam-nha-anh.webp"
 photoAlt: "Kệ tivi treo trên mảng kính xanh và vách lam gỗ trong căn studio TMS"
 ---
 
-Câu hỏi đầu tiên gần như ai cũng hỏi: "Làm cái nhà này hết bao nhiêu?". Câu hỏi đúng hơn nên là: "Với ngân sách này, tôi nên ưu tiên gì?".
+Khách gọi tới thường hỏi: "Làm cái nhà này hết bao nhiêu?". Bạn nói luôn mình có khoảng bao nhiêu thì dễ trả lời hơn, vì cùng là nhà phố mà có căn WOTU làm hết [87 triệu](/studio/projects/noi-that-trang-nau-quy-nhon/), có căn [380 triệu](/studio/projects/nha-anh-phuc-phu-tai/).
 
-Một công trình làm nhà tử tế thường chia tiền thành ba phần không bằng nhau. Phần kết cấu và những thứ giấu trong tường như điện, nước, chống thấm, là phần bạn không khoe được với ai, nhưng là phần đắt nhất nếu phải sửa lại. Phần hoàn thiện bề mặt gồm sàn, tường, trần, quyết định cảm giác hằng ngày. Và phần đồ đạc, thứ duy nhất bạn có thể mua dần theo thời gian.
+Tiền làm nhà chia thành ba phần. Điện, nước, chống thấm nằm trong tường, không ai nhìn thấy, nhưng hỏng thì phải đục ra sửa. Sàn, tường, trần thì nhiều bụi và tốn công, nên làm một lần cho xong. Còn đồ đạc mua dần được.
 
-Sai lầm phổ biến nhất chúng tôi thấy: dồn tiền vào thứ nhìn thấy ngay (đèn chùm, sofa nhập) và cắt phần không nhìn thấy (chống thấm, vật liệu kết cấu). Năm năm sau, sofa vẫn ổn nhưng trần đã thấm.
+Vì vậy thiếu tiền thì bớt ở đồ đạc trước. Sofa hay đèn chùm để vài tháng nữa mua cũng không sao. Tường đang thấm mà cứ ốp vách, đóng tủ lên thì ván nào cũng hỏng, lúc đó tốn tiền hai lần.
 
-Tại WOTU, chúng tôi báo giá minh bạch theo từng hạng mục, và nói thẳng khi một mong muốn vượt ngân sách thực tế. Thà mất một khách vì trung thực còn hơn giữ một khách bằng con số không có thật, vì con số đó sẽ quay lại lúc thi công.
+Riêng phần nội thất, chúng tôi khuyên làm ốp vách và trần trước, rồi tới bếp, tủ áo và giường, sau cùng mới là tủ giày và kệ. Lý do từng bước có trong bài [nội thất nhà phố Quy Nhơn](/studio/blog/noi-that-nha-pho-quy-nhon-chi-phi/). Muốn ước lượng trước thì xem [từng phòng hết khoảng bao nhiêu](/combo/).
 
-Một ngôi nhà không cần đắt để tử tế. Nó chỉ cần đúng thứ tự ưu tiên.
+WOTU báo giá tách từng dòng. Tổng vượt quá số tiền bạn có thì nhìn vào bảng là biết vượt ở món nào, rồi bỏ bớt hoặc đổi vật liệu món đó.

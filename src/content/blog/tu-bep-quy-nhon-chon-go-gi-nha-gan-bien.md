@@ -1,7 +1,7 @@
 ---
 title: "Tủ bếp ở Quy Nhơn nên chọn gỗ gì cho nhà gần biển?"
 date: 2026-08-04
-excerpt: "Câu trả lời thật: ván công nghiệp chống ẩm, và thứ quyết định tủ sống được bao lâu không phải loại ván, mà là cách cạnh ván được bịt kín."
+excerpt: "Nên dùng ván công nghiệp chống ẩm, khoang chậu rửa dùng vật liệu chịu nước tốt hơn. Nhớ hỏi kỹ cạnh ván có được dán kín đủ bốn cạnh không."
 category: "Vật liệu"
 tags: ["tủ bếp", "vật liệu", "khí hậu biển", "quy nhơn", "ván công nghiệp", "xưởng"]
 tone: deep
@@ -9,13 +9,13 @@ photo: "/uploads/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien.webp"
 photoAlt: "Tủ bếp dưới cánh vân gỗ sáng, mặt đá đen và khoang chậu rửa trong căn hộ studio TMS Quy Nhơn do WOTU đóng tại xưởng Hoa Lư"
 ---
 
-Câu trả lời ngắn: ở Quy Nhơn, **tủ bếp nên đóng bằng ván công nghiệp chống ẩm, riêng khoang chậu rửa nên dùng vật liệu chịu nước tốt hơn phần còn lại.** Nhưng thứ quyết định cái bếp sống được bao lâu không phải bạn chọn loại ván nào. Nó nằm ở một chi tiết gần như không ai hỏi khi đi báo giá: **cạnh ván được bịt kín tới đâu.**
+Câu trả lời ngắn: ở Quy Nhơn, **tủ bếp nên đóng bằng ván công nghiệp chống ẩm, riêng khoang chậu rửa nên dùng vật liệu chịu nước tốt hơn phần còn lại.** Còn một chi tiết ít người hỏi khi đi báo giá mà ảnh hưởng nhiều tới tuổi thọ cái bếp: **cạnh ván được bịt kín tới đâu.**
 
-Câu trả lời dài hơn bắt đầu từ chỗ này: nhà gần biển không phá tủ bếp bằng nước đổ ra sàn, mà bằng hơi ẩm len vào những chỗ bạn không nhìn thấy.
+Lý do là ở nhà gần biển, hơi ẩm len vào tủ từ những chỗ bạn không nhìn thấy.
 
 ### Vì sao tủ bếp bây giờ đóng bằng ván công nghiệp
 
-Đồ đóng theo nhà ở WOTU, gồm tủ bếp, tủ áo, ốp tường và kệ TV, đều làm từ **ván công nghiệp** phủ bề mặt, không phải gỗ tự nhiên. Đây là lựa chọn của gần như mọi xưởng làm hệ tủ hiện nay, và có lý do kỹ thuật chứ không phải để rẻ.
+Đồ đóng theo nhà ở WOTU, gồm tủ bếp, tủ áo, ốp tường và kệ TV, đều làm từ **ván công nghiệp** phủ bề mặt, không phải gỗ tự nhiên. Đây là lựa chọn của gần như mọi xưởng làm hệ tủ hiện nay, vì lý do kỹ thuật.
 
 Gỗ tự nhiên có thớ, nên nó co giãn theo mùa và luôn có xu hướng vênh khi làm thành tấm phẳng khổ lớn. Một cánh tủ áo cao 2m4 bằng gỗ nguyên tấm là bài toán rất khó ở khí hậu nồm ẩm. Ván công nghiệp thì ngược lại: dăm hoặc sợi gỗ ép với keo dưới áp lực, không còn thớ theo hướng, nên **nó phẳng và giữ phẳng**. Với hệ tủ kịch trần chạy dài vài mét, đó là ưu thế quyết định.
 
@@ -47,11 +47,11 @@ Sai lầm phổ biến là chọn một loại vật liệu cho cả cái bếp.
 
 Đây là phần riêng của nhà gần biển mà các bài viết chung chung hay bỏ qua. Không khí mang hơi muối tấn công kim loại nhanh hơn tấn công ván. Bản lề, ray trượt, tay nắm, chân tủ, ốc vít, tất cả đều rỉ trước khi thùng tủ có vấn đề.
 
-Một cái bếp hỏng trải nghiệm thường không phải vì ván mục, mà vì ray trượt rít, ngăn kéo kéo ra nặng tay, bản lề chảy xệ khiến cánh đóng không khít. Nên khi đọc báo giá, đừng chỉ hỏi loại ván. **Hỏi luôn ngũ kim hãng nào và có bảo hành riêng không.** Ở Quy Nhơn, đây là khoản chênh giá đáng trả nhất trong cả hệ tủ.
+Bếp dùng bực mình thường là vì ray trượt rít, ngăn kéo nặng tay, bản lề xệ làm cánh đóng không khít. Nên khi đọc báo giá, đừng chỉ hỏi loại ván. **Hỏi luôn ngũ kim hãng nào và có bảo hành riêng không.** Ở Quy Nhơn, đây là khoản chênh giá đáng trả nhất trong cả hệ tủ.
 
 ### Chi phí thật, để bạn có mốc mà so
 
-Phần tủ bếp tính theo mét dài. Ở WOTU, mức khởi điểm là **2.150.000đ/mét dài** cho tủ bếp trên và **2.350.000đ/mét dài** cho tủ bếp dưới, mặt đá tính riêng từ **2.100.000đ/mét dài**. Đây là mức sàn lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Chi tiết từng hạng mục nằm ở trang [đóng tủ bếp Quy Nhơn](/studio/dich-vu/tu-bep-quy-nhon/).
+Phần tủ bếp tính theo mét dài. Ở WOTU, mức khởi điểm là **2.150.000đ/mét dài** cho tủ bếp trên và **2.350.000đ/mét dài** cho tủ bếp dưới, mặt đá tính riêng từ **2.100.000đ/mét dài**. Đây là mức sàn lấy từ báo giá thật đã gửi khách. Chi tiết từng hạng mục nằm ở trang [đóng tủ bếp Quy Nhơn](/studio/dich-vu/tu-bep-quy-nhon/).
 
 Khoảng cách giữa mức sàn và mức cao nằm gần hết ở ba thứ: loại ván và lớp phủ, ngũ kim (ray trượt, bản lề giảm chấn), và độ phức tạp của hệ tủ. Cách hỏi giá sao cho bóc tách được ba phần đó, chúng tôi viết riêng trong bài [đóng tủ bếp ở Quy Nhơn: hỏi giá thế nào để không bị hớ](/studio/blog/dong-tu-bep-quy-nhon-hoi-gia-the-nao/).
 
@@ -67,4 +67,4 @@ Cùng bộ câu hỏi này áp dụng cho mọi hạng mục đóng theo yêu c�
 
 Mẫu ván trên ảnh và mẫu ván ngoài đời là hai thứ khác nhau, còn đường dán cạnh thì ảnh chụp không thấy. Xưởng WOTU ở **Lô 17-18 Hoa Lư, Quy Nhơn**, mở thứ 2 đến thứ 7, 8h đến 17h30. Bạn ghé xem vật liệu thật, sờ vào mẫu cánh, lật cạnh lên xem, và hỏi thẳng người đóng ra nó. Chi tiết ở trang [xưởng nội thất Quy Nhơn](/studio/dich-vu/xuong-noi-that-quy-nhon/).
 
-Bếp là phòng duy nhất vừa chịu nước, vừa chịu nhiệt, vừa mở ra đóng vào vài chục lần mỗi ngày. Ở một thành phố biển, nó còn phải chịu thêm độ ẩm và hơi muối quanh năm. Chọn đúng vật liệu ngay từ đầu rẻ hơn nhiều so với sửa lại sau ba năm. Xem tổng quan cách chúng tôi làm ở [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).
+Xem tổng quan cách chúng tôi làm ở [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/).

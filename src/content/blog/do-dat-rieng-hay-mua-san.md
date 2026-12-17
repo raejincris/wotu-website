@@ -1,7 +1,7 @@
 ---
 title: "Đồ đặt riêng, hay mua sẵn?"
 date: 2026-04-10
-excerpt: "Không phải món nào cũng đáng đặt riêng, nhưng có vài món thì không nên mua sẵn."
+excerpt: "Món phải khớp với tường thì nên đóng riêng. Món đứng giữa phòng thì mua sẵn cũng được."
 category: "Vật liệu"
 tags: ["đồ gỗ", "đặt riêng", "xưởng"]
 tone: deep
@@ -9,12 +9,10 @@ photo: "/uploads/blog/do-dat-rieng-hay-mua-san-anh.webp"
 photoAlt: "Bàn học hai chỗ ngồi đóng liền tủ treo suốt bức tường, có đèn hắt"
 ---
 
-Có một niềm tin phổ biến rằng đồ đặt riêng luôn tốt hơn đồ mua sẵn. Sự thật phức tạp hơn thế.
+Đồ đóng riêng không phải lúc nào cũng hơn đồ mua sẵn. Đồ bán sẵn làm hàng loạt nên rẻ hơn, có ngay, lại ngồi thử được. Ghế ăn, đèn bàn, bàn trà thì cứ mua sẵn.
 
-Đồ mua sẵn được sản xuất hàng loạt, nên rẻ hơn và giao nhanh hơn. Với những món tiêu chuẩn như một chiếc ghế ăn hay một cái đèn bàn, mua sẵn thường là lựa chọn khôn ngoan. Đặt riêng một chiếc ghế chỉ để nó giống hệt cái bán ngoài tiệm là lãng phí tiền của bạn.
+Tủ bếp, tủ áo kịch trần, kệ tivi nằm trong hốc tường thì khác. Tường nhà ít khi vuông và cũng ít khi đúng khổ tủ bán sẵn, nên mua về hay bị hở hai bên hoặc hở trên nóc. Bụi bám vào mấy khe đó rất khó lau. Những món này nên đo rồi đóng.
 
-Nhưng có những món mà mua sẵn gần như luôn sai. Tủ bếp phải vừa khít từng centimet tường. Kệ tivi phải ôm đúng hốc tường có sẵn. Tủ áo phải tận dụng chiều cao trần thật. Những món "ăn theo kiến trúc" này, nếu mua sẵn, sẽ luôn để lại khe hở, và khe hở là nơi bụi, ẩm và sự khó chịu tích tụ.
+Dễ thấy nhất là tủ gầm cầu thang. Mỗi cầu thang dốc một kiểu, cánh tủ phải cắt theo, nên khó có cái nào bán sẵn mà vừa. Bạn xem thử [mấy mẫu WOTU đã đóng](/san-pham/tu-cau-thang/) thì thấy không cái nào giống cái nào.
 
-Đó là lý do WOTU giữ một xưởng sản xuất riêng tại Quy Nhơn. Không phải để đặt riêng mọi thứ, mà để đặt riêng đúng thứ, tức những món phải sinh ra từ chính kích thước căn nhà của bạn, không phải từ một kích thước trung bình nào đó.
-
-Quy tắc của chúng tôi đơn giản: nếu một món đồ cần phải khớp với tường, hãy đóng riêng. Nếu nó chỉ cần đứng trên sàn, cứ mua sẵn cũng được.
+Cách nhớ đơn giản: món nào phải khớp với tường thì đóng riêng, món nào chỉ đứng trên sàn thì mua sẵn cũng được. Xưởng WOTU ở Hoa Lư đóng nhóm thứ nhất. Còn sofa, bàn ăn thì khi làm trọn gói, chúng tôi chọn mua cùng bạn và ghi rõ giá từng món trong báo giá.

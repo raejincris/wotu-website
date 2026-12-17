@@ -1,12 +1,12 @@
 title: "Bảo hành & Đổi trả"
-description: "Chính sách bảo hành 2 năm khung gỗ và đổi trả của WOTU: cam kết rõ ràng, quy trình đơn giản, không phát sinh chi phí ẩn."
+description: "Chính sách bảo hành 2 năm khung gỗ và đổi trả của WOTU: bảo hành những gì, trường hợp nào không áp dụng và cách liên hệ."
 template: shop
 blocks:
   - id: hero
     type: richText
     eyebrow: "Cam kết"
     heading: "Bảo hành &amp; <em>Đổi trả</em>"
-    body: "<p>Chúng tôi làm đồ nội thất theo lối thủ công truyền thống, mỗi mộng ghép, mỗi lớp sơn đều có chủ nhân. Vì thế, bảo hành không chỉ là chính sách. Đó là cam kết nghề nghiệp.</p>"
+    body: "<p>Đồ WOTU đóng được bảo hành 2 năm phần khung gỗ và kết cấu, 1 năm vải và đệm, ghi trong hợp đồng. Có trục trặc thì gọi <strong>0933 774 708</strong>, thợ của xưởng tới xem.</p>"
     align: left
 
   - id: baohanh-stats

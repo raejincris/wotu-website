@@ -1,7 +1,7 @@
 ---
 title: "Khoảng trống cũng là một món đồ nội thất"
 date: 2026-05-20
-excerpt: "Phần đắt nhất của một căn phòng đẹp thường là phần không có gì cả."
+excerpt: "Nhìn bản 3D thấy trống, nhiều người muốn kê thêm đồ. Nên để trống chỗ nào, và vì sao."
 category: "Không gian"
 tags: ["không gian", "tối giản", "bố cục"]
 tone: light
@@ -9,12 +9,12 @@ photo: "/uploads/blog/khoang-trong-cung-la-mot-mon-do-anh.webp"
 photoAlt: "Bếp trắng và bàn ăn sáu ghế với lối đi thoáng trong nhà phố Phú Tài"
 ---
 
-Khách hàng hay lo lắng khi nhìn bản 3D đầu tiên: "Sao trống thế? Có cần kê thêm gì không?". Câu trả lời của chúng tôi gần như luôn là: không.
+Xem bản 3D lần đầu, khách hay hỏi: "Sao trống thế? Có cần kê thêm gì không?". Thường thì chúng tôi khuyên cứ để vậy đã.
 
-Một khoảng tường trống để ánh sáng trượt qua mỗi sáng. Một góc sàn không có gì để mắt được nghỉ. Khoảng cách đủ rộng giữa sofa và bàn trà để người ta đi qua mà không phải lách. Những thứ "không có gì" đó không phải là chỗ chưa kịp lấp. Chúng là một phần của thiết kế, được tính toán kỹ như vị trí một chiếc đèn.
+Bản 3D chưa có đồ đạc thật của bạn. Dọn vào rồi mới thêm cây quạt, xe đồ chơi của con, mấy thùng giấy chưa kịp mở. Kê kín từ đầu thì những thứ đó không biết để đâu.
 
-Trong tiếng Nhật có khái niệm *ma* (間), khoảng lặng giữa các vật, cái im lặng giữa hai nốt nhạc. Một căn phòng không có *ma* là một căn phòng luôn nói to. Bạn bước vào và thấy mệt, dù không rõ vì sao.
+Chỗ nên giữ trống trước hết là lối đi. Đi từ cửa vào bếp hay ra ban công mà không phải lách là được. Trước tủ áo cánh mở cũng phải chừa đủ chỗ để mở hết cánh, phòng hẹp quá thì tính sang cánh trượt.
 
-Chúng tôi tin rằng nhà ở không phải nơi trưng bày càng nhiều đồ càng tốt. Nó là nơi để sống chậm lại. Và để sống chậm, người ta cần khoảng trống, cả trong không gian lẫn trong đầu.
+[Căn studio TMS](/studio/projects/can-ho-studio-tms-quy-nhon/) là ví dụ. Một phòng 35 đến 40m² mà có tới hai giường lớn, nên đồ xếp hết về hai bên tường, ở giữa là lối đi ra ban công. Căn này vì vậy không kê sofa, chỉ có một ghế bành cạnh cửa kính.
 
-Lần tới khi bạn thấy một góc nhà "còn thiếu gì đó", hãy thử để nó yên một tuần. Rất có thể thứ nó thiếu chính là sự trống trải mà bạn vừa định lấp đi.
+Góc nào nhìn thấy thiếu thì cứ để trống, ở vài tuần rồi tính. Lúc đó bạn biết mình cần cái tủ hay cái kệ, và cần cao bao nhiêu.

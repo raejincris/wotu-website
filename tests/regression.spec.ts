@@ -345,7 +345,7 @@ test.describe('9 · Studio content collections', () => {
 
   test('/studio/blog/vat-lieu-gia-dep-theo-thoi-gian — title render', async ({ page }) => {
     await page.goto('/studio/blog/vat-lieu-gia-dep-theo-thoi-gian');
-    await expect(page.getByRole('heading', { name: 'Vật liệu già đẹp theo thời gian' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Vật liệu nào dùng lâu vẫn đẹp' })).toBeVisible();
   });
 
   test('click project card navigates to detail page', async ({ page }) => {

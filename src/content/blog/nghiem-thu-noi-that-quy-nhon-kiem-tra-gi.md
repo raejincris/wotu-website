@@ -2,7 +2,7 @@
 title: "Nghiệm thu nội thất ở Quy Nhơn: kiểm tra gì trước khi ký biên bản bàn giao"
 metaTitle: "Nghiệm thu nội thất Quy Nhơn: cần kiểm tra gì? | WOTU"
 date: 2026-08-18
-excerpt: "Ký biên bản nghiệm thu là lúc bạn trả nốt phần tiền còn lại, và cũng là lúc đòn bẩy thương lượng lớn nhất nằm trong tay bạn. Sau đó, mọi thứ dựa vào bảo hành."
+excerpt: "Ký biên bản nghiệm thu xong là trả nốt phần tiền còn lại. Những chỗ nên kiểm tra trước khi ký, từ cạnh ván tới ray trượt."
 category: "Kinh nghiệm"
 tags: ["nghiệm thu", "bảo hành", "kinh nghiệm", "quy nhơn", "bàn giao"]
 tone: warm
@@ -36,14 +36,14 @@ Bật thử mọi đèn LED hắt tủ, ổ điện âm tủ (nếu có) xem có
 
 ### 6. Biên bản nghiệm thu phải ghi rõ những gì
 
-Biên bản không chỉ là chữ ký cho có. Nó cần ghi: ngày bàn giao chính xác (đây là mốc bắt đầu tính thời hạn bảo hành), danh sách hạng mục đã nhận đủ, và quan trọng nhất, danh sách lỗi hoặc thiếu sót còn tồn đọng kèm thời hạn khắc phục cụ thể nếu có. Đừng ký biên bản "đã nhận đủ, không có ý kiến" khi thực tế còn điểm chưa ưng, kể cả khi đơn vị thi công hứa miệng sẽ quay lại sửa.
+Biên bản cần ghi: ngày bàn giao chính xác (đây là mốc bắt đầu tính thời hạn bảo hành), danh sách hạng mục đã nhận đủ, và quan trọng nhất, danh sách lỗi hoặc thiếu sót còn tồn đọng kèm thời hạn khắc phục cụ thể nếu có. Đừng ký biên bản "đã nhận đủ, không có ý kiến" khi thực tế còn điểm chưa ưng, kể cả khi đơn vị thi công hứa miệng sẽ quay lại sửa.
 
 ### 7. Sau khi ký: bảo hành bắt đầu tính từ đây
 
-Ở WOTU, ngày ký biên bản nghiệm thu là ngày bắt đầu tính **bảo hành 2 năm cho khung gỗ và kết cấu chính, 1 năm cho vải và đệm**. Nếu phát hiện lỗi sản xuất ngay lúc nghiệm thu (nứt, lệch màu, thiếu phụ kiện, sai kích thước so với đơn), bạn có quyền yêu cầu đổi hoặc sửa trong vòng 30 ngày kể từ ngày giao, theo đúng quy trình: chụp ảnh lỗi, báo qua hotline hoặc email, đội kỹ thuật xác nhận trong 24 giờ, hẹn lịch xử lý trong 3 đến 7 ngày làm việc. Toàn bộ mốc này nên nằm sẵn trong hợp đồng bạn ký từ đầu, không phải điều khoản tự nghĩ ra lúc có tranh chấp. Xem đầy đủ tại trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
+Ở WOTU, ngày ký biên bản nghiệm thu là ngày bắt đầu tính **bảo hành 2 năm cho khung gỗ và kết cấu chính, 1 năm cho vải và đệm**. Nếu phát hiện lỗi sản xuất ngay lúc nghiệm thu (nứt, lệch màu, thiếu phụ kiện, sai kích thước so với đơn), bạn có quyền yêu cầu đổi hoặc sửa trong vòng 30 ngày kể từ ngày giao, theo đúng quy trình: chụp ảnh lỗi, báo qua hotline hoặc email, đội kỹ thuật xác nhận trong 24 giờ, hẹn lịch xử lý trong 3 đến 7 ngày làm việc. Các mốc này nên nằm sẵn trong hợp đồng bạn ký từ đầu. Xem đầy đủ tại trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
 
 ### 8. Thanh toán phần còn lại
 
-Nếu bạn đi theo quy trình chuẩn (báo giá 24h → ký hợp đồng, cọc 30% → sản xuất → giao lắp → nghiệm thu), phần tiền còn lại chỉ nên trả **sau khi** đã kiểm tra và ký biên bản nghiệm thu, không phải trước hay ngay lúc thợ vừa lắp xong. Đây chính là lý do bước kiểm tra ở trên đáng làm kỹ: đó là thời điểm duy nhất bạn còn giữ đòn bẩy tài chính để yêu cầu sửa trước khi hoàn tất.
+Nếu bạn đi theo quy trình chuẩn (báo giá 24h → ký hợp đồng, cọc 30% → sản xuất → giao lắp → nghiệm thu), phần tiền còn lại chỉ nên trả **sau khi** đã kiểm tra và ký biên bản nghiệm thu, không phải trước hay ngay lúc thợ vừa lắp xong. Trả hết rồi mới thấy lỗi thì chỉ còn trông vào bảo hành.
 
 Nếu bạn đang chuẩn bị nghiệm thu một công trình do WOTU [thi công nội thất](/studio/dich-vu/thi-cong-noi-that/), mang đúng danh sách này ra kiểm tra cùng đội kỹ thuật. Muốn ôn lại những câu nên hỏi từ trước khi đặt cọc, đọc thêm bài [chọn xưởng nội thất ở Quy Nhơn: 5 câu nên hỏi](/studio/blog/chon-xuong-noi-that-quy-nhon-5-cau-hoi/).
