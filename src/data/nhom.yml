@@ -36,11 +36,11 @@ nhom:
     moTa: "Chữ I, chữ L, kịch trần. Đá, kính ốp và đèn tính riêng từng dòng."
     h1: "Mẫu tủ bếp <em>WOTU đã đóng</em>"
     metaTitle: "Mẫu tủ bếp đẹp tại Quy Nhơn, có giá theo mét dài | WOTU"
-    metaDesc: "Mẫu tủ bếp WOTU đã lắp cho nhà phố và căn hộ ở Quy Nhơn. Tủ trên từ 2.050.000đ, tủ dưới từ 2.250.000đ mỗi mét dài. Ước tính giá theo chiều dài bếp."
+    metaDesc: "Mẫu tủ bếp WOTU đã lắp cho nhà phố và căn hộ ở Quy Nhơn. Tủ trên từ 2.150.000đ, tủ dưới từ 2.350.000đ mỗi mét dài. Ước tính giá theo chiều dài bếp."
     gioiThieu: "Mỗi căn bếp dưới đây là một mặt bằng khác nhau: nhà phố dài, căn hộ studio, căn hộ ba phòng ngủ. Anh chị xem cách bố trí trước, màu và vật liệu đổi được."
     gia:
-      - { loai: "Tủ bếp trên", tu: 2050000, donVi: "mét dài" }
-      - { loai: "Tủ bếp dưới", tu: 2250000, donVi: "mét dài" }
+      - { loai: "Tủ bếp trên", tu: 2150000, donVi: "mét dài" }
+      - { loai: "Tủ bếp dưới", tu: 2350000, donVi: "mét dài" }
       - { loai: "Mặt đá bếp", tu: 2100000, donVi: "mét dài" }
       - { loai: "Kính ốp tường bếp", tu: 850000, donVi: "mét dài" }
       - { loai: "Đèn LED hắt sáng", tu: 250000, donVi: "mét dài" }
@@ -66,7 +66,7 @@ nhom:
       - { loai: "Giường 1m6, MDF phủ melamine", tu: 4500000, donVi: "cái" }
       - { loai: "Giường 1m8, MDF phủ melamine", tu: 5000000, donVi: "cái" }
       - { loai: "Tab đầu giường", tu: 1600000, donVi: "cái" }
-      - { loai: "Nệm bọc đầu giường", tu: 1500000, donVi: "cái" }
+      - { loai: "Nệm bọc đầu giường", tu: 1600000, donVi: "m²" }
     hoi:
       - { q: "Giá giường đã gồm nệm nằm chưa?", a: "Chưa. Giá là phần khung giường, vạt và đầu giường. Nệm nằm anh chị mua loại mình quen." }
       - { q: "Đóng giường có ngăn kéo được không?", a: "Được. Ngăn kéo hoặc khoang nâng tính thêm theo số lượng, chọn lúc duyệt bản vẽ." }

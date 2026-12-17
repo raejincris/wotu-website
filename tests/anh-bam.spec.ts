@@ -21,7 +21,7 @@ test.describe('Ảnh bấm được — trang chủ', () => {
     await expect(room).toBeHidden();
     const bep = ab.locator('[data-ab-room="1"]');
     await expect(bep.locator('.ab-card:not([hidden]) h3')).toHaveText('Tủ bếp trên');
-    await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.050.000đ/mét dài');
+    await expect(bep.locator('.ab-card:not([hidden]) .ab-gia')).toHaveText('Từ 2.150.000đ/mét dài');
   });
 
   test('thẻ có vật liệu, số thử tính nhân từ giá, và không đổi chiều cao khi đổi chấm', async ({ page }) => {

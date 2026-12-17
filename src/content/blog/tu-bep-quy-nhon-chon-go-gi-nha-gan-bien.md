@@ -51,7 +51,7 @@ Một cái bếp hỏng trải nghiệm thường không phải vì ván mục, 
 
 ### Chi phí thật, để bạn có mốc mà so
 
-Phần tủ bếp tính theo mét dài. Ở WOTU, mức khởi điểm là **2.050.000đ/mét dài** cho tủ bếp trên và **2.250.000đ/mét dài** cho tủ bếp dưới, mặt đá tính riêng từ **2.100.000đ/mét dài**. Đây là mức sàn lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Chi tiết từng hạng mục nằm ở trang [đóng tủ bếp Quy Nhơn](/studio/dich-vu/tu-bep-quy-nhon/).
+Phần tủ bếp tính theo mét dài. Ở WOTU, mức khởi điểm là **2.150.000đ/mét dài** cho tủ bếp trên và **2.350.000đ/mét dài** cho tủ bếp dưới, mặt đá tính riêng từ **2.100.000đ/mét dài**. Đây là mức sàn lấy từ báo giá thật đã gửi khách, không phải giá quảng cáo. Chi tiết từng hạng mục nằm ở trang [đóng tủ bếp Quy Nhơn](/studio/dich-vu/tu-bep-quy-nhon/).
 
 Khoảng cách giữa mức sàn và mức cao nằm gần hết ở ba thứ: loại ván và lớp phủ, ngũ kim (ray trượt, bản lề giảm chấn), và độ phức tạp của hệ tủ. Cách hỏi giá sao cho bóc tách được ba phần đó, chúng tôi viết riêng trong bài [đóng tủ bếp ở Quy Nhơn: hỏi giá thế nào để không bị hớ](/studio/blog/dong-tu-bep-quy-nhon-hoi-gia-the-nao/).
 

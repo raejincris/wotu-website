@@ -20,7 +20,7 @@ Cột "Giá từ" là giá khởi điểm cho cỡ phòng hay gặp. Cột "Đã
 
 | Phòng | Giá từ | Đã báo 2026 (triệu) |
 |---|---|---|
-| Bếp dài 4 mét: tủ trên, tủ dưới, mặt đá, kính ốp, đèn | 30 triệu | 12 đến 40 |
+| Bếp dài 4 mét: tủ trên, tủ dưới, mặt đá, kính ốp, đèn | 30,8 triệu | 12 đến 40 |
 | Phòng khách: kệ tivi, ốp vách, tủ giày, đèn | 16,6 triệu | 13 đến 31 |
 | Phòng ngủ lớn: giường 1m8, tab, tủ áo, bàn trang điểm | 23,8 triệu | 13 đến 34 |
 | Phòng ngủ thứ hai: giường 1m6, tab, tủ áo | 17,2 triệu | 13 đến 34 |

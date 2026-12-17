@@ -18,14 +18,14 @@ test('tổng = tổng các phòng = tổng các món đang hiện', async ({ pag
   expect(phong).toBeCloseTo(mon, 5);
 });
 
-test('bếp 4m khớp giá công bố ở trang tủ bếp: trên 8,2, dưới 9, đá 8,4; kéo dài 5m thì đổi theo', async ({ page }) => {
+test('bếp 4m khớp giá công bố ở trang tủ bếp: trên 8,6, dưới 9,4, đá 8,4; kéo dài 5m thì đổi theo', async ({ page }) => {
   await mo(page);
   const tien = page.locator('.bg-mon[data-p="0"] [data-tien]');
-  await expect(tien.nth(0)).toHaveText('8,2 triệu');
-  await expect(tien.nth(1)).toHaveText('9 triệu');
+  await expect(tien.nth(0)).toHaveText('8,6 triệu');
+  await expect(tien.nth(1)).toHaveText('9,4 triệu');
   await expect(tien.nth(2)).toHaveText('8,4 triệu');
   await page.locator('[data-f="dai"]').fill('5');
-  await expect(tien.nth(1)).toHaveText('11,3 triệu');
+  await expect(tien.nth(1)).toHaveText('11,8 triệu');
   await expect(page.locator('.bg-mon[data-p="0"] [data-f="a"]').nth(1)).toHaveValue('5');
 });
 

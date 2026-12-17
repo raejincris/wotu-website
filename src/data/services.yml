@@ -155,8 +155,8 @@ services:
     pricing:
       - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }
       - { item: "Tủ quần áo cánh kính", price: "từ 2.850.000đ", unit: "mét vuông" }
-      - { item: "Tủ bếp trên", price: "từ 2.050.000đ", unit: "mét dài" }
-      - { item: "Tủ bếp dưới", price: "từ 2.250.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp dưới", price: "từ 2.350.000đ", unit: "mét dài" }
       - { item: "Mặt đá bếp", price: "từ 2.100.000đ", unit: "mét dài" }
     pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách, thay đổi theo loại ván, lớp phủ và ngũ kim. Xem cách tính cụ thể ở bài <a href='/studio/blog/tu-quan-ao-quy-nhon-gia-bao-nhieu/'>tủ quần áo ở Quy Nhơn giá bao nhiêu</a> và trang <a href='/studio/dich-vu/tu-bep-quy-nhon/'>đóng tủ bếp Quy Nhơn</a>."
     compare:
@@ -264,16 +264,16 @@ services:
     navName: "Tủ bếp"
     title: "Đóng tủ bếp theo kích thước"
     titleEm: "kích thước"
-    metaTitle: "Đóng tủ bếp Quy Nhơn, giá từ 2.050.000đ/mét dài | WOTU"
-    metaDescription: "WOTU đóng tủ bếp tại Quy Nhơn theo kích thước thật, làm tại xưởng riêng ở Hoa Lư. Tủ bếp trên từ 2.050.000đ/mét dài, tủ dưới từ 2.250.000đ, mặt đá từ 2.100.000đ. Bảo hành 2 năm khung gỗ."
+    metaTitle: "Đóng tủ bếp Quy Nhơn, giá từ 2.150.000đ/mét dài | WOTU"
+    metaDescription: "WOTU đóng tủ bếp tại Quy Nhơn theo kích thước thật, làm tại xưởng riêng ở Hoa Lư. Tủ bếp trên từ 2.150.000đ/mét dài, tủ dưới từ 2.350.000đ, mặt đá từ 2.100.000đ. Bảo hành 2 năm khung gỗ."
     lede: "Không có căn bếp nào giống căn bếp nào. Tủ bếp đóng sẵn cắt cho vừa luôn để lại những khe hở mà bạn phải nhìn mỗi ngày trong suốt mười năm sau đó."
     intro:
       - "Bếp là nơi bị dùng nhiều nhất và bị làm ẩu nhiều nhất trong một căn nhà. WOTU đo đạc tại chỗ rồi đóng tủ theo đúng kích thước thật của bức tường, kể cả khi tường không vuông góc, điều gần như luôn xảy ra với nhà ở Quy Nhơn."
       - "Toàn bộ hệ tủ làm tại xưởng riêng ở Hoa Lư: cắt CNC, đóng bằng ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Ở khí hậu biển Quy Nhơn, hơi ẩm phá tủ từ cạnh cắt và lỗ khoan chứ không phải từ bề mặt, nên đây là khâu chúng tôi không rút ngắn."
     pricingTitle: "Giá tủ bếp tham khảo"
     pricing:
-      - { item: "Tủ bếp trên", price: "từ 2.050.000đ", unit: "mét dài" }
-      - { item: "Tủ bếp dưới", price: "từ 2.250.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp dưới", price: "từ 2.350.000đ", unit: "mét dài" }
       - { item: "Mặt đá bếp", price: "từ 2.100.000đ", unit: "mét dài" }
       - { item: "Kính ốp tường bếp", price: "từ 850.000đ", unit: "mét dài" }
       - { item: "Hệ đèn LED hắt sáng", price: "từ 250.000đ", unit: "mét dài" }
@@ -296,7 +296,7 @@ services:
       - { t: "Lắp & nghiệm thu", d: "Lắp tại nhà, căn chỉnh cánh, dọn sạch rồi bàn giao." }
     faq:
       - q: "Đóng tủ bếp ở Quy Nhơn giá bao nhiêu một mét dài?"
-        a: "Tủ bếp trên bắt đầu từ 2.050.000đ mỗi mét dài, tủ bếp dưới từ 2.250.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.100.000đ mỗi mét dài. Giá cuối tùy loại ván, lớp phủ và ngũ kim."
+        a: "Tủ bếp trên bắt đầu từ 2.150.000đ mỗi mét dài, tủ bếp dưới từ 2.350.000đ mỗi mét dài. Mặt đá tính riêng, từ 2.100.000đ mỗi mét dài. Giá cuối tùy loại ván, lớp phủ và ngũ kim."
       - q: "Vì sao tủ bếp có loại 2 triệu, có loại hơn 6 triệu một mét?"
         a: "Chênh lệch nằm ở ba thứ: lớp phủ bề mặt (melamine ở mức phổ thông, laminate và acrylic ở mức cao hơn), ngũ kim (ray trượt và bản lề giảm chấn nhập khẩu đắt hơn hàng phổ thông đáng kể), và độ phức tạp của hệ tủ. WOTU báo giá tách riêng từng phần để bạn thấy rõ tiền đi vào đâu."
       - q: "Tủ bếp có bị hỏng vì độ ẩm ở Quy Nhơn không?"
@@ -326,8 +326,8 @@ services:
     pricing:
       - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }
       - { item: "Tủ quần áo cánh kính", price: "từ 2.850.000đ", unit: "mét vuông" }
-      - { item: "Tủ bếp trên", price: "từ 2.050.000đ", unit: "mét dài" }
-      - { item: "Tủ bếp dưới", price: "từ 2.250.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
+      - { item: "Tủ bếp dưới", price: "từ 2.350.000đ", unit: "mét dài" }
     pricingNote: "Mức khởi điểm lấy từ báo giá thật đã gửi khách. Giá tính theo diện tích phủ bì của hệ tủ, thay đổi theo loại ván, lớp phủ và ngũ kim. Muốn biết chính xác cho nhà mình, gửi bản vẽ hoặc kích thước qua hotline <strong>0933 774 708</strong>, WOTU báo giá chi tiết trong 24 giờ."
     includesTitle: "Xưởng làm được gì"
     includes:
@@ -347,7 +347,7 @@ services:
       - q: "Xưởng nội thất WOTU ở đâu tại Quy Nhơn?"
         a: "Xưởng đặt tại Lô 17-18 Hoa Lư, Quy Nhơn, Gia Lai, cùng địa chỉ với văn phòng. Bạn có thể ghé xem vật liệu và sản phẩm thật từ thứ 2 đến thứ 7, 8h00 đến 17h30. Gọi trước hotline 0933 774 708 để có người dẫn xem."
       - q: "Đóng đồ gỗ tại xưởng giá bao nhiêu?"
-        a: "Tủ quần áo bắt đầu từ 1.950.000đ mỗi mét vuông, tủ bếp từ 2.050.000đ mỗi mét dài. Giá phụ thuộc loại gỗ và ngũ kim đi kèm. Gửi kích thước qua hotline 0933 774 708, WOTU báo giá chi tiết trong 24 giờ, miễn phí."
+        a: "Tủ quần áo bắt đầu từ 1.950.000đ mỗi mét vuông, tủ bếp từ 2.150.000đ mỗi mét dài. Giá phụ thuộc loại gỗ và ngũ kim đi kèm. Gửi kích thước qua hotline 0933 774 708, WOTU báo giá chi tiết trong 24 giờ, miễn phí."
       - q: "Có nhận đóng đồ lẻ không, hay chỉ làm trọn gói?"
         a: "Nhận cả hai. Bạn có thể chỉ đóng một tủ áo hoặc một hệ kệ TV, không bắt buộc làm trọn căn. Nhiều khách bắt đầu bằng một món rồi quay lại làm tiếp các phòng khác."
       - q: "Tôi có mẫu trên mạng, xưởng làm theo được không?"

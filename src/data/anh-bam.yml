@@ -15,7 +15,7 @@ phong:
     cham:
       - { x: 26, y: 38, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, có hai cánh kính, chia ngăn theo đồ của từng người.", lamBang: "MDF chống ẩm phủ melamine", ngang: 2.4, cao: 2.7, khac: 3, luuY: "Khoang trên cùng để chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
       - { x: 72, y: 24, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía trên.", lamBang: "MDF chống ẩm phủ melamine", ngang: 3.2, cao: 2.7, khac: 1, luuY: "Chốt mẫu ốp trước khi đi điện để giấu được dây và ổ cắm." }
-      - { x: 76, y: 41, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường.", lamBang: "Nệm bọc da hoặc nỉ", luuY: "Hợp với người hay ngồi tựa. Muốn dễ lau thì chọn đầu giường gỗ phẳng." }
+      - { x: 76, y: 41, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường.", lamBang: "Nệm bọc da hoặc nỉ", ngang: 1.6, cao: 0.6, luuY: "Hợp với người hay ngồi tựa. Muốn dễ lau thì chọn đầu giường gỗ phẳng." }
       - { x: 86, y: 61, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng tông gỗ với tủ áo.", lamBang: "MDF chống ẩm phủ melamine", sl: 2, luuY: "Đóng cùng giường và tủ áo thì màu ván và chiều cao khớp nhau." }
       - { x: 57, y: 68, nhom: giuong, loai: 0, ten: "Giường", moTa: "Khung giường đóng theo cỡ nệm.", lamBang: "MDF chống ẩm phủ melamine", khac: 1, luuY: "Giá chưa gồm nệm nằm. Ngăn kéo, khoang nâng tính thêm." }
   - ten: "Bếp"
