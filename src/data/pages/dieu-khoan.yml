@@ -6,7 +6,7 @@ blocks:
     type: richText
     eyebrow: "Pháp lý"
     heading: "Điều khoản &amp; <em>Quy chế bán hàng</em>"
-    body: "<p>Trang này là điều kiện giao dịch chung áp dụng cho mọi đơn hàng đặt qua website <strong>wotu.vn</strong>. Khi anh chị gửi yêu cầu đặt hàng hoặc yêu cầu tư vấn trên website, chúng tôi hiểu rằng anh chị đã đọc và đồng ý với những điều dưới đây.</p><p>Cập nhật lần gần nhất: tháng 8/2026.</p>"
+    body: "<p>Trang này là điều kiện giao dịch chung áp dụng cho mọi đơn hàng đặt qua website <strong>wotu.vn</strong>. Khi anh chị gửi yêu cầu đặt hàng hoặc yêu cầu tư vấn trên website, chúng tôi hiểu rằng anh chị đã đọc và đồng ý với những điều dưới đây.</p><p>Cập nhật lần gần nhất: tháng 12/2026.</p>"
     align: left
 
   - id: don-vi
@@ -65,9 +65,16 @@ blocks:
     body: "<p><strong>WOTU có trách nhiệm</strong> mô tả hàng hoá trung thực, giữ đúng giá đã xác nhận, sản xuất và giao đúng tiến độ thoả thuận, bảo hành theo đúng cam kết, và bảo mật thông tin khách hàng.</p><p><strong>Khách hàng có trách nhiệm</strong> cung cấp thông tin liên hệ và địa chỉ chính xác, kiểm tra hàng khi nghiệm thu, thanh toán đúng hạn theo thoả thuận, và sử dụng, bảo quản sản phẩm theo hướng dẫn để bảo hành còn hiệu lực.</p><p>Nội dung, hình ảnh, bản vẽ và bài viết trên wotu.vn thuộc quyền sở hữu của WOTU. Anh chị vui lòng không sao chép để dùng cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.</p>"
     align: left
 
-  - id: tranh-chap
+  - id: khieu-nai
     type: richText
     eyebrow: "Mục 9"
+    heading: "Tiếp nhận &amp; giải quyết khiếu nại"
+    body: "<p>Anh chị gửi phản ánh, yêu cầu hoặc khiếu nại qua hotline hoặc Zalo <strong>0933 774 708</strong>, email <strong>wotu.decor@gmail.com</strong>, hoặc biểu mẫu trên website.</p><p><strong>Bước 1. Tiếp nhận:</strong> chúng tôi xác nhận đã nhận được trong vòng <strong>24 giờ làm việc</strong>. Anh chị cho biết số hợp đồng hoặc ngày mua, mô tả vấn đề và gửi kèm hình ảnh nếu có.<br/><strong>Bước 2. Xác minh:</strong> chúng tôi kiểm tra hồ sơ đơn hàng, khi cần thì cử người đến xem tại nhà.<br/><strong>Bước 3. Trả lời hướng xử lý:</strong> trong vòng <strong>3 ngày làm việc</strong>, chúng tôi báo kết quả và đề xuất sửa chữa, đổi mới, hoàn tiền, hoặc giải thích rõ lý do nếu không thuộc trách nhiệm của WOTU.<br/><strong>Bước 4. Giải quyết:</strong> sau khi anh chị đồng ý phương án, chúng tôi thực hiện và cùng anh chị xác nhận hoàn tất. Vụ việc thông thường xong trong <strong>7 ngày làm việc</strong> kể từ khi tiếp nhận.</p><p>Trường hợp phải kiểm tra tại công trình hoặc sản xuất lại, chúng tôi báo thời hạn cụ thể bằng văn bản. Chi phí kiểm tra, sửa chữa do lỗi của WOTU thì WOTU chịu toàn bộ.</p>"
+    align: left
+
+  - id: tranh-chap
+    type: richText
+    eyebrow: "Mục 10"
     heading: "Giải quyết tranh chấp"
     body: "<p>Khi có vướng mắc, chúng tôi mong anh chị liên hệ trực tiếp trước qua hotline <strong>0933 774 708</strong> hoặc email <strong>wotu.decor@gmail.com</strong>. Phần lớn vấn đề được xử lý xong trong vài ngày bằng cách nói chuyện thẳng thắn.</p><p>Trường hợp hai bên không tự thoả thuận được, tranh chấp sẽ được giải quyết theo quy định pháp luật Việt Nam tại Toà án có thẩm quyền nơi công ty đặt trụ sở.</p><p>WOTU có quyền cập nhật quy chế này khi cần. Bản mới có hiệu lực kể từ khi đăng trên trang này; đơn hàng đã xác nhận trước đó vẫn áp dụng theo điều khoản tại thời điểm xác nhận.</p>"
     align: left
