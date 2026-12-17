@@ -82,7 +82,7 @@ export async function init({ token, showToast, setLoading }) {
         <label class="form-label" for="ab-alt-${i}">Mô tả ảnh (cho Google và người dùng trình đọc màn hình)</label>
         <input class="form-input" id="ab-alt-${i}" data-f="alt" type="text" value="${escVal(r.alt)}" autocomplete="off" />
       </div>
-      <p class="form-hint"><strong>Bấm lên ảnh</strong> để thêm chấm · <strong>kéo chấm</strong> để dời · <strong>bấm chấm</strong> để sửa. Mỗi phòng nên 3 đến 5 chấm, tối đa ${MAX_DOTS}.</p>
+      <p class="form-hint"><strong>Bấm lên ảnh</strong> để thêm chấm · <strong>kéo chấm</strong> để dời · <strong>bấm chấm</strong> để sửa. Mỗi phòng nên 3 đến 5 chấm, tối đa ${MAX_DOTS}. Ảnh cần nền trong suốt vì trên web không có khung nền.</p>
       <div class="ab-stage" data-stage>
         <img alt="" draggable="false" />
         ${r.cham.map((d, j) => `<button type="button" class="ab-dot${j === k ? ' on' : ''}" data-dot="${j}" style="left:${d.x}%;top:${d.y}%" aria-label="Chấm ${j + 1}">${j + 1}</button>`).join('')}

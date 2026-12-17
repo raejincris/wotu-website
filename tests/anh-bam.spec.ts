@@ -54,6 +54,19 @@ test.describe('Ảnh bấm được — trang chủ', () => {
     }
   });
 
+  test('chỉ món đang chọn nhấp nháy, ảnh và thẻ không có khung nền', async ({ page }) => {
+    await page.goto('/');
+    const room = page.locator('[data-ab-room="0"]');
+    await room.scrollIntoViewIfNeeded();
+    const nhay = () => room.locator('.ab-dot').evaluateAll((els) => els.flatMap((e, i) => (getComputedStyle(e, '::after').animationName === 'none' ? [] : [i])));
+    expect(await nhay()).toEqual([0]);
+    await room.locator('[data-ab-dot="3"]').click();
+    expect(await nhay()).toEqual([3]);
+    for (const s of ['.ab-stage', '.ab-info']) {
+      expect(await room.locator(s).evaluate((e) => getComputedStyle(e).backgroundColor), s).toBe('rgba(0, 0, 0, 0)');
+    }
+  });
+
   test('chấm đủ lớn để chạm và không làm tràn ngang', async ({ page }) => {
     await page.goto('/');
     const dot = page.locator('[data-ab-room="0"] [data-ab-dot="0"]');

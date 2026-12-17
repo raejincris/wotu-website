@@ -7,19 +7,21 @@
 heading: "Bấm vào <em>từng món</em> trong phòng"
 desc: "Ba căn phòng dựng minh hoạ những món WOTU đóng. Chọn phòng, rồi chạm vào chấm tròn để biết món đó làm bằng gì và giá từ bao nhiêu."
 # Ảnh dựng 3D isometric do anh Cris tạo bằng ChatGPT (phòng khách từ trang Phòng mẫu cũ, phòng ngủ và bếp tạo 14/12/2026 theo cùng mẫu).
+# Phòng ngủ dựng lại 17/12/2026 cho đúng tỉ lệ tủ (ngang 2,4m, sâu 60cm, thấy đủ nóc).
+# Ảnh phải là WebP NỀN TRONG SUỐT vì khối này không có khung nền: node scripts/tach-nen-anh-bam.mjs <vào> <ra.webp>
 # Đổi ảnh khác thì đặt lại chấm trong Admin.
 phong:
   - ten: "Phòng ngủ"
-    anh: /uploads/anh-bam/phong-ngu.webp
-    alt: "Ảnh dựng phòng ngủ: tủ áo kịch trần có cánh kính, tường ốp gỗ có đèn hắt, giường đầu bọc nệm và hai tab"
+    anh: /uploads/anh-bam/phong-ngu-2.webp
+    alt: "Ảnh dựng phòng ngủ: tủ áo sáu cánh kịch trần, hai cánh giữa bằng kính, tường ốp gỗ có đèn hắt, giường đầu bọc nệm và hai tab"
     cham:
-      - { x: 26, y: 38, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, có hai cánh kính, chia ngăn theo đồ của từng người.", lamBang: "MDF chống ẩm phủ melamine", ngang: 2.4, cao: 2.7, khac: 3, luuY: "Khoang trên cùng để chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
-      - { x: 72, y: 24, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía trên.", lamBang: "MDF chống ẩm phủ melamine", ngang: 3.2, cao: 2.7, khac: 1, luuY: "Chốt mẫu ốp trước khi đi điện để giấu được dây và ổ cắm." }
-      - { x: 76, y: 41, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường.", lamBang: "Nệm bọc da hoặc nỉ", ngang: 1.6, cao: 0.6, luuY: "Hợp với người hay ngồi tựa. Muốn dễ lau thì chọn đầu giường gỗ phẳng." }
-      - { x: 86, y: 61, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng tông gỗ với tủ áo.", lamBang: "MDF chống ẩm phủ melamine", sl: 2, luuY: "Đóng cùng giường và tủ áo thì màu ván và chiều cao khớp nhau." }
-      - { x: 57, y: 68, nhom: giuong, loai: 0, ten: "Giường", moTa: "Khung giường đóng theo cỡ nệm.", lamBang: "MDF chống ẩm phủ melamine", khac: 1, luuY: "Giá chưa gồm nệm nằm. Ngăn kéo, khoang nâng tính thêm." }
+      - { x: 32, y: 35, nhom: tu-quan-ao, loai: 0, ten: "Tủ quần áo", moTa: "Kịch trần, có hai cánh kính, chia ngăn theo đồ của từng người.", lamBang: "MDF chống ẩm phủ melamine", ngang: 2.4, cao: 2.7, khac: 3, luuY: "Khoang trên cùng để chăn mền, vali. Đồ dùng hằng ngày nằm trong tầm với." }
+      - { x: 72, y: 26, nhom: op-tuong-vach, loai: 0, ten: "Ốp tường đầu giường", moTa: "Ốp phẳng cả mảng tường, có đèn LED hắt sáng phía trên.", lamBang: "MDF chống ẩm phủ melamine", ngang: 3.2, cao: 2.7, khac: 1, luuY: "Chốt mẫu ốp trước khi đi điện để giấu được dây và ổ cắm." }
+      - { x: 74, y: 42, nhom: giuong, loai: 3, ten: "Nệm bọc đầu giường", moTa: "Đầu giường bọc nệm chần sọc, đo theo bề ngang giường.", lamBang: "Nệm bọc da hoặc nỉ", ngang: 1.6, cao: 0.6, luuY: "Hợp với người hay ngồi tựa. Muốn dễ lau thì chọn đầu giường gỗ phẳng." }
+      - { x: 85, y: 61, nhom: giuong, loai: 2, ten: "Tab đầu giường", moTa: "Hai ngăn kéo, cùng tông gỗ với tủ áo.", lamBang: "MDF chống ẩm phủ melamine", sl: 2, luuY: "Đóng cùng giường và tủ áo thì màu ván và chiều cao khớp nhau." }
+      - { x: 53, y: 68, nhom: giuong, loai: 0, ten: "Giường", moTa: "Khung giường đóng theo cỡ nệm.", lamBang: "MDF chống ẩm phủ melamine", khac: 1, luuY: "Giá chưa gồm nệm nằm. Ngăn kéo, khoang nâng tính thêm." }
   - ten: "Bếp"
-    anh: /uploads/anh-bam/bep.webp
+    anh: /uploads/anh-bam/bep-2.webp
     alt: "Ảnh dựng bếp chữ L: tủ trên kịch trần, tủ dưới vân gỗ, mặt đá, kính ốp, đèn hắt và bàn ăn bốn ghế"
     cham:
       - { x: 68, y: 20, nhom: tu-bep, loai: 0, ten: "", moTa: "Kịch trần, cánh trắng phẳng. Tính theo mét dài sát tường.", lamBang: "MDF chống ẩm phủ melamine", ngang: 4, luuY: "Làm kịch trần thì nóc tủ không còn khe bám bụi. Khoang trên cùng để đồ ít dùng." }
