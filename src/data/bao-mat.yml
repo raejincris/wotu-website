@@ -3,22 +3,23 @@
 # body cho phép HTML (p, ul, li, strong, code, a, em).
 # Token động (thay từ site.yml lúc build): {{email}} {{hotline}} {{hotlineTel}}
 #   {{addressLine1}} {{addressCity}}. Đừng sửa tên token.
-updated: "13/12/2026"
+updated: "17/12/2026"
 sections:
   - heading: "Nguyên tắc"
     body: |
       <p>WOTU ("chúng tôi", "studio") tôn trọng quyền riêng tư của bạn. Chúng tôi chỉ thu thập dữ liệu tối thiểu cần thiết để liên hệ và tư vấn khi bạn chủ động gửi yêu cầu, không bán hay chia sẻ thông tin cá nhân với bên thứ ba vì mục đích thương mại.</p>
-      <p>Tài liệu này tuân thủ <strong>Nghị định 13/2023/NĐ-CP</strong> về bảo vệ dữ liệu cá nhân của Việt Nam, đồng thời tham chiếu các tiêu chuẩn GDPR (EU) đối với khách hàng quốc tế.</p>
+      <p>Tài liệu này tuân thủ <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong> và <strong>Nghị định 356/2025/NĐ-CP</strong> của Việt Nam, đồng thời tham chiếu các tiêu chuẩn GDPR (EU) đối với khách hàng quốc tế.</p>
 
   - heading: "1. Dữ liệu chúng tôi thu thập"
     body: |
-      <p>Khi bạn gửi form liên hệ trên website, chúng tôi nhận:</p>
+      <p>Khi bạn gửi form báo giá trên website, chúng tôi nhận:</p>
       <ul>
+        <li><strong>Nhu cầu</strong> và mẫu bạn đang xem (nếu có): để tư vấn đúng món.</li>
         <li><strong>Họ và tên</strong>: để xưng hô.</li>
-        <li><strong>Email</strong>: để phản hồi.</li>
-        <li><strong>Số điện thoại</strong> (tùy chọn), để gọi tư vấn nếu bạn ưu tiên.</li>
-        <li><strong>Mô tả dự án</strong>: để chúng tôi hiểu nhu cầu trước khi gặp mặt.</li>
+        <li><strong>Số điện thoại</strong>: để gọi lại tư vấn và báo giá.</li>
+        <li><strong>Khu vực và diện tích nhà</strong> (không bắt buộc): để ước tính sát hơn.</li>
       </ul>
+      <p>Form báo giá <strong>không hỏi email</strong>. Chúng tôi chỉ nhận email khi bạn tự điền ở ô đăng ký nhận tin hoặc form ứng tuyển. Form ứng tuyển còn nhận họ tên, số điện thoại, vị trí muốn làm, link CV và lời nhắn của bạn.</p>
       <p>Khi bạn duyệt website, hệ thống tự động ghi nhận một số thông tin kỹ thuật ẩn danh: trình duyệt, hệ điều hành, quốc gia (chỉ cấp quốc gia, không định vị chính xác), trang đã xem. Dữ liệu này <strong>không gắn với danh tính cá nhân</strong>, không sử dụng cookie tracking, và được cung cấp bởi Cloudflare Web Analytics.</p>
       <p>Để biết khách tìm thấy điều mình cần hay không, chúng tôi dùng thêm <strong>PostHog</strong> ở <strong>chế độ không cookie</strong>: ghi nhận trang đã xem, nút đã bấm và thứ tự các trang trong một lượt truy cập. PostHog không đặt cookie, không lưu gì trên trình duyệt của bạn, không ghi lại nội dung bạn gõ vào form và không quay lại màn hình. Lượt truy cập được nhận diện bằng một mã băm ẩn danh do PostHog tính trên máy chủ của họ, <strong>không gắn với tên, email hay số điện thoại</strong>.</p>
       <p>Chúng tôi cũng đếm số lượt bấm nút gọi, nút Zalo và gửi form theo từng trang. Phần đếm này chỉ gồm loại nút, trang và thời điểm, <strong>không kèm số điện thoại, địa chỉ IP hay cookie</strong>.</p>
@@ -27,7 +28,7 @@ sections:
     body: |
       <ul>
         <li>Liên hệ phản hồi yêu cầu của bạn (tư vấn, báo giá, gặp mặt).</li>
-        <li>Lưu trữ trong CRM nội bộ phục vụ giai đoạn dự án (nếu bạn trở thành khách hàng).</li>
+        <li>Lưu vào phần mềm quản lý nội bộ của WOTU để theo dõi yêu cầu, và phục vụ dự án nếu bạn trở thành khách hàng.</li>
         <li>Phân tích lưu lượng tổng hợp để cải thiện trải nghiệm website.</li>
       </ul>
       <p>Chúng tôi <strong>không</strong> dùng dữ liệu của bạn cho quảng cáo, retargeting, hay gửi email marketing trừ khi bạn đăng ký.</p>
@@ -53,14 +54,16 @@ sections:
 
   - heading: "5. Quyền của bạn"
     body: |
-      <p>Theo Nghị định 13/2023, bạn có các quyền sau với dữ liệu cá nhân:</p>
+      <p>Theo Luật Bảo vệ dữ liệu cá nhân, bạn có các quyền sau với dữ liệu cá nhân:</p>
       <ul>
         <li><strong>Quyền truy cập</strong>: yêu cầu xem dữ liệu chúng tôi đang giữ về bạn.</li>
         <li><strong>Quyền chỉnh sửa</strong>: yêu cầu cập nhật thông tin sai/lỗi thời.</li>
         <li><strong>Quyền xoá</strong>: yêu cầu xoá toàn bộ dữ liệu (ngoại trừ những gì pháp luật bắt buộc lưu giữ).</li>
         <li><strong>Quyền rút lại đồng ý</strong>: bất cứ lúc nào.</li>
+        <li><strong>Quyền hạn chế hoặc phản đối</strong>: yêu cầu chúng tôi ngừng hay giới hạn việc dùng dữ liệu của bạn.</li>
+        <li><strong>Quyền khiếu nại</strong>: khiếu nại, tố cáo hoặc khởi kiện theo quy định của pháp luật.</li>
       </ul>
-      <p>Để thực hiện các quyền trên, gửi email tới <a href="mailto:{{email}}" style="color: var(--accent); text-decoration: underline;">{{email}}</a> với tiêu đề <em>"Yêu cầu dữ liệu cá nhân"</em>. Chúng tôi sẽ phản hồi trong vòng 7 ngày làm việc.</p>
+      <p>Để thực hiện các quyền trên, gửi email tới <a href="mailto:{{email}}" style="color: var(--accent); text-decoration: underline;">{{email}}</a> với tiêu đề <em>"Yêu cầu dữ liệu cá nhân"</em>. Chúng tôi phản hồi trong vòng <strong>2 ngày làm việc</strong>, sau đó thực hiện trong 10 ngày nếu bạn muốn xem hoặc chỉnh sửa, 15 ngày nếu rút lại đồng ý, hạn chế hoặc phản đối, 20 ngày nếu xoá. Trường hợp phải nhờ bên thứ ba xử lý hoặc cần gia hạn, chúng tôi báo rõ lý do và thời gian.</p>
 
   - heading: "6. Cookie"
     body: |

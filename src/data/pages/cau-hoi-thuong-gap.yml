@@ -33,7 +33,7 @@ blocks:
       - question: "Tôi có thể xem hàng trực tiếp trước khi đặt không?"
         answer: "<p>Có. Xưởng WOTU tại <strong>Lô 17-18 Hoa Lư, Quy Nhơn</strong> mở cửa thứ 2 đến thứ 7, 8h đến 17h30. Bạn có thể đến xem mẫu vật liệu, màu sơn và sản phẩm mẫu. Gọi trước để chúng tôi chuẩn bị tư vấn viên.</p>"
       - question: "Chấp nhận những hình thức thanh toán nào?"
-        answer: "<p>Chuyển khoản ngân hàng (Vietcombank, Techcombank, MB), ví MoMo, tiền mặt tại xưởng. Chưa hỗ trợ thẻ tín dụng quẹt trực tiếp.</p>"
+        answer: "<p>Chuyển khoản ngân hàng (Vietcombank, Techcombank, MB) hoặc tiền mặt tại xưởng. WOTU không nhận ví MoMo và chưa hỗ trợ quẹt thẻ tín dụng.</p>"
       - question: "Tôi có thể huỷ đơn sau khi đặt cọc không?"
         answer: "<p>Nếu huỷ trước khi sản xuất (thường trong 48h đầu), hoàn cọc 100%. Nếu huỷ sau khi đã bắt đầu sản xuất, cọc giữ lại một phần tương ứng với chi phí vật liệu đã cắt. Chi tiết ghi rõ trong hợp đồng.</p>"
 

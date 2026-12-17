@@ -32,6 +32,6 @@ Một con số "trọn gói 120 triệu" không cho bạn cách nào so sánh, c
 
 ### 5. Cọc bao nhiêu, thanh toán theo mốc nào?
 
-Cọc quá cao ngay từ đầu là dấu hiệu nên dừng lại. Quy trình lành mạnh chia theo tiến độ: WOTU báo giá 24h → ký hợp đồng, cọc **30%** → sản xuất → giao lắp → thanh toán phần còn lại khi nghiệm thu. Bạn giữ phần lớn tiền cho đến lúc thấy đồ thật đúng như cam kết. Nhận chuyển khoản, MoMo hoặc tiền mặt tại xưởng.
+Cọc quá cao ngay từ đầu là dấu hiệu nên dừng lại. Quy trình lành mạnh chia theo tiến độ: WOTU báo giá 24h → ký hợp đồng, cọc **30%** → sản xuất → giao lắp → thanh toán phần còn lại khi nghiệm thu. Bạn giữ phần lớn tiền cho đến lúc thấy đồ thật đúng như cam kết. Nhận chuyển khoản hoặc tiền mặt tại xưởng.
 
 Năm câu này không mất lòng ai làm ăn tử tế. Ngược lại, một đơn vị nghiêm túc sẽ mừng vì gặp khách hỏi đúng chỗ. Nếu bạn đang so vài xưởng ở Quy Nhơn, cầm đúng năm câu này đi hỏi từng nơi, câu trả lời sẽ tự xếp hạng giúp bạn. Bắt đầu tìm hiểu WOTU từ trang tổng quan [Nội thất Quy Nhơn: từ xưởng WOTU](/noi-that-quy-nhon/), hoặc xem [cách WOTU Studio làm việc](/studio/).
