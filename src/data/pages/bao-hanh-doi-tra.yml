@@ -1,5 +1,5 @@
 title: "Bảo hành & Đổi trả"
-description: "Chính sách bảo hành 2 năm khung gỗ và đổi trả của WOTU: bảo hành những gì, trường hợp nào không áp dụng và cách liên hệ."
+description: "Chính sách bảo hành 2 năm khung gỗ và đổi trả đồ rời bị lỗi trong 7 ngày của WOTU: bảo hành những gì, trường hợp nào không áp dụng và cách liên hệ."
 template: shop
 blocks:
   - id: hero
@@ -15,8 +15,8 @@ blocks:
     items:
       - value: "2 năm"
         label: "Bảo hành cấu kiện gỗ"
-      - value: "30 ngày"
-        label: "Đổi trả lỗi sản xuất"
+      - value: "7 ngày"
+        label: "Đổi trả đồ rời bị lỗi"
       - value: "24h"
         label: "Phản hồi yêu cầu bảo hành"
 
@@ -47,8 +47,8 @@ blocks:
   - id: doi-tra
     type: richText
     eyebrow: "Đổi trả"
-    heading: "Đổi trả <em>30 ngày</em>"
-    body: "<p>Nếu sản phẩm giao đến có <strong>lỗi sản xuất</strong> (vết nứt, lệch màu, thiếu phụ kiện, kích thước sai so với đơn hàng), bạn có quyền đổi hoặc hoàn tiền trong vòng <strong>30 ngày</strong> kể từ ngày giao.</p><p><strong>Quy trình:</strong> Chụp ảnh lỗi → gọi <strong>0933 774 708</strong> hoặc email <strong>wotu.decor@gmail.com</strong> → đội kỹ thuật xác nhận trong 24h → lên lịch đổi/sửa trong 3 đến 7 ngày làm việc.</p><p><em>Lưu ý:</em> Đổi trả theo ý muốn (không lỗi sản xuất) phụ thuộc vào thoả thuận trong hợp đồng, vui lòng đọc kỹ trước khi ký.</p>"
+    heading: "Đổi trả <em>7 ngày</em>"
+    body: "<p>Đồ rời như sofa, bàn ăn bị <strong>lỗi sản xuất</strong> (nứt, lệch màu, thiếu phụ kiện, sai kích thước so với đơn hàng) thì được đổi trả trong <strong>7 ngày</strong> kể từ ngày giao. Món không có lỗi mà bạn đổi ý thì WOTU không nhận lại, nên bạn xem kỹ mẫu và màu trước khi đặt.</p><p><strong>Đồ đặt làm riêng</strong> theo kích thước nhà bạn (tủ bếp, tủ áo, giường, vách ốp…) thì không đổi trả, vì món đó chỉ vừa với nhà bạn. Nếu giao đến bị lỗi hay sai so với bản vẽ, WOTU sửa hoặc làm lại phần bị lỗi, không tính phí.</p><p><strong>Khi cần báo:</strong> bạn chụp ảnh món đồ rồi gọi <strong>0933 774 708</strong> hoặc gửi về <strong>wotu.decor@gmail.com</strong>. Đội kỹ thuật trả lời trong 24h và hẹn lịch xử lý trong 3 đến 7 ngày làm việc.</p>"
     align: left
 
   - id: faq-bh
@@ -63,4 +63,4 @@ blocks:
       - question: "Nếu màu sơn bị bong sau 2 năm thì có bảo hành không?"
         answer: "<p>Bong tróc sơn <em>do lỗi lớp phủ</em> (áp dụng trong 12 tháng đầu) được bảo hành miễn phí. Bong tróc sau 12 tháng do va đập, vệ sinh sai cách, hoặc tiếp xúc hoá chất, ngoài phạm vi bảo hành nhưng WOTU có thể tư vấn sơn lại với chi phí thực tế.</p>"
       - question: "Tôi muốn hoàn tiền thay vì đổi hàng có được không?"
-        answer: "<p>Có, trong trường hợp lỗi sản xuất và WOTU không thể cung cấp sản phẩm thay thế tương đương trong thời gian hợp lý (tối đa 14 ngày). Hoàn tiền theo phương thức thanh toán ban đầu, xử lý trong 5 đến 7 ngày làm việc.</p>"
+        answer: "<p>Được với đồ rời bị lỗi sản xuất, báo trong 7 ngày kể từ ngày giao, khi WOTU không có món tương đương để đổi trong tối đa 14 ngày. Tiền hoàn theo đúng hình thức bạn đã thanh toán, trong 5 đến 7 ngày làm việc. Đồ đặt làm riêng bị lỗi thì WOTU sửa hoặc làm lại.</p>"

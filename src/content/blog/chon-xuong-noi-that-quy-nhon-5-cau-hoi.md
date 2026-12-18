@@ -20,7 +20,7 @@ Nội thất là khoản chi vài chục đến vài trăm triệu, làm xong d�
 
 ### 2. Bảo hành bao lâu, và ghi ở đâu?
 
-Hỏi luôn thời hạn bảo hành nằm ở dòng nào trong hợp đồng. WOTU bảo hành khung gỗ và kết cấu chính **2 năm**, vải và đệm 1 năm, và cho đổi trả nội thất rời trong 7 ngày nếu không ưng. Cả ba mốc này đều ghi trong hợp đồng. Chi tiết ở trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
+Hỏi luôn thời hạn bảo hành nằm ở dòng nào trong hợp đồng. WOTU bảo hành khung gỗ và kết cấu chính **2 năm**, vải và đệm 1 năm, và cho đổi trả nội thất rời trong 7 ngày nếu bị lỗi sản xuất (đồ đặt làm riêng thì không đổi trả, có lỗi thì sửa hoặc làm lại). Cả ba mốc này đều ghi trong hợp đồng. Chi tiết ở trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
 
 ### 3. Tôi ghé xem xưởng thật được không?
 

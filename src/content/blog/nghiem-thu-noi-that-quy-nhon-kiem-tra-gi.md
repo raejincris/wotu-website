@@ -40,7 +40,7 @@ Biên bản cần ghi: ngày bàn giao chính xác (đây là mốc bắt đầu
 
 ### 7. Sau khi ký: bảo hành bắt đầu tính từ đây
 
-Ở WOTU, ngày ký biên bản nghiệm thu là ngày bắt đầu tính **bảo hành 2 năm cho khung gỗ và kết cấu chính, 1 năm cho vải và đệm**. Nếu phát hiện lỗi sản xuất ngay lúc nghiệm thu (nứt, lệch màu, thiếu phụ kiện, sai kích thước so với đơn), bạn có quyền yêu cầu đổi hoặc sửa trong vòng 30 ngày kể từ ngày giao, theo đúng quy trình: chụp ảnh lỗi, báo qua hotline hoặc email, đội kỹ thuật xác nhận trong 24 giờ, hẹn lịch xử lý trong 3 đến 7 ngày làm việc. Các mốc này nên nằm sẵn trong hợp đồng bạn ký từ đầu. Xem đầy đủ tại trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
+Ở WOTU, ngày ký biên bản nghiệm thu là ngày bắt đầu tính **bảo hành 2 năm cho khung gỗ và kết cấu chính, 1 năm cho vải và đệm**. Nếu phát hiện lỗi sản xuất ngay lúc nghiệm thu (nứt, lệch màu, thiếu phụ kiện, sai kích thước so với đơn), bạn chụp ảnh rồi báo ngay qua hotline hoặc email, muộn nhất trong 48 giờ. Đội kỹ thuật xác nhận trong 24 giờ và hẹn lịch xử lý trong 3 đến 7 ngày làm việc. Đồ đặt làm riêng thì WOTU sửa hoặc làm lại phần bị lỗi, không tính phí; đổi trả trong 7 ngày chỉ áp dụng cho đồ rời bị lỗi, như sofa, bàn ăn. Các mốc này nên nằm sẵn trong hợp đồng bạn ký từ đầu. Xem đầy đủ tại trang [Bảo hành & đổi trả](/bao-hanh-doi-tra/).
 
 ### 8. Thanh toán phần còn lại
 
