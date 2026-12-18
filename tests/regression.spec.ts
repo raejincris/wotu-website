@@ -44,6 +44,7 @@ test.describe('1 · Routing — all routes return 200', () => {
     '/studio/projects/nha-anh-phuc-phu-tai',
     '/studio/projects/noi-that-mau-be-quy-nhon',
     '/studio/projects/noi-that-trang-nau-quy-nhon',
+    '/studio/projects/shop-thoi-trang-song-cau',
     '/studio/dich-vu/thiet-ke-noi-that/',
     '/studio/dich-vu/noi-that-chung-cu-quy-nhon/',
     '/studio/dich-vu/thi-cong-noi-that/',
@@ -247,12 +248,13 @@ test.describe('9 · Studio content collections', () => {
     await expect(page.locator('h1').first()).toContainText('đã bàn giao');
   });
 
-  test('/studio/projects/ có link đến 4 dự án', async ({ page }) => {
+  test('/studio/projects/ có link đến 5 dự án', async ({ page }) => {
     await page.goto('/studio/projects/');
     await expect(page.locator('a[href="/studio/projects/can-ho-flc-quy-nhon/"]')).toBeAttached();
     await expect(page.locator('a[href="/studio/projects/can-ho-studio-tms-quy-nhon/"]')).toBeAttached();
     await expect(page.locator('a[href="/studio/projects/nha-anh-phuc-phu-tai/"]')).toBeAttached();
     await expect(page.locator('a[href="/studio/projects/noi-that-mau-be-quy-nhon/"]')).toBeAttached();
+    await expect(page.locator('a[href="/studio/projects/shop-thoi-trang-song-cau/"]')).toBeAttached();
   });
 
   test('dự án bật hidden không lên web: không có trong danh sách, trang riêng trả 404', async ({ page }) => {

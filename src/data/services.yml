@@ -176,7 +176,7 @@ services:
           - h: "Căn hộ cho thuê"
             body: "Khách thuê nhìn ảnh vài giây rồi quyết định, nên đồ phải đồng bộ, dễ lau và chịu được nhiều người dùng. <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn studio TMS</a> làm xong trong 3 tuần. Với nhà cho thuê, xong sớm một tuần là có tiền thuê sớm một tuần."
           - h: "Cửa hàng, văn phòng"
-            body: "Tiến độ bám theo ngày khai trương của bạn. Gần đây WOTU thiết kế và thi công một shop thời trang ở Sông Cầu, hoàn thành tháng 11/2026."
+            body: "Tiến độ bám theo ngày khai trương của bạn. Gần đây WOTU thiết kế và thi công <a href='/studio/projects/shop-thoi-trang-song-cau/'>một shop thời trang ở Sông Cầu</a>, hoàn thành tháng 11/2026."
       - heading: "Ba câu nên hỏi trước khi chọn nơi thi công"
         intro: "Hỏi ba câu này với bất kỳ đơn vị nào ở Quy Nhơn, kể cả WOTU."
         items:

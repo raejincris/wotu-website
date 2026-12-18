@@ -41,6 +41,8 @@ const tomTat = p.cost
   ? (p.duration ? `${p.name} làm trong ${p.duration}, chi phí ${p.cost}.` : `${p.name}: chi phí ${p.cost}.`)
   : '';
 const hoiGiaTopic = `Giống công trình: ${p.name}${p.cost ? ` (${p.cost})` : ''}`;
+// Cửa hàng thì lời dẫn vào form nói về mặt bằng, không nói "nhà bạn".
+const laCuaHang = p.cat === 'Cửa hàng';
 const zalo = `https://zalo.me/${site.hotline.replace(/\s+/g, '')}`;
 const related = [
   ...others.filter((x) => x.data.cat === p.cat),
@@ -161,10 +163,12 @@ const thongSo = ([
       {/* Lời dẫn vào form hỏi giá: chỉ nêu số có trong `cost`/`duration`. */}
       <section class="hm-wrap ctp-hoi" aria-labelledby="hoi-gia-h">
         <div class="hm-card ctp-hoi-in">
-          <h2 id="hoi-gia-h" class="hm-rv">Nhà bạn giống căn này?</h2>
+          <h2 id="hoi-gia-h" class="hm-rv">{laCuaHang ? 'Bạn sắp mở cửa hàng?' : 'Nhà bạn giống căn này?'}</h2>
           <div class="hm-rv">
             {tomTat && <p class="ask-sum">{tomTat}</p>}
-            <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích, hiện trạng và ngân sách nhà bạn, rồi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>
+            {laCuaHang
+              ? <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích mặt bằng, ngày khai trương và ngân sách, rồi báo giá từng dòng.</p>
+              : <p>Để lại tên và số điện thoại, WOTU gọi lại hỏi diện tích, hiện trạng và ngân sách nhà bạn, rồi báo giá từng dòng. Đo tại nhà miễn phí ở Quy Nhơn.</p>}
             <a class="ask-zalo" href={zalo} target="_blank" rel="noopener noreferrer">Gửi ảnh mặt bằng qua Zalo</a>
           </div>
         </div>
