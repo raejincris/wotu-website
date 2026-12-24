@@ -18,8 +18,11 @@ const T0 = 0.25, STEP = 0.06; // giây: từ đầu tiên bắt đầu hiện, m
 <section class="hv" data-hero data-bg="#1B1714" data-dark>
   <div class="hv-pin">
     <div class="hv-box" data-hero-box>
-      <img class="hv-media" src={h.poster} alt={h.posterAlt} width="854" height="640" loading="eager" fetchpriority="high" decoding="async" />
-      <video class="hv-media" data-hero-video data-src={h.video} data-src-m={h.videoM ?? h.video} poster={h.poster} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+      <picture>
+        {h.posterM && <source media="(max-width: 819px)" srcset={h.posterM} width="900" height="1080" />}
+        <img class="hv-media" src={h.poster} alt={h.posterAlt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
+      <video class="hv-media" data-hero-video data-src={h.video} data-src-m={h.videoM ?? h.video} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
       <div class="hv-shade"></div>
     </div>
     <div class="hv-cur" aria-hidden="true"></div>

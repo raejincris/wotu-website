@@ -20,7 +20,7 @@ const CARDS = [
   { t: 'Video flycam trên cùng', f: [
     ['hero.title', 'Tiêu đề lớn', 'text', EM], ['hero.sub', 'Câu dưới tiêu đề', 'area'],
     ['hero.cta1.label', 'Nút 1 (tới công cụ tính)', 'text'], ['hero.cta2.label', 'Nút 2 (tới công trình)', 'text'],
-    ['hero.poster', 'Ảnh hiện trước khi video chạy', 'img'], ['hero.posterAlt', 'Mô tả ảnh đó', 'text'],
+    ['hero.poster', 'Ảnh hiện trước khi video chạy', 'img'], ['hero.posterM', 'Ảnh đó, bản dọc cho điện thoại', 'img'], ['hero.posterAlt', 'Mô tả ảnh đó', 'text'],
   ], lists: [{ p: 'hero.stats', t: 'Con số', f: [['so', 'Số', 'num'], ['hau', 'Chữ ngay sau số (vd "+", " năm")', 'text'], ['label', 'Nhãn dưới số', 'text']] }] },
   { t: 'Dải chữ chạy + câu slogan', f: [['slogan', 'Câu slogan (sáng dần từng từ)', 'area']], strs: [{ p: 'marquee', t: 'Cụm chữ trong dải chạy' }] },
   { t: 'Câu chuyện 5 bước', f: [['story.label', 'Nhãn nhỏ trên số', 'text']],

@@ -24,7 +24,8 @@ import data from '../data/trang-chu.yml';
 ---
 <ShopLayout title="Thiết kế, thi công nội thất trọn gói tại Quy Nhơn | WOTU" description="WOTU thiết kế và thi công nội thất trọn gói tại Quy Nhơn: đo tại nhà, đóng tại xưởng riêng, báo giá từng dòng. Xem công trình thật kèm chi phí." searchType="Trang chủ">
   <Fragment slot="head">
-    <link rel="preload" as="image" href={(data as any).hero.poster} fetchpriority="high" />
+    <link rel="preload" as="image" href={(data as any).hero.poster} media={(data as any).hero.posterM ? '(min-width: 820px)' : undefined} fetchpriority="high" />
+    {(data as any).hero.posterM && <link rel="preload" as="image" href={(data as any).hero.posterM} media="(max-width: 819px)" fetchpriority="high" />}
   </Fragment>
   <Nav />
   <div class="hm-dot" aria-hidden="true"><span>Xem</span></div>
