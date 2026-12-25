@@ -57,7 +57,7 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
   <div class="hm">
     <DauTrang bg="#FBF7F0" title={n.h1} lead={n.gioiThieu}
       crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Sản phẩm', href: '/san-pham/' }, { label: n.ten }]}>
-      <p class="price"><strong>Từ <b class="hm-num">{vnd(n.gia[0].tu)}</b>/{n.gia[0].donVi}</strong> <a class="hm-pill" href="#mau">Xem {mau.length} mẫu đã làm</a></p>
+      <p class="price"><strong>Từ <b class="hm-num">{vnd(n.gia[0].tu)}</b>/{n.gia[0].donVi}</strong> <a class="hm-pill" href="#mau">Xem {mau.length} mẫu đã làm</a>{n.slug === 'tu-bep' && <a class="hm-pill" href="/thu-mau-tu-bep/">Thử màu trên bếp 3D</a>}</p>
     </DauTrang>
 
     <AnchorNav items={neo} label={`Các phần của trang ${tenCau(n.ten)}`} />
