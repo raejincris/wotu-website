@@ -1,0 +1,17 @@
+---
+/** Thử màu tủ áo, giường, ốp tường trên phòng ngủ mẫu 3D của WOTU (26/12/2026). Giá lấy từ nhom.yml, không ghi tay ở đây. */
+import ThuMau from '../components/home/ThuMau.astro';
+import { nhomList, vnd } from '../lib/danh-muc';
+const gia = (slug: string, i = 0) => { const g = nhomList.find((n) => n.slug === slug)!.gia[i]; return `từ ${vnd(g.tu)}/${g.donVi}`; };
+---
+<ThuMau phong="ngu" ten="Thử màu phòng ngủ" cha={{ ten: 'Tủ quần áo', href: '/san-pham/tu-quan-ao/' }}
+  title="Thử màu tủ áo, giường trên phòng ngủ 3D | WOTU Quy Nhơn"
+  description="Xoay phòng ngủ mẫu của WOTU, mở tủ áo, đổi màu tủ, giường, mảng ốp đầu giường và xem lúc lên đèn. Ưng phối màu nào thì gửi luôn để nhận báo giá tại Quy Nhơn."
+  h1="Thử màu phòng ngủ <em>trên phòng mẫu</em>" lead="Mở tủ áo xem bên trong, đổi màu tủ, giường, mảng ốp tường rồi bật đèn ngủ lên xem buổi tối ra sao."
+  h2="Phòng ngủ mẫu này <em>có gì</em>"
+  cot={[
+    { h: 'Kích thước', p: 'Tủ áo dài 2,7 m, sâu 60 cm, cao kịch trần 2,6 m. Giường 1m6 với hai tab hai ngăn kéo. Bàn trang điểm treo tường dài 76 cm. Phòng anh chị rộng hẹp khác thì WOTU chia lại theo số đo thật.' },
+    { h: 'Bên trong tủ áo', p: 'Hai khoang cánh ván: một khoang treo áo dài và để vali, một khoang chia đợt để đồ gấp. Khoang giữa cánh kính khung nhôm, có đèn dưới từng đợt. Bấm vào cánh nào thì cánh đó mở ra.' },
+    { h: 'Giá tham khảo', p: `Tủ áo cánh ván ${gia('tu-quan-ao')}, cánh kính khung nhôm ${gia('tu-quan-ao', 3)}. Giường 1m6 ${gia('giuong')}, tab ${gia('giuong', 2)}, bọc nệm đầu giường ${gia('giuong', 3)}. Ốp phẳng ${gia('op-tuong-vach')}, bàn trang điểm ${gia('ban-trang-diem')}. Chưa gồm nệm nằm, chăn gối, gương và đèn.` },
+  ]}
+  links={[{ t: 'Ước tính giá tủ áo theo kích thước', href: '/san-pham/tu-quan-ao/#uoc-tinh' }, { t: 'Chi phí làm cả phòng ngủ', href: '/combo/#phong-ngu' }]} />

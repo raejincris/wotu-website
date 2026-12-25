@@ -20,6 +20,7 @@ const mauAll = await getMau();
 // Nhóm "Ốp tường và vách" có cả mẫu đầu giường: phòng không phải phòng ngủ thì bỏ mẫu có chữ "giường".
 const hop = (p: (typeof phongData.ds)[number], m: (typeof mauAll)[number]) =>
   p.nhom.includes(m.data.nhom) && m.data.anh !== p.anh && (p.slug === 'phong-ngu' || !/giường/i.test(m.data.ten));
+const THU: Record<string, string> = { bep: '/thu-mau-tu-bep/', 'phong-ngu': '/thu-mau-phong-ngu/', 'phong-khach': '/thu-mau-phong-khach/' };
 const mauCua = (p: (typeof phongData.ds)[number]) =>
   p.nhom.flatMap((s) => mauAll.filter((m) => m.data.nhom === s && hop(p, m)).slice(0, 1))
     .concat(mauAll.filter((m) => hop(p, m)))
@@ -48,7 +49,7 @@ const mauCua = (p: (typeof phongData.ds)[number]) =>
             <h3>Chi phí tăng khi có</h3>
             <p>{p.lamTang}</p>
           </div>
-          <p class="links hm-rv">{p.nhom.map((s) => <a class="hm-pill" href={`/san-pham/${s}/`}>Mẫu {tenCau(ten(s).ten)}</a>)}</p>
+          <p class="links hm-rv">{p.nhom.map((s) => <a class="hm-pill" href={`/san-pham/${s}/`}>Mẫu {tenCau(ten(s).ten)}</a>)}{THU[p.slug] && <a class="hm-pill" href={THU[p.slug]}>Thử màu trên phòng 3D</a>}</p>
           {mauCua(p).length > 0 && (
             <ul class="mau-mini" aria-label={`Mẫu đã làm cho ${tenCau(p.ten)}`}>
               {mauCua(p).map((m) => (

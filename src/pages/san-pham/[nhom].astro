@@ -45,6 +45,9 @@ const schema = {
   offers: n.gia.map((g) => ({ '@type': 'Offer', name: g.loai, priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: g.tu, priceCurrency: 'VND', unitText: g.donVi } })),
 };
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.hoi.map((h) => ({ '@type': 'Question', name: h.q, acceptedAnswer: { '@type': 'Answer', text: h.a } })) };
+// Nhóm nào có trong phòng mẫu 3D thì có nút thử màu.
+const NGU = ['/thu-mau-phong-ngu/', 'Thử màu trên phòng 3D'], KHACH = ['/thu-mau-phong-khach/', 'Thử màu trên phòng 3D'];
+const THU: Record<string, string[]> = { 'tu-bep': ['/thu-mau-tu-bep/', 'Thử màu trên bếp 3D'], 'tu-quan-ao': NGU, giuong: NGU, 'ban-trang-diem': NGU, 'ke-tv': KHACH, 'op-tuong-vach': KHACH };
 const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Trang chủ', '/'], ['Sản phẩm', '/san-pham/'], [n.ten, `/san-pham/${n.slug}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `https://www.wotu.vn${p}` })) };
 ---
 <ShopLayout title={n.metaTitle} description={n.metaDesc} ogImage={new URL(n.anh, Astro.site).href} searchType="Sản phẩm">
@@ -57,7 +60,7 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
   <div class="hm">
     <DauTrang bg="#FBF7F0" title={n.h1} lead={n.gioiThieu}
       crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Sản phẩm', href: '/san-pham/' }, { label: n.ten }]}>
-      <p class="price"><strong>Từ <b class="hm-num">{vnd(n.gia[0].tu)}</b>/{n.gia[0].donVi}</strong> <a class="hm-pill" href="#mau">Xem {mau.length} mẫu đã làm</a>{n.slug === 'tu-bep' && <a class="hm-pill" href="/thu-mau-tu-bep/">Thử màu trên bếp 3D</a>}</p>
+      <p class="price"><strong>Từ <b class="hm-num">{vnd(n.gia[0].tu)}</b>/{n.gia[0].donVi}</strong> <a class="hm-pill" href="#mau">Xem {mau.length} mẫu đã làm</a>{THU[n.slug] && <a class="hm-pill" href={THU[n.slug][0]}>{THU[n.slug][1]}</a>}</p>
     </DauTrang>
 
     <AnchorNav items={neo} label={`Các phần của trang ${tenCau(n.ten)}`} />

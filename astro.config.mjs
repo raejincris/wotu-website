@@ -79,7 +79,7 @@ export default defineConfig({
           { re: /^\/studio\/$/,                    priority: 0.9, changefreq: 'monthly' },
           { re: /^\/san-pham\/$/,                  priority: 0.9, changefreq: 'weekly'  },
           { re: /^\/bao-gia-nhanh\//,              priority: 0.8, changefreq: 'monthly' }, // công cụ báo giá
-          { re: /^\/thu-mau-tu-bep\//,             priority: 0.8, changefreq: 'monthly' }, // thử màu tủ bếp 3D
+          { re: /^\/thu-mau-/,                     priority: 0.8, changefreq: 'monthly' }, // thử màu 3D: bếp, phòng ngủ, phòng khách
           { re: /^\/combo\//,                      priority: 0.8, changefreq: 'monthly' }, // chi phí theo phòng
           { re: /^\/studio\/dich-vu\//,            priority: 0.8, changefreq: 'monthly' }, // service landing (local SEO)
           { re: /^\/san-pham\/.+/,                 priority: 0.8, changefreq: 'weekly'  }, // product detail

@@ -1,34 +1,35 @@
 ---
 /**
- * Bếp mẫu 3D: khách xoay, mở cánh, đổi màu, bật đèn, rồi gửi phối màu sang form (sự kiện `wotu:quote`).
+ * Phòng mẫu 3D (bếp, phòng ngủ, phòng khách): khách xoay, mở cánh, đổi màu, bật đèn, rồi gửi phối màu sang form (sự kiện `wotu:quote`).
  * Lúc mở trang CHỈ có ảnh tĩnh; three.js và ánh sáng nướng sẵn (khoảng 1 MB) tải khi khách bấm nút.
- * Hình: src/lib/bep3d/. Đổi hình hoặc ánh sáng: đọc scripts/bep3d/README.md. PHẢI nằm trong .hm.
+ * Màu và câu chữ từng phòng: src/lib/bep3d/mau.ts. Đổi hình hoặc ánh sáng: đọc scripts/bep3d/README.md. PHẢI nằm trong .hm.
  */
-import { PHAN, PHOI, nhanMa } from '../../lib/bep3d/mau';
-const M0 = PHOI[0].m;
-const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu rửa'], ['lanh', 'Tủ lạnh']];
+import { PHONG, nhanMa, type IdPhong } from '../../lib/bep3d/mau';
+import site from '../../data/site.yml';
+interface Props { phong: IdPhong; }
+const { phong } = Astro.props, P = PHONG[phong], PHAN = P.phan, PHOI = P.phoi, M0 = PHOI[0].m;
 ---
-<section class="bx-sec" id="bep" data-bg="#FBF7F0"><div class="hm-wrap">
-  <div class="bx" data-bx>
+<section class="bx-sec" id="phong-mau" data-bg="#FBF7F0"><div class="hm-wrap">
+  <div class="bx" data-bx={phong} data-bx-dt={site.hotline}>
     <div class="bx-khung" data-bx-khung>
-      <img class="bx-anh" src="/bep3d/anh-dau-v1.webp" srcset="/bep3d/anh-dau-v1-640.webp 640w, /bep3d/anh-dau-v1.webp 1200w" sizes="(max-width: 820px) min(88vw, 40vh), 640px" width="1200" height="1200" alt="Bếp mẫu chữ L của WOTU: tủ dưới vân gỗ sồi, tủ trên trắng kem, đèn hắt dưới tủ, bàn ăn bốn ghế" fetchpriority="high" decoding="sync" />
+      <img class="bx-anh" src={`${P.anh}.webp`} srcset={`${P.anh}-640.webp 640w, ${P.anh}.webp 1200w`} sizes="(max-width: 820px) min(88vw, 40vh), 640px" width="1200" height="1200" alt={P.alt} fetchpriority="high" />
       <div class="bx-canh" data-bx-canh></div>
       <div class="bx-moi" data-bx-moi>
-        <button type="button" class="hm-btn hm-btn-1" data-bx-bat>Xoay thử căn bếp</button>
+        <button type="button" class="hm-btn hm-btn-1" data-bx-bat>{P.bat}</button>
         <p data-bx-tt role="status">Tải khoảng 1 MB</p>
       </div>
-      <p class="bx-meo" data-bx-meo hidden>Kéo để xoay, chạm cánh tủ để mở</p>
+      <p class="bx-meo" data-bx-meo hidden>{P.meo}</p>
       <div class="bx-zoom" data-bx-dk hidden>
         <button type="button" data-bx-zoom="0.8" aria-label="Phóng to">+</button><button type="button" data-bx-zoom="1.25" aria-label="Thu nhỏ">−</button>
       </div>
       <div class="bx-goc" data-bx-dk hidden role="group" aria-label="Góc nhìn">
-        {GOC.map(([k, t], i) => <button type="button" data-bx-goc={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+        {P.goc.map(([k, t], i) => <button type="button" data-bx-goc={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
       </div>
     </div>
 
     <div class="bx-bang hm-panel" data-bx-bang>
       <h2 class="bx-h">Chọn màu</h2>
-      <div class="bx-tab" role="tablist" aria-label="Phần của căn bếp">
+      <div class="bx-tab" role="tablist" aria-label="Phần của căn phòng">
         {PHAN.map((p, i) => <button type="button" role="tab" id={`bx-t-${p.k}`} aria-controls={`bx-p-${p.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-bx-tab={p.k}>{p.ten}</button>)}
       </div>
       {PHAN.map((p, i) => (
@@ -41,19 +42,26 @@ const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu r
       ))}
       <h3 class="bx-h3">Phối sẵn</h3>
       <div class="bx-phoi" role="group" aria-label="Phối màu có sẵn">
-        {PHOI.map((x, i) => { const c = (k: 'duoi' | 'tren' | 'da') => PHAN.find((p) => p.k === k)!.mau.find((m) => m.ma === x.m[k])!.hex;
-          return <button type="button" data-bx-phoi={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true" style={`background:linear-gradient(${c('tren')} 0 42%, ${c('da')} 42% 54%, ${c('duoi')} 54%)`}></i>{x.ten}</button>; })}
+        {PHOI.map((x, i) => { const c = (j: number) => PHAN.find((p) => p.k === P.cham[j])!.mau.find((m) => m.ma === x.m[P.cham[j]])!.hex;
+          return <button type="button" data-bx-phoi={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true" style={`background:linear-gradient(${c(0)} 0 42%, ${c(1)} 42% 54%, ${c(2)} 54%)`}></i>{x.ten}</button>; })}
       </div>
       <div class="bx-nut">
-        <button type="button" class="hm-pill" data-bx-mo aria-pressed="false">Mở hết cánh</button>
+        <button type="button" class="hm-pill" data-bx-mo aria-pressed="false">{P.mo}</button>
         <button type="button" class="hm-pill" data-bx-toi aria-pressed="false">Buổi tối, lên đèn</button>
       </div>
       <button type="button" class="hm-btn hm-btn-1 bx-gui" data-bx-gui>Gửi phối màu này cho WOTU</button>
-      <button type="button" class="bx-chep" data-bx-chep>Chép link phối màu để gửi người nhà</button>
-      <p class="bx-chu">Màu trên màn hình lệch với tấm thật một chút. Trước khi đóng tủ, anh chị xem lại trên mẫu ván và kính thật.</p>
+      <button type="button" class="hm-pill bx-luu" data-bx-luu>Lưu ảnh phối màu</button>
+      <button type="button" class="bx-chep" data-bx-chep>Chép link để người nhà mở xem 3D</button>
+      <p class="bx-chu">{P.luuY}</p>
     </div>
   </div>
-</div></section>
+</div>
+<dialog class="bx-hop" data-bx-hop aria-labelledby="bx-hop-h">
+  <h2 id="bx-hop-h">Ảnh phối màu</h2>
+  <img data-bx-hop-anh alt="" width="1080" height="1350" />
+  <p>Trên điện thoại, nhấn giữ vào ảnh cũng lưu được.</p>
+  <div class="bx-hop-nut"><button type="button" class="hm-btn hm-btn-1" data-bx-hop-gui hidden>Gửi hoặc lưu ảnh</button><a class="hm-btn hm-btn-1" data-bx-hop-tai>Tải ảnh về máy</a><button type="button" class="hm-pill" data-bx-hop-dong>Đóng</button></div>
+</dialog></section>
 
 <style>
   .bx-sec { padding-bottom: var(--hm-sec); }
@@ -82,7 +90,7 @@ const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu r
   .bx-tab { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; padding: 4px; border-radius: 14px; background: rgba(148, 84, 61, .11); }
   .bx-tab button { min-height: 44px; padding: 0 2px; border: 0; border-radius: 11px; background: transparent; color: #2A2520; font: 500 14px/1 var(--hm-font); cursor: pointer; white-space: nowrap; transition: background-color var(--hm-t1); }
   .bx-tab button[aria-selected="true"] { background: #FFFDF9; font-weight: 600; }
-  .bx-mau { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
+  .bx-mau { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
   .bx-mau button { position: relative; aspect-ratio: 1; min-height: 44px; width: 100%; padding: 0; border: 0; border-radius: 12px; background-size: cover; box-shadow: inset 0 0 0 1px rgba(42, 37, 32, .14); cursor: pointer; transition: transform var(--hm-t1) var(--hm-e); }
   .bx-mau button:active { transform: scale(.94); }
   .bx-mau button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hm-soft), 0 0 0 4px #94543D; }
@@ -93,13 +101,18 @@ const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu r
   .bx-phoi i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(42, 37, 32, .16); }
   .bx-nut { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; } .bx-nut .hm-pill { padding: 0 8px; font-size: 14px; white-space: nowrap; }
   .bx-gui { width: 100%; margin-top: auto; } .bx-nut + .bx-gui { margin-top: 18px; }
+  .bx-luu { width: 100%; margin-top: 8px; font-size: 14px; }
+  .bx-hop { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 20px; border: 0; border-radius: 18px; background: #FBF7F0; color: #2A2520; overflow: auto; }
+  .bx-hop::backdrop { background: rgba(20, 16, 12, .72); }
+  :global(.hm) .bx-hop h2 { font-size: 22px; } .bx-hop img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(62dvh, 540px); margin: 14px auto 0; border-radius: 12px; }
+  .bx-hop p { margin-top: 12px !important; font-size: 14px; color: #524A43; text-align: center; } .bx-hop-nut { display: grid; gap: 8px; margin-top: 14px; } .bx-hop-nut > * { width: 100%; justify-content: center; text-align: center; text-decoration: none; } .bx-hop-nut [hidden] { display: none; }
   .bx-chep { min-height: 44px; margin-top: 4px; border: 0; background: transparent; color: #94543D; font: 500 14px/1.3 var(--hm-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .bx-chu { font-size: 14px; line-height: 1.5; color: #524A43; margin-top: 6px !important; }
 
   @media (max-width: 1080px) { .bx { grid-template-columns: minmax(0, 1fr) 330px; } .bx-goc button { padding: 0 11px; } }
   @media (max-width: 820px) {
     .bx { grid-template-columns: 1fr; gap: 12px; }
-    /* Hình dính trên cùng để vừa chọn màu vừa thấy bếp đổi. */
+    /* Hình dính trên cùng để vừa chọn màu vừa thấy phòng đổi. */
     .bx-khung { position: sticky; top: 72px; z-index: 3; height: min(94vw, 46svh); margin-inline: calc(var(--hm-pad) * -1 + 8px); }
     .bx-bang button { scroll-margin: calc(min(94vw, 46svh) + 88px) 0 96px; }
     .bx-bang { padding: 18px 16px; margin-inline: calc(var(--hm-pad) * -1 + 8px); }
@@ -110,32 +123,35 @@ const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu r
 </style>
 
 <script>
-  import { PHAN, PHOI, nhanMa, type Phan, type Chon } from '../../lib/bep3d/mau';
+  import { PHONG, nhanMa, type IdPhong, type Chon } from '../../lib/bep3d/mau';
+  import { dem, demCham, huyCham } from '../../lib/bep3d/dem';
   const el = document.querySelector<HTMLElement>('[data-bx]');
   if (el) {
+    const phong = el.dataset.bx as IdPhong, P = PHONG[phong], PHAN = P.phan, PHOI = P.phoi;
     const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!, $$ = <T extends HTMLElement>(s: string) => [...el.querySelectorAll<T>(s)];
     const khung = $('[data-bx-khung]'), bat = $<HTMLButtonElement>('[data-bx-bat]'), tt = $('[data-bx-tt]'), mo = $('[data-bx-mo]'), toi = $('[data-bx-toi]'), meo = $('[data-bx-meo]');
     const chon: Chon = { ...PHOI[0].m };
-    const tim = (k: Phan, ma: string) => PHAN.find((p) => p.k === k)!.mau.find((m) => m.ma === ma);
+    const tim = (k: string, ma: string) => PHAN.find((p) => p.k === k)!.mau.find((m) => m.ma === ma);
     // Link chia sẻ: #mau=411.101.trang.40
     const tuLink = () => { const v = /^#mau=([\w.]+)$/.exec(location.hash)?.[1].split('.'); if (!v) return false; let co = false; PHAN.forEach((p, i) => { if (v[i] && tim(p.k, v[i])) { chon[p.k] = v[i]; co = true; } }); return co; };
     const link = () => `${location.origin}${location.pathname}#mau=${PHAN.map((p) => chon[p.k]).join('.')}`;
+    const tron = () => Object.fromEntries(PHAN.map((p) => [`mau_${p.k}`, `${tim(p.k, chon[p.k])!.ten} (${chon[p.k]})`]));
     let b: any = null, dang: Promise<void> | null = null;
 
     const ve = () => {
       for (const p of PHAN) { const o = document.getElementById(`bx-p-${p.k}`)!, m = tim(p.k, chon[p.k])!; o.querySelectorAll<HTMLElement>('[data-bx-mau]').forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.bxMau === m.ma))); const t = o.querySelector('[data-bx-ten]')!; t.replaceChildren(Object.assign(document.createElement('b'), { textContent: m.ten }), ' ', Object.assign(document.createElement('span'), { textContent: nhanMa(p.loai, m) })); }
       $$('[data-bx-phoi]').forEach((n, i) => n.setAttribute('aria-pressed', String(PHAN.every((p) => PHOI[i].m[p.k] === chon[p.k]))));
     };
-    const doi = async (m: Partial<Chon>) => { Object.assign(chon, m); ve(); history.replaceState(history.state, '', link()); if (!b) { await chay(); return; } await Promise.all((Object.keys(m) as Phan[]).map((k) => b.datMau(k, tim(k, chon[k])))).catch(() => { tt.textContent = ''; }); };
+    const doi = async (m: Partial<Chon>) => { Object.assign(chon, m); ve(); history.replaceState(history.state, '', link()); if (!b) { await chay(); return; } await Promise.all(Object.keys(m).map((k) => b.datMau(k, tim(k, chon[k])))).catch(() => { tt.textContent = ''; }); };
 
     function chay() {
       return (dang ??= (async () => {
-        bat.disabled = true; bat.textContent = 'Đang dựng bếp'; tt.textContent = 'Đợi vài giây';
+        bat.disabled = true; bat.textContent = P.dang; tt.textContent = 'Đợi vài giây';
         try {
-          const { moBep } = await import('../../lib/bep3d/bep.js'); const luc = JSON.stringify(chon);
-          b = await moBep($('[data-bx-canh]'), { mau: Object.fromEntries(PHAN.map((p) => [p.k, tim(p.k, chon[p.k])])), tien: (x: number) => { tt.textContent = `Đã tải ${Math.round(x * 100)}%`; }, doi: (d: { mo: number }) => { mo.setAttribute('aria-pressed', String(d.mo > 0)); mo.textContent = d.mo > 0 ? 'Đóng hết cánh' : 'Mở hết cánh'; meo.classList.add('is-het'); } });
+          const { moPhong } = await import('../../lib/bep3d/hien.js'); const luc = JSON.stringify(chon);
+          b = await moPhong($('[data-bx-canh]'), { phong, mau: Object.fromEntries(PHAN.map((p) => [p.k, tim(p.k, chon[p.k])])), tien: (x: number) => { tt.textContent = `Đã tải ${Math.round(x * 100)}%`; }, doi: (d: { mo: number }) => { mo.setAttribute('aria-pressed', String(d.mo > 0)); mo.textContent = d.mo > 0 ? P.dong : P.mo; meo.classList.add('is-het'); } });
           if (JSON.stringify(chon) !== luc) PHAN.forEach((p) => b.datMau(p.k, tim(p.k, chon[p.k])));
-          (el as any).bep = b; khung.classList.add('is-chay'); $$('[data-bx-dk]').forEach((n) => { n.hidden = false; }); meo.hidden = false; setTimeout(() => meo.classList.add('is-het'), 9000);
+          dem('mo', { phong }); (el as any).bep = b; khung.classList.add('is-chay'); $$('[data-bx-dk]').forEach((n) => { n.hidden = false; }); meo.hidden = false; setTimeout(() => meo.classList.add('is-het'), 9000);
         } catch (e) {
           console.error(e); dang = null; bat.disabled = false; bat.textContent = 'Thử lại'; tt.textContent = 'Máy chưa mở được hình 3D. Anh chị vẫn chọn màu và gửi cho WOTU được.';
         }
@@ -146,20 +162,42 @@ const GOC = [['tong', 'Toàn cảnh'], ['nau', 'Bếp nấu'], ['rua', 'Chậu r
     const tab = $$<HTMLButtonElement>('[data-bx-tab]'), mau = () => $$<HTMLElement>('.bx-o:not([hidden]) [data-van]').forEach((n) => { if (n.dataset.van) n.style.backgroundImage = `url(/bep3d/van/nho/${n.dataset.van}.webp)`; });
     const chonTab = (i: number, f = false) => { tab.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')!)!.hidden = i !== j; }); if (f) tab[i].focus(); mau(); };
     tab.forEach((t, i) => { t.addEventListener('click', () => chonTab(i)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); chonTab((i + d + tab.length) % tab.length, true); } }); });
-    PHAN.forEach((p) => document.getElementById(`bx-p-${p.k}`)!.querySelectorAll<HTMLElement>('[data-bx-mau]').forEach((n) => n.addEventListener('click', () => doi({ [p.k]: n.dataset.bxMau! }))));
-    $$('[data-bx-phoi]').forEach((n, i) => n.addEventListener('click', () => doi({ ...PHOI[i].m })));
+    PHAN.forEach((p) => document.getElementById(`bx-p-${p.k}`)!.querySelectorAll<HTMLElement>('[data-bx-mau]').forEach((n) => n.addEventListener('click', () => { const m = tim(p.k, n.dataset.bxMau!)!; demCham(p.k, 'mau', { phong, phan: p.ten, mau: m.ten, ma: m.ma }); doi({ [p.k]: m.ma }); })));
+    $$('[data-bx-phoi]').forEach((n, i) => n.addEventListener('click', () => { huyCham(); demCham('phoi', 'phoi', { phong, phoi: PHOI[i].ten }); doi({ ...PHOI[i].m }); }));
     $$('[data-bx-goc]').forEach((n, _, ds) => n.addEventListener('click', () => { ds.forEach((x) => x.setAttribute('aria-pressed', String(x === n))); b?.toi(n.dataset.bxGoc); }));
     $$('[data-bx-zoom]').forEach((n) => n.addEventListener('click', () => b?.phong(+n.dataset.bxZoom!)));
     mo.addEventListener('click', async () => { await chay(); b?.moHet(b.mo === 0); });
-    toi.addEventListener('click', async () => { await chay(); if (!b) return; const v = toi.getAttribute('aria-pressed') !== 'true'; toi.setAttribute('aria-pressed', String(v)); khung.classList.toggle('is-toi', v); b.denToi(v); });
+    toi.addEventListener('click', async () => { await chay(); if (!b) return; const v = toi.getAttribute('aria-pressed') !== 'true'; toi.setAttribute('aria-pressed', String(v)); khung.classList.toggle('is-toi', v); b.denToi(v); if (v) demCham('den', 'den', { phong }); });
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ── lưu ảnh ──
+    const luu = $<HTMLButtonElement>('[data-bx-luu]'), hop = document.querySelector<HTMLDialogElement>('[data-bx-hop]')!, H = <T extends HTMLElement>(s: string) => hop.querySelector<T>(s)!, chuLuu = luu.textContent;
+    luu.addEventListener('click', async () => {
+      luu.disabled = true; luu.textContent = 'Đang tạo ảnh'; let xong = chuLuu;
+      try {
+        await chay(); if (!b) throw new Error('chưa có 3D');
+        const { veAnh } = await import('../../lib/bep3d/luu-anh');
+        const ds = PHAN.map((p) => { const m = tim(p.k, chon[p.k])!; return { phan: p.ten, ten: m.ten, ma: nhanMa(p.loai, m), hex: m.hex, van: m.van }; });
+        const tep = await veAnh({ hinh: b.chup, gan: b.gan, tieuDe: `Phối màu ${P.tieuDe}`, mau: ds, toi: khung.classList.contains('is-toi'), dienThoai: el.dataset.bxDt ?? '' });
+        const ten = `wotu-phoi-mau-${P.duong.replace(/^\/thu-mau-|\/$/g, '')}.jpg`, url = await new Promise<string>((ok, hong) => { const d = new FileReader(); d.onload = () => ok(String(d.result)); d.onerror = hong; d.readAsDataURL(tep); });
+        const f = new File([tep], ten, { type: 'image/jpeg' }), a = H<HTMLImageElement>('[data-bx-hop-anh]'), tai = H<HTMLAnchorElement>('[data-bx-hop-tai]'), gui = H<HTMLButtonElement>('[data-bx-hop-gui]');
+        // Điện thoại có bảng chia sẻ thì mở thẳng Zalo, Ảnh; máy tính thì tải file.
+        const chiaSe = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [f] });
+        a.src = url; a.alt = `${P.tieuDe}: ${ds.map((m) => `${m.phan.toLowerCase()} ${m.ten.toLowerCase()}`).join(', ')}`; tai.href = url; tai.download = ten; tai.hidden = chiaSe; gui.hidden = !chiaSe;
+        gui.onclick = () => { navigator.share({ files: [f], title: `Phối màu ${P.tieuDe} WOTU` }).catch((e) => { if (e?.name !== 'AbortError') { tai.hidden = false; gui.hidden = true; } }); };
+        hop.showModal(); dem('luu_anh', { phong, ...tron() });
+      } catch (e) { console.error(e); xong = 'Máy chưa tạo được ảnh, thử lại'; }
+      luu.disabled = false; luu.textContent = xong;
+    });
+    H('[data-bx-hop-dong]').addEventListener('click', () => hop.close()); hop.addEventListener('click', (e) => { if (e.target === hop) hop.close(); });
+
     $('[data-bx-gui]').addEventListener('click', () => {
-      const ds = PHAN.map((p) => { const m = tim(p.k, chon[p.k])!; return `${p.ten}: ${m.ten}${p.loai === 'da' ? '' : ` (${nhanMa(p.loai, m)})`}`; });
-      document.dispatchEvent(new CustomEvent('wotu:quote', { detail: { topic: `Phối màu tủ bếp từ trang thử màu\n${ds.join('\n')}\n${link()}`, view: `phối màu tủ bếp, ${PHAN.map((p) => tim(p.k, chon[p.k])!.ten.toLowerCase()).join(', ')}` } }));
+      dem('gui', { phong, ...tron() });
+      const ds = PHAN.map((p) => { const m = tim(p.k, chon[p.k])!; return `${p.ten}: ${m.ten}${p.loai === 'da' || p.loai === 'vai' ? '' : ` (${nhanMa(p.loai, m)})`}`; });
+      document.dispatchEvent(new CustomEvent('wotu:quote', { detail: { topic: `Phối màu ${P.tieuDe} từ trang thử màu\n${ds.join('\n')}\n${link()}`, view: `phối màu ${P.tieuDe}, ${PHAN.map((p) => tim(p.k, chon[p.k])!.ten.toLowerCase()).join(', ')}` } }));
       const f = document.getElementById('lien-he'); f?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); f?.querySelector<HTMLElement>('[data-fb-step="0"] legend')?.focus({ preventScroll: true });
     });
-    const chep = $('[data-bx-chep]'), chu = chep.textContent; chep.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link()); chep.textContent = 'Đã chép, dán vào Zalo là được'; } catch { chep.textContent = link(); } setTimeout(() => { chep.textContent = chu; }, 3500); });
+    const chep = $('[data-bx-chep]'), chu = chep.textContent; chep.addEventListener('click', async () => { try { dem('chep_link', { phong, ...tron() }); await navigator.clipboard.writeText(link()); chep.textContent = 'Đã chép, dán vào Zalo là được'; } catch { chep.textContent = link(); } setTimeout(() => { chep.textContent = chu; }, 3500); });
     if (tuLink()) ve();
     ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => mau());
   }

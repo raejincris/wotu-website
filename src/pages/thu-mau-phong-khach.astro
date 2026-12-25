@@ -1,0 +1,17 @@
+---
+/** Thử màu kệ TV, mảng ốp, tủ kệ trên phòng khách mẫu 3D của WOTU (26/12/2026). Giá lấy từ nhom.yml, không ghi tay ở đây. */
+import ThuMau from '../components/home/ThuMau.astro';
+import { nhomList, vnd } from '../lib/danh-muc';
+const gia = (slug: string, i = 0) => { const g = nhomList.find((n) => n.slug === slug)!.gia[i]; return `từ ${vnd(g.tu)}/${g.donVi}`; };
+---
+<ThuMau phong="khach" ten="Thử màu phòng khách" cha={{ ten: 'Kệ TV', href: '/san-pham/ke-tv/' }}
+  title="Thử màu kệ TV, vách ốp trên phòng khách 3D | WOTU Quy Nhơn"
+  description="Xoay phòng khách mẫu của WOTU, đổi màu kệ TV, mảng ốp sau tivi, tủ kệ trang trí và xem lúc lên đèn. Ưng phối màu nào thì gửi luôn để nhận báo giá tại Quy Nhơn."
+  h1="Thử màu phòng khách <em>trên phòng mẫu</em>" lead="Đổi màu kệ TV, mảng ốp sau tivi, tủ kệ trang trí, đặt cạnh màu sofa nhà mình rồi bật đèn lên xem buổi tối ra sao."
+  h2="Phòng khách mẫu này <em>có gì</em>"
+  cot={[
+    { h: 'Kích thước', p: 'Kệ TV treo dài 2,1 m, sâu 40 cm, vừa tivi 65 inch. Mảng ốp sau tivi rộng 2,2 m, cao 2,4 m. Tủ kệ cao kịch trần, rộng 93 cm, sâu 34 cm. Phòng anh chị dài ngắn khác thì WOTU chia lại theo số đo thật.' },
+    { h: 'Từng món', p: 'Kệ TV có bốn ngăn kéo và đèn hắt xuống sàn. Mảng ốp gồm hai tấm phẳng và một dải lam sóng. Tủ kệ trên để hở bày sách, dưới có cánh che đồ. Sofa, bàn trà, rèm và đèn chỉ để minh hoạ.' },
+    { h: 'Giá tham khảo', p: `Kệ TV ${gia('ke-tv')}, ốp phẳng ${gia('op-tuong-vach')}, ốp lam sóng ${gia('op-tuong-vach', 1)}. Tủ kệ trang trí báo giá theo kích thước và số ngăn. Chưa gồm tivi, đèn và đồ rời.` },
+  ]}
+  links={[{ t: 'Ước tính giá kệ TV theo chiều dài', href: '/san-pham/ke-tv/#uoc-tinh' }, { t: 'Chi phí làm cả phòng khách', href: '/combo/#phong-khach' }]} />
