@@ -60,7 +60,7 @@ const { phong } = Astro.props, P = PHONG[phong], PHAN = P.phan, PHOI = P.phoi, M
   <h2 id="bx-hop-h">Ảnh phối màu</h2>
   <img data-bx-hop-anh alt="" width="1080" height="1350" />
   <p>Trên điện thoại, nhấn giữ vào ảnh cũng lưu được.</p>
-  <div class="bx-hop-nut"><button type="button" class="hm-btn hm-btn-1" data-bx-hop-gui hidden>Gửi hoặc lưu ảnh</button><a class="hm-btn hm-btn-1" data-bx-hop-tai>Tải ảnh về máy</a><button type="button" class="hm-pill" data-bx-hop-dong>Đóng</button></div>
+  <div class="bx-hop-nut"><button type="button" class="hm-btn hm-btn-1" data-bx-hop-gui hidden>Gửi hoặc lưu ảnh</button><button type="button" class="hm-btn hm-btn-1" data-bx-hop-tai>Tải ảnh về máy</button><button type="button" class="hm-pill" data-bx-hop-dong>Đóng</button></div>
 </dialog></section>
 
 <style>
@@ -180,10 +180,10 @@ const { phong } = Astro.props, P = PHONG[phong], PHAN = P.phan, PHOI = P.phoi, M
         const ds = PHAN.map((p) => { const m = tim(p.k, chon[p.k])!; return { phan: p.ten, ten: m.ten, ma: nhanMa(p.loai, m), hex: m.hex, van: m.van }; });
         const tep = await veAnh({ hinh: b.chup, gan: b.gan, tieuDe: `Phối màu ${P.tieuDe}`, mau: ds, toi: khung.classList.contains('is-toi'), dienThoai: el.dataset.bxDt ?? '' });
         const ten = `wotu-phoi-mau-${P.duong.replace(/^\/thu-mau-|\/$/g, '')}.jpg`, url = await new Promise<string>((ok, hong) => { const d = new FileReader(); d.onload = () => ok(String(d.result)); d.onerror = hong; d.readAsDataURL(tep); });
-        const f = new File([tep], ten, { type: 'image/jpeg' }), a = H<HTMLImageElement>('[data-bx-hop-anh]'), tai = H<HTMLAnchorElement>('[data-bx-hop-tai]'), gui = H<HTMLButtonElement>('[data-bx-hop-gui]');
+        const f = new File([tep], ten, { type: 'image/jpeg' }), a = H<HTMLImageElement>('[data-bx-hop-anh]'), tai = H<HTMLButtonElement>('[data-bx-hop-tai]'), gui = H<HTMLButtonElement>('[data-bx-hop-gui]');
         // Điện thoại có bảng chia sẻ thì mở thẳng Zalo, Ảnh; máy tính thì tải file.
         const chiaSe = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [f] });
-        a.src = url; a.alt = `${P.tieuDe}: ${ds.map((m) => `${m.phan.toLowerCase()} ${m.ten.toLowerCase()}`).join(', ')}`; tai.href = url; tai.download = ten; tai.hidden = chiaSe; gui.hidden = !chiaSe;
+        a.src = url; a.alt = `${P.tieuDe}: ${ds.map((m) => `${m.phan.toLowerCase()} ${m.ten.toLowerCase()}`).join(', ')}`; tai.onclick = () => { const l = document.createElement('a'); l.href = url; l.download = ten; l.click(); }; tai.hidden = chiaSe; gui.hidden = !chiaSe;
         gui.onclick = () => { navigator.share({ files: [f], title: `Phối màu ${P.tieuDe} WOTU` }).catch((e) => { if (e?.name !== 'AbortError') { tai.hidden = false; gui.hidden = true; } }); };
         hop.showModal(); dem('luu_anh', { phong, ...tron() });
       } catch (e) { console.error(e); xong = 'Máy chưa tạo được ảnh, thử lại'; }

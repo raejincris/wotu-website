@@ -51,7 +51,9 @@ for (const t of TRANG) test.describe(t.u, () => {
     expect(await anh.evaluate(async (i: HTMLImageElement) => { await i.decode(); return [i.naturalWidth, i.naturalHeight]; })).toEqual([1080, 1350]);
     // ảnh phải có hình phòng thật, không phải ô trống: nhiều sắc độ ở giữa ảnh
     expect(await anh.evaluate((i: HTMLImageElement) => { const c = document.createElement('canvas'); c.width = 60; c.height = 60; const x = c.getContext('2d')!; x.drawImage(i, 240, 300, 600, 600, 0, 0, 60, 60); const d = x.getImageData(0, 0, 60, 60).data, s = new Set<number>(); for (let k = 0; k < d.length; k += 4) s.add((d[k] >> 4) * 256 + (d[k + 1] >> 4) * 16 + (d[k + 2] >> 4)); return s.size; })).toBeGreaterThan(40);
-    await expect(hop.locator('[data-bx-hop-tai]')).toHaveAttribute('download', /^wotu-phoi-mau-[a-z-]+\.jpg$/);
+    const tai = hop.locator('[data-bx-hop-tai]');
+    if (await tai.isVisible()) { const [f] = await Promise.all([page.waitForEvent('download'), tai.click()]); expect(f.suggestedFilename()).toMatch(/^wotu-phoi-mau-[a-z-]+\.jpg$/); }
+    else await expect(hop.locator('[data-bx-hop-gui]')).toBeVisible();
     expect(await hop.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
     await hop.locator('[data-bx-hop-dong]').click(); await expect(hop).toBeHidden();
     const sk: [string, Record<string, string>][] = (await page.evaluate(() => (window as any).sk)).filter((s: [string]) => s[0].startsWith('phong3d_'));
