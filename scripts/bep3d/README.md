@@ -18,7 +18,7 @@ Cả ba là phòng mẫu riêng của WOTU, không lấy từ nhà khách nào. 
 | Góc nhìn | `GOC_NHIN` trong file hình của phòng | Không |
 | Độ bóng vật liệu, độ sáng ngày và tối | `src/lib/bep3d/hien.js` | Không |
 
-Trước khi nướng, dò xem cánh mở ra có vướng tường, đèn, tab không: `node scripts/bep3d/soat-canh.mjs ngu`.
+Trước khi nướng, dò xem cánh mở ra có vướng tường, đèn, tab không: `node scripts/bep3d/soat-canh.mjs ngu`. Đồ rời (ghế, đèn, bình) thì chụp cận từ ba bốn phía trước khi nướng, nhìn từ xa không thấy lỗi.
 
 Nướng lại (chạy CPU, khoảng 10 tới 25 phút với 300 tia tuỳ máy bận; thử nhanh thì 20 tia, khoảng 1 phút). Tên phòng: `canh` (bếp), `ngu`, `khach`.
 

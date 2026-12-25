@@ -64,7 +64,7 @@ export const PHONG: Record<IdPhong, Phong> = {
   },
   khach: {
     duong: '/thu-mau-phong-khach/', ten: 'Phòng khách', cham: ['op', 'sofa', 'ke'], goc: [['tong', 'Toàn cảnh'], ['tv', 'Kệ TV'], ['ke', 'Tủ kệ'], ['sofa', 'Sofa']],
-    anh: '/bep3d/khach/anh-dau-v1', alt: 'Phòng khách mẫu của WOTU: kệ TV treo vân óc chó, mảng ốp vân sồi có lam sóng, tủ kệ trang trí kịch trần, sofa góc màu kem',
+    anh: '/bep3d/khach/anh-dau-v2', alt: 'Phòng khách mẫu của WOTU: kệ TV treo vân óc chó, mảng ốp vân sồi có lam sóng, tủ kệ trang trí kịch trần, sofa góc màu kem',
     bat: 'Xoay thử phòng khách', dang: 'Đang dựng phòng', mo: 'Mở hết tủ', dong: 'Đóng hết tủ', meo: 'Kéo để xoay, chạm cánh tủ, ngăn kéo để mở', tieuDe: 'phòng khách',
     luuY: 'Màu trên màn hình lệch với tấm thật một chút, màu vải chỉ để minh hoạ. Trước khi đóng tủ, anh chị xem lại trên mẫu ván thật.',
     phan: [

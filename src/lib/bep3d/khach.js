@@ -19,7 +19,7 @@ export function dung() {
   // ───── MẢNG ỐP SAU TIVI: ba tấm phẳng + lam sóng, hộp trần có đèn hắt ─────
   hop(V.T(Z0, Z1, 0, OY, 0.0005, 0.004), 'tayNam', { bo_mat: [1], net: 10 });
   for (let i = 0, w = (ZL - Z0) / 2; i < 2; i++) hop(V.T(Z0 + i * w + (i ? 0.0025 : 0), Z0 + (i + 1) * w - 0.0025, 0, OY, 0.004, 0.022), 'op', { van: 1, bo: 0.0012, bo_mat: [1, 3], net: 66 });
-  { const n = 20, b = (Z1 - ZL) / n, g = new T.CylinderGeometry(b / 2 - 0.0012, b / 2 - 0.0012, OY, 7, 40, true, 0, Math.PI); g.scale(1.1, 1, 1); for (let i = 0; i < n; i++) dinh(g, 'op', { x: 0.012, y: OY / 2, z: ZL + b * (i + 0.5) }); hop(V.T(ZL, Z1, 0, OY, 0.004, 0.0125), 'op', { bo_mat: [1, 3], net: 40, van: 1 }); }
+  { const n = 11, b = (Z1 - ZL) / n, g = new T.CylinderGeometry(b / 2 - 0.0012, b / 2 - 0.0012, OY, 7, 40, true, 0, Math.PI); g.scale(1.1, 1, 1); for (let i = 0; i < n; i++) dinh(g, 'op', { x: 0.012, y: OY / 2, z: ZL + b * (i + 0.5) }); hop(V.T(ZL, Z1, 0, OY, 0.004, 0.0125), 'op', { bo_mat: [1, 3], net: 40, van: 1 }); }
   hop(V.T(Z0, Z1 + 0.05, OY + 0.02, CAO, 0, 0.14), 'tuong', { bo_mat: [1], net: 60 }); hop(V.T(Z0 + 0.05, Z1 - 0.03, OY + 0.012, OY + 0.0195, 0.088, 0.102), 'led');
 
   // ───── KỆ TV TREO: dài 2,12, bốn hộc, đèn hắt sàn ─────
@@ -68,10 +68,18 @@ export function dung() {
   { const x = 1.5, z = 2.36, y = 0.36, r = 0.42; tien([[0.001, 0], [r - 0.02, 0], [r - 0.004, 0.006], [r, 0.018], [r, 0.03], [r - 0.006, 0.04], [r - 0.02, 0.044], [0.001, 0.044]], 'goDam', { x, y: y - 0.044, z }, 84); for (let i = 0; i < 3; i++) { const g = i * 2.094 + 0.5; dinh(new T.CylinderGeometry(0.062, 0.062, y - 0.056, 30, 8), 'goDam', { x: x + Math.cos(g) * 0.24, y: 0.013 + (y - 0.056) / 2, z: z + Math.sin(g) * 0.24 }); }
     hop([x - 0.27, x - 0.03, y, y + 0.024, z + 0.02, z + 0.2], 'suTrang', { bo: 0.002 }); hop([x - 0.255, x - 0.045, y + 0.024, y + 0.044, z + 0.03, z + 0.185], 'vaiDat', { bo: 0.002 }); tien([[0.001, 0], [0.04, 0], [0.072, 0.03], [0.078, 0.05], [0.073, 0.05], [0.066, 0.032], [0.036, 0.008], [0.001, 0.008]], 'suXam', { x: x - 0.15, y: y + 0.044, z: z + 0.11 }, 44);
     tien(binhBau, 'suTrang', { x: x + 0.14, y, z: z - 0.13, s: 0.95 }, 48); canhHoa(x + 0.14, y + 0.2, z - 0.13, 18, 0.27, 0.16, 'hoa'); }
-  { const q = { x: 1.28, z: 3.17, ry: 2.55 }, G = (g, vl) => dinh(g, vl, q), c = (a, b, r0 = 0.013, r1 = 0.016) => G(chanGhe(a, b, r0, r1), 'goDam'); // mặt ghế nhìn về +z của riêng nó
-    for (const s of [-1, 1]) { c([s * 0.3, 0.012, 0.32], [s * 0.3, 0.53, 0.24]); c([s * 0.3, 0.012, -0.4], [s * 0.3, 0.55, -0.2]); c([s * 0.3, 0.535, 0.3], [s * 0.3, 0.55, -0.26], 0.017, 0.017); c([s * 0.27, 0.27, 0.26], [s * 0.27, 0.2, -0.3]); c([s * 0.27, 0.2, -0.24], [s * 0.27, 0.76, -0.44]); }
-    c([-0.3, 0.27, 0.262], [0.3, 0.27, 0.262]); c([-0.3, 0.21, -0.26], [0.3, 0.21, -0.26]); c([-0.27, 0.74, -0.432], [0.27, 0.74, -0.432]);
-    { const g = nem(0.54, 0.13, 0.58, 0.05, { phong: 0.018 }); g.rotateX(-0.12); g.translate(0, 0.27, 0.02); G(g, 'vaiKem'); } { const g = nem(0.54, 0.13, 0.52, 0.05, { phong: 0.018 }); g.translate(0, 0, 0.26); g.rotateX(-1.22 - Math.PI * 0); g.rotateY(Math.PI); g.translate(0, 0, 0); g.rotateY(Math.PI); g.translate(0, 0.35, -0.31); G(g, 'vaiKem'); } }
+  { // Ghế đơn khung gỗ, mặt ghế nhìn về +z của riêng nó. Mặt ngồi dốc 0,12 rad, lưng ngả NG rad; nệm lưng tì lên nệm ngồi và áp sát khung lưng.
+    const q = { x: 1.28, z: 3.17, ry: 2.55 }, G = (g, vl) => dinh(g, vl, q), c = (a, b, r = 0.014, r1 = r) => G(chanGhe(a, b, r, r1), 'goDam');
+    const NG = 0.363, ray = (z) => 0.2664 + 0.12 * z, L0 = [ray(-0.215), -0.215], lung = (s, n = 0) => [L0[0] + s * Math.cos(NG) + n * Math.sin(NG), L0[1] - s * Math.sin(NG) + n * Math.cos(NG)];
+    for (const s of [-1, 1]) {
+      c([s * 0.325, 0.012, 0.31], [s * 0.325, 0.552, 0.27], 0.017, 0.013); c([s * 0.325, 0.012, -0.4], [s * 0.325, 0.546, -0.27], 0.017, 0.013); // chân
+      { const g = nem(0.058, 0.024, 0.69, 0.011, { phong: 0, o: 0.05 }); g.rotateX(-0.02); g.translate(s * 0.325, 0.546, -0.012); G(g, 'goDam'); } // tay vịn
+      c([s * 0.296, ray(0.3), 0.3], [s * 0.296, ray(-0.345), -0.345]); c([s * 0.296, ...lung(0)], [s * 0.296, ...lung(0.612)], 0.013, 0.015); // thanh hông, trụ lưng
+    }
+    for (const z of [0.285, 0.1, -0.08, -0.25]) c([-0.31, ray(z), z], [0.31, ray(z), z], z === 0.285 ? 0.0145 : 0.011);
+    for (const d of [0.3, 0.45, 0.6]) c([-0.306, ...lung(d)], [0.306, ...lung(d)], d === 0.6 ? 0.0145 : 0.01);
+    { const g = nem(0.55, 0.12, 0.56, 0.045, { phong: 0.016 }); g.rotateX(-0.12); g.translate(0, ray(0.02) + 0.0145, 0.02); G(g, 'vaiKem'); }
+    { const g = nem(0.55, 0.115, 0.5, 0.045, { phong: 0.016 }); g.rotateX(Math.PI / 2 - NG); g.translate(0, ...lung(0.13 + 0.25, 0.0145)); G(g, 'vaiKem'); } }
   { const { x, y, z } = DC; tien([[0.001, 0], [0.13, 0], [0.132, 0.006], [0.128, 0.014], [0.02, 0.02], [0.001, 0.02]], 'tayNam', { x, z }, 44); dinh(new T.CylinderGeometry(0.009, 0.009, y + 0.06, 12, 30), 'tayNam', { x, y: (y + 0.06) / 2, z }); tien([[0.165, 0], [0.167, 0], [0.135, 0.23], [0.133, 0.23], [0.165, 0]], 'chupVai', { x, y, z }, 56); dinh(new T.SphereGeometry(0.035, 18, 12), 'bong', { x, y: y + 0.11, z }); }
   cay(0.36, 3.42);
   for (const b of K.dong) if (b.kieu === 'canh') b.goc = 1.5;

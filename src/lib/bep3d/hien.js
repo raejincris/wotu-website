@@ -13,7 +13,7 @@ const GOC = '/bep3d/';
 const PHONG = {
   bep: { tai: () => import('./canh.js'), noi: '', ban: 'v1', nhan: 'Bếp mẫu WOTU ba chiều. Kéo để xoay, chạm vào cánh tủ để mở. Phím mũi tên để xoay.' },
   ngu: { tai: () => import('./ngu.js'), noi: 'ngu/', ban: 'v1', nhan: 'Phòng ngủ mẫu WOTU ba chiều. Kéo để xoay, chạm vào cánh tủ, ngăn kéo để mở. Phím mũi tên để xoay.' },
-  khach: { tai: () => import('./khach.js'), noi: 'khach/', ban: 'v1', nhan: 'Phòng khách mẫu WOTU ba chiều. Kéo để xoay, chạm vào cánh tủ, ngăn kéo để mở. Phím mũi tên để xoay.' },
+  khach: { tai: () => import('./khach.js'), noi: 'khach/', ban: 'v2', nhan: 'Phòng khách mẫu WOTU ba chiều. Kéo để xoay, chạm vào cánh tủ, ngăn kéo để mở. Phím mũi tên để xoay.' },
 };
 /** Vật liệu: độ nhám, kim loại, độ phản chiếu. */
 const VL = {
