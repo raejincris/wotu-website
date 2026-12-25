@@ -14,5 +14,5 @@ Nướng lại (chạy CPU, khoảng 10 phút với 300 tia; thử nhanh thì 12
     node scripts/bep3d/nuong.mjs <thư mục tạm>/k.raw 300 12
     node scripts/bep3d/goi.mjs <thư mục tạm>/k.raw v2
 
-Xong thì đổi `BAN` trong `bep.js` thành `v2`, xoá ảnh `v1`, chụp lại ảnh tĩnh `public/bep3d/anh-dau-*.webp` (chụp ở góc `tong`, khung vuông 1200, nền trong suốt).
+Xong thì đổi `BAN` trong `bep.js` thành `v2`, xoá ảnh `v1`, chụp lại ảnh tĩnh `public/bep3d/anh-dau-*.webp` (bản 1200 và bản 640 cho điện thoại; chụp ở góc `tong`, khung vuông 1200, nền trong suốt).
 `goi.mjs` báo lỗi nếu hình đã sửa mà chưa nướng lại.
