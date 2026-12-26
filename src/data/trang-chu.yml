@@ -7,11 +7,11 @@ hero:
   sub: WOTU đo tại nhà, đóng tại xưởng riêng ở Hoa Lư rồi lắp hoàn thiện. Báo giá từng dòng trước khi ký.
   cta1: { label: Tính chi phí nhà mình, href: "#tinh-chi-phi" }
   cta2: { label: Xem công trình, href: "#cong-trinh" }
-  video: /media/flycam-dau-trang-moi.mp4
-  videoM: /media/flycam-dau-trang-moi-m.mp4   # bản nhỏ cho điện thoại
-  poster: /media/flycam-dau-trang-moi.webp
-  posterM: /media/flycam-dau-trang-moi-m.webp
-  posterAlt: Toà nhà WOTU ở Hoa Lư, Quy Nhơn nhìn từ flycam
+  video: /media/tu-mot-tam-van.mp4
+  videoM: /media/tu-mot-tam-van-m.mp4   # bản nhỏ cho điện thoại
+  poster: /media/tu-mot-tam-van.webp
+  posterM: /media/tu-mot-tam-van-m.webp
+  posterAlt: Phòng ngủ dựng 3D với tủ áo, kệ trang trí, vách lam gỗ và giường đã lắp xong
   stats:
     - { so: 500, hau: "+", label: tổ ấm đã hoàn thiện }
     - { so: 2022, tu: 2000, label: bắt đầu làm nghề }

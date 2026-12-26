@@ -17,7 +17,7 @@ const EM = 'Dùng &lt;em&gt;…&lt;/em&gt; cho chữ nghiêng màu đất.';
 
 /** [đường dẫn, nhãn, kiểu (text|area|num|img), gợi ý] */
 const CARDS = [
-  { t: 'Video flycam trên cùng', f: [
+  { t: 'Video trên cùng', f: [
     ['hero.title', 'Tiêu đề lớn', 'text', EM], ['hero.sub', 'Câu dưới tiêu đề', 'area'],
     ['hero.cta1.label', 'Nút 1 (tới công cụ tính)', 'text'], ['hero.cta2.label', 'Nút 2 (tới công trình)', 'text'],
     ['hero.poster', 'Ảnh hiện trước khi video chạy', 'img'], ['hero.posterM', 'Ảnh đó, bản dọc cho điện thoại', 'img'], ['hero.posterAlt', 'Mô tả ảnh đó', 'text'],
