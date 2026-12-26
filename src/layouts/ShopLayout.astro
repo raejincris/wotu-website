@@ -108,10 +108,15 @@ const shopAccentCss = [
     <slot name="head" />
 
     <!-- Preload critical woff2 (VN + Latin) — self-hosted, không CDN, không blocking. -->
-    <link rel="preload" href="/fonts/bevietnam-400-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bevietnam-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bevietnam-500-vn.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bevietnam-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Điện thoại tải bản -dt nhẹ bằng nửa; điều kiện media phải khớp fonts-bvp.css. */}
+    <link rel="preload" href="/fonts/bevietnam-400-vn.woff2" as="font" type="font/woff2" media="not all and (pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-400-latin.woff2" as="font" type="font/woff2" media="not all and (pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-vn.woff2" as="font" type="font/woff2" media="not all and (pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-latin.woff2" as="font" type="font/woff2" media="not all and (pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-400-vn-dt.woff2" as="font" type="font/woff2" media="(pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-400-latin-dt.woff2" as="font" type="font/woff2" media="(pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-vn-dt.woff2" as="font" type="font/woff2" media="(pointer: coarse)" crossorigin />
+    <link rel="preload" href="/fonts/bevietnam-500-latin-dt.woff2" as="font" type="font/woff2" media="(pointer: coarse)" crossorigin />
     {shopAccentCss && <style set:html={`body.shop{${shopAccentCss}}`} />}
   </head>
   <body class="shop" data-shop-density={shopDensity}>
