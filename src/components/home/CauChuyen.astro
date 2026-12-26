@@ -98,6 +98,8 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
     /* Tranh cắt giấy: không cắt mép, hiện dần tại chỗ. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img.is-tran img { clip-path: none; }
     :global(.hm-js) .cc:not(.is-flat) .cc-step .cc-img.is-tran { background: none; }
+    /* 5 ảnh chồng một chỗ nên trình duyệt tải cả 5 (hơn 220 KB) ngay lúc mở trang. Ảnh bước 2 đến 5 chờ khách cuộn gần tới (.is-gan). */
+    :global(.hm-js) .cc:not(.is-flat):not(.is-gan) .cc-step:not(:first-child) .cc-img img { display: none; }
     /* Các bước nằm chồng một ô: bước đang xem lên trên, không thì khung kem bước sau che ảnh. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on { z-index: 2; }
     :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran img {
@@ -132,6 +134,9 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
     const sec = document.querySelector<HTMLElement>('[data-story]');
     if (!sec) return;
     if (reduced) { sec.classList.add('is-flat'); return; }
+    // Còn cách khoảng một màn thì cho tải ảnh các bước sau.
+    const gan = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { sec.classList.add('is-gan'); gan.disconnect(); } }, { rootMargin: '100% 0px' });
+    gan.observe(sec);
     const steps = [...sec.querySelectorAll<HTMLElement>('[data-step]')];
     const bar = sec.querySelector<HTMLElement>('[data-bar]');
     const n = steps.length;

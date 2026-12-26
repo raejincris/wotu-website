@@ -8,6 +8,8 @@
 //    màn hình là trái với cam kết trên. Muốn bật thì phải sửa /bao-mat/ + xin đồng ý.
 // Mã dự án (phc_…) là mã CÔNG KHAI theo thiết kế của PostHog. Rỗng/sai dạng = tắt hẳn.
 // Vùng 'us'|'eu' phải khớp vùng đã chọn lúc tạo tài khoản; CSP đã mở cho cả hai.
+// Chờ trang tải xong + máy rảnh mới nạp (26/12/2026): array.js 118 KB và một lượt xếp lại trang, nạp sớm thì
+// tranh chỗ với màn hình đầu. Khách thoát trước khi trang tải xong thì không được đếm.
 // Đoạn nhúng chép nguyên văn từ posthog.com/docs/libraries/js (13/12/2026).
 import site from '../data/site.yml';
 
@@ -26,8 +28,14 @@ const snippet = '!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
 {key && (
   <script is:inline set:html={`
     if (location.search.indexOf('cms=1') < 0) {
-      ${snippet}
-      posthog.init(${JSON.stringify(key)}, ${JSON.stringify(config)});
+      (function () {
+        var chay = function () {
+          ${snippet}
+          posthog.init(${JSON.stringify(key)}, ${JSON.stringify(config)});
+        };
+        var cho = function () { 'requestIdleCallback' in window ? requestIdleCallback(chay, { timeout: 3000 }) : setTimeout(chay, 1200); };
+        if (document.readyState === 'complete') cho(); else addEventListener('load', cho, { once: true });
+      })();
     }
   `} />
 )}
