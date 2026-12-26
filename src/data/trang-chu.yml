@@ -34,13 +34,21 @@ soSanh:
   truoc: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-3d-tu-ao.webp, nhan: Bản vẽ 3D, alt: "Phối cảnh 3D tủ áo và bàn làm việc" }
   sau: { anh: /uploads/projects/noi-that-trang-nau-quy-nhon-that-tu-ao.webp, nhan: Nhà thật, alt: "Tủ áo và bàn làm việc thật sau khi lắp xong" }
 bayQua:
-  # Đoạn văn phòng đã cắt bỏ thùng rác, túi đồ, bàn máy tính bừa dây (16/12/2026). Đoạn bay qua xưởng chờ anh Cris quay flycam lại (xưởng dọn gọn), có clip thì thay video + thêm chú thích.
-  video: /media/van-phong-cuon-net.mp4
-  poster: /media/van-phong-cuon-net.webp
-  posterAlt: Văn phòng WOTU với tường mẫu ván
+  # Phim dựng 3D văn phòng (anh Cris duyệt 26/12/2026), mã dựng ở D:/AI/van-phong-3d (lam_phim_cuoi.sh). Bản quay thật chuyển sang trang Về WOTU.
+  # tu, den: chú thích hiện từ phần trăm nào tới phần trăm nào của đoạn cuộn, canh theo cảnh trong phim. Đổi phim thì canh lại.
+  video: /media/van-phong-3d.mp4
+  videoM: /media/van-phong-3d-m.mp4
+  poster: /media/van-phong-3d.webp
+  posterM: /media/van-phong-3d-m.webp
+  posterTinh: /media/van-phong-3d-tinh.webp
+  posterAlt: Hình dựng 3D văn phòng WOTU ở Quy Nhơn, có bàn họp dài, bếp mẫu và tường mẫu ván
+  ghiChu: Hình dựng 3D theo văn phòng thật
   caps:
-    - { t: "Cuộn để <em>ghé văn phòng WOTU</em>", d: "Lô 17-18 Hoa Lư, Quy Nhơn. Mở cửa thứ 2 đến thứ 7." }
-    - { t: "Mẫu ván, bảng màu <em>treo kín tường</em>", d: "Sờ tận tay mẫu ván và màu cánh trước khi chốt bản vẽ." }
+    - { t: "Bắt đầu từ <em>một bản vẽ</em>", d: "Cuộn để ghé văn phòng WOTU, Lô 17-18 Hoa Lư, Quy Nhơn.", tu: 0, den: 29 }
+    - { t: "Ngồi xuống <em>xem bản vẽ cùng nhau</em>", d: "Bàn họp dài 2m4, cả nhà cùng ngồi được.", tu: 31, den: 42 }
+    - { t: "Bếp mẫu <em>mở ra, sờ thử</em>", d: "Kéo ngăn, mở cánh tại chỗ, xem bên trong tủ làm thế nào.", tu: 44, den: 60 }
+    - { t: "Mẫu ván, bảng màu <em>kín cả tường</em>", d: "Sờ tận tay mẫu ván và màu cánh trước khi chốt bản vẽ.", tu: 62, den: 74 }
+    - { t: "Hẹn gặp anh chị <em>ở WOTU</em>", d: "Mở cửa thứ 2 đến thứ 7.", tu: 92, den: 100 }
 tinh:
   heading: Nhà mình <em>hết bao nhiêu?</em>
   desc: Chọn phòng cần làm và mức đầu tư. Con số tính từ những phòng WOTU đã báo giá cho khách năm 2026.

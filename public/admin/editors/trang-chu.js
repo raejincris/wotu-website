@@ -30,7 +30,7 @@ const CARDS = [
     ['soSanh.truoc.anh', 'Ảnh bản vẽ 3D', 'img', 'Hai ảnh phải cùng góc chụp và cùng tỉ lệ khung.'], ['soSanh.truoc.nhan', 'Nhãn ảnh 3D', 'text'], ['soSanh.truoc.alt', 'Mô tả ảnh 3D', 'text'],
     ['soSanh.sau.anh', 'Ảnh nhà thật', 'img'], ['soSanh.sau.nhan', 'Nhãn ảnh thật', 'text'], ['soSanh.sau.alt', 'Mô tả ảnh thật', 'text'],
   ] },
-  { t: 'Bay qua theo tay cuộn', f: [['bayQua.posterAlt', 'Mô tả ảnh chờ video', 'text']],
+  { t: 'Bay qua theo tay cuộn', f: [['bayQua.posterAlt', 'Mô tả ảnh chờ video', 'text'], ['bayQua.ghiChu', 'Dòng nhỏ góc phải', 'text']],
     lists: [{ p: 'bayQua.caps', t: 'Chú thích', f: [['t', 'Tiêu đề', 'text', EM], ['d', 'Một câu', 'text']] }] },
   { t: 'Tính chi phí', note: 'Giá theo phòng lấy từ bảng giá chung (nhom.yml → phong), không sửa ở đây.', f: [
     ['tinh.heading', 'Tiêu đề', 'text', EM], ['tinh.desc', 'Mô tả', 'area'], ['tinh.gui', 'Chữ trên nút gửi', 'text'], ['tinh.luuY', 'Lưu ý dưới nút', 'area'],

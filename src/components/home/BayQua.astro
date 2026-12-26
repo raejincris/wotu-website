@@ -1,31 +1,39 @@
 ---
 /**
  * BayQua — video tua theo cuộn (khối 6 của trang chủ mới).
- * Khối cao (1.2 + số chú thích) màn, bên trong ghim một màn: cuộn tới đâu video tua tới đó,
- * chú thích đổi lần lượt (ngưỡng chia đều theo số chú thích trong trang-chu.yml → bayQua.caps).
- * Không JS / giảm chuyển động / ?cms=1: không ghim, hiện poster + mọi chú thích xếp dọc.
+ * Khối cao (1.2 + số chú thích) màn, bên trong ghim một màn: cuộn tới đâu video tua tới đó.
+ * Chú thích hiện theo tu/den (phần trăm đoạn cuộn) trong trang-chu.yml → bayQua.caps; thiếu thì chia đều.
+ * Ảnh chờ là <picture> nằm dưới video (khổ dọc dùng ảnh và video riêng, máy bật giảm chuyển động thấy ảnh phòng thật
+ * thay cho bản vẽ). Không JS / giảm chuyển động / ?cms=1: không ghim, hiện ảnh chờ + mọi chú thích xếp dọc.
  */
 import data from '../../data/trang-chu.yml';
 const d = (data as any).bayQua;
-const caps: { t: string; d: string }[] = d.caps ?? [];
+const caps: { t: string; d: string; tu?: number; den?: number }[] = d.caps ?? [];
+const n = caps.length;
 ---
-<section class="bq" data-bayqua data-bg="#14110E" data-dark style={`--bq-n:${caps.length}`}>
+<section class="bq" data-bayqua data-bg="#14110E" data-dark style={`--bq-n:${n}`}>
   <div class="bq-stk">
+    <picture>
+      {d.posterTinh && <source media="(prefers-reduced-motion: reduce)" srcset={d.posterTinh} />}
+      {d.posterM && <source media="(max-aspect-ratio: 1/1)" srcset={d.posterM} />}
+      <img class="bq-v" src={d.poster} alt={d.posterAlt} width="1600" height="900" loading="lazy" decoding="async" />
+    </picture>
     <video
       class="bq-v"
       data-src={d.video}
-      poster={d.poster}
+      data-src-m={d.videoM ?? d.video}
       preload="none"
       muted
       playsinline
       disablepictureinpicture
       tabindex="-1"
-      aria-label={d.posterAlt}
+      aria-hidden="true"
     ></video>
     <div class="bq-sh" aria-hidden="true"></div>
+    {d.ghiChu && <p class="bq-note">{d.ghiChu}</p>}
     <div class="bq-caps hm-wrap">
       {caps.map((c, i) => (
-        <div class:list={['bq-cap', { on: i === 0 }]}>
+        <div class:list={['bq-cap', { on: i === 0 }]} data-tu={c.tu ?? (i / n) * 100} data-den={c.den ?? ((i + 1) / n) * 100}>
           <h2 set:html={c.t} />
           <p>{c.d}</p>
         </div>
@@ -38,8 +46,9 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
   /* Mặc định = bản tĩnh: một khung cao một màn, poster phủ kín, chú thích xếp dọc ở đáy. */
   .bq { background: #14110E; color: #fff; }
   .bq-stk { position: relative; min-height: var(--hm-vh); overflow: hidden; display: flex; align-items: flex-end; }
-  .bq-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; pointer-events: none; }
-  .bq-sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 14, .1) 45%, rgba(20, 17, 14, .8)); }
+  .bq-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .bq-note { position: absolute; z-index: 1; right: max(20px, 4vw); top: 92px; font-size: 13px; color: rgba(255, 255, 255, .85); text-shadow: 0 0 6px rgba(20, 17, 14, .9); }
+  .bq-sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 14, .05) 45%, rgba(20, 17, 14, .86)); }
   .bq-caps { position: relative; width: 100%; display: grid; gap: 32px; padding-block: calc(var(--hm-vh) * .3) clamp(40px, calc(var(--hm-vh) * .09), 96px); }
   .bq-cap :global(h2) { color: #fff; }
   .bq-cap :global(em) { color: #E9B79F; }
@@ -64,7 +73,7 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
     if (!sec) return;
     if (reduced) { sec.classList.add('bq-static'); return; }
     const v = sec.querySelector<HTMLVideoElement>('video');
-    const caps = [...sec.querySelectorAll<HTMLElement>('.bq-cap')];
+    const caps = [...sec.querySelectorAll<HTMLElement>('.bq-cap')].map((el) => ({ el, tu: +el.dataset.tu! / 100, den: +el.dataset.den! / 100 }));
     if (!v) return;
     v.muted = true;
     v.playsInline = true;
@@ -72,7 +81,7 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
 
     let q = 0;          // tiến độ cuộn 0→1
     let hasMeta = v.readyState >= 1;
-    let lastCap = -1;
+    let lastCap = 0; // HTML đã bật sẵn chú thích đầu
 
     /* Tua tới đúng chỗ. Đang tua dở thì chờ `seeked` rồi gọi lại, không dồn lệnh. */
     const seek = () => {
@@ -96,7 +105,7 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
       v.preload = 'auto';
-      void taiVideo(v, v.dataset.src ?? '');
+      void taiVideo(v, (matchMedia('(max-aspect-ratio: 1/1)').matches ? v.dataset.srcM : v.dataset.src) ?? '');
     }, { rootMargin: '200% 0px' });
     io.observe(sec);
 
@@ -105,9 +114,9 @@ const caps: { t: string; d: string }[] = d.caps ?? [];
       if (r.bottom < -vh || r.top > vh * 2) return;
       q = progress(sec, Math.max(520, Math.min(vh, 1000)));
       seek();
-      const n = caps.length;
-      const c = Math.min(n - 1, Math.floor(q * n));
-      if (c !== lastCap) { lastCap = c; caps.forEach((el, i) => el.classList.toggle('on', i === c)); }
+      // Giữa hai chú thích có quãng trống (lúc ván bay) thì không hiện chữ nào.
+      const c = caps.findIndex((x) => q >= x.tu && q <= x.den);
+      if (c !== lastCap) { lastCap = c; caps.forEach((x, i) => x.el.classList.toggle('on', i === c)); }
     });
   });
 </script>

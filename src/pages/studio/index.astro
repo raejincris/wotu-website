@@ -14,6 +14,7 @@ import Footer from '../../components/shop/Footer.astro';
 import FormBuoc from '../../components/home/FormBuoc.astro';
 import TheCongTrinh from '../../components/trang-con/cong-trinh/TheCongTrinh.astro';
 import BlockRenderer from '../../components/shop/blocks/BlockRenderer.astro';
+import VanPhongThat from '../../components/trang-con/VanPhongThat.astro';
 import home from '../../data/home.yml';
 import { resolveLayout } from '../../lib/section-layout';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
@@ -120,6 +121,7 @@ const XUONG = '/uploads/xuong/wotu-xuong-tho.webp';
           <div class="hm-im vw-about-im" style={uploadBg(XUONG) || undefined}>
             <img src={XUONG} srcset={uploadSrcset(XUONG)} sizes="(max-width: 1240px) 92vw, 1144px" alt="Thợ WOTU làm việc tại xưởng" loading="lazy" decoding="async" />
           </div>
+          {H.about.vanPhong?.video && <VanPhongThat {...H.about.vanPhong} />}
         </div>
       </section>
 

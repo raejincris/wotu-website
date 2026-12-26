@@ -111,6 +111,8 @@ export async function init({ token, showToast, setLoading }) {
       ${textarea('about_heading', 'Tiêu đề', about.heading, 2, 'Cho phép &lt;em&gt; và &lt;br/&gt;', 'about.heading')}
       ${textarea('about_body', 'Đoạn văn', about.body, 4, '', 'about.body')}
       ${field('about_cta', 'Nút CTA', about.ctaLabel)}
+      ${field('about_vp_heading', 'Phim văn phòng: tiêu đề', about.vanPhong?.heading, 'Cho phép &lt;em&gt;')}
+      ${textarea('about_vp_desc', 'Phim văn phòng: mô tả', about.vanPhong?.desc, 3)}
     </div>
     <div class="form-card">
       <p class="form-card-title">Số liệu (stats)</p>
@@ -244,6 +246,7 @@ export async function init({ token, showToast, setLoading }) {
         heading: g('about_heading'),
         body: g('about_body'),
         ctaLabel: g('about_cta'),
+        vanPhong: { ...(about.vanPhong || {}), heading: g('about_vp_heading'), desc: g('about_vp_desc') },
         stats: repStats.collect((f, orig) => ({ ...orig, n: f.n.trim(), l: f.l.trim() })),
       };
       obj.contact = {

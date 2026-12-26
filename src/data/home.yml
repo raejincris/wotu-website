@@ -117,6 +117,13 @@ about:
       l: Năm WOTU bắt đầu tại Quy Nhơn
     - n: 2 năm
       l: Bảo hành phần khung
+  vanPhong:
+    heading: Văn phòng <em>quay thật</em>
+    desc: Đoạn phim 6 giây quay tại văn phòng, Lô 17-18 Hoa Lư, Quy Nhơn. Mở cửa thứ 2 đến thứ 7, anh chị ghé xem mẫu ván và bếp mẫu.
+    nut: Xem đoạn phim
+    video: /media/van-phong-cuon-net.mp4
+    poster: /media/van-phong-cuon-net.webp
+    posterAlt: Văn phòng WOTU với bàn họp, sofa và tường mẫu ván
 quote:
   number: /06
   label: Lời kể của khách

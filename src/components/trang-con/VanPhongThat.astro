@@ -1,0 +1,45 @@
+---
+/**
+ * VanPhongThat: đoạn phim quay thật văn phòng ở trang Về WOTU (chuyển từ trang chủ sang 26/12/2026).
+ * Bấm mới tải (3,7 MB), nạp qua taiVideo() vì Cloudflare không trả file từng khúc. Không JS thì chỉ hiện ảnh.
+ */
+interface Props { heading: string; desc: string; nut: string; video: string; poster: string; posterAlt: string }
+const { heading, desc, nut, video, poster, posterAlt } = Astro.props;
+---
+<div class="vp" data-vp>
+  <div class="vp-txt">
+    <h3 class="hm-rv" set:html={heading} />
+    <p class="hm-rv">{desc}</p>
+    <button type="button" class="hm-btn hm-btn-1 vp-nut" data-vp-nut hidden>{nut}</button>
+  </div>
+  <div class="hm-im vp-im">
+    <img src={poster} alt={posterAlt} width="1440" height="1080" loading="lazy" decoding="async" />
+    <video data-src={video} preload="none" muted playsinline controls hidden aria-label={posterAlt}></video>
+  </div>
+</div>
+
+<style>
+  .vp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(40px, 5vw, 72px); }
+  .vp h3 { font-size: clamp(28px, 3.2vw, 44px); }
+  .vp-txt p { margin-top: 16px; max-width: 42ch; color: var(--hm-ink2); }
+  .vp-nut { margin-top: 24px; }
+  .vp-nut[hidden], .vp-im video[hidden] { display: none; }
+  .vp-im { position: relative; aspect-ratio: 4 / 3; }
+  .vp-im video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 820px) { .vp { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { taiVideo } from '../../lib/tai-video';
+  document.querySelectorAll<HTMLElement>('[data-vp]').forEach((o) => {
+    const nut = o.querySelector<HTMLButtonElement>('[data-vp-nut]')!, v = o.querySelector<HTMLVideoElement>('video')!;
+    nut.hidden = false;
+    nut.addEventListener('click', async () => {
+      if (!v.src) { nut.disabled = true; await taiVideo(v, v.dataset.src ?? ''); nut.disabled = false; }
+      v.hidden = false;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+      v.scrollIntoView({ block: 'nearest' });
+    });
+  });
+</script>
