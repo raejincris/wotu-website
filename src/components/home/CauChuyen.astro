@@ -12,7 +12,7 @@ import data from '../../data/trang-chu.yml';
 import { uploadSrcset, uploadBg } from '../../lib/upload-srcset';
 
 const story = data.story;
-// tran: ảnh PNG nền trong suốt (sa bàn) đứng thẳng trên nền khối, không có khung.
+// tran: ảnh nền trong suốt (tranh cắt giấy) đứng thẳng trên nền khối, không có khung. Cả 5 ảnh cắt cùng một khuôn.
 const steps: { t: string; d: string; anh: string; alt: string; tran?: boolean }[] = story.steps;
 const so = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -53,13 +53,12 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
   .cc-step { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
   .cc-img { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--hm-soft); }
   .cc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Sa bàn không khung: ảnh trong suốt đứng thẳng trên nền khối, rộng hơn cột một chút. */
+  /* Tranh cắt giấy: ô khoét vào nền trang, rộng hơn cột một chút. Không thêm bóng đổ, có bóng là mất cảm giác khoét. */
   .cc { overflow-x: clip; }
   .cc-img.is-tran { position: relative; overflow: visible; background: none; border-radius: 0; }
   .cc-img.is-tran img {
     position: absolute; left: 50%; top: 50%; translate: -50% -50%;
     width: 118%; height: auto; max-height: 100%; object-fit: contain;
-    filter: drop-shadow(0 18px 24px rgba(60, 40, 25, .16));
   }
   .cc-n { font: italic 500 clamp(84px, 11vw, 160px)/.9 var(--hm-num); font-variant-numeric: lining-nums; color: var(--hm-acc); }
   .cc-txt h3 { font-size: clamp(26px, 2.8vw, 38px); margin-top: 8px; }
@@ -96,16 +95,17 @@ const so = (i: number) => String(i + 1).padStart(2, '0');
       transition: clip-path var(--hm-t3) var(--hm-e), transform 1.5s var(--hm-e);
     }
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img img { clip-path: inset(0); transform: none; }
-    /* Sa bàn: không cắt, không thì bóng đổ đứt ngang ở mép ảnh, nhìn thành cái khung. */
+    /* Tranh cắt giấy: không cắt mép, hiện dần tại chỗ. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-seen .cc-img.is-tran img { clip-path: none; }
     :global(.hm-js) .cc:not(.is-flat) .cc-step .cc-img.is-tran { background: none; }
     /* Các bước nằm chồng một ô: bước đang xem lên trên, không thì khung kem bước sau che ảnh. */
     :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on { z-index: 2; }
     :global(.hm-js) .cc:not(.is-flat) .cc-img.is-tran img {
-      clip-path: none; opacity: 0; transform: translateY(90px) scale(.92);
-      transition: opacity var(--hm-t2) var(--hm-e), transform 1.2s var(--hm-e);
+      clip-path: none; opacity: 0; transform: none;
+      /* Ô khoét đứng yên, chỉ cảnh bên trong đổi: ảnh cũ nằm dưới, đợi ảnh mới hiện xong mới tắt. */
+      transition: opacity 0s linear var(--hm-t2);
     }
-    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on .cc-img.is-tran img { opacity: 1; transform: none; }
+    :global(.hm-js) .cc:not(.is-flat) .cc-step.is-on .cc-img.is-tran img { opacity: 1; transition: opacity var(--hm-t2) var(--hm-e); }
     :global(.hm-js) .cc:not(.is-flat) .cc-txt {
       grid-column: 2; grid-row: 3; min-height: 300px;
       opacity: 0; transform: translateY(70px); pointer-events: none;
