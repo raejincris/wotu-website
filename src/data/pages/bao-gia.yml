@@ -35,7 +35,7 @@ blocks:
         caption: "Căn hộ FLC Sea Tower: ~285 triệu"
       - image: "/uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp"
         alt: "Căn hộ studio TMS Quy Nhơn, góc bàn ăn và khu ngủ chung một không gian"
-        caption: "Căn studio TMS: 80 đến 100 triệu"
+        caption: "Căn studio TMS: 80 đến 100 triệu, giá năm 2022"
 
   - id: quy-trinh
     type: features
@@ -71,7 +71,7 @@ blocks:
       - question: "Giá trong báo giá có phát sinh khi thi công không?"
         answer: "<p>Báo giá chi tiết theo từng hạng mục và chốt trong hợp đồng. Phát sinh chỉ xảy ra khi <em>bạn</em> đổi yêu cầu giữa chừng, và mọi thay đổi đều được báo giá bổ sung bằng văn bản trước khi làm, không có chuyện nghiệm thu xong mới xuất hiện con số lạ.</p>"
       - question: "Làm nội thất trọn căn ở Quy Nhơn khoảng bao nhiêu tiền?"
-        answer: "<p>Mức tham khảo từ giá thật: <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>căn studio TMS</a> khoảng <strong>80 đến 100 triệu</strong>; căn hộ làm toàn bộ như <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a> khoảng <strong>285 triệu</strong>. Con số chính xác cho căn của bạn: sau buổi đo đạc miễn phí. Muốn biết một gói trọn thật sự phải gồm những hạng mục nào trước khi so giá, đọc bài <a href='/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/'>nội thất trọn gói Quy Nhơn gồm những gì</a>.</p>"
+        answer: "<p>Mức tham khảo từ giá thật: <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>căn studio TMS</a> khoảng <strong>80 đến 100 triệu</strong> (giá năm 2022); căn hộ làm toàn bộ như <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a> khoảng <strong>285 triệu</strong>. Con số chính xác cho căn của bạn: sau buổi đo đạc miễn phí. Muốn biết một gói trọn thật sự phải gồm những hạng mục nào trước khi so giá, đọc bài <a href='/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/'>nội thất trọn gói Quy Nhơn gồm những gì</a>.</p>"
 
   - id: cta
     type: bannerCta

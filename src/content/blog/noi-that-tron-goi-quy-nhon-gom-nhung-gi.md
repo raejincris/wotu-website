@@ -28,7 +28,7 @@ Vấn đề của hai chữ "trọn gói" là mỗi nơi hiểu một kiểu. C�
 
 Chi phí trọn gói phụ thuộc diện tích, vật liệu và số hạng mục, nên không ai báo giá chính xác qua điện thoại được. Nhưng ba công trình WOTU đã làm cho bạn ba mốc để ước lượng:
 
-Căn hộ studio 35 đến 40m² khai thác cho thuê, full nội thất, 3 tuần, khoảng **80 đến 100 triệu**. Xem [căn studio TMS Quy Nhơn](/studio/projects/can-ho-studio-tms-quy-nhon/).
+Căn hộ studio 35 đến 40m² khai thác cho thuê, full nội thất, 3 tuần, khoảng **80 đến 100 triệu** (giá năm 2022). Xem [căn studio TMS Quy Nhơn](/studio/projects/can-ho-studio-tms-quy-nhon/).
 
 Căn hộ 2 phòng ngủ thiết kế riêng phong cách Indochine, đóng đồ tại xưởng, 1 tháng, khoảng **285 triệu**. Xem [căn hộ FLC Sea Tower](/studio/projects/can-ho-flc-quy-nhon/).
 

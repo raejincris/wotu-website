@@ -147,10 +147,10 @@ services:
         - { item: "Một phòng ngủ hoặc phòng khách", price: "18 đến 33 triệu", basis: "2 đơn" }
         - { item: "Nhà ở, làm từng phần", price: "16 đến 146 triệu", basis: "7 nhà" }
         - { item: "Căn hộ chung cư", price: "73 đến 115 triệu", basis: "3 căn ở Ecolife và Lamer 2" }
-        - { item: "Căn studio 35 đến 40m², full nội thất", price: "80 đến 100 triệu", basis: "<a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn hộ studio TMS</a>" }
+        - { item: "Căn studio 35 đến 40m², full nội thất", price: "80 đến 100 triệu, giá năm 2022", basis: "<a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>Căn hộ studio TMS</a>" }
         - { item: "Căn hộ 2 phòng ngủ, thiết kế riêng", price: "~285 triệu", basis: "<a href='/studio/projects/can-ho-flc-quy-nhon/'>Căn hộ FLC Sea Tower</a>" }
         - { item: "Nhà phố, full nội thất", price: "~380 triệu", basis: "<a href='/studio/projects/nha-anh-phuc-phu-tai/'>Nhà anh Phúc, Phú Tài</a>" }
-      note: "Cùng một diện tích, chi phí chênh nhau chủ yếu ở ba chỗ: lớp phủ bề mặt, ngũ kim, và số hạng mục phải làm tại nhà như ốp đá hay vách kịch trần. Căn studio TMS tính ra khoảng 2 đến 2,9 triệu mỗi mét vuông sàn, nhưng đừng lấy con số đó nhân với nhà mình. Gửi kích thước hoặc vài tấm ảnh phòng qua <a href='tel:0933774708'>0933 774 708</a>, chúng tôi nói cho bạn biết nhà mình nằm ở khoảng nào."
+      note: "Cùng một diện tích, chi phí chênh nhau chủ yếu ở ba chỗ: lớp phủ bề mặt, ngũ kim, và số hạng mục phải làm tại nhà như ốp đá hay vách kịch trần. Căn studio TMS tính ra khoảng 2 đến 2,9 triệu mỗi mét vuông sàn, theo giá năm 2022, nhưng đừng lấy con số đó nhân với nhà mình. Gửi kích thước hoặc vài tấm ảnh phòng qua <a href='tel:0933774708'>0933 774 708</a>, chúng tôi nói cho bạn biết nhà mình nằm ở khoảng nào."
     pricingTitle: "Đơn giá khởi điểm từng hạng mục"
     pricing:
       - { item: "Tủ quần áo", price: "từ 1.950.000đ", unit: "mét vuông" }
@@ -193,7 +193,7 @@ services:
       - { t: "Lắp và nghiệm thu", time: "3 tuần đến 1 tháng cho cả căn", d: "Món nào xong trước lắp trước, nên phần này chạy song song với xưởng. Kiểm từng món cùng bạn rồi mới ký biên bản." }
     faq:
       - q: "Thi công nội thất ở Quy Nhơn giá bao nhiêu?"
-        a: "Theo các công trình WOTU đã bàn giao, một bộ tủ áo thường 7 đến 17 triệu, một căn bếp cỡ vừa 14 đến 33 triệu, căn studio full nội thất 80 đến 100 triệu, căn hộ 2 phòng ngủ thiết kế riêng khoảng 285 triệu và nhà phố full nội thất khoảng 380 triệu. Giá cuối phụ thuộc diện tích, vật liệu và số hạng mục."
+        a: "Theo các công trình WOTU đã bàn giao, một bộ tủ áo thường 7 đến 17 triệu, một căn bếp cỡ vừa 14 đến 33 triệu, căn studio full nội thất 80 đến 100 triệu (giá năm 2022), căn hộ 2 phòng ngủ thiết kế riêng khoảng 285 triệu và nhà phố full nội thất khoảng 380 triệu. Giá cuối phụ thuộc diện tích, vật liệu và số hạng mục."
       - q: "Thi công nội thất một căn hộ mất bao lâu?"
         a: "Thường 4 đến 8 tuần kể từ khi chốt bản vẽ, gồm cả thời gian đóng đồ tại xưởng. Tính từ cuộc gọi đầu tiên đến ngày dọn vào ở, bạn nên dự trù 6 đến 10 tuần."
       - q: "Chỉ làm một phòng hoặc một món thì có nhận không?"
@@ -391,7 +391,7 @@ services:
         - { item: "Nhơn Phú, chỉ làm bếp và rèm", price: "~18 triệu", basis: "Tủ bếp dưới, mặt đá và bồn rửa gần 13 triệu, rèm hơn 5 triệu" }
         - { item: "Ecolife, trọng tâm là phòng khách", price: "~73 triệu", basis: "Phòng khách 52 triệu, bếp 12 triệu, tủ áo và bàn học 8 triệu" }
         - { item: "Lamer 2, làm hai phòng ngủ và phòng khách", price: "~80 triệu", basis: "Hai phòng ngủ 48 triệu, phòng khách 24 triệu, khung tủ lạnh và tủ cao ở bếp gần 7 triệu" }
-        - { item: "Studio TMS 35 đến 40m², đủ nội thất", price: "80 đến 100 triệu", basis: "Cả căn, xem <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>công trình căn studio TMS</a>" }
+        - { item: "Studio TMS 35 đến 40m², đủ nội thất", price: "80 đến 100 triệu, giá năm 2022", basis: "Cả căn, xem <a href='/studio/projects/can-ho-studio-tms-quy-nhon/'>công trình căn studio TMS</a>" }
         - { item: "Lamer 2, trọng tâm là bếp", price: "~115 triệu", basis: "Tủ bếp, đá và thiết bị bếp 73 triệu, phòng khách 20 triệu, còn lại là tủ áo, tủ lavabo và lưới bảo vệ" }
         - { item: "FLC Sea Tower, hai phòng ngủ, thiết kế riêng", price: "~285 triệu", basis: "Cả căn phong cách Indochine, xem <a href='/studio/projects/can-ho-flc-quy-nhon/'>công trình FLC Sea Tower</a>" }
       note: "Nhìn hai căn Lamer 2 sẽ thấy rõ: căn 80 triệu gần như không làm bếp, căn 115 triệu thì riêng bếp và thiết bị đã 73 triệu. Trước khi hỏi giá cả căn, hãy xem chủ đầu tư bàn giao sẵn những gì ở bếp. Gửi mặt bằng hoặc vài tấm ảnh qua <a href='tel:0933774708'>0933 774 708</a> để biết căn của bạn gần với trường hợp nào."
@@ -422,7 +422,7 @@ services:
       - { t: "Lắp và bàn giao", d: "Lắp trong giờ toà nhà cho phép, dọn sạch, kiểm từng món cùng bạn rồi ký biên bản nghiệm thu." }
     faq:
       - q: "Làm nội thất chung cư ở Quy Nhơn hết bao nhiêu tiền?"
-        a: "Theo các căn WOTU đã bàn giao, căn làm gần đủ đồ thường hết 73 đến 115 triệu, căn studio đủ nội thất 80 đến 100 triệu, căn hai phòng ngủ thiết kế riêng tại FLC Sea Tower khoảng 285 triệu. Chỉ làm bếp và rèm thì khoảng 18 triệu."
+        a: "Theo các căn WOTU đã bàn giao, căn làm gần đủ đồ thường hết 73 đến 115 triệu, căn studio đủ nội thất 80 đến 100 triệu (giá năm 2022), căn hai phòng ngủ thiết kế riêng tại FLC Sea Tower khoảng 285 triệu. Chỉ làm bếp và rèm thì khoảng 18 triệu."
       - q: "Làm nội thất căn hộ mất bao lâu?"
         a: "Hai căn gần đây ở Lamer 2 và Ecolife đều mất khoảng 7 tuần từ lúc nhận việc tới lúc bàn giao. Riêng phần đóng đồ tại xưởng mất 20 đến 30 ngày. Căn studio TMS thi công trong 3 tuần."
       - q: "WOTU đã làm ở những chung cư nào tại Quy Nhơn?"

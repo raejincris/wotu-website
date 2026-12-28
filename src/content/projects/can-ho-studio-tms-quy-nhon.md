@@ -2,15 +2,15 @@
 name: "Căn hộ studio TMS"
 metaTitle: "Nội thất căn hộ studio TMS Quy Nhơn 35 đến 40m², thi công 3 tuần | WOTU"
 id: "017"
-loc: "TMS Quy Nhơn · 2026"
+loc: "TMS Quy Nhơn · 2022"
 cat: "Căn hộ"
-year: 2026
+year: 2022
 tone: deep
 ratio: "3/4"
 order: 1
 duration: "3 tuần"
-cost: "80 đến 100 triệu"
-excerpt: "Full nội thất cho căn studio 35 đến 40m² khai thác cho thuê: vân gỗ sáng, kính ốp xanh đậm, thi công 3 tuần, chi phí ~80 đến 100 triệu."
+cost: "80 đến 100 triệu, giá năm 2022"
+excerpt: "Full nội thất cho căn studio 35 đến 40m² khai thác cho thuê: vân gỗ sáng, kính ốp xanh đậm, thi công 3 tuần, chi phí ~80 đến 100 triệu, giá năm 2022."
 photo: "/uploads/projects/can-ho-studio-tms-quy-nhon-tong-the-goc-an.webp"
 photoDetail: "/uploads/projects/can-ho-studio-tms-quy-nhon-ban-an-tron.webp"
 photoAlt: "Căn hộ studio TMS Quy Nhơn, góc bàn ăn tròn và giường trong cùng một không gian mở"
@@ -47,6 +47,6 @@ Khách thuê thường xem ảnh rồi mới quyết, nên cả căn chỉ dùng
 
 Hai giường dùng chung một cái táp ở giữa. Phía gần ban công thì làm bàn trang điểm treo tường có ngăn kéo, thay luôn cho cái táp thứ hai.
 
-Từ thiết kế, đóng đồ tại xưởng Hoa Lư tới lắp xong hết **3 tuần**, chi phí khoảng **80 đến 100 triệu** cho full nội thất. Với nhà cho thuê, xong sớm tuần nào là có khách sớm tuần đó.
+Từ thiết kế, đóng đồ tại xưởng Hoa Lư tới lắp xong hết **3 tuần**, chi phí khoảng **80 đến 100 triệu** cho full nội thất, giá năm 2022. Với nhà cho thuê, xong sớm tuần nào là có khách sớm tuần đó.
 
 Bạn có căn hộ nhỏ ở Quy Nhơn cần làm nội thất, để ở hay cho thuê đều được, [WOTU Studio](/studio/) tới đo và gửi báo giá chi tiết trong 24 giờ. Quy trình và thời gian từng bước có ở trang [thi công nội thất tại Quy Nhơn](/studio/dich-vu/thi-cong-noi-that/). Các căn hộ khác đã làm, kèm chi phí từng căn: [nội thất chung cư Quy Nhơn](/studio/dich-vu/noi-that-chung-cu-quy-nhon/).

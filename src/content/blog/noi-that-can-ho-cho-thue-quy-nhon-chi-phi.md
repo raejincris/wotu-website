@@ -10,7 +10,7 @@ photo: "/uploads/blog/noi-that-can-ho-cho-thue-quy-nhon-chi-phi.webp"
 photoAlt: "Căn hộ cho thuê tại Quy Nhơn được WOTU làm full nội thất, khu ngủ mở ra ban công"
 ---
 
-Với căn hộ cho thuê ở Quy Nhơn, mức đầu tư nội thất hợp lý thường rơi vào ba khung: **làm từng phần** cho căn đã ở được, chỉ bổ sung món thiếu; **80 đến 100 triệu** cho một căn studio full nội thất đo đóng riêng; và **từ vài trăm triệu** cho căn hộ nghỉ dưỡng cao cấp thiết kế trọn gói. Chọn mức nào thì tuỳ khách thuê của bạn là ai.
+Với căn hộ cho thuê ở Quy Nhơn, mức đầu tư nội thất hợp lý thường rơi vào ba khung: **làm từng phần** cho căn đã ở được, chỉ bổ sung món thiếu; **80 đến 100 triệu** (giá năm 2022) cho một căn studio full nội thất đo đóng riêng; và **từ vài trăm triệu** cho căn hộ nghỉ dưỡng cao cấp thiết kế trọn gói. Chọn mức nào thì tuỳ khách thuê của bạn là ai.
 
 Làm nhà cho thuê thì tính khác nhà mình ở. Đồ rẻ quá thì hỏng sau vài lượt khách, phải thay hoài. Còn căn cho thuê bình dân mà sắm đồ sang quá thì giá thuê không bù lại được.
 
@@ -18,7 +18,7 @@ Làm nhà cho thuê thì tính khác nhà mình ở. Đồ rẻ quá thì hỏng
 
 **Làm từng phần, theo món.** Nếu bạn cho thuê dài hạn phân khúc phổ thông và căn đã có bếp hoặc giường, chỉ cần đóng phần còn thiếu. Tủ áo từ **1.950.000đ/m²**, giường 1m6 từ **4.500.000đ**, kệ TV từ **1.650.000đ** mỗi mét dài, chưa gồm VAT. Đóng cùng một màu ván để lên hình đăng tin cho đồng bộ. Xem [mẫu và giá từng món](/san-pham/), hoặc [khoảng chi phí theo phòng](/combo/) nếu muốn làm trọn một phòng.
 
-**Full nội thất đo đóng riêng, 80 đến 100 triệu.** Khi căn hộ có kích thước "khó" (studio hẹp, trần lệch, cần tủ kịch trần tận dụng từng centimet) thì đồ mua sẵn không vừa, phải đo đóng riêng. Đây là khoảng WOTU vừa hoàn thiện cho một [căn studio cho thuê tại TMS Quy Nhơn](/studio/projects/can-ho-studio-tms-quy-nhon/): full nội thất cho 35 đến 40m², làm trong 3 tuần. So với những căn khác WOTU đã làm ở Lamer 2 và Ecolife, xem trang [nội thất chung cư Quy Nhơn](/studio/dich-vu/noi-that-chung-cu-quy-nhon/). Mức này hợp căn cho thuê tầm trung, nơi khách để ý chi tiết hoàn thiện chứ không chỉ "có đồ để dùng".
+**Full nội thất đo đóng riêng, 80 đến 100 triệu, giá năm 2022.** Khi căn hộ có kích thước "khó" (studio hẹp, trần lệch, cần tủ kịch trần tận dụng từng centimet) thì đồ mua sẵn không vừa, phải đo đóng riêng. Đây là khoảng WOTU làm năm 2022 cho một [căn studio cho thuê tại TMS Quy Nhơn](/studio/projects/can-ho-studio-tms-quy-nhon/): full nội thất cho 35 đến 40m², làm trong 3 tuần. So với những căn khác WOTU đã làm ở Lamer 2 và Ecolife, xem trang [nội thất chung cư Quy Nhơn](/studio/dich-vu/noi-that-chung-cu-quy-nhon/). Mức này hợp căn cho thuê tầm trung, nơi khách để ý chi tiết hoàn thiện chứ không chỉ "có đồ để dùng".
 
 **Căn hộ nghỉ dưỡng cao cấp, thiết kế trọn gói.** Với căn cho thuê ngắn ngày phân khúc cao (view biển, Sea Tower, khách du lịch trả giá theo trải nghiệm), nội thất là thứ khách chụp ảnh và quyết định đặt phòng. WOTU từng làm trọn gói phong cách Indochine cho một [căn 2 phòng ngủ cho thuê tại FLC Sea Tower Quy Nhơn](/studio/projects/can-ho-flc-quy-nhon/): thiết kế, thi công và đồ gỗ đóng tại xưởng, hoàn thiện trong một tháng, tổng khoảng 285 triệu. Ở phân khúc này, căn thiết kế riêng dễ được nhớ hơn giữa những căn cùng toà. Nếu bạn đang cân nhắc hướng này, xem trước [nội thất trọn gói Quy Nhơn](/studio/blog/noi-that-tron-goi-quy-nhon-gom-nhung-gi/) gồm những hạng mục nào để biết mình đang trả tiền cho cái gì.
 
