@@ -40,7 +40,7 @@ Cánh mở bản lề rẻ hơn, kín khít hơn khi đóng, nhưng cần khoả
 
 ### Ẩm biển ăn tủ quần áo khác tủ bếp thế nào
 
-Tủ bếp đối mặt nước trực tiếp, tủ quần áo đối mặt độ ẩm không khí kéo dài. Nghe nhẹ hơn nhưng thực ra âm thầm hơn: quần áo giữ ẩm trong sợi vải, tủ đóng kín không thông gió, nên bên trong tủ quần áo thường ẩm hơn cả căn phòng nó đứng. Ván công nghiệp dùng cho tủ quần áo ở WOTU vẫn là loại chống ẩm, dán cạnh kín đủ bốn cạnh kể cả cạnh trong vách ngăn, đúng nguyên tắc chúng tôi áp cho mọi hệ tủ đóng theo nhà, viết chi tiết hơn ở bài [tủ bếp Quy Nhơn nên chọn gỗ gì cho nhà gần biển](/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/). Với tủ quần áo, có thêm một mẹo nhỏ ít người làm: **để hé cửa tủ vài phân mỗi vài ngày**, hoặc dùng thanh thông hơi ở đáy tủ, để hơi ẩm không đọng lại một chỗ suốt nhiều tháng liền.
+Tủ bếp đối mặt nước trực tiếp, tủ quần áo đối mặt độ ẩm không khí kéo dài. Nghe nhẹ hơn nhưng thực ra âm thầm hơn: quần áo giữ ẩm trong sợi vải, tủ đóng kín không thông gió, nên bên trong tủ quần áo thường ẩm hơn cả căn phòng nó đứng. Ván công nghiệp dùng cho tủ quần áo ở WOTU vẫn là loại chống ẩm, dán kín mọi cạnh hở ra không khí, kể cả trong lòng tủ, đúng nguyên tắc chúng tôi áp cho mọi hệ tủ đóng theo nhà, viết chi tiết hơn ở bài [tủ bếp Quy Nhơn nên chọn gỗ gì cho nhà gần biển](/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/). Với tủ quần áo, có thêm một mẹo nhỏ ít người làm: **để hé cửa tủ vài phân mỗi vài ngày**, hoặc dùng thanh thông hơi ở đáy tủ, để hơi ẩm không đọng lại một chỗ suốt nhiều tháng liền.
 
 ### Chi phí thật, để bạn có mốc mà so
 

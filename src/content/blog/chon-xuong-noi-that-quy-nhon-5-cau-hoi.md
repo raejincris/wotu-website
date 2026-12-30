@@ -16,7 +16,7 @@ Nội thất là khoản chi vài chục đến vài trăm triệu, làm xong d�
 
 ### 1. Ván và gỗ dùng loại gì, có hoá đơn không?
 
-Đây là câu tách xưởng thật khỏi bên gom hàng trôi nổi. Hỏi cụ thể: ván loại gì, có phải ván chống ẩm không, phủ bề mặt bằng gì, và **cạnh ván có được dán kín đủ bốn cạnh không**. Câu cuối là câu ít người hỏi nhất mà lại quan trọng nhất ở khí hậu biển, vì hơi ẩm đi vào từ cạnh cắt chứ không phải từ mặt ván. Hệ tủ đóng theo nhà ở WOTU dùng ván công nghiệp chống ẩm, phủ melamine, laminate hoặc acrylic tuỳ vị trí, ván có **hoá đơn 100%**. Nơi nào ngại nói tên loại ván thì bạn nên hỏi kỹ lại.
+Đây là câu tách xưởng thật khỏi bên gom hàng trôi nổi. Hỏi cụ thể: ván loại gì, có phải ván chống ẩm không, phủ bề mặt bằng gì, và **những cạnh ván hở ra không khí có được dán kín hết không**. Câu cuối là câu ít người hỏi nhất mà lại quan trọng nhất ở khí hậu biển, vì hơi ẩm đi vào từ cạnh cắt chứ không phải từ mặt ván. Hệ tủ đóng theo nhà ở WOTU dùng ván công nghiệp chống ẩm, phủ melamine, laminate hoặc acrylic tuỳ vị trí, ván có **hoá đơn 100%**. Nơi nào ngại nói tên loại ván thì bạn nên hỏi kỹ lại.
 
 ### 2. Bảo hành bao lâu, và ghi ở đâu?
 

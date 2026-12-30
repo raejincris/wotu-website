@@ -20,7 +20,7 @@ Cầm tờ báo giá chi tiết (nếu đơn vị làm ăn đàng hoàng, họ �
 
 ### 2. Sờ cạnh ván, đặc biệt ở bếp và khu ẩm
 
-Đây là bước hay bị bỏ qua nhất. Chạy tay dọc các cạnh cắt của tủ, nhất là mặt trong và các cạnh khuất, kiểm tra xem có được **dán cạnh kín đủ bốn cạnh** không, có mí hở nào để lộ ruột ván không. Ở khí hậu biển Quy Nhơn, hơi ẩm phá ván công nghiệp từ đúng những cạnh hở này chứ không phải từ bề mặt phẳng, và hư hỏng thường chỉ lộ ra sau vài tháng, lúc đó việc chứng minh lỗi thi công khó hơn nhiều so với phát hiện ngay lúc nghiệm thu.
+Đây là bước hay bị bỏ qua nhất. Chạy tay dọc các cạnh cắt của tủ, nhất là mặt trong và các cạnh khuất, kiểm tra xem **những cạnh hở ra không khí đã dán kín hết chưa**, có mí nào để lộ ruột ván không. Ở khí hậu biển Quy Nhơn, hơi ẩm phá ván công nghiệp từ đúng những chỗ lộ ruột này chứ không phải từ bề mặt phẳng, và hư hỏng thường chỉ lộ ra sau vài tháng, lúc đó việc chứng minh lỗi thi công khó hơn nhiều so với phát hiện ngay lúc nghiệm thu.
 
 ### 3. Thử cơ khí: ray trượt, bản lề, ngăn kéo
 

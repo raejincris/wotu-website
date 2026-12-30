@@ -1,7 +1,7 @@
 ---
 title: "Tủ bếp ở Quy Nhơn nên chọn gỗ gì cho nhà gần biển?"
 date: 2026-08-04
-excerpt: "Nên dùng ván công nghiệp chống ẩm, khoang chậu rửa dùng vật liệu chịu nước tốt hơn. Nhớ hỏi kỹ cạnh ván có được dán kín đủ bốn cạnh không."
+excerpt: "Nên dùng ván công nghiệp chống ẩm, khoang chậu rửa dùng vật liệu chịu nước tốt hơn. Nhớ hỏi kỹ những cạnh ván hở ra không khí có được dán kín hết không."
 category: "Vật liệu"
 tags: ["tủ bếp", "vật liệu", "khí hậu biển", "quy nhơn", "ván công nghiệp", "xưởng"]
 tone: deep
@@ -27,7 +27,7 @@ Bề mặt ván đã được phủ melamine, laminate hoặc acrylic nên gần
 
 Vì vậy chất lượng một hệ tủ ván công nghiệp nằm ở ba chỗ, xếp theo thứ tự quan trọng:
 
-**Dán cạnh kín, đủ bốn cạnh.** Kể cả cạnh khuất phía trong, cạnh dưới đáy, cạnh sát tường. Nhiều nơi tiết kiệm bằng cách chỉ dán cạnh nhìn thấy được, và đó chính xác là chỗ hỏng đầu tiên vì nó nằm khuất nên cũng không ai phát hiện sớm. Dán bằng máy cho đường keo mỏng và đều hơn dán tay.
+**Dán kín mọi cạnh hở.** Cạnh nào ráp tủ rồi vẫn còn hở ra không khí thì phải dán từ trước, kể cả cạnh nằm trong lòng tủ. Cạnh áp sát vào tấm khác thì không cần dán. Dán bằng máy cho đường keo mỏng và đều hơn dán tay.
 
 **Bịt lỗ khoan và mặt cắt tại chỗ.** Lỗ bắt bản lề, lỗ ray trượt, chỗ khoét ống nước dưới chậu rửa. Đây đều là lối vào của hơi ẩm, và đều nằm ở chỗ không ai nhìn.
 
@@ -57,7 +57,7 @@ Khoảng cách giữa mức sàn và mức cao nằm gần hết ở ba thứ: l
 
 ### Ba câu nên hỏi trước khi đặt cọc
 
-1. **Cạnh ván dán đủ bốn cạnh không, kể cả cạnh khuất?** Đây là câu phân loại nhanh nhất giữa xưởng làm kỹ và nơi làm cho xong.
+1. **Những cạnh hở ra không khí có dán kín hết không, kể cả trong lòng tủ?** Đây là câu phân loại nhanh nhất giữa xưởng làm kỹ và nơi làm cho xong.
 2. **Khoang chậu rửa dùng vật liệu gì, khác gì với thùng còn lại?** Nếu giống hệt phần còn lại và giá lại rẻ, bạn nên hỏi tiếp.
 3. **Ngũ kim hãng nào, bảo hành bao lâu và có ghi trong hợp đồng không?** WOTU bảo hành **2 năm** phần khung và kết cấu chính, ghi thành văn bản.
 

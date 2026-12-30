@@ -71,13 +71,13 @@ sections:
       - { anh: /uploads/xuong/wotu-doi-ngu.webp, alt: "Đội ngũ WOTU chụp chung trước cửa hàng", cap: "Đội ngũ WOTU" }
       - { anh: /uploads/xuong/wotu-may-cnc.webp, alt: "Máy CNC cắt ván tại xưởng WOTU", cap: "Máy CNC cắt ván theo bản vẽ" }
       - { anh: /uploads/xuong/wotu-van-cat-dan-nhan.webp, alt: "Tấm ván đã cắt, dán nhãn mã từng chi tiết", cap: "Ván cắt xong dán nhãn từng tấm" }
-      - { anh: /uploads/xuong/wotu-may-dan-canh.webp, alt: "Máy dán cạnh Wood Mac tại xưởng WOTU", cap: "Máy dán cạnh, kín cả bốn cạnh" }
+      - { anh: /uploads/xuong/wotu-may-dan-canh.webp, alt: "Máy dán cạnh Wood Mac tại xưởng WOTU", cap: "Máy dán cạnh, kín mọi cạnh hở" }
       - { anh: /uploads/xuong/wotu-xuong-tho.webp, alt: "Thợ WOTU làm việc tại xưởng", cap: "Thợ WOTU tại xưởng" }
   whyUs:
     heading: Ba điều WOTU <em>giữ đúng</em>
     items:
       - { title: "Bảo hành 2 năm phần khung", desc: "Vải bọc và đệm mút 1 năm.", href: "/bao-hanh-doi-tra/" }
-      - { title: "Ván chống ẩm, dán kín bốn cạnh", desc: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", href: "/noi-that-quy-nhon/" }
+      - { title: "Ván chống ẩm, dán kín cạnh hở", desc: "Kể cả cạnh nằm trong lòng tủ. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", href: "/noi-that-quy-nhon/" }
       - { title: "Đóng tại xưởng của mình", desc: "Lô 17-18 Hoa Lư, không đặt gia công bên ngoài.", href: "/studio/dich-vu/xuong-noi-that-quy-nhon/" }
   cta:
     heading: Kể WOTU nghe <em>về căn nhà của bạn</em>

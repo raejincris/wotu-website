@@ -24,7 +24,7 @@ story:
   steps:
     - { t: "Đo nhà, báo giá, duyệt bản vẽ", d: "WOTU tới đo miễn phí tại Quy Nhơn, báo giá từng dòng trong 24 giờ. Anh chị xem phối cảnh 3D, sửa tới khi ưng rồi mới cắt ván.", anh: /uploads/buoc/giay-1.webp, tran: true, alt: "Tranh cắt giấy: thợ WOTU đo tường bằng thước và máy laser, nhà thiết kế cùng hai vợ chồng xem phối cảnh 3D và bản vẽ" }
     - { t: "Cắt ván bằng máy CNC", d: "Ván cắt theo đúng bản vẽ đã duyệt, dán nhãn mã từng tấm để lắp không nhầm.", anh: /uploads/buoc/giay-2.webp, tran: true, alt: "Tranh cắt giấy: máy CNC cắt ván tại xưởng, một thợ đứng bảng điều khiển, một thợ xếp các tấm đã dán nhãn lên pallet" }
-    - { t: "Dán kín cả bốn cạnh", d: "Kể cả cạnh khuất. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/buoc/giay-3.webp, tran: true, alt: "Tranh cắt giấy: thợ đưa tấm ván vào máy dán cạnh, phía trước là cuộn nẹp và chồng ván đã dán" }
+    - { t: "Dán kín mọi cạnh hở", d: "Kể cả cạnh nằm trong lòng tủ. Ở thành phố biển, hơi ẩm vào từ cạnh ván trước.", anh: /uploads/buoc/giay-3.webp, tran: true, alt: "Tranh cắt giấy: thợ đưa tấm ván vào máy dán cạnh, phía trước là cuộn nẹp và chồng ván đã dán" }
     - { t: "Thợ WOTU mang tới lắp", d: "Đóng tại xưởng thường 20 đến 30 ngày. Chính thợ của xưởng lắp, không đặt gia công bên ngoài.", anh: /uploads/buoc/giay-4.webp, tran: true, alt: "Tranh cắt giấy: hai thợ WOTU lắp tủ áo kịch trần tại nhà, một người đứng thang bắt vít, một người giữ cánh tủ" }
     - { t: "Bàn giao, bảo hành 2 năm", d: "Lắp xong căn chỉnh, dọn sạch. Cùng kiểm tra rồi mới ký nhận.", anh: /uploads/buoc/giay-5.webp, tran: true, alt: "Tranh cắt giấy: thợ WOTU trao chìa khoá cho hai vợ chồng trong căn phòng đã lắp xong kệ tivi và tủ áo" }
 soSanh:

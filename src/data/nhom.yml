@@ -47,7 +47,7 @@ nhom:
     uocTinh: { kieu: bep, ngang: 4 }
     hoi:
       - { q: "Đo chiều dài bếp chữ L thế nào?", a: "Cộng chiều dài hai cạnh sát tường. Bếp 3m và 2m thì tính 5 mét dài, phần góc WOTU trừ lại khi đo thật." }
-      - { q: "Bếp gần biển dùng ván nào?", a: "Ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh. Khoang chậu rửa có thể dùng nhựa hoặc inox nếu anh chị muốn chắc hơn." }
+      - { q: "Bếp gần biển dùng ván nào?", a: "Ván công nghiệp chống ẩm, dán kín mọi cạnh hở. Khoang chậu rửa có thể dùng nhựa hoặc inox nếu anh chị muốn chắc hơn." }
       - { q: "Giá đã gồm bếp từ, máy hút mùi chưa?", a: "Chưa. Thiết bị và giá kéo như giá bát đĩa, giá xoong nồi báo thành dòng riêng để anh chị tự chọn." }
     xemThem: { href: "/studio/dich-vu/tu-bep-quy-nhon/", label: "Dịch vụ đóng tủ bếp tại Quy Nhơn" }
 

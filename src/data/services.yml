@@ -183,13 +183,13 @@ services:
           - h: "Đồ được đóng ở đâu?"
             body: "Nơi có xưởng riêng chủ động được tiến độ và sửa sai ngay trong ngày. <a href='/studio/dich-vu/xuong-noi-that-quy-nhon/'>Xưởng nội thất WOTU</a> ở Lô 17-18 Hoa Lư, cùng địa chỉ với văn phòng, mở cửa thứ 2 đến thứ 7. Bạn vào xem được tấm ván sắp thành tủ nhà mình."
           - h: "Vật liệu có chịu được gần biển không?"
-            body: "Ở Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, còn hơi muối ăn bản lề trước khi ăn ván. WOTU dùng ván công nghiệp chống ẩm có hoá đơn, dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất. Đọc thêm: <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
+            body: "Ở Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, còn hơi muối ăn bản lề trước khi ăn ván. WOTU dùng ván công nghiệp chống ẩm có hoá đơn, cạnh nào hở ra không khí đều dán kín. Đọc thêm: <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
           - h: "Báo giá có tách từng dòng không?"
             body: "Một con số trọn gói không cho bạn cách nào để so sánh. Báo giá của WOTU ghi loại ván, lớp phủ, hãng phụ kiện, số mét và nhân công, gửi trong 24 giờ sau khi đo. Bạn cầm đi so ở đâu cũng được."
     process:
       - { t: "Đo và báo giá", time: "1 đến 3 ngày", d: "Kỹ thuật đến đo tường thật, ghi vị trí ổ điện, cửa và đường nước. Báo giá tách từng hạng mục gửi trong 24 giờ sau khi đủ số đo." }
       - { t: "Duyệt 3D, ký hợp đồng", time: "1 đến 3 tuần", d: "Bạn xem phòng trên bản 3D và sửa đến khi ưng. Hợp đồng ghi rõ vật liệu, thời hạn, bảo hành. Cọc 30%." }
-      - { t: "Đóng tại xưởng", time: "20 đến 30 ngày", d: "Cắt CNC theo bản vẽ, dán cạnh kín đủ bốn cạnh. Bạn ghé xưởng xem giữa chừng được." }
+      - { t: "Đóng tại xưởng", time: "20 đến 30 ngày", d: "Cắt CNC theo bản vẽ, dán kín mọi cạnh hở. Bạn ghé xưởng xem giữa chừng được." }
       - { t: "Lắp và nghiệm thu", time: "3 tuần đến 1 tháng cho cả căn", d: "Món nào xong trước lắp trước, nên phần này chạy song song với xưởng. Kiểm từng món cùng bạn rồi mới ký biên bản." }
     faq:
       - q: "Thi công nội thất ở Quy Nhơn giá bao nhiêu?"
@@ -269,7 +269,7 @@ services:
     lede: "WOTU đo bếp tại nhà rồi đóng tủ theo đúng bức tường đó. Tủ trên từ 2.150.000đ, tủ dưới từ 2.350.000đ mỗi mét dài, thường 2 đến 3 tuần là lắp xong kể từ khi chốt bản vẽ."
     intro:
       - "Tường bếp ít khi vuông góc. Mua tủ đóng sẵn về cắt cho vừa thì hay hở ở góc và ở nóc, mà khe trong bếp thì bám dầu mỡ rất khó lau. Đo tường thật rồi mới đóng thì tránh được chuyện đó."
-      - "Toàn bộ hệ tủ làm tại xưởng riêng ở Hoa Lư: cắt CNC, đóng bằng ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh kể cả cạnh khuất. Ở khí hậu biển Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, nên khâu dán cạnh chúng tôi không làm tắt."
+      - "Toàn bộ hệ tủ làm tại xưởng riêng ở Hoa Lư: cắt CNC, đóng bằng ván công nghiệp chống ẩm, dán kín mọi cạnh hở ra không khí. Ở khí hậu biển Quy Nhơn, hơi ẩm vào tủ từ cạnh cắt và lỗ khoan, nên khâu dán cạnh chúng tôi không làm tắt."
     pricingTitle: "Giá tủ bếp tham khảo"
     pricing:
       - { item: "Tủ bếp trên", price: "từ 2.150.000đ", unit: "mét dài" }
@@ -300,7 +300,7 @@ services:
       - q: "Vì sao tủ bếp có loại 2 triệu, có loại hơn 6 triệu một mét?"
         a: "Chênh lệch nằm ở ba thứ: lớp phủ bề mặt (melamine ở mức phổ thông, laminate và acrylic ở mức cao hơn), ngũ kim (ray trượt và bản lề giảm chấn nhập khẩu đắt hơn hàng phổ thông đáng kể), và độ phức tạp của hệ tủ. WOTU báo giá tách riêng từng phần để bạn thấy rõ tiền đi vào đâu."
       - q: "Tủ bếp có bị hỏng vì độ ẩm ở Quy Nhơn không?"
-        a: "Ván công nghiệp sợ nhất là trương nở, và nước thường vào từ cạnh cắt hoặc lỗ khoan. Vì vậy xưởng WOTU dùng ván chống ẩm và dán cạnh kín đủ bốn cạnh, kể cả cạnh khuất phía trong. Riêng khoang chậu rửa xử lý kỹ hơn phần còn lại. Chúng tôi bảo hành 2 năm phần khung và kết cấu chính."
+        a: "Ván công nghiệp sợ nhất là trương nở, và nước thường vào từ cạnh cắt hoặc lỗ khoan. Vì vậy xưởng WOTU dùng ván chống ẩm và dán kín mọi cạnh hở ra không khí. Riêng khoang chậu rửa xử lý kỹ hơn phần còn lại. Chúng tôi bảo hành 2 năm phần khung và kết cấu chính."
       - q: "Đóng tủ bếp mất bao lâu?"
         a: "Thường 2 đến 3 tuần kể từ khi chốt bản vẽ: khoảng 10 đến 14 ngày sản xuất tại xưởng và 1 đến 2 ngày lắp đặt tại nhà. Nếu làm cùng lúc với hạng mục khác trong nhà, chúng tôi xếp lịch để không phải dọn nhà nhiều lần."
       - q: "Có làm tủ bếp cho căn hộ chung cư không?"
@@ -333,7 +333,7 @@ services:
     includes:
       - "Cắt CNC theo file bản vẽ, sai số thấp"
       - "Đóng tủ áo, tủ bếp, kệ TV, giường, bàn theo kích thước riêng"
-      - "Ván công nghiệp chống ẩm, dán cạnh kín đủ bốn cạnh"
+      - "Ván công nghiệp chống ẩm, dán kín mọi cạnh hở"
       - "Phủ bề mặt melamine, laminate hoặc acrylic theo yêu cầu"
       - "Sơn hoàn thiện và xử lý bề mặt tại chỗ"
       - "Giao và lắp miễn phí trong nội thành Quy Nhơn; giao toàn quốc"
@@ -405,7 +405,7 @@ services:
           - h: "Nội quy toà nhà"
             body: "Nhiều toà giới hạn giờ khoan cắt, bắt đăng ký thang hàng và đặt cọc khi thi công. Hỏi ban quản lý trước khi chốt ngày lắp, vì việc này ảnh hưởng thẳng tới tiến độ."
           - h: "Hơi muối trên tầng cao"
-            body: "Căn hướng biển hứng gió muối quanh năm. Dùng ván chống ẩm dán kín bốn cạnh và bản lề inox. Đọc thêm bài <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
+            body: "Căn hướng biển hứng gió muối quanh năm. Dùng ván chống ẩm, dán kín cạnh hở, bản lề thì chọn loại inox. Đọc thêm bài <a href='/studio/blog/tu-bep-quy-nhon-chon-go-gi-nha-gan-bien/'>nhà gần biển nên chọn gỗ gì</a>."
       - heading: "Làm phòng nào trước nếu tiền chưa đủ"
         intro: "Không nhất thiết phải làm cả căn một lượt. Thứ tự dưới đây giúp bạn dọn vào ở sớm mà sau này không phải tháo ra làm lại."
         items:
