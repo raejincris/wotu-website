@@ -141,6 +141,27 @@ test('bài nội thất nhà phố khớp bảng báo giá nhanh mặc định',
   await expect.poll(() => tong(page).then((x) => bai.includes(`plywood thì từ khoảng ${Math.round(x / 10) * 10} triệu`))).toBe(true);
 });
 
+// Bài chung cư: bảng 1, 2, 3 phòng ngủ (có làm bếp, đã sẵn bếp), bảng từng phòng và mức plywood. Fail = vừa đổi giá, sửa lại bài.
+test('bài nội thất chung cư khớp bảng báo giá nhanh mặc định', async ({ page }) => {
+  const bai = readFileSync('src/content/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu.md', 'utf8');
+  const so = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', ',');
+  const ply: number[] = [];
+  await mo(page);
+  for (const n of [1, 2, 3]) {
+    await page.locator(`[data-act="nha"][data-k="can-${n}"]`).click();
+    await expect(page.locator('[data-ptien]')).toHaveCount(n + 2);
+    await page.locator('[data-act="muc"][data-k="mel"]').click();
+    const phong = (await page.locator('[data-ptien]').allTextContents()).map(trieu);
+    const het = await tong(page);
+    for (const p of phong) expect(bai).toContain(`| ${so(p)} triệu |`);
+    expect(bai).toContain(`| ${n} phòng ngủ | ${so(het)} triệu | ${so(het - phong[0])} triệu |`);
+    await page.locator('[data-act="muc"][data-k="ply"]').click();
+    await expect.poll(() => tong(page)).toBeGreaterThan(het);
+    ply.push(Math.round(await tong(page)));
+  }
+  expect(bai).toContain(`từ khoảng ${ply[0]} triệu cho 1 phòng ngủ, ${ply[1]} triệu cho 2 phòng ngủ, ${ply[2]} triệu cho 3 phòng ngủ`);
+});
+
 // Anh Cris chốt 15/12/2026: giá app làm chuẩn, cả site nói một giá. Giá đơn vị viết tay trong bài viết, trang dịch vụ, meta
 // phải có trong nhom.yml hoặc bao-gia-nhanh.yml. Fail = vừa đổi giá ở file dữ liệu mà còn sót bài ghi giá cũ.
 test('mọi giá viết tay trong nội dung đều khớp bảng giá', () => {

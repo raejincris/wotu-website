@@ -373,7 +373,7 @@ services:
     lede: "WOTU đóng nội thất chung cư tại Quy Nhơn theo số đo từng căn, đã làm ở Lamer 2, Ecolife, FLC Sea Tower và TMS. Căn làm gần đủ đồ thường hết 73 đến 115 triệu, căn thiết kế riêng cao cấp khoảng 285 triệu. Hai căn gần nhất mất khoảng 7 tuần từ lúc nhận việc tới lúc bàn giao."
     intro:
       - "Hai căn cùng một khu vẫn có thể chênh nhau vài chục triệu. Lý do hiếm khi nằm ở tay nghề, mà ở chỗ bạn làm những phòng nào và có kèm thiết bị bếp hay không. Vì vậy trang này không đưa một con số mỗi mét vuông. Chúng tôi ghi lại tiền của từng căn nằm ở đâu, để bạn so với căn của mình."
-      - "Chưa có bản vẽ thì xem trước cách làm và mức phí ở trang <a href='/studio/dich-vu/thiet-ke-noi-that/'>thiết kế nội thất</a>. Muốn tự cộng theo từng phòng thì đọc bài <a href='/studio/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu/'>nội thất chung cư giá bao nhiêu là đủ</a>. Làm căn để cho thuê thì có bài riêng về <a href='/studio/blog/noi-that-can-ho-cho-thue-quy-nhon-chi-phi/'>chi phí nội thất căn hộ cho thuê</a>."
+      - "Chưa có bản vẽ thì xem trước cách làm và mức phí ở trang <a href='/studio/dich-vu/thiet-ke-noi-that/'>thiết kế nội thất</a>. Muốn tự cộng theo từng phòng thì đọc bài <a href='/studio/blog/noi-that-chung-cu-quy-nhon-gia-bao-nhieu/'>nội thất chung cư Quy Nhơn giá bao nhiêu, tính theo từng phòng</a>. Làm căn để cho thuê thì có bài riêng về <a href='/studio/blog/noi-that-can-ho-cho-thue-quy-nhon-chi-phi/'>chi phí nội thất căn hộ cho thuê</a>."
     includesTitle: "Phần việc WOTU làm"
     includes:
       - "Đo tận căn, kể cả dầm và hộp kỹ thuật"

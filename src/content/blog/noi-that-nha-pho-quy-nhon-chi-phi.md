@@ -51,7 +51,7 @@ Hai căn cùng là nhà phố, chênh nhau hơn bốn lần. Phần chênh nằm
 
 **Có gầm cầu thang.** Chỗ này hay bị bỏ trống hoặc chất đồ tạm. Đóng [tủ gầm cầu thang](/san-pham/tu-cau-thang/) theo đúng độ dốc là có thêm chỗ cất giày dép và đồ dọn nhà, giá từ 1.900.000đ/m².
 
-**Có nhiều tầng nên dễ chia đợt.** Chung cư làm một lần cho xong vì ở chung một mặt sàn. Nhà phố thì làm tầng trệt trước, dọn lên lầu ở tạm được, rồi làm tiếp các phòng ngủ sau.
+**Có nhiều tầng nên dễ chia đợt.** Bạn làm tầng trệt trước, dọn lên lầu ở tạm được, rồi làm tiếp các phòng ngủ sau.
 
 ### Ngân sách chưa đủ thì làm theo thứ tự này
 
